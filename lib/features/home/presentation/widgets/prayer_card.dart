@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../prayer_tracker/presentation/widgets/prayer_check_button.dart';
 import '../../domain/entities/prayer_time.dart';
 import '../providers/prayer_time_provider.dart';
 import 'package:intl/intl.dart';
@@ -56,57 +57,70 @@ class PrayerCard extends StatelessWidget {
                 children: [
                   _getIcon(prayer.type, isCurrent ? accentColor : mutedColor),
                   const SizedBox(width: 16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            _getPrayerName(l10n, prayer.type),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                              color: textColor,
-                            ),
+                  // Shrinks (with ellipsis) so the time and buttons always fit.
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _getPrayerName(l10n, prayer.type),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: textColor,
                           ),
-                          if (isCurrent) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? AppColors.softGold.withValues(alpha: .16)
-                                    : AppColors.accentEmerald,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
+                        ),
+                        // The "now" badge sits on the second line so the
+                        // prayer name always shows in full.
+                        Row(
+                          children: [
+                            Flexible(
                               child: Text(
-                                l10n.current,
+                                _getSubtitle(l10n, prayer.type),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 10,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDark
-                                      ? AppColors.softGold
-                                      : AppColors.emerald,
+                                  fontWeight: FontWeight.w500,
+                                  color: mutedColor,
                                 ),
                               ),
                             ),
+                            if (isCurrent) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 5,
+                                  vertical: 1,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isDark
+                                      ? AppColors.softGold.withValues(
+                                          alpha: .16,
+                                        )
+                                      : AppColors.accentEmerald,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  l10n.current,
+                                  style: TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.bold,
+                                    color: isDark
+                                        ? AppColors.softGold
+                                        : AppColors.emerald,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
-                      ),
-                      Text(
-                        _getSubtitle(l10n, prayer.type),
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w500,
-                          color: mutedColor,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   Text(
                     DateFormat(l10n.hhMmA, l10n.localeName).format(prayer.time),
                     style: TextStyle(
@@ -115,7 +129,17 @@ class PrayerCard extends StatelessWidget {
                       color: textColor,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
+                  PrayerCheckButton(
+                    prayer: prayer.type,
+                    day: DateTime(
+                      prayer.time.year,
+                      prayer.time.month,
+                      prayer.time.day,
+                    ),
+                    startsAt: prayer.time,
+                  ),
+                  const SizedBox(width: 8),
                   _buildReminderButton(context, prayer.soundStatus, isCurrent),
                 ],
               ),

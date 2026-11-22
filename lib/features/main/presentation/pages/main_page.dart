@@ -9,6 +9,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/holy_message_service.dart';
 import '../../../../core/widgets/app_settings_button.dart';
 import '../widgets/main_bottom_nav_bar.dart';
+import '../../../home_widget/widget_prompt.dart';
 
 import '../../../home/presentation/pages/home_page.dart';
 import '../../../home/presentation/providers/prayer_time_provider.dart';
@@ -41,13 +42,51 @@ class _MainPageState extends State<MainPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<PrayerTimeProvider>().fetchPrayerTimes();
-
-      Future<void>.delayed(const Duration(milliseconds: 700), () {
-        if (!mounted) return;
-        HolyMessageService.instance.showDailyMessageIfNeeded(context);
-      });
+      final prayerTimes = context.read<PrayerTimeProvider>();
+      prayerTimes.fetchPrayerTimes();
+      unawaited(_showStartupPrompt(prayerTimes));
     });
+  }
+
+  /// One prompt per launch: the home widget suggestion when it is due (once
+  /// the user can see their prayer times), else the daily message.
+  Future<void> _showStartupPrompt(PrayerTimeProvider prayerTimes) async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    if (await WidgetPrompt.shouldShow() &&
+        await _prayerTimesShown(prayerTimes)) {
+      // Let the user take in the times before asking.
+      await Future<void>.delayed(const Duration(seconds: 2));
+      final next = prayerTimes.nextPrayer;
+      if (!mounted ||
+          _selectedIndex != 0 ||
+          next == null ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
+      await WidgetPrompt.show(
+        context,
+        prayers: prayerTimes.prayerTimes,
+        next: next,
+        location: prayerTimes.currentAddress,
+      );
+      return;
+    }
+    if (!mounted) return;
+    await HolyMessageService.instance.showDailyMessageIfNeeded(context);
+  }
+
+  /// Waits (up to 30 s) until the prayer times are on screen.
+  Future<bool> _prayerTimesShown(PrayerTimeProvider prayerTimes) async {
+    for (var i = 0; i < 60; i++) {
+      if (!mounted) return false;
+      if (prayerTimes.prayerTimes.isNotEmpty &&
+          prayerTimes.nextPrayer != null) {
+        return true;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    return false;
   }
 
   void _onItemTapped(int index) {
@@ -104,15 +143,21 @@ class _MainPageState extends State<MainPage> {
           ),
         ],
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MainBottomNavBar(
-            selectedIndex: _selectedIndex,
-            onItemTapped: _onItemTapped,
-          ),
-          const BaseBannerAd(type: ScreenAds.home),
-        ],
+      // Keep the nav bar (and banner) above the system navigation bar /
+      // gesture handle when the app draws edge-to-edge.
+      bottomNavigationBar: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.only(bottom: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            MainBottomNavBar(
+              selectedIndex: _selectedIndex,
+              onItemTapped: _onItemTapped,
+            ),
+            const BaseBannerAd(type: ScreenAds.home),
+          ],
+        ),
       ),
     );
   }

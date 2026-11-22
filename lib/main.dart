@@ -22,6 +22,7 @@ import 'features/gamification/presentation/providers/gamification_provider.dart'
 import 'features/tasbih/presentation/providers/tasbih_provider.dart';
 import 'features/quran/presentation/services/audio_handler.dart';
 import 'core/services/analytics_service.dart';
+import 'core/services/crash_filter.dart';
 import 'injection_container.dart' as di;
 
 late QuranAudioHandler _audioHandler;
@@ -98,7 +99,11 @@ Future<void> _initializeFirebase() async {
     FirebaseCrashlytics.instance.recordFlutterError(details);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    FirebaseCrashlytics.instance.recordError(
+      error,
+      stack,
+      fatal: !CrashFilter.isRecoverable(error, stack),
+    );
     return true;
   };
 }

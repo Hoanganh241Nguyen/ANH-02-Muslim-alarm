@@ -2,7 +2,7 @@ name: h01_muslim_alarm
 description: "Quran Pro: Al Quran Majeed - Prayer Times, Qibla, Quran & Gamification"
 publish_to: 'none'
 
-version: 1.0.2+3
+version: 1.0.9+9
 
 environment:
   sdk: '>=3.10.8 <4.0.0'
@@ -52,6 +52,7 @@ dependencies:
   firebase_crashlytics: ^5.2.6
   firebase_remote_config: ^6.0.0
   url_launcher: ^6.3.2
+  hijri: ^3.0.1
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +66,10 @@ flutter_launcher_icons:
   android: "ic_launcher"
   ios: true
   image_path: "assets/images/app_icon.png"
+  # Adaptive icon (Android 8+): without it launchers put the legacy icon on a
+  # white plate. Background matches the icon's edge green.
+  adaptive_icon_background: "#03392F"
+  adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
   min_sdk_android: 21 # android min sdk value
 
 flutter:
@@ -88,7 +93,7 @@ flutter:
     - assets/images/icon/nav/ic_quran.svg
     - assets/images/icon/nav/ic_tasbih.svg
     - assets/images/icon/nav/ic_setting.svg
-    - assets/images/icon/nav/ic_premium.webp
+    - assets/images/icon/nav/ic_premium.svg
     - assets/images/icon/beads/bead_lv1.webp
     - assets/images/icon/beads/bead_lv2.webp
     - assets/images/icon/beads/bead_lv3.webp
@@ -104,3 +109,8 @@ flutter:
     - assets/sounds/tasbih.mp3
     - assets/json/ayah_full.json
     - assets/json/surah.json
+    - assets/json/azkar.json
+    - assets/json/prayer_guide.json
+    # Fonts used through google_fonts, bundled so text never waits on (or
+    # fails without) a download from fonts.gstatic.com.
+    - assets/google_fonts/

@@ -72,6 +72,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         const val EXTRA_SOUND_ASSET = "extra_sound_asset"
         const val EXTRA_SNOOZE_MINUTES = "extra_snooze_minutes"
         const val EXTRA_ENABLED = "extra_enabled"
+        const val EXTRA_VIBRATE_ONLY = "extra_vibrate_only"
         const val DEFAULT_ID = 9900
         private const val SNOOZE_ID_BASE = 5000
         private const val TAG = "PrayerAlarmReceiver"
@@ -138,6 +139,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             }
             createChannel(context)
             PrayerAlarmStore.save(context, alarm)
+            PrayerAlarmStore.setVibrateOnly(context, alarm.scheduledTime, alarm.vibrateOnly)
 
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             // The alarm fires this receiver rather than the activity: Android 14+ blocks

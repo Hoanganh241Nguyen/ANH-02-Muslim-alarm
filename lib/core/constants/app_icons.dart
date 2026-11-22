@@ -22,6 +22,7 @@ class AppIcons {
   static const IconData bookmarkBorder = Icons.bookmark_border_rounded;
   static const IconData bookmarkOutline = Icons.bookmark_outline_rounded;
   static const IconData brightness7 = Icons.brightness_7_rounded;
+  static const IconData check = Icons.check_rounded;
   static const IconData checkCircle = Icons.check_circle_rounded;
   static const IconData chevronLeft = Icons.chevron_left_rounded;
   static const IconData chevronRight = Icons.chevron_right_rounded;
@@ -30,6 +31,7 @@ class AppIcons {
   static const IconData expandMore = Icons.expand_more_rounded;
   static const IconData explore = Icons.explore_rounded;
   static const IconData factCheck = Icons.fact_check_rounded;
+  static const IconData favorite = Icons.favorite_rounded;
   static const IconData fingerprint = Icons.fingerprint_rounded;
   static const IconData formatListBulleted = Icons.format_list_bulleted_rounded;
   static const IconData graphicEq = Icons.graphic_eq_rounded;
@@ -41,7 +43,8 @@ class AppIcons {
   static const IconData language = Icons.language_rounded;
   static const IconData layers = Icons.layers_rounded;
   static const IconData lightMode = Icons.light_mode_rounded;
-  static const IconData localFireDepartment = Icons.local_fire_department_rounded;
+  static const IconData localFireDepartment =
+      Icons.local_fire_department_rounded;
   static const IconData locationOff = Icons.location_off_rounded;
   static const IconData locationOn = Icons.location_on_rounded;
   static const IconData locationSearching = Icons.location_searching_rounded;
@@ -54,7 +57,8 @@ class AppIcons {
   static const IconData nearMe = Icons.near_me_rounded;
   static const IconData nightlightRound = Icons.nightlight_round;
   static const IconData notifications = Icons.notifications_rounded;
-  static const IconData notificationsActive = Icons.notifications_active_rounded;
+  static const IconData notificationsActive =
+      Icons.notifications_active_rounded;
   static const IconData notificationsNone = Icons.notifications_none_rounded;
   static const IconData notificationsOff = Icons.notifications_off_rounded;
   static const IconData palette = Icons.palette_rounded;

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'ad_preloader.dart';
 import 'ad_unit_ids.dart';
 import '../../injection_container.dart';
 import '../services/remote_config_service.dart';
@@ -35,6 +36,11 @@ class AdsService {
 
   Future<void> initialize() async {
     if (_initialized || !enabled) return;
+    // Before awaiting the SDK: the splash builds right after this call, and
+    // its banner must find the preload already registered. MainActivity has
+    // started the SDK natively, and without mediation an ad may be requested
+    // before initialization completes.
+    unawaited(AdPreloader.instance.preloadStartupAds());
     await MobileAds.instance.initialize();
     _initialized = true;
     unawaited(loadInterstitial());

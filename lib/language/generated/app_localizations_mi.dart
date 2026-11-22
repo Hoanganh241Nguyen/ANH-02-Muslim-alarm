@@ -104,22 +104,22 @@ class AppLocalizationsMi extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah nama: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current o te $total Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Kōwhiria he Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKA';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINA';
 
   @override
   String levelNumber(Object level) {
@@ -755,7 +755,7 @@ class AppLocalizationsMi extends AppLocalizations {
   String get qiblaFinder => 'Kaikimi Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Mahere Qibla';
 
   @override
   String get quran => 'Korana';
@@ -1026,69 +1026,899 @@ class AppLocalizationsMi extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Kia whakahihiko tonu i tō mata kāinga.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Tautuhinga';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Hurihanga';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Ngā whakamahara īnoi me te whakaoho mata katoa';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Whakamahara ia rā';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Ngā tautuhinga katoa o te taupānga i te wāhi kotahi';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Ngā wā īnoi, Qibla, te pānui Quran me te Tasbih i roto i tētahi hoa ia rā.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Tukuna ō whakaaro ki support@quranpro.app. Ka āwhina ō tūtohinga ki te whakapai ake i te Īnoi, te Quran, te Qibla me te Tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Whakamutua te oro';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ayah o mua';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Ayah panuku';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Oro whakaara';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Ruru anake';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Weto';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Aratau pōuri';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Kāore he tepe';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Tāpae';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Kāore tēnei mea e wātea ināianei. Whakamātauria anō a muri ake nei.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Whakahoki hokonga';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'E whakarite ana… whakawhiua tō waea ki te āhua 8';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Wāhi ōkawa';
+
+  @override
+  String get exploreMore => 'Tūhura';
+
+  @override
+  String get namesOfAllah => 'Ngā Ingoa 99 o Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Rapua ngā ingoa, ngā tikanga rānei';
+
+  @override
+  String get noNamesFound => 'Kāore he ingoa i kitea';
+
+  @override
+  String get islamicCalendar => 'Maramataka Ihirama';
+
+  @override
+  String get hijriCalendarSubtitle => 'Ngā rā Hijri me ngā kaupapa Ihirama';
+
+  @override
+  String get upcomingIslamicEvents => 'Ngā kaupapa e haere ake nei';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I roto i te $count rā',
+      one: 'Āpōpō',
+      zero: 'Tēnei rā',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Te Tau Hou Ihirama';
+
+  @override
+  String get eventAshura => 'Te Rā o Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra me Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Waenga o Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Te Tīmatanga o Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Te Rā o Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'He tātaritanga ngā rā Hijri (Umm al-Qura), ā, tērā pea he rā te rerekē i tō kitenga marama ā-rohe.';
+
+  @override
+  String get holyMessageText1 =>
+      'Ko te hunga pai rawa i roto i a koutou ko te hunga e pai ana te whanonga me te tikanga. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Kāore a Allah e titiro ki ō āhua me ō taonga, engari e titiro ana ia ki ō ngākau me āu mahi. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Ko ngā mahi e tino aroha ana a Allah ko ērā e mau tonu ana, ahakoa he iti. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'He tohu whakapono te atawhai, ā, ko te tangata kāore e atawhai, kāore ōna whakapono. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'Kōrero he kupu pai, ā, whakamutu rānei. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Tō hoa ia rā mō te īnoi, te Quran me te mahara ki a Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Ngā mea kei roto';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Ngā wā īnoi me te Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Ngā wā tika mō tō wāhi, me ngā whakaoho Adhan mata katoa.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Te ahunga Qibla';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'He kapehu e tohu ana ki te Kaaba, ahakoa kei hea koe.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Pānuitia te Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Ngā surah 114 katoa, me ngā tohu whārangi hei haere tonu i tō wāhi i mutu ai.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih matihiko';
+
+  @override
+  String get aboutFeatureTasbihBody => 'Tatauria tō dhikr ki te pātene kotahi.';
+
+  @override
+  String get aboutFeatureNamesTitle => 'Ngā Ingoa 99 me te maramataka Ihirama';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, ngā rā Hijri me ngā hararei Ihirama.';
+
+  @override
+  String get aboutFeatureReminderTitle =>
+      'Ngā whakamahara ia rā me ngā rarangi';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'He hadith ia rā me ngā rarangi hei āwhina i a koe kia mau tonu.';
+
+  @override
+  String get prayerTracker => 'Kaitirotiro Īnoi';
+
+  @override
+  String get prayerTrackerSubtitle => 'Tohua ngā īnoi kua oti';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 kua īnoi i tēnei rā';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Tohua te $prayer kua oti';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return 'Kāore anō te $prayer kia tīmata';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return 'Kua tohua te $prayer kua oti (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rarangi $count rā',
+      one: 'Rarangi 1 rā',
+      zero: 'Kāore anō he rarangi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Te oti';
+
+  @override
+  String get totalPrayersLogged => 'Ngā īnoi kua tuhia';
+
+  @override
+  String get todayPrayers => 'Tēnei rā';
+
+  @override
+  String get fullDayStreakHint =>
+      'Ka tatau te rarangi i ngā rā kua tohua ngā īnoi e rima katoa.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Arotahi katoa ki tō karakia, kāore he panui e arai ana.';
+
+  @override
+  String get paywallChoosePlan => 'Kōwhiria tō mahere';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Haere tonu · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Utu kotahi anake. Ehara i te pūtea ā-wā.';
+
+  @override
+  String get paywallBenefitNoAds => 'Kāore he panui ki ngā mata katoa';
+
+  @override
+  String get paywallBenefitFocus =>
+      'Pānui i te Quran me te īnoi kāore he haukoti';
+
+  @override
+  String get paywallBenefitLifetime => 'Utua kotahi, mau tonu ake ake';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Tautokona ngā whakahou a muri ake o Quran Pro';
+
+  @override
+  String get paywallLifetime => 'Mō ake tonu';
+
+  @override
+  String get periodModeTitle => 'Aratau ūpoko-marama';
+
+  @override
+  String get periodModeOff =>
+      'Whakatārewahia te aroturuki i ngā rā kāore koe e īnoi. Ka mau tonu tō rarangi.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Kua whakahohe mai i te $date. Kāore ēnei rā e whakamutu i tō rarangi.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Whakawāteatia';
+
+  @override
+  String get periodLongPressHint =>
+      'Pēhi roa i tētahi rā hei tohu i a ia hei rā whakawāteatia.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Ko te Paraire tēnei: whakareri mō te Jumu\'ah me te pānui i te Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Whakamahara Paraire';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah me te Surah Al-Kahf, Paraire 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar ata';
+
+  @override
+  String get azkarEvening => 'Azkar pō';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Tīmatahia tō rā ki te mahara i te ata.';
+
+  @override
+  String get azkarEveningReminderBody => 'Te wā mō te mahara i te pō.';
+
+  @override
+  String get azkarReminderSetting => 'Ngā whakamahara Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Te ata 7:00 me te pō 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Ngā whakamahara Ihirama';
+
+  @override
+  String get addHomeWidget => 'Tāpiri i te widget mata kāinga';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Te īnoi e whai ake nei me te tatau whakamuri i te kitenga kotahi';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Kāore tō kaiwhakarewa e āhei ki te tāpiri widget mai i te taupānga. Pēhi roa i te mata kāinga, huaki Widgets, ā, kōwhiria Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Tatau whakamuri i ngā pānui';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Pupuritia te īnoi e whai ake nei me te wā e toe ana i te pae pānui';
+
+  @override
+  String get azkarTitle => 'Duas me Azkar';
+
+  @override
+  String get azkarSubtitle => 'Te mahara ia rā mai i te Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count Azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Tuaruatia $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Pāwhiria te kāri hei tatau';
+
+  @override
+  String get azkarDone => 'Oti';
+
+  @override
+  String get azkarAllDone => 'Kua oti katoa. Ma Allah e whakaae i a koe.';
+
+  @override
+  String get azkarReset => 'Tīmata anō';
+
+  @override
+  String azkarSource(String source) {
+    return 'Pūtake: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Ata';
+
+  @override
+  String get azkarCatEvening => 'Pō';
+
+  @override
+  String get azkarCatAfterPrayer => 'Whai muri i te īnoi';
+
+  @override
+  String get azkarCatSleep => 'I mua i te moe';
+
+  @override
+  String get azkarCatWaking => 'I te ara ake';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Whare karakia';
+
+  @override
+  String get azkarCatHome => 'Te wehe me te komo ki te kāinga';
+
+  @override
+  String get azkarCatFood => 'Te kai';
+
+  @override
+  String get azkarCatTravel => 'Te haerenga';
+
+  @override
+  String get azkarCatDistress => 'Te māharahara me te pōuri';
+
+  @override
+  String get azkarCatForgiveness => 'Te tūpato muru hē';
+
+  @override
+  String get azkarCatPraise => 'Te whakamānū i a Allah';
+
+  @override
+  String get widgetPromptTitle => 'Ngā wā īnoi i tō mata kāinga';
+
+  @override
+  String get widgetPromptBody =>
+      'Tirohia te īnoi e whai ake nei me te tatau whakamuri ora kāore e huaki i te taupānga.';
+
+  @override
+  String get widgetPromptAdd => 'Tāpiri widget';
+
+  @override
+  String get widgetPromptLater => 'Tērā pea a muri ake';
+
+  @override
+  String get khatmTitle => 'Kaihoahoa Khatm';
+
+  @override
+  String get khatmSubtitle => 'Whakaotia te Quran katoa i runga i te wā';
+
+  @override
+  String get khatmChoosePlan => 'Whakaotia te Quran i roto i';
+
+  @override
+  String khatmDays(int days) {
+    return '$days rā';
+  }
+
+  @override
+  String get khatmStart => 'Tīmata te mahere';
+
+  @override
+  String get khatmToday => 'Te pānui o tēnei rā';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Ngā whārangi $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Kua pānui au i te wāhanga o tēnei rā';
+
+  @override
+  String get khatmTodayDone => 'Kua oti te wāhanga o tēnei rā';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 whārangi';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days rā e toe ana';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Ngā whārangi kua pānuitia';
+
+  @override
+  String get khatmFinished => 'Kua oti i a koe te Quran! Ma Allah e whakaae.';
+
+  @override
+  String get khatmStartAgain => 'Tīmata he khatm hou';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Ngā khatm kua oti: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Huria te mahere';
+
+  @override
+  String get qadaTitle => 'Ngā īnoi Qada';
+
+  @override
+  String get qadaSubtitle => 'Aroturukihia ngā īnoi i ngaro hei utu';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count īnoi hei utu';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count kua utua';
+  }
+
+  @override
+  String get qadaMakeUp => 'Kotahi kua utua';
+
+  @override
+  String get qadaEstimate => 'Tāpiri i ngā rā i ngaro';
+
+  @override
+  String get qadaEstimateHint => 'Ka tāpiri i tētahi o ia īnoi mō ia rā';
+
+  @override
+  String get qadaDaysField => 'Ngā rā';
+
+  @override
+  String get qadaAdd => 'Tāpiri';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Tata ki te $pages whārangi ia rā';
+  }
+
+  @override
+  String get zakatTitle => 'Tātai Zakat';
+
+  @override
+  String get zakatSubtitle => '2.5% o ngā penapena i runga ake i te nisab';
+
+  @override
+  String get zakatAssets => 'Ō taonga';
+
+  @override
+  String get zakatCash => 'Moni me ngā toenga pēke';
+
+  @override
+  String get zakatGoldGrams => 'Koura (karamu)';
+
+  @override
+  String get zakatSilverGrams => 'Hiriwa (karamu)';
+
+  @override
+  String get zakatInvestments => 'Ngā haumi me ngā taonga hokohoko';
+
+  @override
+  String get zakatReceivables => 'Te moni e tika ana kia utua ki a koe';
+
+  @override
+  String get zakatDebts => 'Ngā nama e tika ana kia utua ināianei';
+
+  @override
+  String get zakatPrices => 'Ngā utu o tēnei rā (ia karamu)';
+
+  @override
+  String get zakatGoldPrice => 'Utu koura';
+
+  @override
+  String get zakatSilverPrice => 'Utu hiriwa';
+
+  @override
+  String get zakatNisabBasis => 'Nisab i runga i te';
+
+  @override
+  String get zakatGoldNisab => 'Koura (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Hiriwa (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Te rawa e utua ai te Zakat';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat e tika ana';
+
+  @override
+  String get zakatBelowNisab => 'I raro i te nisab: kāore he Zakat e tika ana.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Whakauruhia te utu o te koura, o te hiriwa rānei hei tātai i te nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Ka tika te Zakat mō te rawa kua mau mō te tau marama katoa. Mō ngā take motuhake, pātai ki tētahi tohunga.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar me ō nohopuku';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days rā tae atu ki Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Te rā $day o Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Te mutunga o Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Tae atu ki Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Tae atu ki te mutunga o Suhoor';
+
+  @override
+  String get ramadanFastLog => 'Aku nohopuku';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total rā kua nohopuku';
+  }
+
+  @override
+  String get ramadanFastHint => 'Pāwhiria tētahi rā hei tohu kua nohopuku.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Whakamahara Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 meneti i mua i te Fajr, i te Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Te wā mō Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Ko te Fajr i te $time. Kainga, inumia i mua atu.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'E hiahiatia ana ngā wā īnoi mō Suhoor me Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua i te Iftar';
+
+  @override
+  String get azkarCatIftar => 'Te whakamutu i te nohopuku';
+
+  @override
+  String get verseOfTheDay => 'Ayah o te rā';
+
+  @override
+  String get shortcutsNow => 'Mō nāianei';
+
+  @override
+  String get shortcutKhatmToday => 'Te pānui Quran o tēnei rā';
+
+  @override
+  String get shortcutStartKhatm => 'Hoahoa Khatm';
+
+  @override
+  String get hifzTitle => 'Whai maumahara';
+
+  @override
+  String get hifzSubtitle => 'Tukuatia ngā ayah kia mau ki a koe';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ngā ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Tukuatia ia ayah';
+
+  @override
+  String get hifzRounds => 'Tukuatia te whānui katoa';
+
+  @override
+  String get hifzEndless => 'Kia mutu rā anō au';
+
+  @override
+  String get hifzHideText => 'Huna te kuputuhi Arapi';
+
+  @override
+  String get hifzHideTextHint => 'Pāwhiria he ayah hei whakamātau i a koe anō';
+
+  @override
+  String get hifzStart => 'Tīmata te whai maumahara';
+
+  @override
+  String get hifzStop => 'Mutu';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · hurihanga $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Aratohu Wudu me Salah';
+
+  @override
+  String get guideSubtitle => 'Takahi ā-takahi';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'E whai ana i te tikanga Sunni whānui. He rerekē ētahi kōrero i waenga i ngā kura; whāia te mea i whakaakona ki a koe.';
+
+  @override
+  String guideStep(int n) {
+    return 'Hikoi $n';
+  }
+
+  @override
+  String get wudu1T => 'Te whakaaro me te Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Whakaaro i roto i tō ngākau ki te mahi wudu, ā, kōrero i te Bismillah.';
+
+  @override
+  String get wudu2T => 'Horoia ngā ringa';
+
+  @override
+  String get wudu2B =>
+      'Horoia ngā ringa e rua tae atu ki ngā ringa-ringa, e toru ngā wā, tae atu ki waenga i ngā matimati.';
+
+  @override
+  String get wudu3T => 'Whakaparuparu i te waha';
+
+  @override
+  String get wudu3B =>
+      'Tiki wai ki te waha, tāwhirihia, ā, tuiina atu, e toru ngā wā.';
+
+  @override
+  String get wudu4T => 'Horoia te ihu';
+
+  @override
+  String get wudu4B =>
+      'Hongi i te wai ki te ihu ki te ringa matau, ā, whakapūhia ki te ringa mauī, e toru ngā wā.';
+
+  @override
+  String get wudu5T => 'Horoia te kanohi';
+
+  @override
+  String get wudu5B =>
+      'Horoia te kanohi katoa, mai i te raina makawe ki te kauae, mai i tētahi taringa ki tētahi, e toru ngā wā.';
+
+  @override
+  String get wudu6T => 'Horoia ngā ringa';
+
+  @override
+  String get wudu6B =>
+      'Horoia te ringa matau mai i ngā pito matimati tae atu ki te tuke, e toru ngā wā, ā, whai muri ko te mauī.';
+
+  @override
+  String get wudu7T => 'Muru i te mahunga';
+
+  @override
+  String get wudu7B =>
+      'Ki ngā ringa mākū, muru i te mahunga mai i mua ki muri, ā, hoki mai anō, kotahi te wā.';
+
+  @override
+  String get wudu8T => 'Muru i ngā taringa';
+
+  @override
+  String get wudu8B =>
+      'Muru i te roto o ngā taringa ki ngā matimati tohu, ā, te tuarā ki ngā tākihi, kotahi te wā.';
+
+  @override
+  String get wudu9T => 'Horoia ngā waewae';
+
+  @override
+  String get wudu9B =>
+      'Horoia te waewae matau tae atu ki te pona, e toru ngā wā, tae atu ki waenga i ngā waewae, ā, whai muri ko te mauī.';
+
+  @override
+  String get wudu10T => 'Dua whai muri i te wudu';
+
+  @override
+  String get wudu10B =>
+      'Whakaū i tō whakapono, ā, inoi ki a Allah kia whakapurea koe.';
+
+  @override
+  String get salah1T => 'Anga ki te Qibla';
+
+  @override
+  String get salah1B =>
+      'Tū anga ki te Qibla me te wudu, ā, whakaaro i roto i tō ngākau mō te īnoi.';
+
+  @override
+  String get salah2T => 'Takbir tuatahi';
+
+  @override
+  String get salah2B =>
+      'Whakaarahia ō ringa, ā, kōrero i te Allahu Akbar hei tīmata.';
+
+  @override
+  String get salah3T => 'Te tū me te taki';
+
+  @override
+  String get salah3B =>
+      'Whakanohoia te ringa matau ki runga i te mauī. Taki i te Surah Al-Fatiha, ā, he surah atu, he ayah rānei.';
+
+  @override
+  String get salah4T => 'Te piko (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Kōrero i te Allahu Akbar, ā, piko me te tuarā tika me ngā ringa ki ngā turi.';
+
+  @override
+  String get salah5T => 'Te whakatika mai i te rukoo';
+
+  @override
+  String get salah5B =>
+      'Whakatika ki te tū i a koe e kōrero ana i te rerenga tuatahi, ā, te tuarua ina tū tika.';
+
+  @override
+  String get salah6T => 'Te tuohu whakapai (sujood)';
+
+  @override
+  String get salah6B =>
+      'Kōrero i te Allahu Akbar, ā, tuohu ki te rae me te ihu, ngā kapu ringa e rua, ngā turi e rua me ngā matimati waewae.';
+
+  @override
+  String get salah7T => 'Te noho i waenga i ngā sujood';
+
+  @override
+  String get salah7B =>
+      'Kōrero i te Allahu Akbar, noho poto, ā, mahia he sujood tuarua mā te ara ōrite. Koinei te rak\'ah kotahi.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Whai muri i ia rak\'ah tuarua, noho, ā, taki i te tashahhud.';
+
+  @override
+  String get salah9T => 'Ngā manaakitanga ki te Poropiti';
+
+  @override
+  String get salah9B =>
+      'I te noho whakamutunga, whai muri i te tashahhud, tukuna ngā manaakitanga ki te Poropiti ﷺ.';
+
+  @override
+  String get salah10T => 'Salam whakamutunga';
+
+  @override
+  String get salah10B =>
+      'Huri tō kanohi ki te matau, ā, ki te mauī, e kōrero ana i te As-salamu alaykum wa rahmatullah ia wā.';
+
+  @override
+  String get salahRakahs =>
+      'Ngā rak\'ah herenga: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

@@ -104,22 +104,22 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah laharana: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current amin\'ny Ayah $total';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Mifidiana Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKKA';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINA';
 
   @override
   String levelNumber(Object level) {
@@ -752,7 +752,7 @@ class AppLocalizationsMg extends AppLocalizations {
   String get qiblaFinder => 'Mpitady Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Sarintany Qibla';
 
   @override
   String get quran => 'Korana';
@@ -1025,69 +1025,906 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Mijanòna voaerak\'izay eo amin\'ny efijery fandraisana.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Fikirakirana';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Fihodinana';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Fampahatsiahivana vavaka sy alarma eo amin\'ny efijery manontolo';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Fampahatsiahivana isan\'andro';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Ny fikirakirana rehetra amin\'ny toerana iray';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Ora fivavahana, Qibla, famakiana Quran ary Tasbih ao anaty mpiara-dia isan\'andro iray.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Alefaso any amin\'ny support@quranpro.app ny hevitrao. Manampy hanatsara ny Vavaka, Quran, Qibla ary Tasbih ny soso-kevitrao.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Atsaharo ny feo';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ayah teo aloha';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Ayah manaraka';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Misy feo';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Hozohozo fotsiny';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Vonoina';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Maody maizina';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Tsy voafetra';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Lavo';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Tsy azo ampiasaina izao ity zavatra ity. Andramo indray any aoriana.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Hamerina ny fividianana';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass => 'Mamadika… ampihodino toy ny 8 ny findainao';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Toerana tombanana';
+
+  @override
+  String get exploreMore => 'Hizaha';
+
+  @override
+  String get namesOfAllah => 'Anaran\'i Allah 99';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Mikaroka anarana na dikany';
+
+  @override
+  String get noNamesFound => 'Tsy hita ny anarana';
+
+  @override
+  String get islamicCalendar => 'Kalandrie Islamika';
+
+  @override
+  String get hijriCalendarSubtitle => 'Daty Hijri sy hetsika Islamika';
+
+  @override
+  String get upcomingIslamicEvents => 'Hetsika ho avy';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afaka $count andro',
+      one: 'Rahampitso',
+      zero: 'Anio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Taom-baovao Islamika';
+
+  @override
+  String get eventAshura => 'Andron\'i Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra sy Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Antenatenan\'ny Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Fiandohan\'ny Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Andron\'i Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Voakajy ny daty Hijri (Umm al-Qura) ka mety hiovaova indray andro amin\'ny fandinihana ny volana eo an-toerana.';
+
+  @override
+  String get holyMessageText1 =>
+      'Ny tsara indrindra aminareo dia ireo manana fitondran-tena sy toetra tsara indrindra. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Tsy mijery ny endrikareo sy ny fanananareo Allah, fa mijery ny fonareo sy ny asanareo. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Ny asa tian\'i Allah indrindra dia ireo tsy mitsaha, na dia kely aza. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Famantarana ny finoana ny fahalemem-panahy, ary izay tsy malemy fanahy dia tsy manana finoana. (Muslim)';
+
+  @override
+  String get holyMessageText5 => 'Miteneha teny tsara na mangina. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Ny mpiara-dia isan\'andro amin\'ny vavaka, ny Quran ary ny fahatsiarovana an\'i Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Ny ao anatiny';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Ora fivavahana sy Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Ora marina ho an\'ny toerana misy anao, miaraka amin\'ny alarma Adhan eo amin\'ny efijery manontolo.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Lalan\'ny Qibla';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Boussole manondro ny Kaaba na aiza na aiza misy anao.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Vakio ny Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Surah 114 rehetra, miaraka amin\'ny signet hanohizana ny nijanonanao.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih nomerika';
+
+  @override
+  String get aboutFeatureTasbihBody =>
+      'Isao ny dhikr-nao amin\'ny tsindrona indray mandeha.';
+
+  @override
+  String get aboutFeatureNamesTitle => 'Anarana 99 sy kalandrie Islamika';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, daty Hijri ary fetibe Islamika.';
+
+  @override
+  String get aboutFeatureReminderTitle =>
+      'Fampahatsiahivana isan\'andro sy andalana';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Hadith isan\'andro sy andalana manampy anao hitoetra tsy miato.';
+
+  @override
+  String get prayerTracker => 'Mpanara-maso vavaka';
+
+  @override
+  String get prayerTrackerSubtitle => 'Marihana ny vavaka efa vitanao';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 no vita anio';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Marihana fa vita ny $prayer';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return 'Mbola tsy nanomboka ny $prayer';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return 'Voamarika ho vita ny $prayer (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Andalana $count andro',
+      one: 'Andalana 1 andro',
+      zero: 'Mbola tsy misy andalana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Fahavitrihana';
+
+  @override
+  String get totalPrayersLogged => 'Vavaka voasoratra';
+
+  @override
+  String get todayPrayers => 'Anio';
+
+  @override
+  String get fullDayStreakHint =>
+      'Ny andalana dia manisa ny andro izay voamarika ny vavaka dimy rehetra.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Mifantoha tanteraka amin\'ny fanompoanao, tsy misy dokam-barotra manelingelina.';
+
+  @override
+  String get paywallChoosePlan => 'Mifidiana ny fanaovana';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Tohizo · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote =>
+      'Fandoavana indray mandeha. Tsy famandrihana.';
+
+  @override
+  String get paywallBenefitNoAds =>
+      'Tsy misy dokam-barotra eo amin\'ny efijery rehetra';
+
+  @override
+  String get paywallBenefitFocus =>
+      'Vakio ny Quran ary mivavaha tsy misy fanelingelenana';
+
+  @override
+  String get paywallBenefitLifetime =>
+      'Mandoa indray mandeha, ho anao mandrakizay';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Ampio ny fanavaozana ho avy amin\'ny Quran Pro';
+
+  @override
+  String get paywallLifetime => 'Mandrakizay';
+
+  @override
+  String get periodModeTitle => 'Maody fadim-bolana';
+
+  @override
+  String get periodModeOff =>
+      'Ajanony ny fanaraha-maso amin\'ny andro tsy mivavaka. Voatana ny andalanao.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Mandeha hatramin\'ny $date. Tsy manapaka ny andalanao ireo andro ireo.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Voaaro';
+
+  @override
+  String get periodLongPressHint =>
+      'Tsindrio lavitra ny daty iray hanamarihana azy ho andro voaaro.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Zoma androany: miomàna amin\'ny Jumu\'ah ary vakio ny Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Fampahatsiahivana Zoma';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah sy Surah Al-Kahf, Zoma 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar maraina';
+
+  @override
+  String get azkarEvening => 'Azkar hariva';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Atombohy ny andronao amin\'ny fahatsiarovana maraina.';
+
+  @override
+  String get azkarEveningReminderBody =>
+      'Fotoana hanaovana ny fahatsiarovana hariva.';
+
+  @override
+  String get azkarReminderSetting => 'Fampahatsiahivana Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Maraina 7:00 ary hariva 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Fampahatsiahivana Islamika';
+
+  @override
+  String get addHomeWidget => 'Ampio widget eo amin\'ny efijery fandraisana';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Ny vavaka manaraka sy ny fanisana mihemotra amin\'ny indray mijery';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Tsy afaka manampy widget avy ao amin\'ny rindrambaiko ny launcher-nao. Tsindrio lavitra ny efijery fandraisana, sokafy ny Widgets ary mifidiana Quran Pro.';
+
+  @override
+  String get countdownNotification =>
+      'Fanisana mihemotra ao amin\'ny fampandrenesana';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Tazomy ao amin\'ny tsipika fampandrenesana ny vavaka manaraka sy ny fotoana sisa';
+
+  @override
+  String get azkarTitle => 'Duas sy Azkar';
+
+  @override
+  String get azkarSubtitle =>
+      'Fahatsiarovana isan\'andro avy ao amin\'ny Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return 'Azkar $count';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Avereno $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Tsindrio ny karatra hanisa';
+
+  @override
+  String get azkarDone => 'Vita';
+
+  @override
+  String get azkarAllDone => 'Vita daholo. Ho raisin\'i Allah aminao.';
+
+  @override
+  String get azkarReset => 'Atombohy indray';
+
+  @override
+  String azkarSource(String source) {
+    return 'Loharano: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Maraina';
+
+  @override
+  String get azkarCatEvening => 'Hariva';
+
+  @override
+  String get azkarCatAfterPrayer => 'Aorian\'ny vavaka';
+
+  @override
+  String get azkarCatSleep => 'Alohan\'ny torimaso';
+
+  @override
+  String get azkarCatWaking => 'Rehefa mifoha';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Moske';
+
+  @override
+  String get azkarCatHome => 'Fivoahana sy fidirana an-trano';
+
+  @override
+  String get azkarCatFood => 'Fisakafoana';
+
+  @override
+  String get azkarCatTravel => 'Dia';
+
+  @override
+  String get azkarCatDistress => 'Ahiahy sy alahelo';
+
+  @override
+  String get azkarCatForgiveness => 'Fangatahana famelan-keloka';
+
+  @override
+  String get azkarCatPraise => 'Fisaorana an\'i Allah';
+
+  @override
+  String get widgetPromptTitle =>
+      'Ora fivavahana eo amin\'ny efijery fandraisana';
+
+  @override
+  String get widgetPromptBody =>
+      'Jereo ny vavaka manaraka sy ny fanisana mihemotra mivantana tsy mamoha ny rindrambaiko.';
+
+  @override
+  String get widgetPromptAdd => 'Ampio widget';
+
+  @override
+  String get widgetPromptLater => 'Ho avy aoriana';
+
+  @override
+  String get khatmTitle => 'Mpanomana Khatm';
+
+  @override
+  String get khatmSubtitle =>
+      'Vitao ny Quran manontolo araka ny fandaharam-potoana';
+
+  @override
+  String get khatmChoosePlan => 'Vitao ny Quran afaka';
+
+  @override
+  String khatmDays(int days) {
+    return '$days andro';
+  }
+
+  @override
+  String get khatmStart => 'Atombohy ny drafitra';
+
+  @override
+  String get khatmToday => 'Ny vakiana anio';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Pejy $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Namaky ny anjaran\'androany aho';
+
+  @override
+  String get khatmTodayDone => 'Vita ny anjaran\'androany';
+
+  @override
+  String khatmProgress(int page) {
+    return 'Pejy $page / 604';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return 'Andro $days sisa';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Pejy novakiana';
+
+  @override
+  String get khatmFinished => 'Vitanao ny Quran! Ho raisin\'i Allah aminao.';
+
+  @override
+  String get khatmStartAgain => 'Atombohy Khatm vaovao';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Khatm vita: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Ovay ny drafitra';
+
+  @override
+  String get qadaTitle => 'Vavaka Qada';
+
+  @override
+  String get qadaSubtitle => 'Arahabaho ny vavaka tsy vita hovaliana';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return 'Vavaka $count hovaliana';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count voavaly';
+  }
+
+  @override
+  String get qadaMakeUp => 'Voavaly iray';
+
+  @override
+  String get qadaEstimate => 'Ampio ny andro tsy vita';
+
+  @override
+  String get qadaEstimateHint => 'Manampy vavaka tsirairay isan\'andro';
+
+  @override
+  String get qadaDaysField => 'Andro';
+
+  @override
+  String get qadaAdd => 'Ampio';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Eo amin\'ny pejy $pages isan\'andro';
+  }
+
+  @override
+  String get zakatTitle => 'Mpikajy Zakat';
+
+  @override
+  String get zakatSubtitle => '2,5% amin\'ny tahiry mihoatra ny nisab';
+
+  @override
+  String get zakatAssets => 'Izay ananao';
+
+  @override
+  String get zakatCash => 'Vola ho azy sy tahiry amin\'ny banky';
+
+  @override
+  String get zakatGoldGrams => 'Volamena (gramma)';
+
+  @override
+  String get zakatSilverGrams => 'Volafotsy (gramma)';
+
+  @override
+  String get zakatInvestments => 'Fampiasam-bola sy entana varotra';
+
+  @override
+  String get zakatReceivables => 'Vola tokony hoaina aminao';
+
+  @override
+  String get zakatDebts => 'Trosa tsy maintsy aloa izao';
+
+  @override
+  String get zakatPrices => 'Vidin\'androany (isaky ny gramma)';
+
+  @override
+  String get zakatGoldPrice => 'Vidin\'ny volamena';
+
+  @override
+  String get zakatSilverPrice => 'Vidin\'ny volafotsy';
+
+  @override
+  String get zakatNisabBasis => 'Nisab mifototra amin\'ny';
+
+  @override
+  String get zakatGoldNisab => 'Volamena (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Volafotsy (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Harena tokony hozakatana';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat tokony aloa';
+
+  @override
+  String get zakatBelowNisab => 'Latsaky ny nisab: tsy misy Zakat tokony aloa.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Ampidiro ny vidin\'ny volamena na volafotsy hamaritana ny nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Tokony hozakatana ny harena notazonina herintaona manontolo araka ny volana. Raha tranga manokana, anontanio ny mpahay.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar ary ny fifadianao';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return 'Andro $days mandra-pahatongan\'ny Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Andro faha-$day amin\'ny Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Tapitra ny Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Mandra-pahatongan\'ny Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Mandra-pahatapitry ny Suhoor';
+
+  @override
+  String get ramadanFastLog => 'Ny fifadiako';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return 'Andro $count / $total no nifady';
+  }
+
+  @override
+  String get ramadanFastHint =>
+      'Tsindrio ny andro iray hanamarihana azy ho nifady.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Fampahatsiahivana Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      'Minitra 45 alohan\'ny Fajr, mandritra ny Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Fotoana Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr amin\'ny $time. Mihinana ary misotroa alohan\'izay.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'Ilaina ny ora fivavahana ho an\'ny Suhoor sy Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua amin\'ny Iftar';
+
+  @override
+  String get azkarCatIftar => 'Fandravana ny fifadiana';
+
+  @override
+  String get verseOfTheDay => 'Ayah androany';
+
+  @override
+  String get shortcutsNow => 'Ankehitriny';
+
+  @override
+  String get shortcutKhatmToday => 'Famakiana Quran anio';
+
+  @override
+  String get shortcutStartKhatm => 'Manomàna Khatm';
+
+  @override
+  String get hifzTitle => 'Fampianarana an-tsaina';
+
+  @override
+  String get hifzSubtitle => 'Averina ny ayah mandra-pijanona ao an-tsainao';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Avereno isaky ny ayah';
+
+  @override
+  String get hifzRounds => 'Avereno ny rehetra';
+
+  @override
+  String get hifzEndless => 'Mandra-pijanoniko';
+
+  @override
+  String get hifzHideText => 'Afeno ny soratra Arabo';
+
+  @override
+  String get hifzHideTextHint => 'Tsindrio ny ayah iray hitsapana ny tenanao';
+
+  @override
+  String get hifzStart => 'Atombohy ny fianarana an-tsaina';
+
+  @override
+  String get hifzStop => 'Ajanony';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · fihodinana $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Torolalana Wudu sy Salah';
+
+  @override
+  String get guideSubtitle => 'Dingana isan-dingana';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Manaraka ny fanaon\'ny Sunni mahazatra. Misy antsipiriany samy hafa eo amin\'ny sekoly; araho izay nampianarina anao.';
+
+  @override
+  String guideStep(int n) {
+    return 'Dingana $n';
+  }
+
+  @override
+  String get wudu1T => 'Fikasana sy Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Manaova fikasana ao am-po hanao wudu, ary lazao ny Bismillah.';
+
+  @override
+  String get wudu2T => 'Sasao ny tanana';
+
+  @override
+  String get wudu2B =>
+      'Sasao intelo ny tanana roa hatramin\'ny hato-tanana, ary eo anelanelan\'ny rantsantanana koa.';
+
+  @override
+  String get wudu3T => 'Mikotrokotroka';
+
+  @override
+  String get wudu3B => 'Alao rano ao am-bava, hodinihina ary arianao, intelo.';
+
+  @override
+  String get wudu4T => 'Sasao ny orona';
+
+  @override
+  String get wudu4B =>
+      'Ampidiro ao amin\'ny orona ny rano amin\'ny tanana havanana ary avoahy amin\'ny havia, intelo.';
+
+  @override
+  String get wudu5T => 'Sasao ny tarehy';
+
+  @override
+  String get wudu5B =>
+      'Sasao intelo ny tarehy manontolo, hatrany amin\'ny sisin\'ny volo hatramin\'ny orona ambany ary hatrany amin\'ny sofina iray hatramin\'ny iray hafa.';
+
+  @override
+  String get wudu6T => 'Sasao ny sandry';
+
+  @override
+  String get wudu6B =>
+      'Sasao intelo ny sandry havanana hatrany amin\'ny rantsan-tanana mankany amin\'ny kiho, ary avy eo ny havia.';
+
+  @override
+  String get wudu7T => 'Fafao ny loha';
+
+  @override
+  String get wudu7B =>
+      'Amin\'ny tanana mando, sasao indray mandeha ny loha hatrany anoloana mankany ambadika ary miverina.';
+
+  @override
+  String get wudu8T => 'Fafao ny sofina';
+
+  @override
+  String get wudu8B =>
+      'Sasao ao anaty ny sofina amin\'ny rantsan-tanana mikasika ary ny ankilany amin\'ny ankihibe, indray mandeha.';
+
+  @override
+  String get wudu9T => 'Sasao ny tongotra';
+
+  @override
+  String get wudu9B =>
+      'Sasao intelo ny tongotra havanana hatramin\'ny kitrokely, ary eo anelanelan\'ny rantsan-tongotra koa, ary avy eo ny havia.';
+
+  @override
+  String get wudu10T => 'Dua aorian\'ny wudu';
+
+  @override
+  String get wudu10B =>
+      'Manaova fanehoan-kevitra ary angataho an\'i Allah handio anao.';
+
+  @override
+  String get salah1T => 'Miatrika ny Qibla';
+
+  @override
+  String get salah1B =>
+      'Mijoroa miatrika ny Qibla amin\'ny wudu ary manaova fikasana ho an\'ny vavaka ao am-po.';
+
+  @override
+  String get salah2T => 'Takbir fanokafana';
+
+  @override
+  String get salah2B =>
+      'Asandrato ny tanana ary lazao ny Allahu Akbar hanombohana.';
+
+  @override
+  String get salah3T => 'Mijoro sy mamaky';
+
+  @override
+  String get salah3B =>
+      'Apetraho eo ambonin\'ny havia ny tanana havanana. Vakio ny Surah Al-Fatiha, avy eo surah hafa na ayah vitsivitsy.';
+
+  @override
+  String get salah4T => 'Miankohoka (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Lazao ny Allahu Akbar ary miankohoka miaraka amin\'ny lamosina mahitsy sy ny tanana eo ambony lohalika.';
+
+  @override
+  String get salah5T => 'Mitsangana avy amin\'ny rukoo';
+
+  @override
+  String get salah5B =>
+      'Mitsangana mijoro ary lazao ny fehezanteny voalohany, avy eo ny faharoa rehefa mijoro tsara.';
+
+  @override
+  String get salah6T => 'Mandohalika (sujood)';
+
+  @override
+  String get salah6B =>
+      'Lazao ny Allahu Akbar ary mandohalika amin\'ny handrina sy orona, ny felatanana roa, ny lohalika roa ary ny rantsan-tongotra.';
+
+  @override
+  String get salah7T => 'Mipetraka eo anelanelan\'ny sujood';
+
+  @override
+  String get salah7B =>
+      'Lazao ny Allahu Akbar, mipetraha fotoana fohy, avy eo manaova sujood faharoa toy izany ihany. Izany dia rak\'ah iray.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Aorian\'ny rak\'ah faharoa tsirairay, mipetraha ary vakio ny tashahhud.';
+
+  @override
+  String get salah9T => 'Fitahiana ho an\'ny Mpaminany';
+
+  @override
+  String get salah9B =>
+      'Amin\'ny fipetrahana farany, aorian\'ny tashahhud, alefaso ny fitahiana ho an\'ny Mpaminany ﷺ.';
+
+  @override
+  String get salah10T => 'Salam famaranana';
+
+  @override
+  String get salah10B =>
+      'Atodiho ny tarehy mankany ankavanana ary avy eo mankany ankavia, ary lazao ny As-salamu alaykum wa rahmatullah isaky ny mitodika.';
+
+  @override
+  String get salahRakahs =>
+      'Rak\'ah tsy maintsy: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

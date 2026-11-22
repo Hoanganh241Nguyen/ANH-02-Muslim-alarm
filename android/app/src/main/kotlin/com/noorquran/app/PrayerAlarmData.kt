@@ -13,6 +13,8 @@ data class PrayerAlarmData(
     val snoozeMinutes: Int,
     val enabled: Boolean,
     val body: String,
+    /** The user set this prayer to vibrate: vibrate without playing the athan. */
+    val vibrateOnly: Boolean = false,
 ) {
     fun putInto(intent: Intent): Intent =
         intent.apply {
@@ -25,6 +27,7 @@ data class PrayerAlarmData(
             putExtra(PrayerAlarmReceiver.EXTRA_SNOOZE_MINUTES, snoozeMinutes)
             putExtra(PrayerAlarmReceiver.EXTRA_ENABLED, enabled)
             putExtra(PrayerAlarmReceiver.EXTRA_BODY, body)
+            putExtra(PrayerAlarmReceiver.EXTRA_VIBRATE_ONLY, vibrateOnly)
             putExtra(
                 PrayerAlarmReceiver.EXTRA_PAYLOAD,
                 JSONObject()
@@ -35,6 +38,7 @@ data class PrayerAlarmData(
                     .put("quote", quote)
                     .put("soundAsset", soundAsset)
                     .put("snoozeMinutes", snoozeMinutes)
+                    .put("vibrateOnly", vibrateOnly)
                     .toString()
             )
         }
@@ -59,6 +63,7 @@ data class PrayerAlarmData(
                 snoozeMinutes = intent.getIntExtra(PrayerAlarmReceiver.EXTRA_SNOOZE_MINUTES, 10),
                 enabled = intent.getBooleanExtra(PrayerAlarmReceiver.EXTRA_ENABLED, true),
                 body = intent.getStringExtra(PrayerAlarmReceiver.EXTRA_BODY) ?: "Đã đến giờ cầu nguyện",
+                vibrateOnly = intent.getBooleanExtra(PrayerAlarmReceiver.EXTRA_VIBRATE_ONLY, false),
             )
 
         fun fromMap(map: Map<*, *>?): PrayerAlarmData {
@@ -79,6 +84,7 @@ data class PrayerAlarmData(
                 snoozeMinutes = (map?.get("snoozeMinutes") as? Number)?.toInt() ?: 10,
                 enabled = map?.get("enabled") as? Boolean ?: true,
                 body = map?.get("body") as? String ?: "Đã đến giờ $prayerName",
+                vibrateOnly = map?.get("vibrateOnly") as? Boolean ?: false,
             )
         }
 

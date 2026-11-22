@@ -61,7 +61,13 @@ class PrayerAlarmSoundService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        startAudio(alarm)
+        if (alarm.vibrateOnly || PrayerAlarmStore.isVibrateOnly(this, alarm.scheduledTime)) {
+            // Set to vibrate: no athan, but still tracked so "Tắt" and the timeout stop it.
+            playingAlarm = alarm
+            PrayerAlarmStore.setPlaying(this, alarm)
+        } else {
+            startAudio(alarm)
+        }
         startVibration()
         handler.removeCallbacks(timeoutRunnable)
         handler.postDelayed(timeoutRunnable, MAX_ALARM_DURATION_MS)

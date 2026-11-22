@@ -32,6 +32,9 @@ class InAppPrayerScheduler {
     if (defaultTargetPlatform == TargetPlatform.android) return;
     final now = DateTime.now();
     for (final prayer in prayerTimes) {
+      // Off: no alarm. Vibrate: the system notification vibrates; the in-app
+      // screen would play the athan.
+      if (prayer.soundStatus != SoundStatus.ring) continue;
       if (!PrayerAlarmSchedulePolicy.isSchedulable(prayer.time, now)) continue;
       _timers.add(
         Timer(prayer.time.difference(now), () => _showPrayerAlarm(prayer)),

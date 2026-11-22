@@ -104,22 +104,22 @@ class AppLocalizationsFy extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah nr.: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current fan $total Ayahs';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Kies in Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKKAANSK';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINAANSK';
 
   @override
   String levelNumber(Object level) {
@@ -750,7 +750,7 @@ class AppLocalizationsFy extends AppLocalizations {
   String get qiblaFinder => 'Qibla-sykjer';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Qibla-kaart';
 
   @override
   String get quran => 'Koran';
@@ -1020,69 +1020,894 @@ class AppLocalizationsFy extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Bliuw ynspirearre op dyn thússkerm.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Ynstellings';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Rûnten';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Gebedsherinneringen en folslein skermalarm';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Deistige herinnering';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace => 'Alle app-ynstellings op ien plak';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Gebedstiden, Qibla, Quran lêzen en Tasbih yn ien deistige maat.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Stjoer feedback nei support@quranpro.app. Dyn suggestjes helpe om Gebed, Quran, Qibla en Tasbih te ferbetterjen.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Audio stopje';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Foarige ayah';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Folgjende ayah';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Lûd oan';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Allinnich trilje';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Út';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Tsjustere modus';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Ûnbeheind';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Oerslaan';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Dit item is no net beskikber. Besykje it letter opnij.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Oankeapen weromsette';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Kalibrearje… beweechje dyn tillefoan yn in acht';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Rûsde lokaasje';
+
+  @override
+  String get exploreMore => 'Ûntdekke';
+
+  @override
+  String get namesOfAllah => '99 Nammen fan Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Sykje nammen of betsjuttingen';
+
+  @override
+  String get noNamesFound => 'Gjin nammen fûn';
+
+  @override
+  String get islamicCalendar => 'Islamityske kalinder';
+
+  @override
+  String get hijriCalendarSubtitle => 'Hijri-datums en islamityske eveneminten';
+
+  @override
+  String get upcomingIslamicEvents => 'Kommende eveneminten';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Oer $count dagen',
+      one: 'Moarn',
+      zero: 'Hjoed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Islamityske nijjier';
+
+  @override
+  String get eventAshura => 'Dei fan Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra en Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Healwei Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Begjin fan Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Dei fan Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Hijri-datums wurde berekkene (Umm al-Qura) en kinne in dei ferskille fan jo lokale moanneobservaasje.';
+
+  @override
+  String get holyMessageText1 =>
+      'De bêsten ûnder jim binne dyjingen mei de bêste manieren en it bêste karakter. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Allah sjocht net nei jim uterlik en besit, mar Hy sjocht nei jim herten en jim dieden. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'De leafste dieden foar Allah binne dejingen dy\'t it meast konstant binne, ek al binne se lyts. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Freonlikens is in teken fan leauwe, en wa\'t net freonlik is hat gjin leauwe. (Muslim)';
+
+  @override
+  String get holyMessageText5 => 'Sis in goed wurd of swij. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Dyn deistige maat foar gebed, de Quran en it betinken fan Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Wat der yn sit';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Gebedstiden en Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Krekte tiden foar dyn lokaasje, mei folslein skermalarmen foar de Adhan.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Qibla-rjochting';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'In kompas dat nei de Kaaba wiist, wêr\'t jo ek binne.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'De Quran lêze';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Alle 114 surahs, mei blêdwizers om te hervatten wêr\'t jo bleaun wiene.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Digitale Tasbih';
+
+  @override
+  String get aboutFeatureTasbihBody => 'Tel dyn dhikr mei ien tik.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 Nammen en islamityske kalinder';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, Hijri-datums en islamityske feestdagen.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'Deistige herinneringen en rigen';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Elke dei in hadith en rigen dy\'t helpe om konsekwint te bliuwen.';
+
+  @override
+  String get prayerTracker => 'Gebedstracker';
+
+  @override
+  String get prayerTrackerSubtitle => 'Markearje gebeden as se bidden binne';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 hjoed bidden';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return '$prayer markearje as bidden';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer is noch net begûn';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer markearre as bidden (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rige fan $count dagen',
+      one: 'Rige fan 1 dei',
+      zero: 'Noch gjin rige',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Foltôging';
+
+  @override
+  String get totalPrayersLogged => 'Registrearre gebeden';
+
+  @override
+  String get todayPrayers => 'Hjoed';
+
+  @override
+  String get fullDayStreakHint =>
+      'In rige telt dagen wêrop alle fiif gebeden markearre binne.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Rjochtsje dy folslein op dyn oanbidding, sûnder advertinsjes.';
+
+  @override
+  String get paywallChoosePlan => 'Kies dyn abonnemint';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Trochgean · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Ienmalige betelling. Gjin abonnemint.';
+
+  @override
+  String get paywallBenefitNoAds => 'Gjin advertinsjes op gjin inkeld skerm';
+
+  @override
+  String get paywallBenefitFocus => 'Lês de Quran en bid sûnder ûnderbrekkings';
+
+  @override
+  String get paywallBenefitLifetime => 'Betelje ien kear, hâld it foar altyd';
+
+  @override
+  String get paywallBenefitSupport => 'Stypje takomstige updates fan Quran Pro';
+
+  @override
+  String get paywallLifetime => 'Foar it libben';
+
+  @override
+  String get periodModeTitle => 'Menstruaasjemodus';
+
+  @override
+  String get periodModeOff =>
+      'Skort it bywurkjen op dagen dat jo net bidde. Dyn rige bliuwt bewarre.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Oan sûnt $date. Dizze dagen ûnderbrekke dyn rige net.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Frijsteld';
+
+  @override
+  String get periodLongPressHint =>
+      'Hâld in datum yndrukt om dy as frijstelde dei te markearjen.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'It is freed: meitsje dy klear foar Jumu\'ah en lês Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Freedsherinnering';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah en Surah Al-Kahf, freed 10:00';
+
+  @override
+  String get azkarMorning => 'Moarns-Azkar';
+
+  @override
+  String get azkarEvening => 'Jûns-Azkar';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Begjin dyn dei mei it moarnsbetinken.';
+
+  @override
+  String get azkarEveningReminderBody => 'Tiid foar it jûnsbetinken.';
+
+  @override
+  String get azkarReminderSetting => 'Azkar-herinneringen';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Moarns 7:00 en jûns 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Islamityske herinneringen';
+
+  @override
+  String get addHomeWidget => 'Widget tafoegje oan thússkerm';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Folgjende gebed en ôftel yn ien eachopslach';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Dyn launcher kin gjin widgets tafoegje fanút de app. Hâld it thússkerm yndrukt, iepenje Widgets en kies Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Ôftel yn meldingen';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Hâld it folgjende gebed en de oerbleaune tiid yn de meldingsbalke';
+
+  @override
+  String get azkarTitle => 'Duas en Azkar';
+
+  @override
+  String get azkarSubtitle => 'Deistich betinken út Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return '$count× werhelje';
+  }
+
+  @override
+  String get azkarTapToCount => 'Tik op de kaart om te tellen';
+
+  @override
+  String get azkarDone => 'Klear';
+
+  @override
+  String get azkarAllDone => 'Alles klear. Mei Allah it fan dy oannimme.';
+
+  @override
+  String get azkarReset => 'Opnij begjinne';
+
+  @override
+  String azkarSource(String source) {
+    return 'Boarne: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Moarns';
+
+  @override
+  String get azkarCatEvening => 'Jûns';
+
+  @override
+  String get azkarCatAfterPrayer => 'Nei it gebed';
+
+  @override
+  String get azkarCatSleep => 'Foar it sliepen';
+
+  @override
+  String get azkarCatWaking => 'By it wekker wurden';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Moskee';
+
+  @override
+  String get azkarCatHome => 'Hûs ferlitte en yngean';
+
+  @override
+  String get azkarCatFood => 'Iten';
+
+  @override
+  String get azkarCatTravel => 'Reizgje';
+
+  @override
+  String get azkarCatDistress => 'Eangst en need';
+
+  @override
+  String get azkarCatForgiveness => 'Ferjouwing sykje';
+
+  @override
+  String get azkarCatPraise => 'Allah ferhearlikje';
+
+  @override
+  String get widgetPromptTitle => 'Gebedstiden op dyn thússkerm';
+
+  @override
+  String get widgetPromptBody =>
+      'Sjoch it folgjende gebed en in live ôftel sûnder de app te iepenjen.';
+
+  @override
+  String get widgetPromptAdd => 'Widget tafoegje';
+
+  @override
+  String get widgetPromptLater => 'Miskien letter';
+
+  @override
+  String get khatmTitle => 'Khatm-planner';
+
+  @override
+  String get khatmSubtitle => 'Lês de hiele Quran op skema út';
+
+  @override
+  String get khatmChoosePlan => 'De Quran útlêze yn';
+
+  @override
+  String khatmDays(int days) {
+    return '$days dagen';
+  }
+
+  @override
+  String get khatmStart => 'Plan starte';
+
+  @override
+  String get khatmToday => 'Lêzing fan hjoed';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Siden $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Ik haw it diel fan hjoed lêzen';
+
+  @override
+  String get khatmTodayDone => 'It diel fan hjoed is klear';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 siden';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days dagen te gean';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Lêzen siden';
+
+  @override
+  String get khatmFinished =>
+      'Do hast de Quran útlêzen! Mei Allah it oannimme.';
+
+  @override
+  String get khatmStartAgain => 'In nije Khatm starte';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Foltôge Khatms: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Plan wizigje';
+
+  @override
+  String get qadaTitle => 'Qada-gebeden';
+
+  @override
+  String get qadaSubtitle => 'Hâld ferpuste gebeden by om yn te heljen';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count gebeden yn te heljen';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count ynhelle';
+  }
+
+  @override
+  String get qadaMakeUp => 'Ien ynhelle';
+
+  @override
+  String get qadaEstimate => 'Ferpuste dagen tafoegje';
+
+  @override
+  String get qadaEstimateHint => 'Foeget ien fan elk gebed per dei ta';
+
+  @override
+  String get qadaDaysField => 'Dagen';
+
+  @override
+  String get qadaAdd => 'Tafoegje';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Sa\'n $pages siden deis';
+  }
+
+  @override
+  String get zakatTitle => 'Zakat-rekkener';
+
+  @override
+  String get zakatSubtitle => '2,5% fan spaargeld boppe de nisab';
+
+  @override
+  String get zakatAssets => 'Wat jo besitte';
+
+  @override
+  String get zakatCash => 'Kontant en banksaldo\'s';
+
+  @override
+  String get zakatGoldGrams => 'Goud (gram)';
+
+  @override
+  String get zakatSilverGrams => 'Sulver (gram)';
+
+  @override
+  String get zakatInvestments => 'Ynvestearrings en hannelsguod';
+
+  @override
+  String get zakatReceivables => 'Jild dat jo skuldich binne';
+
+  @override
+  String get zakatDebts => 'No ûntfangbere skulden';
+
+  @override
+  String get zakatPrices => 'Prizen fan hjoed (per gram)';
+
+  @override
+  String get zakatGoldPrice => 'Goudprys';
+
+  @override
+  String get zakatSilverPrice => 'Sulverprys';
+
+  @override
+  String get zakatNisabBasis => 'Nisab basearre op';
+
+  @override
+  String get zakatGoldNisab => 'Goud (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Sulver (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Zakat-plichtich fermogen';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Te beteljen Zakat';
+
+  @override
+  String get zakatBelowNisab => 'Under de nisab: gjin Zakat ferskuldige.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Fier de prys fan goud of sulver yn om de nisab te berekkenjen.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Zakat is ferskuldige oer fermogen dat in folslein moanne-jier hâlden is. Freegje foar bysûndere gefallen in gelearde.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar en jo fêstedagen';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days dagen oant Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Dei $day fan Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor einiget';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Oant Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Oant Suhoor einiget';
+
+  @override
+  String get ramadanFastLog => 'Myn fêstedagen';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total dagen fêst';
+  }
+
+  @override
+  String get ramadanFastHint => 'Tik op in dei om dy as fêst te markearjen.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Suhoor-herinnering';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 minuten foar Fajr, yn Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Tiid foar Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr is om $time. Ite en drink dêrfoar.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'Gebedstiden binne nedich foar Suhoor en Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua by Iftar';
+
+  @override
+  String get azkarCatIftar => 'It fêsten brekke';
+
+  @override
+  String get verseOfTheDay => 'Ayah fan de dei';
+
+  @override
+  String get shortcutsNow => 'No even';
+
+  @override
+  String get shortcutKhatmToday => 'Quran-lêzing fan hjoed';
+
+  @override
+  String get shortcutStartKhatm => 'In Khatm plannen';
+
+  @override
+  String get hifzTitle => 'Memorisearje';
+
+  @override
+  String get hifzSubtitle => 'Werhelje ayahs oant se bliuwe hingjen';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayahs $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Elke ayah werhelje';
+
+  @override
+  String get hifzRounds => 'It hiele berik werhelje';
+
+  @override
+  String get hifzEndless => 'Oant ik stopje';
+
+  @override
+  String get hifzHideText => 'Ferbergje de Arabyske tekst';
+
+  @override
+  String get hifzHideTextHint => 'Tik op in ayah om josels te kontrolearjen';
+
+  @override
+  String get hifzStart => 'Begjin mei memorisearjen';
+
+  @override
+  String get hifzStop => 'Stopje';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · rûnte $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Wudu- en Salah-gids';
+
+  @override
+  String get guideSubtitle => 'Stap foar stap';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Folget de gongbere soennityske praktyk. Guon details ferskille tusken skoallen; folgje wat jo leard is.';
+
+  @override
+  String guideStep(int n) {
+    return 'Stap $n';
+  }
+
+  @override
+  String get wudu1T => 'Bedoeling en Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Meitsje yn dyn hert de bedoeling om wudu te dwaan en sis dan Bismillah.';
+
+  @override
+  String get wudu2T => 'De hannen waskje';
+
+  @override
+  String get wudu2B =>
+      'Waskje beide hannen oant de polsen trije kear, ek tusken de fingers.';
+
+  @override
+  String get wudu3T => 'De mûle spielje';
+
+  @override
+  String get wudu3B =>
+      'Nim wetter yn de mûle, draai it om en spuit it út, trije kear.';
+
+  @override
+  String get wudu4T => 'De noas spielje';
+
+  @override
+  String get wudu4B =>
+      'Snuf wetter yn de noas mei de rjochterhân en snút it út mei de linker, trije kear.';
+
+  @override
+  String get wudu5T => 'It gesicht waskje';
+
+  @override
+  String get wudu5B =>
+      'Waskje it hiele gesicht, fan de hierline oant de kin en fan ear oant ear, trije kear.';
+
+  @override
+  String get wudu6T => 'De earms waskje';
+
+  @override
+  String get wudu6B =>
+      'Waskje de rjochterearm fan de fingertoppen oant en mei de elmboog trije kear, dan de linker.';
+
+  @override
+  String get wudu7T => 'De holle streekje';
+
+  @override
+  String get wudu7B =>
+      'Streek mei wiete hannen oer de holle fan foaren nei efteren en werom, ien kear.';
+
+  @override
+  String get wudu8T => 'De earen streekje';
+
+  @override
+  String get wudu8B =>
+      'Streek de binnenkant fan de earen mei de wizefingers en de efterkant mei de tommen, ien kear.';
+
+  @override
+  String get wudu9T => 'De fuotten waskje';
+
+  @override
+  String get wudu9B =>
+      'Waskje de rjochterfoet oant en mei de ankel trije kear, ek tusken de teannen, dan de linker.';
+
+  @override
+  String get wudu10T => 'Dua nei wudu';
+
+  @override
+  String get wudu10B =>
+      'Lofts it tsjûgenis ôf en freegje Allah dy te suverjen.';
+
+  @override
+  String get salah1T => 'Rjochtsje nei de Qibla';
+
+  @override
+  String get salah1B =>
+      'Stean mei wudu nei de Qibla ta en meitsje yn dyn hert de bedoeling foar it gebed.';
+
+  @override
+  String get salah2T => 'Iepeningstakbir';
+
+  @override
+  String get salah2B => 'Hef de hannen op en sis Allahu Akbar om te begjinnen.';
+
+  @override
+  String get salah3T => 'Steande en resitaasje';
+
+  @override
+  String get salah3B =>
+      'Lis de rjochterhân oer de linker. Resitearje Surah Al-Fatiha, dan in oare surah of in pear ayahs.';
+
+  @override
+  String get salah4T => 'Bûgen (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Sis Allahu Akbar en bûch mei in rjochte rêch en de hannen op de knibbels.';
+
+  @override
+  String get salah5T => 'Oerein komme út rukoo';
+
+  @override
+  String get salah5B =>
+      'Kom oerein ûnder it sizzen fan de earste sin, dan de twadde as jo rjochtop steane.';
+
+  @override
+  String get salah6T => 'Foarôfbûgen (sujood)';
+
+  @override
+  String get salah6B =>
+      'Sis Allahu Akbar en bûch foarút op foarholle en noas, beide hannepalmen, beide knibbels en de teannen.';
+
+  @override
+  String get salah7T => 'Sitten tusken de foarôfbûgingen';
+
+  @override
+  String get salah7B =>
+      'Sis Allahu Akbar, sit koart oerein en doch in twadde sujood op deselde wize. Dat foltôget ien rak\'ah.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Sit nei elke twadde rak\'ah en resitearje de tashahhud.';
+
+  @override
+  String get salah9T => 'Segeningen oer de Profeet';
+
+  @override
+  String get salah9B =>
+      'Stjoer yn de lêste sit, nei de tashahhud, segeningen oer de Profeet ﷺ.';
+
+  @override
+  String get salah10T => 'Slútende salam';
+
+  @override
+  String get salah10B =>
+      'Draai it gesicht nei rjochts en dan nei links en sis eltse kear As-salamu alaykum wa rahmatullah.';
+
+  @override
+  String get salahRakahs =>
+      'Ferplichte rak\'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/base_banner_ad.dart';
 import '../../../../core/ads/native_fullscreen_ad_page.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../language/generated/app_localizations.dart';
@@ -26,6 +29,10 @@ class _SplashPageState extends State<SplashPage>
     with SingleTickerProviderStateMixin {
   static const _splashVolume = 1.0;
   static const _minimumSplashDuration = Duration(milliseconds: 2200);
+  // With the splash banner on, the splash stays until the banner has been on
+  // screen for [_bannerVisibleDuration], but never past this.
+  static const _maximumSplashDuration = Duration(seconds: 6);
+  static const _bannerVisibleDuration = Duration(seconds: 2);
   static const _fadeOutDuration = Duration(milliseconds: 420);
   static const _fadeOutSteps = 10;
 
@@ -36,6 +43,10 @@ class _SplashPageState extends State<SplashPage>
   final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isFadingOutSound = false;
   bool _didPrecache = false;
+  static const _splashChannel = MethodChannel('com.noorquran.app/splash');
+  DateTime? _bannerShownAt;
+  bool _bannerUnavailable = false;
+  final Completer<void> _bannerSettled = Completer<void>();
 
   @override
   void initState() {
@@ -98,7 +109,18 @@ class _SplashPageState extends State<SplashPage>
       ),
     );
 
+    // On a cold start the launch screen can cover this page for seconds
+    // after it has built and even rendered, so time the splash from when it
+    // is actually on screen.
+    await _waitUntilOnScreen();
+    final visibleAt = DateTime.now();
+    debugPrint('[Splash] visible');
+
     await Future.delayed(_minimumSplashDuration);
+
+    if (sl<RemoteConfigService>().isBannerAdEnabled(ScreenAds.splash)) {
+      await _waitForBanner(visibleAt);
+    }
 
     if (mounted) {
       await _fadeOutSplashSound();
@@ -107,6 +129,67 @@ class _SplashPageState extends State<SplashPage>
     if (mounted) {
       _navigateToMain();
     }
+  }
+
+  Future<void> _waitUntilOnScreen() async {
+    await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+
+    // MainActivity reports when the Flutter UI replaces the launch theme.
+    final displayed = Completer<void>();
+    void markDisplayed() {
+      if (!displayed.isCompleted) displayed.complete();
+    }
+
+    _splashChannel.setMethodCallHandler((call) async {
+      if (call.method == 'uiDisplayed') markDisplayed();
+    });
+    try {
+      if (await _splashChannel.invokeMethod<bool>('isUiDisplayed') == true) {
+        markDisplayed();
+      }
+      await displayed.future.timeout(
+        const Duration(seconds: 8),
+        onTimeout: () {},
+      );
+    } on PlatformException catch (_) {
+      // Not wired up: the rendered first frame is the best we know.
+    } on MissingPluginException catch (_) {
+    } finally {
+      _splashChannel.setMethodCallHandler(null);
+    }
+  }
+
+  /// Keeps the splash until the banner has been seen for
+  /// [_bannerVisibleDuration], or it is unavailable, never past
+  /// [_maximumSplashDuration] from [visibleAt].
+  Future<void> _waitForBanner(DateTime visibleAt) async {
+    final deadline = visibleAt.add(_maximumSplashDuration);
+    if (_bannerShownAt == null && !_bannerUnavailable) {
+      final left = deadline.difference(DateTime.now());
+      if (left > Duration.zero) {
+        await _bannerSettled.future.timeout(left, onTimeout: () {});
+      }
+    }
+
+    final shownAt = _bannerShownAt;
+    if (shownAt == null) return;
+    // A preloaded banner can be up before the splash is visible.
+    final seenFrom = shownAt.isAfter(visibleAt) ? shownAt : visibleAt;
+    var until = seenFrom.add(_bannerVisibleDuration);
+    if (until.isAfter(deadline)) until = deadline;
+    final wait = until.difference(DateTime.now());
+    if (wait > Duration.zero) await Future.delayed(wait);
+  }
+
+  void _onBannerShown() {
+    _bannerShownAt ??= DateTime.now();
+    if (!_bannerSettled.isCompleted) _bannerSettled.complete();
+  }
+
+  void _onBannerUnavailable() {
+    _bannerUnavailable = true;
+    if (!_bannerSettled.isCompleted) _bannerSettled.complete();
   }
 
   Future<void> _fadeOutSplashSound() async {
@@ -196,150 +279,164 @@ class _SplashPageState extends State<SplashPage>
               ),
             ),
           ),
-          RepaintBoundary(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: SlideTransition(
-                position: _slideAnimation,
-                child: ScaleTransition(
-                  scale: _scaleAnimation,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Spacer(flex: 4),
-                      Image.asset(
-                        'assets/images/app_icon.webp',
-                        width: 108,
-                        height: 108,
-                        filterQuality: FilterQuality.medium,
-                      ),
-                      const SizedBox(height: 30),
-                      Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              // QURAN - elegant / premium
-                              Text(
-                                'QURAN',
-                                style:
-                                    AppTypography.displayIslamic(
-                                      color: Colors.white,
-                                      size: 44,
-                                    ).copyWith(
-                                      letterSpacing: 3.2,
-                                      shadows: const [
-                                        Shadow(
-                                          color: Color(0x40000000),
-                                          offset: Offset(0, 2),
-                                          blurRadius: 8,
-                                        ),
-                                      ],
-                                    ),
-                              ),
-
-                              const SizedBox(width: 10),
-
-                              // PRO
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 9,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: [
-                                      Color(0xFFFFE6A1),
-                                      Color(0xFFE1B84E),
-                                      Color(0xFFC6952C),
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  'PRO',
-                                  style: AppTypography.caption(
-                                    context,
-                                    color: const Color(0xFF124D3A),
-                                    size: 10,
-                                    weight: FontWeight.w800,
-                                  ).copyWith(letterSpacing: 1.4, height: 1),
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          const SizedBox(height: 12),
-
-                          // Ornament
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 28,
-                                height: 1,
-                                color: Colors.white.withValues(alpha: 0.22),
-                              ),
-                              const SizedBox(width: 9),
-                              const Text(
-                                '◆',
-                                style: TextStyle(
-                                  color: Color(0xFFE7C568),
-                                  fontSize: 7,
-                                ),
-                              ),
-                              const SizedBox(width: 9),
-                              Container(
-                                width: 28,
-                                height: 1,
-                                color: Colors.white.withValues(alpha: 0.22),
-                              ),
-                            ],
-                          ),
-
-                          const SizedBox(height: 10),
-
-                          Text(
-                            'PRAYER  •  QURAN  •  QIBLA',
-                            style: AppTypography.caption(
-                              context,
-                              color: Colors.white.withValues(alpha: 0.68),
-                              size: 11,
-                              weight: FontWeight.w500,
-                            ).copyWith(letterSpacing: 2.2),
-                          ),
-                        ],
-                      ),
-                      const Spacer(flex: 3),
-                      const SpinKitThreeBounce(color: Colors.white, size: 22.0),
-                      const SizedBox(height: 22),
-                      Text(
-                        AppLocalizations.of(
-                          context,
-                        ).preparingYourSpiritualJourney,
-                        style:
-                            AppTypography.caption(
-                              context,
-                              color: Colors.white.withValues(alpha: 0.56),
-                              size: 12,
-                              weight: FontWeight.w500,
-                            ).copyWith(
-                              fontStyle: FontStyle.italic,
-                              letterSpacing: .7,
-                            ),
-                      ),
-                      const Spacer(flex: 1),
-                    ],
-                  ),
+          Column(
+            children: [
+              Expanded(child: _buildBranding(context)),
+              // Sits over the background, so when the splash banner is
+              // turned off remotely it collapses without leaving a gap.
+              SafeArea(
+                top: false,
+                child: BaseBannerAd(
+                  type: ScreenAds.splash,
+                  // No load timeout: the shimmer stays until the banner
+                  // arrives, and the splash itself decides when to move on.
+                  onLoaded: _onBannerShown,
+                  onUnavailable: _onBannerUnavailable,
                 ),
               ),
-            ),
+            ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildBranding(BuildContext context) {
+    return RepaintBoundary(
+      child: FadeTransition(
+        opacity: _fadeAnimation,
+        child: SlideTransition(
+          position: _slideAnimation,
+          child: ScaleTransition(
+            scale: _scaleAnimation,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Spacer(flex: 4),
+                Image.asset(
+                  'assets/images/app_icon.webp',
+                  width: 108,
+                  height: 108,
+                  filterQuality: FilterQuality.medium,
+                ),
+                const SizedBox(height: 30),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // QURAN - elegant / premium
+                        Text(
+                          'QURAN',
+                          style:
+                              AppTypography.displayIslamic(
+                                color: Colors.white,
+                                size: 44,
+                              ).copyWith(
+                                letterSpacing: 3.2,
+                                shadows: const [
+                                  Shadow(
+                                    color: Color(0x40000000),
+                                    offset: Offset(0, 2),
+                                    blurRadius: 8,
+                                  ),
+                                ],
+                              ),
+                        ),
+
+                        const SizedBox(width: 10),
+
+                        // PRO
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color(0xFFFFE6A1),
+                                Color(0xFFE1B84E),
+                                Color(0xFFC6952C),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            'PRO',
+                            style: AppTypography.caption(
+                              context,
+                              color: const Color(0xFF124D3A),
+                              size: 10,
+                              weight: FontWeight.w800,
+                            ).copyWith(letterSpacing: 1.4, height: 1),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // Ornament
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 28,
+                          height: 1,
+                          color: Colors.white.withValues(alpha: 0.22),
+                        ),
+                        const SizedBox(width: 9),
+                        const Text(
+                          '◆',
+                          style: TextStyle(
+                            color: Color(0xFFE7C568),
+                            fontSize: 7,
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                        Container(
+                          width: 28,
+                          height: 1,
+                          color: Colors.white.withValues(alpha: 0.22),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Text(
+                      'PRAYER  •  QURAN  •  QIBLA',
+                      style: AppTypography.caption(
+                        context,
+                        color: Colors.white.withValues(alpha: 0.68),
+                        size: 11,
+                        weight: FontWeight.w500,
+                      ).copyWith(letterSpacing: 2.2),
+                    ),
+                  ],
+                ),
+                const Spacer(flex: 3),
+                const SpinKitThreeBounce(color: Colors.white, size: 22.0),
+                const SizedBox(height: 22),
+                Text(
+                  AppLocalizations.of(context).preparingYourSpiritualJourney,
+                  style: AppTypography.caption(
+                    context,
+                    color: Colors.white.withValues(alpha: 0.56),
+                    size: 12,
+                    weight: FontWeight.w500,
+                  ).copyWith(fontStyle: FontStyle.italic, letterSpacing: .7),
+                ),
+                const Spacer(flex: 1),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1,12 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../../../core/services/verse_widget_service.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_service/audio_service.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
 import '../../data/datasources/quran_local_data_source.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/entities/ayah.dart';
+import '../../domain/hifz.dart';
 import '../services/audio_handler.dart';
 
 class QuranProvider extends ChangeNotifier {
@@ -35,7 +37,12 @@ class QuranProvider extends ChangeNotifier {
     _audioSubscriptions.add(
       audioHandler.player.sequenceStateStream.listen((sequenceState) {
         if (_isDisposed || sequenceState == null) return;
-        final currentIndex = sequenceState.currentIndex;
+        final position = sequenceState.currentIndex;
+        _hifzPosition = position;
+        final map = _hifzMap;
+        final currentIndex = map == null
+            ? position
+            : (position >= 0 && position < map.length ? map[position] : -1);
         if (currentIndex >= 0 && currentIndex < _ayahs.length) {
           _currentAyah = _ayahs[currentIndex];
           if (!_isDisposed) {
@@ -217,6 +224,9 @@ class QuranProvider extends ChangeNotifier {
       _buildQuranIndexes();
       _surahs = await localDataSource.getSurahs();
       _surahs.sort((a, b) => a.number.compareTo(b.number));
+      unawaited(
+        VerseWidgetService.instance.update(ayahs: _quranList, surahs: _surahs),
+      );
       if (_surahs.isNotEmpty && _currentSurah == null) {
         await loadSurahDetail(_surahs.first);
       }
@@ -238,19 +248,10 @@ class QuranProvider extends ChangeNotifier {
       if (_ayahs.isNotEmpty) {
         _currentAyah = _ayahs.first;
 
+        _hifz = null;
+        _hifzMap = null;
         // Nạp toàn bộ playlist vào native ngay khi load xong dữ liệu
-        final mediaItems = _ayahs
-            .map(
-              (ayah) => MediaItem(
-                id: _audioUriForAyah(ayah).toString(),
-                album: _currentSurah?.englishName ?? 'Quran',
-                title: ayah.text,
-                artist: 'Mishary Rashid Alafasy',
-              ),
-            )
-            .toList();
-
-        await audioHandler.setPlaylist(mediaItems);
+        await _setSurahPlaylist();
       }
     } catch (e) {
       debugPrint('Error loading ayahs: $e');
@@ -259,7 +260,56 @@ class QuranProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  MediaItem _mediaItemFor(Ayah ayah) => MediaItem(
+    id: _audioUriForAyah(ayah).toString(),
+    album: _currentSurah?.englishName ?? 'Quran',
+    title: ayah.text,
+    artist: 'Mishary Rashid Alafasy',
+  );
+
+  Future<void> _setSurahPlaylist() =>
+      audioHandler.setPlaylist(_ayahs.map(_mediaItemFor).toList());
+
+  // Memorisation session: a playlist of repeated ayahs. [_hifzMap] maps each
+  // playlist position to its ayah index in [_ayahs].
+  HifzSettings? _hifz;
+  List<int>? _hifzMap;
+  int _hifzPosition = 0;
+
+  HifzSettings? get hifz => _hifz;
+
+  /// Repetition and round of the ayah playing now, while memorising.
+  ({int repetition, int round})? get hifzProgress =>
+      _hifz?.progressAt(_hifzPosition);
+
+  Future<void> startHifz(HifzSettings settings) async {
+    if (_ayahs.isEmpty) return;
+    final map = settings.playlist().where((i) => i < _ayahs.length).toList();
+    if (map.isEmpty) return;
+    _hifz = settings;
+    _hifzMap = map;
+    _hifzPosition = 0;
+    _currentAyah = _ayahs[map.first];
+    _hasActiveAudioSession = true;
+    notifyListeners();
+    await audioHandler.setPlaylist([
+      for (final i in map) _mediaItemFor(_ayahs[i]),
+    ]);
+    await audioHandler.playAtIndex(0);
+    await audioHandler.setSpeed(_playbackSpeed);
+  }
+
+  Future<void> stopHifz() async {
+    if (_hifz == null) return;
+    _hifz = null;
+    _hifzMap = null;
+    await audioHandler.pause();
+    await _setSurahPlaylist();
+    notifyListeners();
+  }
+
   Future<void> playAyah(Ayah ayah) async {
+    if (_hifz != null) await stopHifz();
     final index = _ayahs.indexWhere(
       (a) => a.number == ayah.number && a.surahNumber == ayah.surahNumber,
     );

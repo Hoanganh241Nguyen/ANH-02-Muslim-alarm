@@ -1,0 +1,232 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/services/analytics_service.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/feature_scaffold.dart';
+import '../../../../language/generated/app_localizations.dart';
+import '../../data/azkar_repository.dart';
+
+/// Reads one category: tap a card to count it down; a finished card moves
+/// the list on to the next one.
+class AzkarReaderPage extends StatefulWidget {
+  const AzkarReaderPage({super.key, required this.category});
+
+  final AzkarCategory category;
+
+  @override
+  State<AzkarReaderPage> createState() => _AzkarReaderPageState();
+}
+
+class _AzkarReaderPageState extends State<AzkarReaderPage> {
+  late List<int> _remaining;
+  late final List<GlobalKey> _keys;
+
+  List<Zikr> get _items => widget.category.items;
+
+  @override
+  void initState() {
+    super.initState();
+    _keys = [for (final _ in _items) GlobalKey()];
+    _reset();
+  }
+
+  void _reset() {
+    _remaining = [for (final z in _items) z.count];
+  }
+
+  int get _doneCount => _remaining.where((r) => r == 0).length;
+
+  void _tap(int index) {
+    if (_remaining[index] == 0) return;
+    setState(() => _remaining[index]--);
+    if (_remaining[index] > 0) {
+      HapticFeedback.selectionClick();
+      return;
+    }
+    HapticFeedback.mediumImpact();
+    if (_doneCount == _items.length) {
+      AnalyticsService().trackButtonTap(
+        'azkar',
+        'finish_${widget.category.key}',
+      );
+      return;
+    }
+    final next = _remaining.indexWhere((r) => r > 0, index);
+    final target = next == -1 ? _remaining.indexWhere((r) => r > 0) : next;
+    final ctx = target == -1 ? null : _keys[target].currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(
+        ctx,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOut,
+        alignment: .05,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final allDone = _doneCount == _items.length;
+    return FeatureScaffold(
+      title: widget.category.title(l10n),
+      subtitle: '$_doneCount / ${_items.length}',
+      actions: [
+        IconButton(
+          tooltip: l10n.azkarReset,
+          icon: Icon(
+            Icons.restart_alt_rounded,
+            color: AppColors.adaptiveText(context),
+          ),
+          onPressed: () => setState(_reset),
+        ),
+      ],
+      body: Column(
+        children: [
+          LinearProgressIndicator(
+            value: _items.isEmpty ? 0 : _doneCount / _items.length,
+            minHeight: 3,
+            color: accent,
+            backgroundColor: accent.withValues(alpha: .12),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+              itemCount: _items.length + 1,
+              itemBuilder: (context, i) {
+                if (i == _items.length) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      allDone ? l10n.azkarAllDone : l10n.azkarTapToCount,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.caption(
+                        context,
+                        size: 12,
+                        color: allDone ? accent : null,
+                      ),
+                    ),
+                  );
+                }
+                return Padding(
+                  key: _keys[i],
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _ZikrCard(
+                    zikr: _items[i],
+                    remaining: _remaining[i],
+                    onTap: () => _tap(i),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ZikrCard extends StatelessWidget {
+  const _ZikrCard({
+    required this.zikr,
+    required this.remaining,
+    required this.onTap,
+  });
+
+  final Zikr zikr;
+  final int remaining;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final done = remaining == 0;
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 250),
+      opacity: done ? .55 : 1,
+      child: FeatureCard(
+        onTap: onTap,
+        highlight: !done,
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              zikr.text,
+              textAlign: TextAlign.right,
+              textDirection: TextDirection.rtl,
+              style: AppTypography.arabic(
+                color: AppColors.adaptiveText(context),
+                size: 22,
+                weight: FontWeight.w400,
+                height: 1.9,
+              ),
+            ),
+            if (zikr.translationFor(l10n.localeName).isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                zikr.translationFor(l10n.localeName),
+                style: AppTypography.body(
+                  context,
+                  size: 13,
+                  weight: FontWeight.w500,
+                  color: AppColors.adaptiveText(context).withValues(alpha: .8),
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    zikr.source.isEmpty ? '' : l10n.azkarSource(zikr.source),
+                    style: AppTypography.caption(context),
+                  ),
+                ),
+                if (zikr.count > 1 && !done)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text(
+                      l10n.azkarRepeat(zikr.count),
+                      style: AppTypography.caption(context),
+                    ),
+                  ),
+                Container(
+                  constraints: const BoxConstraints(minWidth: 44),
+                  height: 32,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: done ? accent : accent.withValues(alpha: .14),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: done
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 18,
+                          color: AppColors.isDark(context)
+                              ? AppColors.darkBackground
+                              : Colors.white,
+                        )
+                      : Text(
+                          '$remaining',
+                          style: AppTypography.body(
+                            context,
+                            size: 14,
+                            weight: FontWeight.w900,
+                            color: accent,
+                          ),
+                        ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

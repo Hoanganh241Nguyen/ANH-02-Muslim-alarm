@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_prayer_label">Giờ cầu nguyện</string>
+    <string name="widget_prayer_description">Buổi cầu nguyện kế tiếp, đếm ngược và giờ trong ngày</string>
+    <string name="widget_prayer_empty">Mở app để tải giờ cầu nguyện</string>
+    <string name="widget_prayer_next">BUỔI KẾ TIẾP</string>
+    <string name="countdown_channel_name">Đếm ngược buổi cầu nguyện</string>
+    <string name="widget_verse_label">Ayah của ngày</string>
+    <string name="widget_verse_description">Một câu Quran ngắn, mỗi ngày một câu</string>
+</resources>

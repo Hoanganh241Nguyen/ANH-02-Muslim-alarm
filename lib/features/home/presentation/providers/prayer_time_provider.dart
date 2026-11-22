@@ -7,9 +7,12 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../core/location/device_location_info.dart';
 import '../../../../core/location/prayer_calculation.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_schedule_policy.dart';
+import '../../../../core/services/home_widget_service.dart';
 import '../../../../core/services/in_app_prayer_scheduler.dart';
 import '../../../../core/services/notification_service.dart';
+import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
+import '../../../ramadan/ramadan_service.dart';
 import '../../domain/entities/prayer_time.dart';
 
 /// Why the device location could not be used, so the UI can say so and offer
@@ -44,6 +47,9 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   // permission revoked) keeps the user's own city instead of a hardcoded one.
   static const _locationBoxName = 'last_location';
 
+  // The ring/vibrate/silent choice per prayer, kept across app restarts.
+  static const soundStatusBoxName = 'prayer_sound_status';
+
   // A device fix older than this is refreshed when the app comes back.
   static const _refreshAfter = Duration(hours: 3);
 
@@ -51,7 +57,14 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   // be from before the user travelled.
   static const _maxLastKnownAge = Duration(hours: 24);
 
+  // The OS's last known position is used without waiting for a fresh fix
+  // when it is at most this old.
+  static const _recentFixAge = Duration(minutes: 10);
+
   List<PrayerTime> _prayerTimes = [];
+  // The user's ring/vibrate/silent choice, loaded from [soundStatusBoxName].
+  final Map<PrayerType, SoundStatus> _soundStatuses = {};
+  bool _soundStatusesLoaded = false;
   bool _isLoading = false;
   Timer? _timer;
   Duration _timeRemaining = Duration.zero;
@@ -108,8 +121,14 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     _isLoading = true;
     notifyListeners();
 
-    final timeZone = await DeviceLocationInfo.timeZoneId();
+    String? timeZone;
     try {
+      await _loadSoundStatuses();
+      timeZone = await DeviceLocationInfo.timeZoneId();
+      // Waiting for a fresh fix can take up to the 15 s time limit (indoors,
+      // no network location). Show the times for the last saved fix meanwhile
+      // instead of a spinner on every launch.
+      if (_prayerTimes.isEmpty) await _showSavedLocationWhileLocating(timeZone);
       final position = await _determinePosition(askPermission: askPermission);
       await _useDevicePosition(position, timeZone);
     } on _LocationException catch (e) {
@@ -193,6 +212,27 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     unawaited(
       _reverseGeocode(position.latitude, position.longitude, save: true),
     );
+  }
+
+  /// Puts up the prayer times for the saved fix while a fresh one is being
+  /// read, if the user is still in the time zone it was saved in.
+  Future<void> _showSavedLocationWhileLocating(String? timeZone) async {
+    final saved = await _loadSavedLocation();
+    if (saved == null) return;
+    if (saved.timeZone != null &&
+        timeZone != null &&
+        saved.timeZone != timeZone) {
+      return;
+    }
+    _locationSource = LocationSource.saved;
+    _countryCode =
+        saved.countryCode ?? DeviceLocationInfo.countryFromTimeZone(timeZone);
+    _setPrayerTimesForCoordinates(Coordinates(saved.latitude, saved.longitude));
+    _currentAddress =
+        saved.address ??
+        DeviceLocationInfo.nearestCityName(saved.latitude, saved.longitude) ??
+        '';
+    notifyListeners();
   }
 
   /// Without a device fix: keep this session's fix, else the saved one if the
@@ -307,18 +347,8 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     final date = DateComponents.from(DateTime.now());
     final prayerTimesData = PrayerTimes(coordinates, date, params);
 
-    // Keep the ring/vibrate/silent choice across recomputes.
-    final previousStatus = {
-      for (final p in _prayerTimes) p.type: p.soundStatus,
-    };
-    _prayerTimes = [
-      for (final p in _convertToList(prayerTimesData))
-        PrayerTime(
-          type: p.type,
-          time: p.time,
-          soundStatus: previousStatus[p.type] ?? p.soundStatus,
-        ),
-    ];
+    // Keep the user's ring/vibrate/silent choice across recomputes.
+    _prayerTimes = _convertToList(prayerTimesData);
 
     _updateCurrentAndNextPrayer();
     if (_scheduleAlarms) {
@@ -329,33 +359,43 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   List<PrayerTime> _convertToList(PrayerTimes data) {
+    PrayerTime prayer(PrayerType type, DateTime time) =>
+        PrayerTime(type: type, time: time, soundStatus: soundStatusOf(type));
     return [
-      PrayerTime(
-        type: PrayerType.fajr,
-        time: data.fajr,
-        soundStatus: SoundStatus.ring,
-      ),
-      PrayerTime(
-        type: PrayerType.dhuhr,
-        time: data.dhuhr,
-        soundStatus: SoundStatus.ring,
-      ),
-      PrayerTime(
-        type: PrayerType.asr,
-        time: data.asr,
-        soundStatus: SoundStatus.ring,
-      ),
-      PrayerTime(
-        type: PrayerType.maghrib,
-        time: data.maghrib,
-        soundStatus: SoundStatus.ring,
-      ),
-      PrayerTime(
-        type: PrayerType.isha,
-        time: data.isha,
-        soundStatus: SoundStatus.ring,
-      ),
+      prayer(PrayerType.fajr, data.fajr),
+      prayer(PrayerType.dhuhr, data.dhuhr),
+      prayer(PrayerType.asr, data.asr),
+      prayer(PrayerType.maghrib, data.maghrib),
+      prayer(PrayerType.isha, data.isha),
     ];
+  }
+
+  /// The ring/vibrate/silent choice for [type]; ring until the user changes it.
+  SoundStatus soundStatusOf(PrayerType type) =>
+      _soundStatuses[type] ?? SoundStatus.ring;
+
+  Future<void> _loadSoundStatuses() async {
+    if (_soundStatusesLoaded) return;
+    try {
+      final box = await Hive.openBox(soundStatusBoxName);
+      for (final type in PrayerType.values) {
+        final saved = box.get(type.name);
+        final status = SoundStatus.values.where((s) => s.name == saved);
+        if (status.isNotEmpty) _soundStatuses[type] = status.first;
+      }
+      _soundStatusesLoaded = true;
+    } catch (e) {
+      debugPrint('Could not read prayer sound status: $e');
+    }
+  }
+
+  Future<void> _saveSoundStatus(PrayerType type, SoundStatus status) async {
+    try {
+      final box = await Hive.openBox(soundStatusBoxName);
+      await box.put(type.name, status.name);
+    } catch (e) {
+      debugPrint('Could not save prayer sound status: $e');
+    }
   }
 
   void _updateCurrentAndNextPrayer() {
@@ -407,7 +447,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     return PrayerTime(
       type: PrayerType.fajr,
       time: prayerTimesData.fajr,
-      soundStatus: SoundStatus.ring,
+      soundStatus: soundStatusOf(PrayerType.fajr),
     );
   }
 
@@ -431,17 +471,24 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       final dailyPrayers = _convertToList(prayerTimesData);
 
       for (var prayer in dailyPrayers) {
+        // Unique ID cho mỗi ngày
+        final id = prayer.type.index + (i * 10);
+        if (prayer.soundStatus == SoundStatus.silent) {
+          // Turned off: drop any alarm scheduled earlier for this prayer.
+          await notificationService.cancelPrayerAlarm(id);
+          continue;
+        }
         if (PrayerAlarmSchedulePolicy.isSchedulable(
           prayer.time,
           DateTime.now(),
         )) {
           await notificationService.scheduleNotification(
-            id: prayer.type.index + (i * 10),
-            // Unique ID cho mỗi ngày
+            id: id,
             title: prayer.name,
             body: prayer.name,
             scheduledDate: prayer.time,
             payload: prayer.name,
+            vibrateOnly: prayer.soundStatus == SoundStatus.vibrate,
           );
         }
       }
@@ -463,7 +510,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     });
   }
 
-  void toggleSoundStatus(PrayerType type) {
+  Future<void> toggleSoundStatus(PrayerType type) async {
     final index = _prayerTimes.indexWhere((p) => p.type == type);
     if (index != -1) {
       final currentStatus = _prayerTimes[index].soundStatus;
@@ -486,10 +533,18 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
         isCurrent: _prayerTimes[index].isCurrent,
         soundStatus: nextStatus,
       );
+      _soundStatuses[type] = nextStatus;
+      if (_nextPrayer?.type == type) {
+        _updateCurrentAndNextPrayer();
+      }
       notifyListeners();
 
+      await _saveSoundStatus(type, nextStatus);
+      if (_scheduleAlarms) {
+        InAppPrayerScheduler.instance.schedule(_prayerTimes);
+      }
       // Update notifications after status change
-      _scheduleMultiDayNotifications();
+      await _scheduleMultiDayNotifications();
     }
   }
 
@@ -614,6 +669,17 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     if (permission == LocationPermission.deniedForever) {
       throw const _LocationException(LocationIssue.deniedForever);
     }
+    // A fix the OS got in the last few minutes is as good as a new one and
+    // saves the wait for a fresh fix.
+    try {
+      final recent = await Geolocator.getLastKnownPosition();
+      if (recent != null &&
+          DateTime.now().difference(recent.timestamp) < _recentFixAge) {
+        return recent;
+      }
+    } catch (_) {
+      // No cached fix: ask for a fresh one below.
+    }
     try {
       // City-level accuracy is enough for prayer times, and unlike high
       // accuracy it does not make Google prompt for "Location Accuracy" on
@@ -634,6 +700,77 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       }
       debugPrint('No current or recent last known position: $e');
       throw const _LocationException(LocationIssue.unavailable);
+    }
+  }
+
+  /// Every visible change (times, address, next prayer) also goes to the
+  /// home screen widget.
+  @override
+  void notifyListeners() {
+    super.notifyListeners();
+    _pushHomeWidget();
+  }
+
+  // Days of prayer times handed to the home screen widget, so it keeps
+  // working when the app is not opened for a while.
+  static const _homeWidgetDays = 7;
+
+  void _pushHomeWidget() {
+    final coordinates = _coordinates;
+    if (!_scheduleAlarms || coordinates == null) return;
+    try {
+      final l10n = _localizations(_appLanguage());
+      final params = prayerParametersFor(coordinates, _countryCode);
+      final names = {
+        PrayerType.fajr: l10n.fajr,
+        PrayerType.dhuhr: l10n.dhuhr,
+        PrayerType.asr: l10n.asr,
+        PrayerType.maghrib: l10n.maghrib,
+        PrayerType.isha: l10n.isha,
+      };
+      final today = DateTime.now();
+      final days = [
+        for (var i = 0; i < _homeWidgetDays; i++)
+          [
+            for (final prayer in _convertToList(
+              PrayerTimes(
+                coordinates,
+                DateComponents.from(today.add(Duration(days: i))),
+                params,
+              ),
+            ))
+              HomeWidgetPrayer(name: names[prayer.type]!, time: prayer.time),
+          ],
+      ];
+      unawaited(
+        RamadanService.instance.syncSuhoor([
+          for (final d in days) d.first.time,
+        ]),
+      );
+      unawaited(
+        HomeWidgetService.instance.update(
+          l10n: l10n,
+          location: _currentAddress,
+          days: days,
+        ),
+      );
+    } catch (e) {
+      debugPrint('Could not prepare the home widget: $e');
+    }
+  }
+
+  AppLocalizations _localizations(String languageCode) {
+    final parts = languageCode.split(RegExp('[-_]'));
+    try {
+      return lookupAppLocalizations(
+        Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+    } on FlutterError {
+      try {
+        return lookupAppLocalizations(Locale(parts.first));
+      } on FlutterError {
+        return lookupAppLocalizations(const Locale('en'));
+      }
     }
   }
 

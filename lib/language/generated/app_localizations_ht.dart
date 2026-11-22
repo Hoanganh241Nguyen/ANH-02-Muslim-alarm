@@ -104,22 +104,22 @@ class AppLocalizationsHt extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Nimewo Ayah: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current sou $total Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Chwazi Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKA';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINA';
 
   @override
   String levelNumber(Object level) {
@@ -748,7 +748,7 @@ class AppLocalizationsHt extends AppLocalizations {
   String get qiblaFinder => 'Detektè Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Kat Qibla';
 
   @override
   String get quran => 'Koran';
@@ -1018,70 +1018,892 @@ class AppLocalizationsHt extends AppLocalizations {
   String get left => 'left';
 
   @override
-  String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+  String get stayInspiredOnYourHomeScreen => 'Rete enspire sou ekran akèy ou.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Paramèt';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Tou';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Rapèl lapriyè ak alam ekran konplè';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Rapèl chak jou';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Tout paramèt aplikasyon an nan yon sèl kote';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Lè lapriyè, Qibla, lekti Quran ak Tasbih nan yon sèl konpayon chak jou.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Voye kòmantè ou bay support@quranpro.app. Sijesyon ou yo ede amelyore Lapriyè, Quran, Qibla ak Tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Rete odyo a';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ayah anvan';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Ayah ki vini apre';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Son aktive';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Vibrasyon sèlman';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Dezaktive';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Mòd fènwa';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'San limit';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Sote';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Atik sa a pa disponib kounye a. Tanpri eseye ankò pita.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Restore achat yo';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Kalibrasyon… deplase telefòn ou an fòm yon 8';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Pozisyon apwoksimatif';
+
+  @override
+  String get exploreMore => 'Eksplore';
+
+  @override
+  String get namesOfAllah => '99 Non Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Chèche non oswa siyifikasyon';
+
+  @override
+  String get noNamesFound => 'Pa jwenn okenn non';
+
+  @override
+  String get islamicCalendar => 'Kalandriye Islamik';
+
+  @override
+  String get hijriCalendarSubtitle => 'Dat Hijri ak evènman Islamik';
+
+  @override
+  String get upcomingIslamicEvents => 'Evènman k ap vini';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nan $count jou',
+      one: 'Demen',
+      zero: 'Jodi a',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Nouvèl Ane Islamik';
+
+  @override
+  String get eventAshura => 'Jou Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra ak Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Mitan Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Kòmansman Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Jou Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Dat Hijri yo kalkile (Umm al-Qura) epi yo ka diferan yon jou de obsèvasyon lalin lokal ou a.';
+
+  @override
+  String get holyMessageText1 =>
+      'Pi bon nan mitan nou se moun ki gen pi bon konduit ak pi bon karaktè. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Allah pa gade aparans ou ak byen ou, men li gade kè ou ak aksyon ou. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Aksyon Allah pi renmen yo se sa ki pi konstan, menm si yo piti. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Jantiyès se yon siy lafwa, e moun ki pa janti pa gen lafwa. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'Di yon bon pawòl oswa rete an silans. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Konpayon chak jou ou pou lapriyè, Quran ak souvni Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Sa ki andedan';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Lè lapriyè ak Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Lè egzak pou kote ou ye a, ak alam Adhan ekran konplè.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Direksyon Qibla';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Yon konpa ki montre Kaaba kèlkeswa kote ou ye.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Li Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Tout 114 sourat yo, ak siyè pou kontinye kote ou te rete a.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih nimerik';
+
+  @override
+  String get aboutFeatureTasbihBody => 'Konte dhikr ou ak yon sèl tapòt.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 Non ak kalandriye Islamik';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, dat Hijri ak fèt Islamik.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'Rapèl chak jou ak seri';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Yon hadith chak jou ak seri ki ede w rete konsistan.';
+
+  @override
+  String get prayerTracker => 'Swivi lapriyè';
+
+  @override
+  String get prayerTrackerSubtitle => 'Make lapriyè yo lè ou fin fè yo';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 lapriyè jodi a';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Make $prayer kòm fè';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer poko kòmanse';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer make kòm fè (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seri $count jou',
+      one: 'Seri 1 jou',
+      zero: 'Poko gen seri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Reyalizasyon';
+
+  @override
+  String get totalPrayersLogged => 'Lapriyè anrejistre';
+
+  @override
+  String get todayPrayers => 'Jodi a';
+
+  @override
+  String get fullDayStreakHint =>
+      'Yon seri konte jou kote tout senk lapriyè yo make.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Konsantre ou nèt sou adorasyon ou, san piblisite.';
+
+  @override
+  String get paywallChoosePlan => 'Chwazi plan ou';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Kontinye · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Peman yon sèl fwa. Se pa yon abònman.';
+
+  @override
+  String get paywallBenefitNoAds => 'Pa gen piblisite sou okenn ekran';
+
+  @override
+  String get paywallBenefitFocus => 'Li Quran ak priye san entèripsyon';
+
+  @override
+  String get paywallBenefitLifetime => 'Peye yon fwa, kenbe l pou tout tan';
+
+  @override
+  String get paywallBenefitSupport => 'Sipòte pwochen mizajou Quran Pro yo';
+
+  @override
+  String get paywallLifetime => 'Pou lavi';
+
+  @override
+  String get periodModeTitle => 'Mòd règ';
+
+  @override
+  String get periodModeOff =>
+      'Sispann swivi nan jou ou pa priye yo. Seri ou a rete kenbe.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Aktif depi $date. Jou sa yo pa kase seri ou a.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Egzante';
+
+  @override
+  String get periodLongPressHint =>
+      'Peze lontan sou yon dat pou make l kòm jou egzante.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Se vandredi: prepare w pou Jumu\'ah epi li Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Rapèl vandredi';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah ak Surah Al-Kahf, vandredi 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar maten';
+
+  @override
+  String get azkarEvening => 'Azkar aswè';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Kòmanse jounen ou ak souvni maten an.';
+
+  @override
+  String get azkarEveningReminderBody => 'Se lè pou souvni aswè a.';
+
+  @override
+  String get azkarReminderSetting => 'Rapèl Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Maten 7:00 ak aswè 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Rapèl Islamik';
+
+  @override
+  String get addHomeWidget => 'Ajoute yon widget sou ekran akèy';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Pwochen lapriyè ak konte a rebou yon jan rapid';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Launcher ou a pa ka ajoute widget depi aplikasyon an. Peze lontan sou ekran akèy la, louvri Widget yo epi chwazi Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Konte a rebou nan notifikasyon';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Kenbe pwochen lapriyè a ak tan ki rete a nan ba notifikasyon an';
+
+  @override
+  String get azkarTitle => 'Dua ak Azkar';
+
+  @override
+  String get azkarSubtitle => 'Souvni chak jou soti nan Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Repete $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Tape kat la pou konte';
+
+  @override
+  String get azkarDone => 'Fini';
+
+  @override
+  String get azkarAllDone => 'Tout fini. Se pou Allah aksepte l nan men ou.';
+
+  @override
+  String get azkarReset => 'Rekòmanse';
+
+  @override
+  String azkarSource(String source) {
+    return 'Sous: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Maten';
+
+  @override
+  String get azkarCatEvening => 'Aswè';
+
+  @override
+  String get azkarCatAfterPrayer => 'Apre lapriyè';
+
+  @override
+  String get azkarCatSleep => 'Anvan dòmi';
+
+  @override
+  String get azkarCatWaking => 'Lè w reveye';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Moske';
+
+  @override
+  String get azkarCatHome => 'Soti ak antre lakay';
+
+  @override
+  String get azkarCatFood => 'Manje';
+
+  @override
+  String get azkarCatTravel => 'Vwayaj';
+
+  @override
+  String get azkarCatDistress => 'Enkyetid ak detrès';
+
+  @override
+  String get azkarCatForgiveness => 'Mande padon';
+
+  @override
+  String get azkarCatPraise => 'Glorifye Allah';
+
+  @override
+  String get widgetPromptTitle => 'Lè lapriyè sou ekran akèy ou';
+
+  @override
+  String get widgetPromptBody =>
+      'Wè pwochen lapriyè a ak konte a rebou an dirèk san ou pa louvri aplikasyon an.';
+
+  @override
+  String get widgetPromptAdd => 'Ajoute widget';
+
+  @override
+  String get widgetPromptLater => 'Petèt pita';
+
+  @override
+  String get khatmTitle => 'Planifikatè Khatm';
+
+  @override
+  String get khatmSubtitle => 'Fini tout Quran an dapre orè a';
+
+  @override
+  String get khatmChoosePlan => 'Fini Quran an nan';
+
+  @override
+  String khatmDays(int days) {
+    return '$days jou';
+  }
+
+  @override
+  String get khatmStart => 'Kòmanse plan an';
+
+  @override
+  String get khatmToday => 'Lekti jodi a';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Paj $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Mwen li pòsyon jodi a';
+
+  @override
+  String get khatmTodayDone => 'Pòsyon jodi a fini';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 paj';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days jou ki rete';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Paj ki li';
+
+  @override
+  String get khatmFinished => 'Ou fini Quran an! Se pou Allah aksepte l.';
+
+  @override
+  String get khatmStartAgain => 'Kòmanse yon nouvo Khatm';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Khatm fini: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Chanje plan';
+
+  @override
+  String get qadaTitle => 'Lapriyè Qada';
+
+  @override
+  String get qadaSubtitle => 'Swiv lapriyè ou rate yo pou rattrape yo';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count lapriyè pou rattrape';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count rattrape';
+  }
+
+  @override
+  String get qadaMakeUp => 'Rattrape youn';
+
+  @override
+  String get qadaEstimate => 'Ajoute jou ou rate yo';
+
+  @override
+  String get qadaEstimateHint => 'Ajoute yon lapriyè de chak pou chak jou';
+
+  @override
+  String get qadaDaysField => 'Jou';
+
+  @override
+  String get qadaAdd => 'Ajoute';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Anviwon $pages paj pa jou';
+  }
+
+  @override
+  String get zakatTitle => 'Kalkilatè Zakat';
+
+  @override
+  String get zakatSubtitle => '2,5% nan ekonomi ki depase nisab la';
+
+  @override
+  String get zakatAssets => 'Sa ou posede';
+
+  @override
+  String get zakatCash => 'Lajan kach ak balans labank';
+
+  @override
+  String get zakatGoldGrams => 'Lò (gram)';
+
+  @override
+  String get zakatSilverGrams => 'Ajan (gram)';
+
+  @override
+  String get zakatInvestments => 'Envestisman ak machandiz';
+
+  @override
+  String get zakatReceivables => 'Lajan yo dwe w';
+
+  @override
+  String get zakatDebts => 'Dèt ki dwe peye kounye a';
+
+  @override
+  String get zakatPrices => 'Pri jodi a (pou chak gram)';
+
+  @override
+  String get zakatGoldPrice => 'Pri lò';
+
+  @override
+  String get zakatSilverPrice => 'Pri ajan';
+
+  @override
+  String get zakatNisabBasis => 'Nisab baze sou';
+
+  @override
+  String get zakatGoldNisab => 'Lò (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Ajan (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Richès ki sijè a zakat';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat ki dwe peye';
+
+  @override
+  String get zakatBelowNisab => 'Anba nisab la: pa gen zakat ki dwe peye.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Antre pri lò oswa ajan an pou kalkile nisab la.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Zakat dwe peye sou richès yo kenbe pandan yon ane linè konplè. Pou ka espesyal, mande yon savan.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar ak jèn ou yo';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days jou anvan Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Jou $day nan Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor fini';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Jiska Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Jiskaske Suhoor fini';
+
+  @override
+  String get ramadanFastLog => 'Jèn mwen yo';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total jou jene';
+  }
+
+  @override
+  String get ramadanFastHint => 'Tape sou yon jou pou make l kòm jene.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Rapèl Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 minit anvan Fajr, pandan Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Se lè pou Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr se a $time. Manje epi bwè anvan lè sa a.';
+  }
+
+  @override
+  String get ramadanNeedLocation => 'Lè lapriyè yo nesesè pou Suhoor ak Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua nan Iftar';
+
+  @override
+  String get azkarCatIftar => 'Kase jèn nan';
+
+  @override
+  String get verseOfTheDay => 'Ayah jodi a';
+
+  @override
+  String get shortcutsNow => 'Pou kounye a';
+
+  @override
+  String get shortcutKhatmToday => 'Lekti Quran jodi a';
+
+  @override
+  String get shortcutStartKhatm => 'Planifye yon khatm';
+
+  @override
+  String get hifzTitle => 'Memorize';
+
+  @override
+  String get hifzSubtitle => 'Repete ayah yo jiskaske yo rete avè w';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Repete chak ayah';
+
+  @override
+  String get hifzRounds => 'Repete tout seri a';
+
+  @override
+  String get hifzEndless => 'Jiskaske m rete';
+
+  @override
+  String get hifzHideText => 'Kache tèks Arab la';
+
+  @override
+  String get hifzHideTextHint => 'Tape sou yon ayah pou tcheke tèt ou';
+
+  @override
+  String get hifzStart => 'Kòmanse memorize';
+
+  @override
+  String get hifzStop => 'Rete';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · tou $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Gid Wudu ak Salah';
+
+  @override
+  String get guideSubtitle => 'Etap pa etap';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Suiv pratik sinit komen an. Gen kèk detay ki diferan ant lekòl yo; swiv sa yo te anseye w.';
+
+  @override
+  String guideStep(int n) {
+    return 'Etap $n';
+  }
+
+  @override
+  String get wudu1T => 'Entansyon ak Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Fè entansyon nan kè w pou w fè wudu, apre di Bismillah.';
+
+  @override
+  String get wudu2T => 'Lave men yo';
+
+  @override
+  String get wudu2B =>
+      'Lave de men yo jis nan ponyèt twa fwa, tou ant dwèt yo.';
+
+  @override
+  String get wudu3T => 'Rense bouch la';
+
+  @override
+  String get wudu3B => 'Pran dlo nan bouch ou, vire l epi krache l, twa fwa.';
+
+  @override
+  String get wudu4T => 'Rense nen an';
+
+  @override
+  String get wudu4B =>
+      'Rale dlo nan nen an ak men dwat epi soufle l deyò ak men gòch, twa fwa.';
+
+  @override
+  String get wudu5T => 'Lave figi a';
+
+  @override
+  String get wudu5B =>
+      'Lave tout figi a, depi liy cheve a jiska manton an ak soti nan zòrèy rive nan zòrèy, twa fwa.';
+
+  @override
+  String get wudu6T => 'Lave bra yo';
+
+  @override
+  String get wudu6B =>
+      'Lave bra dwat la depi pwent dwèt yo jis nan koud la, koud la enkli, twa fwa, apre sa bra gòch la.';
+
+  @override
+  String get wudu7T => 'Pase men sou tèt la';
+
+  @override
+  String get wudu7B =>
+      'Ak men mouye, pase yo sou tèt la depi devan jis dèyè epi tounen, yon sèl fwa.';
+
+  @override
+  String get wudu8T => 'Pase men sou zòrèy yo';
+
+  @override
+  String get wudu8B =>
+      'Pase andedan zòrèy yo ak endèks yo epi dèyè yo ak gwo dwèt yo, yon sèl fwa.';
+
+  @override
+  String get wudu9T => 'Lave pye yo';
+
+  @override
+  String get wudu9B =>
+      'Lave pye dwat la jis nan zèklè a, zèklè a enkli, twa fwa, tou ant zòtèy yo, apre sa pye gòch la.';
+
+  @override
+  String get wudu10T => 'Dua apre wudu';
+
+  @override
+  String get wudu10B => 'Bay temwayaj ou epi mande Allah pou l pirifye w.';
+
+  @override
+  String get salah1T => 'Fè fas ak Qibla';
+
+  @override
+  String get salah1B =>
+      'Kanpe fè fas ak Qibla ak wudu epi fè entansyon pou lapriyè a nan kè w.';
+
+  @override
+  String get salah2T => 'Takbir kòmansman';
+
+  @override
+  String get salah2B => 'Leve men ou epi di Allahu Akbar pou kòmanse.';
+
+  @override
+  String get salah3T => 'Kanpe ak resitasyon';
+
+  @override
+  String get salah3B =>
+      'Mete men dwat sou men gòch. Resite Surah Al-Fatiha, apre sa yon lòt sourat oswa kèk ayah.';
+
+  @override
+  String get salah4T => 'Panche (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Di Allahu Akbar epi panche ak do dwat ak men sou jenou.';
+
+  @override
+  String get salah5T => 'Leve soti nan rukoo';
+
+  @override
+  String get salah5B =>
+      'Leve kanpe pandan w ap di premye fraz la, apre sa dezyèm lan lè w kanpe dwat.';
+
+  @override
+  String get salah6T => 'Pwostène (sujood)';
+
+  @override
+  String get salah6B =>
+      'Di Allahu Akbar epi pwostène ak fwon ak nen, de pla men, de jenou ak zòtèy yo.';
+
+  @override
+  String get salah7T => 'Chita ant de sujood';
+
+  @override
+  String get salah7B =>
+      'Di Allahu Akbar, chita yon ti moman, apre sa fè yon dezyèm sujood menm jan an. Sa fini yon rak\'ah.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Apre chak dezyèm rak\'ah, chita epi resite tashahhud la.';
+
+  @override
+  String get salah9T => 'Benediksyon pou Pwofèt la';
+
+  @override
+  String get salah9B =>
+      'Nan dènye chita a, apre tashahhud la, voye benediksyon sou Pwofèt la ﷺ.';
+
+  @override
+  String get salah10T => 'Salam final';
+
+  @override
+  String get salah10B =>
+      'Vire figi w adwat epi agòch, e di chak fwa As-salamu alaykum wa rahmatullah.';
+
+  @override
+  String get salahRakahs =>
+      'Rak\'ah obligatwa: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

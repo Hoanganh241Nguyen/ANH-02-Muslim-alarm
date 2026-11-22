@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 import '../constants/app_colors.dart';
+import '../location/device_location_info.dart';
 import 'analytics_service.dart';
 import '../prayer_alarm/prayer_alarm_model.dart';
 import '../prayer_alarm/prayer_alarm_schedule_policy.dart';
@@ -87,6 +88,7 @@ class NotificationService {
     if (_isInitialized) return;
 
     tz.initializeTimeZones();
+    await _configureLocalTimeZone();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -130,6 +132,104 @@ class NotificationService {
     }
 
     _isInitialized = true;
+  }
+
+  /// Initializes the plugin if needed without replacing the tap handler the
+  /// app registered through [init].
+  Future<void> ensureInitialized() async {
+    if (_isInitialized) return;
+    await init(_onNotificationTap ?? (_) {});
+  }
+
+  /// `tz.local` defaults to UTC; repeating reminders need the device zone so
+  /// they fire at the local wall-clock time.
+  Future<void> _configureLocalTimeZone() async {
+    final zoneId = await DeviceLocationInfo.timeZoneId();
+    if (zoneId != null) {
+      try {
+        tz.setLocalLocation(tz.getLocation(zoneId));
+        return;
+      } catch (_) {
+        // Unknown id: fall back to matching the current offset.
+      }
+    }
+    final offset = DateTime.now().timeZoneOffset.inMilliseconds;
+    final nowUtc = DateTime.now().millisecondsSinceEpoch;
+    for (final location in tz.timeZoneDatabase.locations.values) {
+      if (location.timeZone(nowUtc).offset == offset) {
+        tz.setLocalLocation(location);
+        return;
+      }
+    }
+  }
+
+  /// Repeats every day at the wall-clock time of [firstFireAt] (or every
+  /// week on its weekday with [weekly]). Tapping it just opens the app (no
+  /// payload, so it never opens the prayer alarm).
+  Future<void> scheduleDailyReminder({
+    required int id,
+    required String title,
+    required String body,
+    required tz.TZDateTime firstFireAt,
+    required NotificationDetails details,
+    bool weekly = false,
+  }) async {
+    await ensureInitialized();
+    Future<void> schedule(AndroidScheduleMode mode) {
+      return _notificationsPlugin.zonedSchedule(
+        id,
+        title,
+        body,
+        firstFireAt,
+        details,
+        androidScheduleMode: mode,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: weekly
+            ? DateTimeComponents.dayOfWeekAndTime
+            : DateTimeComponents.time,
+      );
+    }
+
+    try {
+      await schedule(AndroidScheduleMode.exactAllowWhileIdle);
+    } on PlatformException catch (e) {
+      // Exact alarms not granted: a few minutes late is fine for a reminder.
+      debugPrint('Exact daily reminder refused (${e.code}); using inexact');
+      await schedule(AndroidScheduleMode.inexactAllowWhileIdle);
+    }
+    debugPrint('Scheduled daily reminder "$title" from $firstFireAt');
+  }
+
+  /// A one-off reminder at [at] (no repeat). Tapping it opens the app.
+  Future<void> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime at,
+    required NotificationDetails details,
+  }) async {
+    await ensureInitialized();
+    final when = tz.TZDateTime.from(at, tz.local);
+    Future<void> schedule(AndroidScheduleMode mode) {
+      return _notificationsPlugin.zonedSchedule(
+        id,
+        title,
+        body,
+        when,
+        details,
+        androidScheduleMode: mode,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+    }
+
+    try {
+      await schedule(AndroidScheduleMode.exactAllowWhileIdle);
+    } on PlatformException catch (e) {
+      debugPrint('Exact reminder refused (${e.code}); using inexact');
+      await schedule(AndroidScheduleMode.inexactAllowWhileIdle);
+    }
   }
 
   Future<void> _createNotificationChannels(
@@ -204,6 +304,8 @@ class NotificationService {
     required String body,
     required DateTime scheduledDate,
     String? payload,
+    // The user set this prayer to vibrate: vibrate without the athan.
+    bool vibrateOnly = false,
   }) async {
     if (!_isInitialized) {
       await init((_) {});
@@ -230,6 +332,7 @@ class NotificationService {
         'id': id,
         'prayer': prayerName,
         'sound_asset': soundAsset,
+        'vibrate_only': vibrateOnly,
         'seconds_until_fire': scheduledDate
             .difference(DateTime.now())
             .inSeconds,
@@ -246,6 +349,7 @@ class NotificationService {
         'soundAsset': soundAsset,
         'triggerAtMillis': scheduledDate.millisecondsSinceEpoch,
         'prayerNameLocalized': PrayerAlarmModel.localizedName(prayerName),
+        'vibrateOnly': vibrateOnly,
       });
       debugPrint('Scheduled native prayer alarm "$title" at $scheduledDate');
       return;
@@ -279,9 +383,9 @@ class NotificationService {
           ),
           iOS: DarwinNotificationDetails(
             presentAlert: true,
-            presentSound: true,
+            presentSound: !vibrateOnly,
             presentBanner: true,
-            sound: _m27DefaultPrayerSound,
+            sound: vibrateOnly ? null : _m27DefaultPrayerSound,
             interruptionLevel: InterruptionLevel.critical,
           ),
         ),
@@ -294,6 +398,21 @@ class NotificationService {
     } catch (e, stackTrace) {
       debugPrint('Failed to schedule prayer notification "$title": $e');
       debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  /// Removes the alarm scheduled under [id] (the user turned that prayer off).
+  Future<void> cancelPrayerAlarm(int id) async {
+    try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        await _nativeAlarmChannel.invokeMethod<bool>('cancelNativeAlarm', {
+          'id': id,
+        });
+      } else {
+        await _notificationsPlugin.cancel(id);
+      }
+    } catch (e) {
+      debugPrint('Failed to cancel prayer alarm $id: $e');
     }
   }
 

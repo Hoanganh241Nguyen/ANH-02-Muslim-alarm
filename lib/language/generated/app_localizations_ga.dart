@@ -104,22 +104,22 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Uimhir Ayah: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current as $total Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Roghnaigh Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEIGCEACH';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEIDÍNEACH';
 
   @override
   String levelNumber(Object level) {
@@ -751,7 +751,7 @@ class AppLocalizationsGa extends AppLocalizations {
   String get qiblaFinder => 'Aimsitheoir Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Léarscáil Qibla';
 
   @override
   String get quran => 'Quran';
@@ -1022,69 +1022,896 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Fan spreagtha ar do scáileán baile.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Socruithe';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Babhtaí';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Meabhrúcháin paidir agus aláram lánscáileáin';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Meabhrúchán laethúil';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace => 'Gach socrú aipe in aon áit amháin';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Amanna paidre, Qibla, léamh an Quran agus Tasbih in aon chompánach laethúil.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Seol aiseolas chuig support@quranpro.app. Cuidíonn do mholtaí le Paidir, Quran, Qibla agus Tasbih a fheabhsú.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Stop an fhuaim';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'An ayah roimhe';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'An chéad ayah eile';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Fuaim air';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Creathadh amháin';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'As';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Mód dorcha';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Gan teorainn';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Scipeáil';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Níl an mhír seo ar fáil faoi láthair. Bain triail eile as ar ball.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Athchóirigh ceannacháin';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass => 'Á chalabrú… bog do ghuthán i bhfigiúr 8';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Suíomh measta';
+
+  @override
+  String get exploreMore => 'Féach thart';
+
+  @override
+  String get namesOfAllah => '99 Ainm Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Cuardaigh ainmneacha nó bríonna';
+
+  @override
+  String get noNamesFound => 'Níor aimsíodh ainmneacha';
+
+  @override
+  String get islamicCalendar => 'Féilire Ioslamach';
+
+  @override
+  String get hijriCalendarSubtitle => 'Dátaí Hijri agus imeachtaí Ioslamacha';
+
+  @override
+  String get upcomingIslamicEvents => 'Imeachtaí atá le teacht';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I gceann $count lá',
+      one: 'Amárach',
+      zero: 'Inniu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Bliain Nua Ioslamach';
+
+  @override
+  String get eventAshura => 'Lá Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra agus Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Lár Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Tús Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Lá Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Ríomhtar dátaí Hijri (Umm al-Qura) agus d\'fhéadfadh siad a bheith lá amháin as réir d\'fhaisnéis áitiúil na gealaí.';
+
+  @override
+  String get holyMessageText1 =>
+      'Is iad na daoine is fearr i measc sibh iad siúd a bhfuil na béasa agus an carachtar is fearr acu. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Ní fhéachann Allah ar bhur gcuma ná ar bhur maoin, ach féachann Sé ar bhur gcroíthe agus ar bhur ngníomhartha. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Is iad na gníomhartha is ansa le Allah iad siúd is seasta, fiú má tá siad beag. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Is comhartha creidimh í an chineáltas, agus an té nach bhfuil cineálta níl creideamh aige. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'Abair focal maith nó fan i do thost. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Do chompánach laethúil don phaidir, don Quran agus do chuimhneamh ar Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Cad atá istigh';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Amanna paidre agus Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Amanna cruinne do d\'áit, le haláraim Adhan lánscáileáin.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Treo na Qibla';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Compás atá dírithe ar an Kaaba cibé áit a bhfuil tú.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Léigh an Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Na 114 surah ar fad, le leabharmharcanna chun tosú arís san áit ar stop tú.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih digiteach';
+
+  @override
+  String get aboutFeatureTasbihBody => 'Comhair do dhikr le haon bhrú amháin.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 Ainm agus féilire Ioslamach';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, dátaí Hijri agus laethanta saoire Ioslamacha.';
+
+  @override
+  String get aboutFeatureReminderTitle =>
+      'Meabhrúcháin laethúla agus sraitheanna';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Hadith gach lá agus sraitheanna a chabhraíonn leat fanacht seasta.';
+
+  @override
+  String get prayerTracker => 'Rianaitheoir Paidir';
+
+  @override
+  String get prayerTrackerSubtitle => 'Marcáil paidreacha nuair a dhéantar iad';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 paidir inniu';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Marcáil $prayer mar a dúradh';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return 'Níor tháinig $prayer fós';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer marcáilte mar a dúradh (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sraith $count lá',
+      one: 'Sraith 1 lae',
+      zero: 'Gan sraith fós',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Comhlánú';
+
+  @override
+  String get totalPrayersLogged => 'Paidreacha logáilte';
+
+  @override
+  String get todayPrayers => 'Inniu';
+
+  @override
+  String get fullDayStreakHint =>
+      'Áirítear sa tsraith na laethanta a bhfuil na cúig phaidir marcáilte.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Dírigh go hiomlán ar do adhradh, gan fógraí sa bhealach.';
+
+  @override
+  String get paywallChoosePlan => 'Roghnaigh do phlean';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Lean ar aghaidh · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Íocaíocht aonuaire. Ní síntiús é.';
+
+  @override
+  String get paywallBenefitNoAds => 'Gan fógraí ar aon scáileán';
+
+  @override
+  String get paywallBenefitFocus => 'Léigh an Quran agus guigh gan bhriseadh';
+
+  @override
+  String get paywallBenefitLifetime => 'Íoc uair amháin, coinnigh go deo é';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Tacaigh le nuashonruithe Quran Pro amach anseo';
+
+  @override
+  String get paywallLifetime => 'Saolré';
+
+  @override
+  String get periodModeTitle => 'Mód míosta';
+
+  @override
+  String get periodModeOff =>
+      'Cuir an rianú ar sos ar laethanta nach ndéanann tú paidir. Coinnítear do shraith.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Air ó $date. Ní bhriseann na laethanta seo do shraith.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Leithscéalta';
+
+  @override
+  String get periodLongPressHint =>
+      'Brúigh go fada ar dháta chun é a mharcáil mar lá leithscéalta.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Is Aoine í: ullmhaigh do Jumu\'ah agus léigh Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Meabhrúchán Aoine';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah agus Surah Al-Kahf, Aoine ag 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar maidine';
+
+  @override
+  String get azkarEvening => 'Azkar tráthnóna';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Tosaigh do lá leis an gcuimhneamh maidine.';
+
+  @override
+  String get azkarEveningReminderBody => 'Am don chuimhneamh tráthnóna.';
+
+  @override
+  String get azkarReminderSetting => 'Meabhrúcháin Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Maidin 7:00 agus tráthnóna 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Meabhrúcháin Ioslamacha';
+
+  @override
+  String get addHomeWidget => 'Cuir giuirléid leis an scáileán baile';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'An chéad phaidir eile agus comhaireamh síos i bhféachaint amháin';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Ní féidir le do sheoltóir giuirléidí a chur leis ón aip. Brúigh go fada ar an scáileán baile, oscail Giuirléidí agus roghnaigh Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Comhaireamh síos sna fógraí';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Coinnigh an chéad phaidir eile agus an t-am atá fágtha sa bharra fógraí';
+
+  @override
+  String get azkarTitle => 'Duas agus Azkar';
+
+  @override
+  String get azkarSubtitle => 'Cuimhneamh laethúil ó Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Déan arís $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Tapáil an cárta chun comhaireamh';
+
+  @override
+  String get azkarDone => 'Déanta';
+
+  @override
+  String get azkarAllDone => 'Gach rud déanta. Go nglacfaidh Allah leis uait.';
+
+  @override
+  String get azkarReset => 'Tosaigh arís';
+
+  @override
+  String azkarSource(String source) {
+    return 'Foinse: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Maidin';
+
+  @override
+  String get azkarCatEvening => 'Tráthnóna';
+
+  @override
+  String get azkarCatAfterPrayer => 'Tar éis na paidre';
+
+  @override
+  String get azkarCatSleep => 'Roimh chodladh';
+
+  @override
+  String get azkarCatWaking => 'Ag dúiseacht';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Mosc';
+
+  @override
+  String get azkarCatHome => 'Ag fágáil agus ag dul isteach sa teach';
+
+  @override
+  String get azkarCatFood => 'Ag ithe';
+
+  @override
+  String get azkarCatTravel => 'Taisteal';
+
+  @override
+  String get azkarCatDistress => 'Imní agus anacair';
+
+  @override
+  String get azkarCatForgiveness => 'Ag lorg maithiúnais';
+
+  @override
+  String get azkarCatPraise => 'Ag moladh Allah';
+
+  @override
+  String get widgetPromptTitle => 'Amanna paidre ar do scáileán baile';
+
+  @override
+  String get widgetPromptBody =>
+      'Féach ar an gcéad phaidir eile agus comhaireamh síos beo gan an aip a oscailt.';
+
+  @override
+  String get widgetPromptAdd => 'Cuir giuirléid leis';
+
+  @override
+  String get widgetPromptLater => 'B\'fhéidir ar ball';
+
+  @override
+  String get khatmTitle => 'Pleanálaí Khatm';
+
+  @override
+  String get khatmSubtitle => 'Críochnaigh an Quran ar fad de réir sceidil';
+
+  @override
+  String get khatmChoosePlan => 'Críochnaigh an Quran i';
+
+  @override
+  String khatmDays(int days) {
+    return '$days lá';
+  }
+
+  @override
+  String get khatmStart => 'Tosaigh an plean';
+
+  @override
+  String get khatmToday => 'Léamh an lae inniu';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Leathanaigh $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Léigh mé cuid an lae inniu';
+
+  @override
+  String get khatmTodayDone => 'Tá cuid an lae inniu déanta';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 leathanach';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days lá fágtha';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Leathanaigh léite';
+
+  @override
+  String get khatmFinished =>
+      'Chríochnaigh tú an Quran! Go nglacfaidh Allah leis.';
+
+  @override
+  String get khatmStartAgain => 'Tosaigh Khatm nua';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Khatm críochnaithe: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Athraigh an plean';
+
+  @override
+  String get qadaTitle => 'Paidreacha Qada';
+
+  @override
+  String get qadaSubtitle => 'Lean paidreacha a caitheadh chun iad a chúiteamh';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count paidir le cúiteamh';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count cúitithe';
+  }
+
+  @override
+  String get qadaMakeUp => 'Ceann cúitithe';
+
+  @override
+  String get qadaEstimate => 'Cuir laethanta caillte leis';
+
+  @override
+  String get qadaEstimateHint =>
+      'Cuireann sé ceann de gach paidir leis in aghaidh an lae';
+
+  @override
+  String get qadaDaysField => 'Laethanta';
+
+  @override
+  String get qadaAdd => 'Cuir leis';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Thart ar $pages leathanach in aghaidh an lae';
+  }
+
+  @override
+  String get zakatTitle => 'Áireamhán Zakat';
+
+  @override
+  String get zakatSubtitle => '2.5% de choigilteas os cionn an nisab';
+
+  @override
+  String get zakatAssets => 'Cad atá agat';
+
+  @override
+  String get zakatCash => 'Airgead tirim agus iarmhéideanna bainc';
+
+  @override
+  String get zakatGoldGrams => 'Ór (gram)';
+
+  @override
+  String get zakatSilverGrams => 'Airgead (gram)';
+
+  @override
+  String get zakatInvestments => 'Infheistíochtaí agus earraí trádála';
+
+  @override
+  String get zakatReceivables => 'Airgead atá dlite duit';
+
+  @override
+  String get zakatDebts => 'Fiacha dlite anois';
+
+  @override
+  String get zakatPrices => 'Praghsanna an lae inniu (in aghaidh an ghraim)';
+
+  @override
+  String get zakatGoldPrice => 'Praghas an óir';
+
+  @override
+  String get zakatSilverPrice => 'Praghas an airgid';
+
+  @override
+  String get zakatNisabBasis => 'Nisab bunaithe ar';
+
+  @override
+  String get zakatGoldNisab => 'Ór (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Airgead (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Saibhreas faoi Zakat';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat dlite';
+
+  @override
+  String get zakatBelowNisab => 'Faoi bhun an nisab: níl aon Zakat dlite.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Cuir isteach praghas an óir nó an airgid chun an nisab a oibriú amach.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Tá Zakat dlite ar shaibhreas a coinníodh ar feadh bliana gealaí iomláine. I gcásanna speisialta, fiafraigh de scoláire.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar agus do chuid troscadh';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days lá go dtí Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Lá $day de Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Deireadh Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Go dtí Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Go dtí deireadh Suhoor';
+
+  @override
+  String get ramadanFastLog => 'Mo chuid troscadh';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total lá troscaithe';
+  }
+
+  @override
+  String get ramadanFastHint => 'Tapáil lá chun é a mharcáil mar throsc.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Meabhrúchán Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 nóiméad roimh Fajr, le linn Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Am don Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Tá Fajr ag $time. Ith agus ól roimhe sin.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'Tá amanna paidre de dhíth do Suhoor agus Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua ag Iftar';
+
+  @override
+  String get azkarCatIftar => 'Ag briseadh an troscaidh';
+
+  @override
+  String get verseOfTheDay => 'Ayah an lae';
+
+  @override
+  String get shortcutsNow => 'Faoi láthair';
+
+  @override
+  String get shortcutKhatmToday => 'Léamh Quran an lae inniu';
+
+  @override
+  String get shortcutStartKhatm => 'Pleanáil Khatm';
+
+  @override
+  String get hifzTitle => 'Cuimhnigh';
+
+  @override
+  String get hifzSubtitle => 'Déan ayah a athrá go dtí go gcloíonn siad leat';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Déan gach ayah a athrá';
+
+  @override
+  String get hifzRounds => 'Déan an raon iomlán a athrá';
+
+  @override
+  String get hifzEndless => 'Go stopfaidh mé';
+
+  @override
+  String get hifzHideText => 'Folaigh an téacs Araibise';
+
+  @override
+  String get hifzHideTextHint => 'Tapáil ayah chun tú féin a thástáil';
+
+  @override
+  String get hifzStart => 'Tosaigh ag cuimhneamh';
+
+  @override
+  String get hifzStop => 'Stop';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · babhta $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Treoir Wudu agus Salah';
+
+  @override
+  String get guideSubtitle => 'Céim ar chéim';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Leanann sé cleachtas coitianta na Sunni. Tá roinnt mionsonraí éagsúil idir na scoileanna; lean an méid a múineadh duit.';
+
+  @override
+  String guideStep(int n) {
+    return 'Céim $n';
+  }
+
+  @override
+  String get wudu1T => 'Rún agus Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Déan an rún i do chroí an wudu a dhéanamh, ansin abair Bismillah.';
+
+  @override
+  String get wudu2T => 'Nigh na lámha';
+
+  @override
+  String get wudu2B =>
+      'Nigh an dá láimh suas go dtí na caoil trí huaire, idir na méara freisin.';
+
+  @override
+  String get wudu3T => 'Sruthlaigh an béal';
+
+  @override
+  String get wudu3B =>
+      'Tóg uisce isteach sa bhéal, cuir ag casadh é agus caith amach é, trí huaire.';
+
+  @override
+  String get wudu4T => 'Sruthlaigh an srón';
+
+  @override
+  String get wudu4B =>
+      'Sníomh uisce isteach sa srón leis an lámh dheas agus séid amach leis an lámh chlé é, trí huaire.';
+
+  @override
+  String get wudu5T => 'Nigh an aghaidh';
+
+  @override
+  String get wudu5B =>
+      'Nigh an aghaidh ar fad, ón líne chnis go dtí an smig agus ó chluas go cluas, trí huaire.';
+
+  @override
+  String get wudu6T => 'Nigh na géaga';
+
+  @override
+  String get wudu6B =>
+      'Nigh an ghéag dheas ó bharr na méar suas go dtí an uillinn, é sin san áireamh, trí huaire, ansin an chlé.';
+
+  @override
+  String get wudu7T => 'Cuimil an ceann';
+
+  @override
+  String get wudu7B =>
+      'Le lámha fliucha, cuimil an ceann ón tosach go dtí an chúl agus ar ais arís, uair amháin.';
+
+  @override
+  String get wudu8T => 'Cuimil na cluasa';
+
+  @override
+  String get wudu8B =>
+      'Cuimil taobh istigh na gcluas leis na corrmhéara agus an cúl leis na ordóga, uair amháin.';
+
+  @override
+  String get wudu9T => 'Nigh na cosa';
+
+  @override
+  String get wudu9B =>
+      'Nigh an chos dheas suas go dtí an murnán agus é san áireamh trí huaire, idir na méara coise freisin, ansin an chlé.';
+
+  @override
+  String get wudu10T => 'Dua tar éis wudu';
+
+  @override
+  String get wudu10B => 'Tabhair finné agus iarr ar Allah tú a ghlanadh.';
+
+  @override
+  String get salah1T => 'Tabhair aghaidh ar an Qibla';
+
+  @override
+  String get salah1B =>
+      'Seas os comhair na Qibla agus wudu déanta agat agus déan rún na paidre i do chroí.';
+
+  @override
+  String get salah2T => 'Takbir tosaigh';
+
+  @override
+  String get salah2B => 'Tóg do lámha agus abair Allahu Akbar chun tosú.';
+
+  @override
+  String get salah3T => 'Ag seasamh agus ag aithris';
+
+  @override
+  String get salah3B =>
+      'Cuir an lámh dheas thar an lámh chlé. Aithris Surah Al-Fatiha, ansin surah eile nó roinnt ayah.';
+
+  @override
+  String get salah4T => 'Ag cromadh (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Abair Allahu Akbar agus crom agus do dhroim díreach, do lámha ar na glúine.';
+
+  @override
+  String get salah5T => 'Ag éirí ón rukoo';
+
+  @override
+  String get salah5B =>
+      'Éirigh ina sheasamh agus an chéad fhrása á rá agat, ansin an dara ceann nuair atá tú díreach.';
+
+  @override
+  String get salah6T => 'Ag géilleadh go talamh (sujood)';
+
+  @override
+  String get salah6B =>
+      'Abair Allahu Akbar agus géill go talamh ar an éadan agus an tsrón, an dá bhosa, an dá ghlúin agus na méara coise.';
+
+  @override
+  String get salah7T => 'Ag suí idir na sujood';
+
+  @override
+  String get salah7B =>
+      'Abair Allahu Akbar, suigh go hachomair, ansin déan an dara sujood ar an mbealach céanna. Comhlánaíonn sin rak\'ah amháin.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Tar éis gach dara rak\'ah, suigh agus aithris an tashahhud.';
+
+  @override
+  String get salah9T => 'Beannachtaí ar an Fáidh';
+
+  @override
+  String get salah9B =>
+      'Sa suí deiridh, tar éis an tashahhud, seol beannachtaí ar an bhFáidh ﷺ.';
+
+  @override
+  String get salah10T => 'Salam deiridh';
+
+  @override
+  String get salah10B =>
+      'Cas d\'aghaidh ar dheis agus ansin ar chlé, ag rá As-salamu alaykum wa rahmatullah gach uair.';
+
+  @override
+  String get salahRakahs =>
+      'Rak\'ah éigeantacha: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

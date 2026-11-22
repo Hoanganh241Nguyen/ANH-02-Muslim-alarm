@@ -11,7 +11,7 @@ class IAPService {
   final InAppPurchase _iap = InAppPurchase.instance;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   Future<void>? _initializeFuture;
-  
+
   final List<ProductDetails> _products = [];
   List<ProductDetails> get products => _products;
 
@@ -30,7 +30,7 @@ class IAPService {
 
   Future<void> _initialize() async {
     _isAvailable = await _iap.isAvailable();
-    
+
     // Kiểm tra trạng thái mua hàng đã lưu
     final box = await Hive.openBox(_kIAPBox);
     final isAdsRemoved = box.get(_kRemoveAdsKey, defaultValue: false) as bool;
@@ -61,11 +61,11 @@ class IAPService {
         if (purchaseDetails.status == PurchaseStatus.error) {
           // Handle error
         } else if (purchaseDetails.status == PurchaseStatus.purchased ||
-                   purchaseDetails.status == PurchaseStatus.restored) {
+            purchaseDetails.status == PurchaseStatus.restored) {
           _handleSuccessfulPurchase(purchaseDetails);
           _purchaseController.add(purchaseDetails);
         }
-        
+
         if (purchaseDetails.pendingCompletePurchase) {
           _iap.completePurchase(purchaseDetails);
         }
@@ -73,9 +73,11 @@ class IAPService {
     }
   }
 
-  Future<void> _handleSuccessfulPurchase(PurchaseDetails purchaseDetails) async {
+  Future<void> _handleSuccessfulPurchase(
+    PurchaseDetails purchaseDetails,
+  ) async {
     final box = await Hive.openBox(_kIAPBox);
-    if (purchaseDetails.productID == 'remove_ads' || 
+    if (purchaseDetails.productID == 'remove_ads' ||
         purchaseDetails.productID == 'full_bundle') {
       await box.put(_kRemoveAdsKey, true);
       AdsService.instance.enabled = false;
@@ -84,7 +86,7 @@ class IAPService {
 
   Future<void> loadProducts(Set<String> ids) async {
     if (!_isAvailable) return;
-    
+
     final response = await _iap.queryProductDetails(ids);
     if (response.error == null) {
       _products.clear();

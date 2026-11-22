@@ -13,7 +13,8 @@ class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
   QuranAudioHandler() {
     _playlist = ConcatenatingAudioSource(
       children: [],
-      useLazyPreparation: true, // Chỉ chuẩn bị khi cần thiết để khởi động cực nhanh
+      useLazyPreparation:
+          true, // Chỉ chuẩn bị khi cần thiết để khởi động cực nhanh
     );
     _player.playbackEventStream.map(_transformEvent).pipe(playbackState);
 
@@ -35,13 +36,12 @@ class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
   }
 
   Future<void> setPlaylist(List<MediaItem> items) async {
-    final sources = items.map((item) => AudioSource.uri(
-      Uri.parse(item.id), 
-      tag: item,
-    )).toList();
-    
+    final sources = items
+        .map((item) => AudioSource.uri(Uri.parse(item.id), tag: item))
+        .toList();
+
     _playlist = ConcatenatingAudioSource(children: sources);
-    
+
     // KHÔNG await ở đây để UI không bị block bởi network
     _player.setAudioSource(_playlist, preload: true).catchError((e) {
       debugPrint("Preload error: $e");
@@ -90,13 +90,12 @@ class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
   Future<void> preloadUri(Uri uri) async {
     if (_preloadedUri == uri) return;
     _preloadedUri = uri;
-    
+
     try {
       // Preload vào chính player chính nếu đang idle hoặc nạp trước vào bộ nhớ đệm của OS
       await _preloadPlayer.setAudioSource(AudioSource.uri(uri));
     } catch (_) {}
   }
-
 
   @override
   Future<void> setSpeed(double speed) async {

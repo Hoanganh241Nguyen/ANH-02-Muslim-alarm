@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'ad_preloader.dart';
 import 'ad_shimmer.dart';
 import 'ad_unit_ids.dart';
 import '../../injection_container.dart';
@@ -17,12 +18,26 @@ class BaseBannerAd extends StatefulWidget {
     this.collapsibleDirection,
     this.backgroundColor = Colors.white,
     this.useAdaptiveSize = true,
+    this.loadTimeout,
+    this.onLoaded,
+    this.onUnavailable,
   });
 
   final ScreenAds type;
   final CollapsibleDirection? collapsibleDirection;
   final Color backgroundColor;
   final bool useAdaptiveSize;
+
+  /// How long to wait for an ad before the slot collapses for good. When
+  /// null the shimmer stays until the request finishes, and the slot only
+  /// collapses if it fails.
+  final Duration? loadTimeout;
+
+  /// Called once the banner is on screen.
+  final VoidCallback? onLoaded;
+
+  /// Called when the slot collapses: turned off, failed or timed out.
+  final VoidCallback? onUnavailable;
 
   @override
   State<BaseBannerAd> createState() => _BaseBannerAdState();
@@ -34,11 +49,16 @@ class _BaseBannerAdState extends State<BaseBannerAd>
 
   BannerAd? _bannerAd;
   Timer? _minimumShimmerTimer;
+  Timer? _loadTimeoutTimer;
   int _loadToken = 0;
   bool _isLoading = false;
   bool _reloadOnResume = false;
   bool _canShowAd = false;
   bool _hideAdSlot = false;
+  bool _notifiedLoaded = false;
+  bool _notifiedUnavailable = false;
+  // Height of the banner being loaded, so the shimmer does not jump.
+  double? _expectedHeight;
 
   @override
   void initState() {
@@ -79,22 +99,56 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       } else {
         _hideAdSlot = true;
       }
+      _notifyUnavailable();
+      return;
+    }
+
+    // Preloads are plain adaptive banners, so only those slots can use one.
+    final preloaded =
+        widget.collapsibleDirection == null && widget.useAdaptiveSize
+        ? AdPreloader.instance.takeBanner(widget.type)
+        : null;
+    preloaded?.onClicked = () => _reloadOnResume = true;
+    final readyAd = preloaded?.readyAd;
+    if (readyAd != null) {
+      debugPrint('[Ads] Using preloaded banner: ${widget.type.name}');
+      setState(() {
+        _bannerAd = readyAd;
+        _canShowAd = true;
+        _hideAdSlot = false;
+      });
+      _notifyLoaded();
       return;
     }
 
     _isLoading = true;
     _canShowAd = false;
     _hideAdSlot = false;
-    _startMinimumShimmerTimer(token);
+    _startTimers(token);
+
+    if (preloaded != null) {
+      debugPrint('[Ads] Waiting for preloaded banner: ${widget.type.name}');
+      unawaited(
+        adaptiveBannerSize(large: widget.type.usesLargeBanner).then((size) {
+          if (mounted && token == _loadToken) {
+            setState(() => _expectedHeight = size.height.toDouble());
+          }
+        }),
+      );
+      final ad = await preloaded.result;
+      if (ad != null) {
+        _onAdLoaded(ad, token);
+      } else {
+        _onAdFailed(token);
+      }
+      return;
+    }
+
     final size = widget.useAdaptiveSize
-        ? await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
-                MediaQueryData.fromView(
-                  WidgetsBinding.instance.platformDispatcher.views.first,
-                ).size.width.truncate(),
-              ) ??
-              AdSize.banner
+        ? await adaptiveBannerSize(large: widget.type.usesLargeBanner)
         : AdSize.banner;
     if (!mounted || token != _loadToken || _hideAdSlot) return;
+    setState(() => _expectedHeight = size.height.toDouble());
 
     debugPrint(
       '[Ads] Loading banner: type=${widget.type.name}, '
@@ -110,18 +164,7 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       adUnitId: adUnitId,
       request: AdRequest(extras: extras),
       listener: BannerAdListener(
-        onAdLoaded: (ad) {
-          if (!mounted || token != _loadToken || _hideAdSlot) {
-            ad.dispose();
-            return;
-          }
-          debugPrint('[Ads] Banner loaded: ${widget.type.name}');
-          setState(() {
-            _bannerAd?.dispose();
-            _bannerAd = ad as BannerAd;
-            _isLoading = false;
-          });
-        },
+        onAdLoaded: (ad) => _onAdLoaded(ad as BannerAd, token),
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
           if (token != _loadToken) return;
@@ -130,9 +173,7 @@ class _BaseBannerAdState extends State<BaseBannerAd>
             'unit=$adUnitId, code=${error.code}, '
             'domain=${error.domain}, message=${error.message}',
           );
-          if (mounted) {
-            setState(() => _isLoading = false);
-          }
+          _onAdFailed(token);
         },
         onAdClicked: (_) {
           _reloadOnResume = true;
@@ -143,29 +184,54 @@ class _BaseBannerAdState extends State<BaseBannerAd>
     await ad.load();
   }
 
+  void _onAdLoaded(BannerAd ad, int token) {
+    if (!mounted || token != _loadToken || _hideAdSlot) {
+      ad.dispose();
+      return;
+    }
+    debugPrint('[Ads] Banner loaded: ${widget.type.name}');
+    setState(() {
+      _bannerAd?.dispose();
+      _bannerAd = ad;
+      _isLoading = false;
+      // Past the minimum shimmer already: show it right away.
+      if (_minimumShimmerTimer?.isActive != true) _canShowAd = true;
+    });
+    if (_canShowAd) _notifyLoaded();
+  }
+
   @override
   Widget build(BuildContext context) {
     final ad = _bannerAd;
     if (_hideAdSlot) return const SizedBox.shrink();
     if (ad == null || !_canShowAd) {
       return AdShimmer(
-        height: AdSize.banner.height.toDouble(),
+        height: _expectedHeight ?? AdSize.banner.height.toDouble(),
         backgroundColor: widget.backgroundColor,
       );
     }
 
+    // Full-width strip, so a fixed-size banner sits centered like the
+    // shimmer before it.
     return ColoredBox(
       color: widget.backgroundColor,
       child: SizedBox(
-        width: ad.size.width.toDouble(),
+        width: double.infinity,
         height: ad.size.height.toDouble(),
-        child: AdWidget(ad: ad),
+        child: Center(
+          child: SizedBox(
+            width: ad.size.width.toDouble(),
+            height: ad.size.height.toDouble(),
+            child: AdWidget(ad: ad),
+          ),
+        ),
       ),
     );
   }
 
   void _disposeBanner() {
     _minimumShimmerTimer?.cancel();
+    _loadTimeoutTimer?.cancel();
     _bannerAd?.dispose();
     _bannerAd = null;
     _canShowAd = false;
@@ -173,18 +239,60 @@ class _BaseBannerAdState extends State<BaseBannerAd>
     _isLoading = false;
   }
 
-  void _startMinimumShimmerTimer(int token) {
+  void _onAdFailed(int token) {
+    if (!mounted || token != _loadToken) return;
+    _isLoading = false;
+    // Inside the minimum shimmer the timer collapses the slot instead.
+    if (_minimumShimmerTimer?.isActive != true) {
+      _collapse();
+    }
+  }
+
+  void _startTimers(int token) {
     _minimumShimmerTimer?.cancel();
+    _loadTimeoutTimer?.cancel();
     _minimumShimmerTimer = Timer(_minimumShimmerDuration, () {
       if (!mounted || token != _loadToken) return;
-      setState(() {
-        if (_bannerAd != null) {
-          _canShowAd = true;
-        } else {
-          _hideAdSlot = true;
-          _isLoading = false;
-        }
+      if (_bannerAd != null) {
+        setState(() => _canShowAd = true);
+        _notifyLoaded();
+      } else if (!_isLoading) {
+        // The request already failed.
+        _collapse();
+      }
+      // Still loading: keep the shimmer until it finishes.
+    });
+    final loadTimeout = widget.loadTimeout;
+    if (loadTimeout != null) {
+      _loadTimeoutTimer = Timer(loadTimeout, () {
+        if (!mounted || token != _loadToken || _bannerAd != null) return;
+        _collapse();
       });
+    }
+  }
+
+  void _collapse() {
+    setState(() {
+      _hideAdSlot = true;
+      _isLoading = false;
+    });
+    _notifyUnavailable();
+  }
+
+  void _notifyLoaded() {
+    if (_notifiedLoaded) return;
+    _notifiedLoaded = true;
+    // Callers may setState in onLoaded; this can run inside initState.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onLoaded?.call();
+    });
+  }
+
+  void _notifyUnavailable() {
+    if (_notifiedUnavailable) return;
+    _notifiedUnavailable = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onUnavailable?.call();
     });
   }
 

@@ -104,22 +104,22 @@ class AppLocalizationsHaw extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Helu Ayah: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current o $total Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Koho i ka Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKA';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINA';
 
   @override
   String levelNumber(Object level) {
@@ -754,7 +754,7 @@ class AppLocalizationsHaw extends AppLocalizations {
   String get qiblaFinder => 'Mea ʻImi Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Palapala ʻĀina Qibla';
 
   @override
   String get quran => 'Korana';
@@ -1026,69 +1026,900 @@ class AppLocalizationsHaw extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'E hoʻomau i ka hoʻoulu ma kāu pale home.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Nā hoʻonohonoho';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Nā pōʻai';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Nā hoʻomanaʻo pule a me ke ʻalemela pale piha';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Hoʻomanaʻo i kēlā me kēia lā';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Nā hoʻonohonoho app a pau ma kekahi wahi hoʻokahi';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Nā manawa pule, Qibla, heluhelu Quran a me Tasbih i hoa i kēlā me kēia lā.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'E hoʻouna i kou manaʻo iā support@quranpro.app. Kōkua kāu mau manaʻo i ka hoʻomaikaʻi ʻana i ka Pule, Quran, Qibla a me Tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Hoʻōki i ke kani';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ayah ma mua';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Ayah aʻe';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Kani ke wehe ʻia';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Haʻalulu wale nō';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Pio';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Ke ʻano ʻeleʻele';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Palena ʻole';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Lele';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'ʻAʻole loaʻa kēia mea i kēia manawa. E ʻoluʻolu e hoʻāʻo hou ma hope.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Hoʻihoʻi i nā kūʻai';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Ke hoʻoponopono nei… e neʻe i kāu kelepona ma ke ʻano 8';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Wahi i manaʻo ʻia';
+
+  @override
+  String get exploreMore => 'Ala ʻimi';
+
+  @override
+  String get namesOfAllah => '99 inoa o Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'E ʻimi i nā inoa a i ʻole nā manaʻo';
+
+  @override
+  String get noNamesFound => 'ʻAʻohe inoa i loaʻa';
+
+  @override
+  String get islamicCalendar => 'Kālena ʻIslam';
+
+  @override
+  String get hijriCalendarSubtitle => 'Nā lā Hijri a me nā hanana ʻIslam';
+
+  @override
+  String get upcomingIslamicEvents => 'Nā hanana e hiki mai ana';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I loko o $count lā',
+      one: 'Āpōpō',
+      zero: 'I kēia lā',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Makahiki Hou ʻIslam';
+
+  @override
+  String get eventAshura => 'Lā ʻAshura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra a me Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Waena o Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Ka hoʻomaka ʻana o Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Lā ʻArafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Helu ʻia nā lā Hijri (Umm al-Qura) a hiki ke ʻokoʻa ma ka lā hoʻokahi mai kāu nānā mahina kūloko.';
+
+  @override
+  String get holyMessageText1 =>
+      'ʻO ka poʻe maikaʻi loa ma waena o ʻoukou, ʻo ia ka poʻe i maikaʻi ko lākou ʻano a me ko lākou naʻau. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'ʻAʻole nānā mai ʻo Allah i ko ʻoukou ʻano a me ko ʻoukou waiwai, akā nānā mai ʻo ia i ko ʻoukou naʻau a me ko ʻoukou hana. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'ʻO nā hana punahele loa iā Allah, ʻo ia nā hana mau loa, inā he liʻiliʻi nō. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'ʻO ka lokomaikaʻi he hōʻailona o ka manaʻoʻiʻo, a ʻo ka mea lokomaikaʻi ʻole, ʻaʻohe āna manaʻoʻiʻo. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'E ʻōlelo i ka ʻōlelo maikaʻi a i ʻole e noho mālie. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Kou hoa i kēlā me kēia lā no ka pule, ke Quran a me ka hoʻomanaʻo ʻana iā Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Ka mea i loko';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Nā manawa pule a me ka Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Nā manawa pololei no kou wahi, me nā ʻalemela Adhan pale piha.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Ke kuhikuhi Qibla';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'He pahu kuhikuhi e kuhikuhi ana i ka Kaaba ma nā wahi a pau.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'E heluhelu i ke Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Nā surah 114 a pau, me nā hōʻailona e hoʻomaka hou ai ma kahi āu i waiho ai.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih kikohoʻe';
+
+  @override
+  String get aboutFeatureTasbihBody =>
+      'E helu i kāu dhikr me ke kaomi hoʻokahi.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 inoa a me ke kālena ʻIslam';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, nā lā Hijri a me nā lā hoʻomaha ʻIslam.';
+
+  @override
+  String get aboutFeatureReminderTitle =>
+      'Nā hoʻomanaʻo i kēlā me kēia lā a me nā kaʻina';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'He hadith i kēlā me kēia lā a me nā kaʻina e kōkua ai iā ʻoe e mau.';
+
+  @override
+  String get prayerTracker => 'Mea hahai pule';
+
+  @override
+  String get prayerTrackerSubtitle => 'E hōʻailona i nā pule i hana ʻia';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 pule i kēia lā';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'E hōʻailona iā $prayer he pule i hana ʻia';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return 'ʻAʻole i hoʻomaka ʻo $prayer';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return 'Ua hōʻailona ʻia ʻo $prayer he pule i hana ʻia (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaʻina $count lā',
+      one: 'Kaʻina 1 lā',
+      zero: 'ʻAʻohe kaʻina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Hoʻopau ʻia';
+
+  @override
+  String get totalPrayersLogged => 'Nā pule i kākau ʻia';
+
+  @override
+  String get todayPrayers => 'I kēia lā';
+
+  @override
+  String get fullDayStreakHint =>
+      'Helu ke kaʻina i nā lā i hōʻailona ʻia ai nā pule ʻelima a pau.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'E nānā loa i kāu hoʻomana, me ka ʻole o nā hoʻolaha.';
+
+  @override
+  String get paywallChoosePlan => 'Koho i kāu hoʻolālā';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Hoʻomau · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Uku hoʻokahi. ʻAʻole he kau inoa.';
+
+  @override
+  String get paywallBenefitNoAds => 'ʻAʻohe hoʻolaha ma kekahi pale';
+
+  @override
+  String get paywallBenefitFocus =>
+      'E heluhelu i ke Quran a pule me ka ʻole o ke keʻakeʻa';
+
+  @override
+  String get paywallBenefitLifetime => 'E uku hoʻokahi, e mālama mau loa';
+
+  @override
+  String get paywallBenefitSupport =>
+      'E kākoʻo i nā hōʻano hou e hiki mai ana o Quran Pro';
+
+  @override
+  String get paywallLifetime => 'Ola holoʻokoʻa';
+
+  @override
+  String get periodModeTitle => 'Ke ʻano mahina';
+
+  @override
+  String get periodModeOff =>
+      'E hoʻomaha i ka hahai ma nā lā āu i pule ʻole ai. Mālama ʻia kāu kaʻina.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Wehe ʻia mai $date. ʻAʻole uhaʻi kēia mau lā i kāu kaʻina.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Hoʻokuʻu ʻia';
+
+  @override
+  String get periodLongPressHint =>
+      'E kaomi lōʻihi i ka lā e hōʻailona ai he lā hoʻokuʻu.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'He Pōʻalima ʻeono kēia: e hoʻomākaukau no Jumu\'ah a heluhelu i Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Hoʻomanaʻo Pōʻalima ʻEono';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah a me Surah Al-Kahf, Pōʻalima ʻEono 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar kakahiaka';
+
+  @override
+  String get azkarEvening => 'Azkar ahiahi';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'E hoʻomaka i kou lā me ka hoʻomanaʻo kakahiaka.';
+
+  @override
+  String get azkarEveningReminderBody => 'Ka manawa no ka hoʻomanaʻo ahiahi.';
+
+  @override
+  String get azkarReminderSetting => 'Nā hoʻomanaʻo Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Kakahiaka 7:00 a me ahiahi 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Nā hoʻomanaʻo ʻIslam';
+
+  @override
+  String get addHomeWidget => 'Hoʻohui i widget i ka pale home';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Ka pule aʻe a me ka helu hope ma ka nānā hoʻokahi';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'ʻAʻole hiki i kāu launcher ke hoʻohui i nā widget mai ka app. E kaomi lōʻihi i ka pale home, wehe i Widgets a koho iā Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Helu hope ma nā hoʻolaha';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'E mālama i ka pule aʻe a me ka manawa i koe ma ke kaha hoʻolaha';
+
+  @override
+  String get azkarTitle => 'Duas a me Azkar';
+
+  @override
+  String get azkarSubtitle => 'Hoʻomanaʻo i kēlā me kēia lā mai Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Hana hou $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'E kaomi i ke kāleka e helu';
+
+  @override
+  String get azkarDone => 'Pau';
+
+  @override
+  String get azkarAllDone => 'Pau nā mea a pau. Na Allah e ʻae mai iā ʻoe.';
+
+  @override
+  String get azkarReset => 'Hoʻomaka hou';
+
+  @override
+  String azkarSource(String source) {
+    return 'Kumu: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Kakahiaka';
+
+  @override
+  String get azkarCatEvening => 'Ahiahi';
+
+  @override
+  String get azkarCatAfterPrayer => 'Ma hope o ka pule';
+
+  @override
+  String get azkarCatSleep => 'Ma mua o ka moe';
+
+  @override
+  String get azkarCatWaking => 'I ke ala ʻana';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Hale pule Muslim';
+
+  @override
+  String get azkarCatHome => 'Ka haʻalele a me ke komo i ka home';
+
+  @override
+  String get azkarCatFood => 'Ka ʻai ʻana';
+
+  @override
+  String get azkarCatTravel => 'Ka huakaʻi';
+
+  @override
+  String get azkarCatDistress => 'Ka hopohopo a me ka pōpilikia';
+
+  @override
+  String get azkarCatForgiveness => 'Ke noi i ke kala ʻia';
+
+  @override
+  String get azkarCatPraise => 'Ka hoʻonani iā Allah';
+
+  @override
+  String get widgetPromptTitle => 'Nā manawa pule ma kāu pale home';
+
+  @override
+  String get widgetPromptBody =>
+      'E nānā i ka pule aʻe a me ka helu hope ola me ka wehe ʻole i ka app.';
+
+  @override
+  String get widgetPromptAdd => 'Hoʻohui i ka widget';
+
+  @override
+  String get widgetPromptLater => 'Ma hope paha';
+
+  @override
+  String get khatmTitle => 'Mea hoʻolālā Khatm';
+
+  @override
+  String get khatmSubtitle => 'E hoʻopau i ke Quran holoʻokoʻa ma ka manawa';
+
+  @override
+  String get khatmChoosePlan => 'E hoʻopau i ke Quran i loko o';
+
+  @override
+  String khatmDays(int days) {
+    return '$days lā';
+  }
+
+  @override
+  String get khatmStart => 'Hoʻomaka i ka hoʻolālā';
+
+  @override
+  String get khatmToday => 'Heluhelu o kēia lā';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Nā ʻaoʻao $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Ua heluhelu au i ka hapa o kēia lā';
+
+  @override
+  String get khatmTodayDone => 'Pau ka hapa o kēia lā';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 ʻaoʻao';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days lā i koe';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Nā ʻaoʻao i heluhelu ʻia';
+
+  @override
+  String get khatmFinished => 'Ua hoʻopau ʻoe i ke Quran! Na Allah e ʻae mai.';
+
+  @override
+  String get khatmStartAgain => 'Hoʻomaka i Khatm hou';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Nā Khatm i hoʻopau ʻia: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Hoʻololi i ka hoʻolālā';
+
+  @override
+  String get qadaTitle => 'Nā pule Qada';
+
+  @override
+  String get qadaSubtitle => 'E hahai i nā pule i hala no ka hoʻokō hou';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count pule e hoʻokō hou ʻia';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count i hoʻokō hou ʻia';
+  }
+
+  @override
+  String get qadaMakeUp => 'Hoʻokahi i hoʻokō hou ʻia';
+
+  @override
+  String get qadaEstimate => 'Hoʻohui i nā lā i hala';
+
+  @override
+  String get qadaEstimateHint =>
+      'Hoʻohui i hoʻokahi o kēlā me kēia pule i kēlā me kēia lā';
+
+  @override
+  String get qadaDaysField => 'Nā lā';
+
+  @override
+  String get qadaAdd => 'Hoʻohui';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Ma kahi o $pages ʻaoʻao i kēlā me kēia lā';
+  }
+
+  @override
+  String get zakatTitle => 'Mea helu Zakat';
+
+  @override
+  String get zakatSubtitle => '2.5% o ka waiwai mālama ma luna o ka nisab';
+
+  @override
+  String get zakatAssets => 'Ka mea āu e loaʻa nei';
+
+  @override
+  String get zakatCash => 'Kālā a me nā koena panakō';
+
+  @override
+  String get zakatGoldGrams => 'Gula (gram)';
+
+  @override
+  String get zakatSilverGrams => 'Kālā ʻeleʻele (gram)';
+
+  @override
+  String get zakatInvestments => 'Nā hoʻopukapuka a me nā ukana kūʻai';
+
+  @override
+  String get zakatReceivables => 'Kālā i ʻaiʻē ʻia iā ʻoe';
+
+  @override
+  String get zakatDebts => 'Nā ʻaiʻē i pono ke uku i kēia manawa';
+
+  @override
+  String get zakatPrices => 'Nā kumukūʻai o kēia lā (no ka gram)';
+
+  @override
+  String get zakatGoldPrice => 'Kumukūʻai gula';
+
+  @override
+  String get zakatSilverPrice => 'Kumukūʻai kālā ʻeleʻele';
+
+  @override
+  String get zakatNisabBasis => 'Nisab ma muli o';
+
+  @override
+  String get zakatGoldNisab => 'Gula (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Kālā ʻeleʻele (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Waiwai kau Zakat';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat i pono';
+
+  @override
+  String get zakatBelowNisab => 'Ma lalo o ka nisab: ʻaʻohe Zakat i pono.';
+
+  @override
+  String get zakatNeedPrice =>
+      'E hoʻokomo i ke kumukūʻai o ka gula a i ʻole ke kālā ʻeleʻele e helu i ka nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Pono ka Zakat ma ka waiwai i mālama ʻia no ka makahiki mahina piha. No nā hihia kūikawā, e nīnau i kekahi kahuna aʻo.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar a me kāu hoʻokē ʻai';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days lā a hiki i Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Lā $day o Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Pau ka Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'A hiki i ka Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'A hiki i ka pau ʻana o ka Suhoor';
+
+  @override
+  String get ramadanFastLog => 'Kaʻu hoʻokē ʻai';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total lā hoʻokē ʻai';
+  }
+
+  @override
+  String get ramadanFastHint =>
+      'E kaomi i ka lā e hōʻailona ai he lā hoʻokē ʻai.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Hoʻomanaʻo Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 minuke ma mua o Fajr, i loko o Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Ka manawa no Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Ma $time ʻo Fajr. E ʻai a inu ma mua o ia manawa.';
+  }
+
+  @override
+  String get ramadanNeedLocation => 'Pono nā manawa pule no Suhoor a me Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua i ka Iftar';
+
+  @override
+  String get azkarCatIftar => 'Ka haki ʻana i ka hoʻokē ʻai';
+
+  @override
+  String get verseOfTheDay => 'Ayah o kēia lā';
+
+  @override
+  String get shortcutsNow => 'I kēia manawa';
+
+  @override
+  String get shortcutKhatmToday => 'Heluhelu Quran o kēia lā';
+
+  @override
+  String get shortcutStartKhatm => 'Hoʻolālā i Khatm';
+
+  @override
+  String get hifzTitle => 'Hoʻopaʻa i ka manaʻo';
+
+  @override
+  String get hifzSubtitle => 'E hana hou i nā ayah a paʻa i loko o ka noʻonoʻo';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Nā Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Hana hou i kēlā me kēia ayah';
+
+  @override
+  String get hifzRounds => 'Hana hou i ka laulā holoʻokoʻa';
+
+  @override
+  String get hifzEndless => 'A hoʻōki au';
+
+  @override
+  String get hifzHideText => 'Hūnā i ka kikokikona ʻAlapia';
+
+  @override
+  String get hifzHideTextHint => 'E kaomi i ka ayah e hoʻāʻo iā ʻoe iho';
+
+  @override
+  String get hifzStart => 'Hoʻomaka e hoʻopaʻa';
+
+  @override
+  String get hifzStop => 'Hoʻōki';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · pōʻai $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Alakaʻi Wudu a me Salah';
+
+  @override
+  String get guideSubtitle => 'Kaʻahele ma kaʻahele';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Hahai i ka hana Sunni maʻamau. ʻOkoʻa kekahi mau kikoʻī ma waena o nā kula; e hahai i ka mea i aʻo ʻia iā ʻoe.';
+
+  @override
+  String guideStep(int n) {
+    return 'Kaʻina $n';
+  }
+
+  @override
+  String get wudu1T => 'Manaʻo a me Bismillah';
+
+  @override
+  String get wudu1B =>
+      'E manaʻo i loko o kou naʻau e hana i ka wudu, a laila e ʻōlelo i Bismillah.';
+
+  @override
+  String get wudu2T => 'E holoi i nā lima';
+
+  @override
+  String get wudu2B =>
+      'E holoi i nā lima ʻelua a hiki i ka ʻauwae lima ʻekolu manawa, a ma waena o nā manamana lima pū kekahi.';
+
+  @override
+  String get wudu3T => 'E holoi i ka waha';
+
+  @override
+  String get wudu3B =>
+      'E lawe i ka wai i loko o ka waha, e wili a kuha aku, ʻekolu manawa.';
+
+  @override
+  String get wudu4T => 'E holoi i ka ihu';
+
+  @override
+  String get wudu4B =>
+      'E hanu i ka wai i loko o ka ihu me ka lima ʻākau a puhi aku me ka lima hema, ʻekolu manawa.';
+
+  @override
+  String get wudu5T => 'E holoi i ka maka';
+
+  @override
+  String get wudu5B =>
+      'E holoi i ka maka holoʻokoʻa, mai ka laina lauoho a hiki i ka ʻauwae a mai ka pepeiao a i ka pepeiao, ʻekolu manawa.';
+
+  @override
+  String get wudu6T => 'E holoi i nā ʻūlili lima';
+
+  @override
+  String get wudu6B =>
+      'E holoi i ka lima ʻākau mai nā manamana lima a hiki i ka ʻatioʻu me ia pū ʻekolu manawa, a laila ka hema.';
+
+  @override
+  String get wudu7T => 'E hamo i ke poʻo';
+
+  @override
+  String get wudu7B =>
+      'Me nā lima pulu, e hamo i ke poʻo mai mua a hope a hoʻi hou, hoʻokahi manawa.';
+
+  @override
+  String get wudu8T => 'E hamo i nā pepeiao';
+
+  @override
+  String get wudu8B =>
+      'E hamo i loko o nā pepeiao me nā manamana kuhikuhi a me ke kua me nā manamana ʻomaʻomaʻo nui, hoʻokahi manawa.';
+
+  @override
+  String get wudu9T => 'E holoi i nā wāwae';
+
+  @override
+  String get wudu9B =>
+      'E holoi i ka wāwae ʻākau a hiki i ke kuʻekuʻe me ia pū ʻekolu manawa, a ma waena o nā manamana wāwae pū, a laila ka hema.';
+
+  @override
+  String get wudu10T => 'Dua ma hope o ka wudu';
+
+  @override
+  String get wudu10B => 'E hōʻike a noi iā Allah e hoʻomaʻemaʻe iā ʻoe.';
+
+  @override
+  String get salah1T => 'E kū i ka Qibla';
+
+  @override
+  String get salah1B =>
+      'E kū e nānā i ka Qibla me ka wudu a manaʻo i loko o kou naʻau no ka pule.';
+
+  @override
+  String get salah2T => 'Takbir hoʻomaka';
+
+  @override
+  String get salah2B =>
+      'E hoʻokiʻekiʻe i kou mau lima a ʻōlelo i Allahu Akbar e hoʻomaka ai.';
+
+  @override
+  String get salah3T => 'Kū a heluhelu';
+
+  @override
+  String get salah3B =>
+      'E kau i ka lima ʻākau ma luna o ka hema. E heluhelu iā Surah Al-Fatiha, a laila he surah ʻē aʻe a i ʻole kekahi mau ayah.';
+
+  @override
+  String get salah4T => 'Kūlou (rukoo)';
+
+  @override
+  String get salah4B =>
+      'E ʻōlelo i Allahu Akbar a kūlou me ke kua pololei a me nā lima ma nā kuli.';
+
+  @override
+  String get salah5T => 'Ka hoʻi ʻana i luna mai ka rukoo';
+
+  @override
+  String get salah5B =>
+      'E kū i luna me ka ʻōlelo ʻana i ka ʻōlelo mua, a laila ka lua i ka wā e kū pololei ai.';
+
+  @override
+  String get salah6T => 'Kūlou haʻahaʻa (sujood)';
+
+  @override
+  String get salah6B =>
+      'E ʻōlelo i Allahu Akbar a kūlou haʻahaʻa ma ka lae a me ka ihu, nā alanui lima ʻelua, nā kuli ʻelua a me nā manamana wāwae.';
+
+  @override
+  String get salah7T => 'Noho ma waena o nā sujood';
+
+  @override
+  String get salah7B =>
+      'E ʻōlelo i Allahu Akbar, e noho pōkole, a laila e hana i ka sujood lua ma ke ʻano like. Pau ka rak\'ah hoʻokahi.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Ma hope o kēlā me kēia rak\'ah lua, e noho a heluhelu i ka tashahhud.';
+
+  @override
+  String get salah9T => 'Nā pōmaikaʻi no ke Kāula';
+
+  @override
+  String get salah9B =>
+      'Ma ka noho hope loa, ma hope o ka tashahhud, e hoʻouna i nā pōmaikaʻi i ke Kāula ﷺ.';
+
+  @override
+  String get salah10T => 'Salam hoʻopau';
+
+  @override
+  String get salah10B =>
+      'E huli i kou maka i ka ʻākau a laila i ka hema, me ka ʻōlelo ʻana i As-salamu alaykum wa rahmatullah i kēlā me kēia manawa.';
+
+  @override
+  String get salahRakahs =>
+      'Nā rak\'ah koi ʻia: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

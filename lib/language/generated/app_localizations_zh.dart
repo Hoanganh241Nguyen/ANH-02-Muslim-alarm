@@ -103,22 +103,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah 编号：$ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current / $total 段 Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => '选择章节';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => '麦加章';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => '麦地那章';
 
   @override
   String levelNumber(Object level) {
@@ -722,7 +722,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qiblaFinder => '朝向查找';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => '朝向地图';
 
   @override
   String get quran => '古兰经';
@@ -983,70 +983,846 @@ class AppLocalizationsZh extends AppLocalizations {
   String get left => 'left';
 
   @override
-  String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+  String get stayInspiredOnYourHomeScreen => '在主屏幕上获得灵感。';
 
   @override
-  String get settings => 'Settings';
+  String get settings => '设置';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => '轮';
 
   @override
-  String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+  String get prayerRemindersFullScreenAlarm => '礼拜提醒和全屏闹钟';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => '每日提醒';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace => '所有应用设置集中在此';
 
   @override
-  String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+  String get aboutQuranProDescription => '礼拜时间、朝向、Quran 阅读与 Tasbih，一个应用陪伴每一天。';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      '请将反馈发送至 support@quranpro.app。您的建议有助于改进礼拜、Quran、朝向和 Tasbih。';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => '停止音频';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => '上一节 Ayah';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => '下一节 Ayah';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => '开启声音';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => '仅振动';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => '关闭';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => '深色模式';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => '无限制';
 
   @override
-  String get skip => 'Skip';
+  String get skip => '跳过';
 
   @override
-  String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+  String get productUnavailableFriendly => '该商品暂时不可用，请稍后重试。';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => '恢复购买';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass => '正在校准… 请将手机画 8 字';
 
   @override
   String get estimatedLocation => '估计位置';
+
+  @override
+  String get exploreMore => '探索';
+
+  @override
+  String get namesOfAllah => '真主的 99 个尊名';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => '搜索名称或含义';
+
+  @override
+  String get noNamesFound => '未找到名称';
+
+  @override
+  String get islamicCalendar => '伊斯兰历';
+
+  @override
+  String get hijriCalendarSubtitle => 'Hijri 日期与伊斯兰节日';
+
+  @override
+  String get upcomingIslamicEvents => '即将到来的节日';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天后',
+      one: '明天',
+      zero: '今天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => '伊斯兰新年';
+
+  @override
+  String get eventAshura => '阿舒拉日';
+
+  @override
+  String get eventMawlid => '圣纪节';
+
+  @override
+  String get eventIsraMiraj => '夜行与登霄节';
+
+  @override
+  String get eventMidShaban => '沙阿班月中夜';
+
+  @override
+  String get eventRamadanStart => 'Ramadan 开始';
+
+  @override
+  String get eventLaylatAlQadr => '功德夜（Laylat al-Qadr）';
+
+  @override
+  String get eventEidAlFitr => '开斋节';
+
+  @override
+  String get eventArafah => '阿拉法特日';
+
+  @override
+  String get eventEidAlAdha => '宰牲节';
+
+  @override
+  String get hijriDateNote => 'Hijri 日期为推算所得（乌姆库拉历），可能与您当地的见月结果相差一天。';
+
+  @override
+  String get holyMessageText1 => '你们中最优秀的人，是品行和性情最好的人。（Sahih Bukhari）';
+
+  @override
+  String get holyMessageText2 => '真主不看你们的外貌和财产，而是看你们的内心和行为。（Muslim）';
+
+  @override
+  String get holyMessageText3 => '真主最喜爱的功修，是最持之以恒的，即使很少。（Bukhari）';
+
+  @override
+  String get holyMessageText4 => '仁慈是信仰的标志，不仁慈的人没有信仰。（Muslim）';
+
+  @override
+  String get holyMessageText5 => '要么说好话，要么保持沉默。（Bukhari）';
+
+  @override
+  String get aboutTagline => '您每日的礼拜、Quran 与记念真主的伴侣。';
+
+  @override
+  String get aboutFeaturesTitle => '功能一览';
+
+  @override
+  String get aboutFeaturePrayerTitle => '礼拜时间与 Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody => '根据您的位置提供准确时间，并有全屏 Adhan 闹钟。';
+
+  @override
+  String get aboutFeatureQiblaTitle => '朝向指引';
+
+  @override
+  String get aboutFeatureQiblaBody => '无论身在何处，指南针都指向天房。';
+
+  @override
+  String get aboutFeatureQuranTitle => '阅读 Quran';
+
+  @override
+  String get aboutFeatureQuranBody => '全部 114 章，并有书签方便您从上次读到的地方继续。';
+
+  @override
+  String get aboutFeatureTasbihTitle => '数字 Tasbih';
+
+  @override
+  String get aboutFeatureTasbihBody => '轻点一下即可计数您的赞念。';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 个尊名与伊斯兰历';
+
+  @override
+  String get aboutFeatureNamesBody => 'Asma ul-Husna、Hijri 日期与伊斯兰节日。';
+
+  @override
+  String get aboutFeatureReminderTitle => '每日提醒与连续记录';
+
+  @override
+  String get aboutFeatureReminderBody => '每天一段圣训，连续记录帮助您持之以恒。';
+
+  @override
+  String get prayerTracker => '礼拜记录';
+
+  @override
+  String get prayerTrackerSubtitle => '礼完拜后标记';
+
+  @override
+  String prayedToday(int count) {
+    return '今日已礼 $count/5 次';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return '将 $prayer 标记为已礼';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer 时间未到';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer 已标记为已礼（+10 hasanat）';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续 $count 天',
+      one: '连续 1 天',
+      zero: '暂无连续记录',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => '完成率';
+
+  @override
+  String get totalPrayersLogged => '已记录礼拜';
+
+  @override
+  String get todayPrayers => '今天';
+
+  @override
+  String get fullDayStreakHint => '五次礼拜全部标记的日子才计入连续记录。';
+
+  @override
+  String get paywallTitle => 'Quran Pro 高级版';
+
+  @override
+  String get paywallSubtitle => '没有广告干扰，专心于您的敬拜。';
+
+  @override
+  String get paywallChoosePlan => '选择您的方案';
+
+  @override
+  String paywallContinue(String price) {
+    return '继续 · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => '一次性付款，非订阅。';
+
+  @override
+  String get paywallBenefitNoAds => '所有页面无广告';
+
+  @override
+  String get paywallBenefitFocus => '不受打扰地阅读 Quran 和礼拜';
+
+  @override
+  String get paywallBenefitLifetime => '一次付费，永久使用';
+
+  @override
+  String get paywallBenefitSupport => '支持 Quran Pro 的后续更新';
+
+  @override
+  String get paywallLifetime => '终身';
+
+  @override
+  String get periodModeTitle => '经期模式';
+
+  @override
+  String get periodModeOff => '在不礼拜的日子暂停记录，连续记录会保留。';
+
+  @override
+  String periodModeOn(String date) {
+    return '自 $date 起开启。这些日子不会中断连续记录。';
+  }
+
+  @override
+  String get periodExcusedDay => '免礼';
+
+  @override
+  String get periodLongPressHint => '长按日期可将其标记为免礼日。';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody => '今天是星期五：准备好参加 Jumu\'ah，并诵读 Surah Al-Kahf。';
+
+  @override
+  String get fridayReminderSetting => '星期五提醒';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah 与 Surah Al-Kahf，星期五 10:00';
+
+  @override
+  String get azkarMorning => '早晨 Azkar';
+
+  @override
+  String get azkarEvening => '傍晚 Azkar';
+
+  @override
+  String get azkarMorningReminderBody => '以早晨的赞念开启新的一天。';
+
+  @override
+  String get azkarEveningReminderBody => '傍晚赞念的时间到了。';
+
+  @override
+  String get azkarReminderSetting => 'Azkar 提醒';
+
+  @override
+  String get azkarReminderSettingSubtitle => '早晨 7:00 和傍晚 17:00';
+
+  @override
+  String get islamicRemindersChannel => '伊斯兰提醒';
+
+  @override
+  String get addHomeWidget => '添加主屏幕小部件';
+
+  @override
+  String get addHomeWidgetSubtitle => '下一次礼拜与倒计时一目了然';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      '您的桌面不支持从应用内添加小部件。请长按主屏幕，打开小部件并选择 Quran Pro。';
+
+  @override
+  String get countdownNotification => '通知栏倒计时';
+
+  @override
+  String get countdownNotificationSubtitle => '在通知栏中显示下一次礼拜和剩余时间';
+
+  @override
+  String get azkarTitle => 'Duas 与 Azkar';
+
+  @override
+  String get azkarSubtitle => '来自 Hisn al-Muslim 的每日赞念';
+
+  @override
+  String azkarCount(int count) {
+    return '$count 条 azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return '重复 $count×';
+  }
+
+  @override
+  String get azkarTapToCount => '点击卡片计数';
+
+  @override
+  String get azkarDone => '完成';
+
+  @override
+  String get azkarAllDone => '全部完成。愿真主接受您的功修。';
+
+  @override
+  String get azkarReset => '重新开始';
+
+  @override
+  String azkarSource(String source) {
+    return '出处：$source';
+  }
+
+  @override
+  String get azkarCatMorning => '早晨';
+
+  @override
+  String get azkarCatEvening => '傍晚';
+
+  @override
+  String get azkarCatAfterPrayer => '礼拜后';
+
+  @override
+  String get azkarCatSleep => '睡前';
+
+  @override
+  String get azkarCatWaking => '醒来时';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => '清真寺';
+
+  @override
+  String get azkarCatHome => '出门与回家';
+
+  @override
+  String get azkarCatFood => '用餐';
+
+  @override
+  String get azkarCatTravel => '旅行';
+
+  @override
+  String get azkarCatDistress => '忧虑与困难';
+
+  @override
+  String get azkarCatForgiveness => '求饶恕';
+
+  @override
+  String get azkarCatPraise => '赞颂真主';
+
+  @override
+  String get widgetPromptTitle => '在主屏幕查看礼拜时间';
+
+  @override
+  String get widgetPromptBody => '无需打开应用，即可查看下一次礼拜和实时倒计时。';
+
+  @override
+  String get widgetPromptAdd => '添加小部件';
+
+  @override
+  String get widgetPromptLater => '以后再说';
+
+  @override
+  String get khatmTitle => 'Khatm 计划';
+
+  @override
+  String get khatmSubtitle => '按计划读完整部 Quran';
+
+  @override
+  String get khatmChoosePlan => '读完 Quran 的天数';
+
+  @override
+  String khatmDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get khatmStart => '开始计划';
+
+  @override
+  String get khatmToday => '今日阅读';
+
+  @override
+  String khatmPages(int from, int to) {
+    return '第 $from – $to 页';
+  }
+
+  @override
+  String get khatmMarkDone => '我已读完今日部分';
+
+  @override
+  String get khatmTodayDone => '今日部分已完成';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 页';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '还剩 $days 天';
+  }
+
+  @override
+  String get khatmCurrentPage => '已读页数';
+
+  @override
+  String get khatmFinished => '您读完了 Quran！愿真主接受。';
+
+  @override
+  String get khatmStartAgain => '开始新的 Khatm';
+
+  @override
+  String khatmCompleted(int count) {
+    return '已完成 Khatm：$count';
+  }
+
+  @override
+  String get khatmChangePlan => '更改计划';
+
+  @override
+  String get qadaTitle => 'Qada 礼拜';
+
+  @override
+  String get qadaSubtitle => '记录需要补礼的漏礼';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '需补礼 $count 次';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '已补 $count 次';
+  }
+
+  @override
+  String get qadaMakeUp => '补了一次';
+
+  @override
+  String get qadaEstimate => '添加漏礼天数';
+
+  @override
+  String get qadaEstimateHint => '每天添加每种礼拜各一次';
+
+  @override
+  String get qadaDaysField => '天数';
+
+  @override
+  String get qadaAdd => '添加';
+
+  @override
+  String khatmPerDay(int pages) {
+    return '每天约 $pages 页';
+  }
+
+  @override
+  String get zakatTitle => 'Zakat 计算器';
+
+  @override
+  String get zakatSubtitle => '超过 nisab 的储蓄的 2.5%';
+
+  @override
+  String get zakatAssets => '您的资产';
+
+  @override
+  String get zakatCash => '现金与银行存款';
+
+  @override
+  String get zakatGoldGrams => '黄金（克）';
+
+  @override
+  String get zakatSilverGrams => '白银（克）';
+
+  @override
+  String get zakatInvestments => '投资与商品';
+
+  @override
+  String get zakatReceivables => '他人欠您的钱';
+
+  @override
+  String get zakatDebts => '当前到期债务';
+
+  @override
+  String get zakatPrices => '今日价格（每克）';
+
+  @override
+  String get zakatGoldPrice => '黄金价格';
+
+  @override
+  String get zakatSilverPrice => '白银价格';
+
+  @override
+  String get zakatNisabBasis => 'Nisab 依据';
+
+  @override
+  String get zakatGoldNisab => '黄金（85 克）';
+
+  @override
+  String get zakatSilverNisab => '白银（595 克）';
+
+  @override
+  String get zakatNetWealth => '应课 Zakat 财富';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => '应缴 Zakat';
+
+  @override
+  String get zakatBelowNisab => '低于 nisab：无需缴纳 zakat。';
+
+  @override
+  String get zakatNeedPrice => '请输入黄金或白银价格以计算 nisab。';
+
+  @override
+  String get zakatDisclaimer => 'Zakat 针对持有满一个太阴年的财富。特殊情况请咨询学者。';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor、Iftar 与您的斋戒';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '距离 Ramadan 还有 $days 天';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Ramadan 第 $day 天';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor 结束';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => '距 Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => '距 Suhoor 结束';
+
+  @override
+  String get ramadanFastLog => '我的斋戒';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '已斋戒 $count / $total 天';
+  }
+
+  @override
+  String get ramadanFastHint => '点击某一天将其标记为已斋戒。';
+
+  @override
+  String get ramadanSuhoorReminder => 'Suhoor 提醒';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle => 'Ramadan 期间 Fajr 前 45 分钟';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Suhoor 时间到了';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr 时间为 $time。请在此之前饮食。';
+  }
+
+  @override
+  String get ramadanNeedLocation => 'Suhoor 和 Iftar 需要礼拜时间。';
+
+  @override
+  String get ramadanDuaIftar => 'Iftar 时的 Dua';
+
+  @override
+  String get azkarCatIftar => '开斋';
+
+  @override
+  String get verseOfTheDay => '每日 Ayah';
+
+  @override
+  String get shortcutsNow => '现在';
+
+  @override
+  String get shortcutKhatmToday => '今日 Quran 阅读';
+
+  @override
+  String get shortcutStartKhatm => '规划 Khatm';
+
+  @override
+  String get hifzTitle => '背诵';
+
+  @override
+  String get hifzSubtitle => '重复 Ayah，直到记住为止';
+
+  @override
+  String hifzRange(int from, int to) {
+    return '第 $from – $to 节 Ayah';
+  }
+
+  @override
+  String get hifzRepeatEach => '重复每节 Ayah';
+
+  @override
+  String get hifzRounds => '重复整个范围';
+
+  @override
+  String get hifzEndless => '直到我停止';
+
+  @override
+  String get hifzHideText => '隐藏阿拉伯文';
+
+  @override
+  String get hifzHideTextHint => '点击 Ayah 自我检查';
+
+  @override
+  String get hifzStart => '开始背诵';
+
+  @override
+  String get hifzStop => '停止';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · 第 $round 轮';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Wudu 与礼拜指南';
+
+  @override
+  String get guideSubtitle => '一步一步来';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => '礼拜';
+
+  @override
+  String get guideNote => '遵循常见的逊尼派做法。各学派在细节上有所不同，请遵循您所学的方法。';
+
+  @override
+  String guideStep(int n) {
+    return '第 $n 步';
+  }
+
+  @override
+  String get wudu1T => '意念与 Bismillah';
+
+  @override
+  String get wudu1B => '在心中立意做 wudu，然后念 Bismillah。';
+
+  @override
+  String get wudu2T => '洗双手';
+
+  @override
+  String get wudu2B => '将双手洗至手腕，共三次，指缝也要洗到。';
+
+  @override
+  String get wudu3T => '漱口';
+
+  @override
+  String get wudu3B => '将水含入口中，漱动后吐出，共三次。';
+
+  @override
+  String get wudu4T => '清洗鼻腔';
+
+  @override
+  String get wudu4B => '用右手吸水入鼻，用左手擤出，共三次。';
+
+  @override
+  String get wudu5T => '洗脸';
+
+  @override
+  String get wudu5B => '洗整个脸，从发际到下巴、从一耳到另一耳，共三次。';
+
+  @override
+  String get wudu6T => '洗双臂';
+
+  @override
+  String get wudu6B => '先洗右臂，从指尖洗至肘部（含肘），共三次，再洗左臂。';
+
+  @override
+  String get wudu7T => '抹头';
+
+  @override
+  String get wudu7B => '用湿手从前向后抹头，再抹回来，一次。';
+
+  @override
+  String get wudu8T => '抹耳';
+
+  @override
+  String get wudu8B => '用食指抹耳内，用拇指抹耳背，一次。';
+
+  @override
+  String get wudu9T => '洗双脚';
+
+  @override
+  String get wudu9B => '先洗右脚至脚踝（含脚踝），共三次，趾缝也要洗到，再洗左脚。';
+
+  @override
+  String get wudu10T => 'Wudu 后的 Dua';
+
+  @override
+  String get wudu10B => '作证词，并祈求真主使您洁净。';
+
+  @override
+  String get salah1T => '面向朝向';
+
+  @override
+  String get salah1B => '带着 wudu 面向天房站立，并在心中立下礼拜的意念。';
+
+  @override
+  String get salah2T => '开拜大赞';
+
+  @override
+  String get salah2B => '举起双手，念 Allahu Akbar 开始礼拜。';
+
+  @override
+  String get salah3T => '站立与诵读';
+
+  @override
+  String get salah3B => '右手放在左手上。诵读 Surah Al-Fatiha，然后诵读另一章或几节 Ayah。';
+
+  @override
+  String get salah4T => '鞠躬（rukoo）';
+
+  @override
+  String get salah4B => '念 Allahu Akbar 并鞠躬，背部挺直，双手扶膝。';
+
+  @override
+  String get salah5T => '从 rukoo 起身';
+
+  @override
+  String get salah5B => '起身站直时念第一句，站直后再念第二句。';
+
+  @override
+  String get salah6T => '叩头（sujood）';
+
+  @override
+  String get salah6B => '念 Allahu Akbar 并叩头，额头和鼻子、双掌、双膝和脚趾着地。';
+
+  @override
+  String get salah7T => '两次叩头之间的坐姿';
+
+  @override
+  String get salah7B =>
+      '念 Allahu Akbar，稍坐起，然后以同样方式做第二次 sujood。这样完成一拜（rak\'ah）。';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B => '每两拜之后坐下，诵读 tashahhud。';
+
+  @override
+  String get salah9T => '为先知祝福';
+
+  @override
+  String get salah9B => '在最后一次坐姿中，诵读 tashahhud 后，为先知ﷺ祝福。';
+
+  @override
+  String get salah10T => '结束的 salam';
+
+  @override
+  String get salah10B => '先向右再向左转头，每次说 As-salamu alaykum wa rahmatullah。';
+
+  @override
+  String get salahRakahs =>
+      '主命拜数：Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

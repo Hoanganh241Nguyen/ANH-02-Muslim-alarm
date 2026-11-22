@@ -83,6 +83,7 @@ extension _OnboardingPages on _OnboardingPageState {
               _languageSearchQuery = '';
             }),
           ),
+          _languageNativeAd(),
           const SizedBox(height: 14),
           Expanded(
             child: languageOptions.isEmpty
@@ -107,11 +108,7 @@ extension _OnboardingPages on _OnboardingPageState {
                             selected:
                                 _hasSelectedLanguage &&
                                 _language == language.code,
-                            onTap: () => _rebuild(() {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                              _language = language.code;
-                              _hasSelectedLanguage = true;
-                            }),
+                            onTap: () => _selectLanguage(language.code),
                           ),
                         const SizedBox(height: 8),
                       ],
@@ -124,17 +121,48 @@ extension _OnboardingPages on _OnboardingPageState {
                             selected:
                                 _hasSelectedLanguage &&
                                 _language == language.code,
-                            onTap: () => _rebuild(() {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                              _language = language.code;
-                              _hasSelectedLanguage = true;
-                            }),
+                            onTap: () => _selectLanguage(language.code),
                           ),
                       ],
                     ],
                   ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _selectLanguage(String code) {
+    _rebuild(() {
+      FocusManager.instance.primaryFocus?.unfocus();
+      _language = code;
+      _hasSelectedLanguage = true;
+      // Every pick swaps in a fresh "language 2" ad.
+      _languageAdLoadCount++;
+    });
+    // The new slot takes the ad preloaded for this pick; start the next one
+    // after that so a later pick also gets a loaded ad straight away.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => AdPreloader.instance.preloadNative(ScreenAds.language2),
+    );
+  }
+
+  // "Language 1" shows until a language is picked; after that each pick
+  // reloads "language 2". A new key gives BaseNativeAd a fresh state, so it
+  // requests a new ad. A disabled unit collapses to nothing.
+  Widget _languageNativeAd() {
+    final type = _hasSelectedLanguage
+        ? ScreenAds.language2
+        : ScreenAds.language1;
+    return BaseNativeAd(
+      key: ValueKey('${type.name}_$_languageAdLoadCount'),
+      type: type,
+      // Twice a language row (_SelectableRow is about 57dp tall).
+      height: 114,
+      margin: const EdgeInsets.only(top: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
       ),
     );
   }

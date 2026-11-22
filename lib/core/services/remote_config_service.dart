@@ -46,6 +46,8 @@ class RemoteConfigService {
         'native_noti_setting_on_off': false,
         'native_location_1_on_off': false,
         'native_location_2_on_off': false,
+        'native_language_1_on_off': false,
+        'native_language_2_on_off': false,
         'native_country_on_off': false,
         'native_99_names_on_off': false,
         'native_bookmark_on_off': false,
@@ -77,18 +79,20 @@ class RemoteConfigService {
     debugPrint('Remote Config activated: $activated');
   }
 
-  bool get adsInterInApp => _remoteConfig.getBool('ads_inter_inapp');
-  bool get adsInterSplash => _remoteConfig.getBool('ads_inter_splash');
-  bool get adsOpenApp => _remoteConfig.getBool('ads_open_app');
-  bool get adsRewarded => _remoteConfig.getBool('ads_rewarded');
+  /// Debug builds show every ad (with Google's test ids, see
+  /// AdsService.testMode) whatever the Remote Config switches say, so each
+  /// placement can be checked without touching the console.
+  bool get _forceAdsOn => kDebugMode;
 
-  bool isNativeAdEnabled(ScreenAds type) {
-    final key = type.nativeConfigKey;
-    return key.isNotEmpty && _remoteConfig.getBool(key);
-  }
+  bool _adSwitch(String key) =>
+      key.isNotEmpty && (_forceAdsOn || _remoteConfig.getBool(key));
 
-  bool isBannerAdEnabled(ScreenAds type) {
-    final key = type.bannerConfigKey;
-    return key.isNotEmpty && _remoteConfig.getBool(key);
-  }
+  bool get adsInterInApp => _adSwitch('ads_inter_inapp');
+  bool get adsInterSplash => _adSwitch('ads_inter_splash');
+  bool get adsOpenApp => _adSwitch('ads_open_app');
+  bool get adsRewarded => _adSwitch('ads_rewarded');
+
+  bool isNativeAdEnabled(ScreenAds type) => _adSwitch(type.nativeConfigKey);
+
+  bool isBannerAdEnabled(ScreenAds type) => _adSwitch(type.bannerConfigKey);
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_prayer_label">Prayer times</string>
+    <string name="widget_prayer_description">Next prayer with a live countdown and today\'s times</string>
+    <string name="widget_prayer_empty">Open the app to load prayer times</string>
+    <string name="widget_prayer_next">NEXT PRAYER</string>
+    <string name="countdown_channel_name">Next prayer countdown</string>
+    <string name="widget_verse_label">Ayah of the day</string>
+    <string name="widget_verse_description">A short verse of the Quran, new every day</string>
+</resources>

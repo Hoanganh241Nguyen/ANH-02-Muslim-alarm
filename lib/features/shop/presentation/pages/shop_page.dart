@@ -1,13 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/iap_service.dart';
-import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/theme/app_typography.dart';
 
 class ShopPage extends StatefulWidget {
   const ShopPage({super.key});
@@ -49,14 +50,16 @@ class _ShopPageState extends State<ShopPage> {
       purchaseDetails,
     ) {
       if (mounted) {
-        String message = AppLocalizations.of(
-          context,
-        ).purchaseSuccessful(purchaseDetails.productID);
-        if (purchaseDetails.status == PurchaseStatus.restored) {
-          message = AppLocalizations.of(
-            context,
-          ).purchaseRestored(purchaseDetails.productID);
-        }
+        final l10n = AppLocalizations.of(context);
+        final name =
+            _allPlans(l10n)
+                .where((p) => p.id == purchaseDetails.productID)
+                .map((p) => p.title)
+                .firstOrNull ??
+            purchaseDetails.productID;
+        final message = purchaseDetails.status == PurchaseStatus.restored
+            ? l10n.purchaseRestored(name)
+            : l10n.purchaseSuccessful(name);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(message), backgroundColor: AppColors.emerald),
         );
@@ -71,13 +74,71 @@ class _ShopPageState extends State<ShopPage> {
     super.dispose();
   }
 
+  static const _bundleId = 'full_bundle';
+  String _selectedId = 'remove_ads';
+
+  /// Products that nothing in the app unlocks yet. They stay hidden until
+  /// the feature ships, so nobody pays for something they cannot use.
+  /// The bundle only adds the hidden products on top of remove_ads, so it is
+  /// hidden too until it is worth more than remove_ads alone.
+  static const Set<String> _hiddenProductIds = {
+    'premium_themes',
+    'custom_sounds',
+    _bundleId,
+  };
+
+  List<_Plan> _plans(AppLocalizations l10n) =>
+      _allPlans(l10n).where((p) => !_hiddenProductIds.contains(p.id)).toList();
+
+  List<_Plan> _allPlans(AppLocalizations l10n) => [
+    _Plan(
+      id: _bundleId,
+      title: l10n.fullBundle,
+      description: l10n.allPremiumFeaturesAtADiscountedPrice,
+      price: _getPrice(_bundleId, l10n.text799usd),
+      icon: AppIcons.star,
+      isBestValue: true,
+    ),
+    _Plan(
+      id: 'remove_ads',
+      title: l10n.removeAds,
+      description: l10n.getAnAdFreeExperienceForever,
+      price: _getPrice('remove_ads', l10n.text299usd),
+      icon: AppIcons.block,
+    ),
+    _Plan(
+      id: 'premium_themes',
+      title: l10n.premiumThemes,
+      description: l10n.unlockAllAppThemesAndCustomizations,
+      price: _getPrice('premium_themes', l10n.text499usd),
+      icon: AppIcons.palette,
+    ),
+    _Plan(
+      id: 'custom_sounds',
+      title: l10n.customPrayerSounds,
+      description: l10n.personalizeYourAdhanNotifications,
+      price: _getPrice('custom_sounds', l10n.text199usd),
+      icon: AppIcons.musicNote,
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final titleColor = AppColors.adaptiveInk(context);
+    final l10n = AppLocalizations.of(context);
+    final isDark = AppColors.isDark(context);
+    final text = AppColors.adaptiveText(context);
+    final muted = AppColors.adaptiveSecondaryText(context);
+    final accent = AppColors.adaptiveAccent(context);
     final mediaQuery = MediaQuery.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final backgroundCacheWidth =
         (mediaQuery.size.width * mediaQuery.devicePixelRatio).round();
+    final plans = _plans(l10n);
+    final selected = plans.firstWhere(
+      (p) => p.id == _selectedId,
+      orElse: () => plans.first,
+    );
+    final sheetColor = isDark ? AppColors.darkBackground : AppColors.ivory;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Stack(
@@ -98,107 +159,131 @@ class _ShopPageState extends State<ShopPage> {
               ),
             ),
           SafeArea(
+            bottom: false,
             child: Column(
               children: [
-                AppTopBar(
-                  title: AppLocalizations.of(context).shopCustomization,
-                  leading: AppTopBarIcon(
-                    icon: AppIcons.arrowBack,
-                    color: titleColor,
-                    onTap: () => Navigator.pop(context),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: Icon(AppIcons.close, color: text),
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).closeButtonTooltip,
+                      ),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: _restore,
+                        child: Text(
+                          l10n.restorePurchases,
+                          style: TextStyle(
+                            color: accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
-                  titleColor: titleColor,
                 ),
                 Expanded(
                   child: _isLoading
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.emerald,
-                          ),
-                        )
+                      ? Center(child: CircularProgressIndicator(color: accent))
                       : ListView(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                           children: [
-                            _buildShopItem(
-                              context,
-                              id: 'remove_ads',
-                              title: AppLocalizations.of(context).removeAds,
-                              description: AppLocalizations.of(
-                                context,
-                              ).getAnAdFreeExperienceForever,
-                              price: _getPrice(
-                                'remove_ads',
-                                AppLocalizations.of(context).text299usd,
-                              ),
-                              icon: AppIcons.block,
-                              color: Colors.redAccent,
+                            _Hero(
+                              title: l10n.paywallTitle,
+                              subtitle: l10n.paywallSubtitle,
                             ),
-                            const SizedBox(height: 16),
-                            _buildShopItem(
-                              context,
-                              id: 'premium_themes',
-                              title: AppLocalizations.of(context).premiumThemes,
-                              description: AppLocalizations.of(
-                                context,
-                              ).unlockAllAppThemesAndCustomizations,
-                              price: _getPrice(
-                                'premium_themes',
-                                AppLocalizations.of(context).text499usd,
-                              ),
-                              icon: AppIcons.palette,
-                              color: Colors.purple,
+                            const SizedBox(height: 22),
+                            _BenefitsCard(
+                              items: [
+                                (AppIcons.block, l10n.paywallBenefitNoAds),
+                                (AppIcons.menuBook, l10n.paywallBenefitFocus),
+                                (
+                                  AppIcons.localFireDepartment,
+                                  l10n.paywallBenefitLifetime,
+                                ),
+                                (AppIcons.favorite, l10n.paywallBenefitSupport),
+                              ],
                             ),
-                            const SizedBox(height: 16),
-                            _buildShopItem(
-                              context,
-                              id: 'custom_sounds',
-                              title: AppLocalizations.of(
-                                context,
-                              ).customPrayerSounds,
-                              description: AppLocalizations.of(
-                                context,
-                              ).personalizeYourAdhanNotifications,
-                              price: _getPrice(
-                                'custom_sounds',
-                                AppLocalizations.of(context).text199usd,
-                              ),
-                              icon: AppIcons.musicNote,
-                              color: Colors.blue,
-                            ),
-                            const SizedBox(height: 16),
-                            _buildShopItem(
-                              context,
-                              id: 'full_bundle',
-                              title: AppLocalizations.of(context).fullBundle,
-                              description: AppLocalizations.of(
-                                context,
-                              ).allPremiumFeaturesAtADiscountedPrice,
-                              price: _getPrice(
-                                'full_bundle',
-                                AppLocalizations.of(context).text799usd,
-                              ),
-                              icon: AppIcons.star,
-                              color: AppColors.emerald,
-                              isBestValue: true,
-                            ),
-                            const SizedBox(height: 8),
-                            Center(
-                              child: TextButton(
-                                onPressed: () {
-                                  AnalyticsService().trackButtonTap(
-                                    'shop',
-                                    'restore_purchases',
-                                  );
-                                  _iapService.restorePurchases();
-                                },
-                                child: Text(
-                                  AppLocalizations.of(context).restorePurchases,
+                            const SizedBox(height: 22),
+                            if (plans.length > 1) ...[
+                              Text(
+                                l10n.paywallChoosePlan,
+                                style: TextStyle(
+                                  color: text,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
-                            ),
+                              const SizedBox(height: 10),
+                            ],
+                            for (final plan in plans) ...[
+                              _PlanTile(
+                                plan: plan,
+                                selected: plan.id == selected.id,
+                                bestValueLabel: l10n.bestValue,
+                                lifetimeLabel: l10n.paywallLifetime,
+                                showSelector: plans.length > 1,
+                                onTap: () =>
+                                    setState(() => _selectedId = plan.id),
+                              ),
+                              const SizedBox(height: 10),
+                            ],
                           ],
                         ),
+                ),
+                // Solid footer so the CTA never sits on the background art.
+                Container(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    14,
+                    20,
+                    14 + mediaQuery.padding.bottom,
+                  ),
+                  decoration: BoxDecoration(
+                    color: sheetColor.withValues(alpha: .96),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(24),
+                    ),
+                    border: Border(
+                      top: BorderSide(color: accent.withValues(alpha: .18)),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      FilledButton(
+                        onPressed: _isLoading
+                            ? null
+                            : () => _handlePurchase(selected.id),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: accent,
+                          foregroundColor: isDark
+                              ? AppColors.darkBackground
+                              : Colors.white,
+                          minimumSize: const Size(double.infinity, 52),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          textStyle: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        child: Text(l10n.paywallContinue(selected.price)),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.paywallOneTimeNote,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: muted, fontSize: 12),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -206,6 +291,11 @@ class _ShopPageState extends State<ShopPage> {
         ],
       ),
     );
+  }
+
+  void _restore() {
+    AnalyticsService().trackButtonTap('shop', 'restore_purchases');
+    _iapService.restorePurchases();
   }
 
   String _getPrice(String id, String fallback) {
@@ -218,6 +308,7 @@ class _ShopPageState extends State<ShopPage> {
   }
 
   void _handlePurchase(String id) {
+    AnalyticsService().trackButtonTap('shop', 'buy_$id');
     try {
       final product = _iapService.products.firstWhere((p) => p.id == id);
       _iapService.buyProduct(product);
@@ -231,117 +322,291 @@ class _ShopPageState extends State<ShopPage> {
       );
     }
   }
+}
 
-  Widget _buildShopItem(
-    BuildContext context, {
-    required String id,
-    required String title,
-    required String description,
-    required String price,
-    required IconData icon,
-    required Color color,
-    bool isBestValue = false,
-  }) {
-    final isDark = AppColors.isDark(context);
-    final textColor = AppColors.adaptiveText(context);
-    final mutedColor = AppColors.adaptiveSecondaryText(context);
-    final accent = isBestValue ? AppColors.adaptiveAccent(context) : color;
-    return InkWell(
-      onTap: () => _handlePurchase(id),
-      borderRadius: BorderRadius.circular(20),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.adaptiveCard(context, lightAlpha: 0.9),
-          borderRadius: BorderRadius.circular(20),
-          border: isBestValue
-              ? Border.all(color: AppColors.adaptiveAccent(context), width: 2)
-              : Border.all(color: AppColors.adaptiveBorder(context, alpha: .1)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.05),
-              blurRadius: isDark ? 18 : 10,
-              offset: const Offset(0, 5),
-            ),
-          ],
+class _Plan {
+  const _Plan({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.price,
+    required this.icon,
+    this.isBestValue = false,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final String price;
+  final IconData icon;
+  final bool isBestValue;
+}
+
+class _Hero extends StatelessWidget {
+  const _Hero({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = AppColors.adaptiveText(context);
+    final muted = AppColors.adaptiveSecondaryText(context);
+    return Column(
+      children: [
+        Container(
+          width: 96,
+          height: 96,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.softGold.withValues(alpha: .1),
+            border: Border.all(color: AppColors.softGold.withValues(alpha: .4)),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.softGold.withValues(alpha: .22),
+                blurRadius: 36,
+              ),
+            ],
+          ),
+          child: SvgPicture.asset('assets/images/icon/nav/ic_premium.svg'),
         ),
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: isDark ? 0.18 : 0.1),
-                      shape: BoxShape.circle,
+        const SizedBox(height: 16),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: AppTypography.displayIslamic(color: text, size: 30),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          subtitle,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: muted, fontSize: 14, height: 1.35),
+        ),
+      ],
+    );
+  }
+}
+
+class _PlanTile extends StatelessWidget {
+  const _PlanTile({
+    required this.plan,
+    required this.selected,
+    required this.bestValueLabel,
+    required this.lifetimeLabel,
+    required this.onTap,
+    this.showSelector = true,
+  });
+
+  final _Plan plan;
+  final bool selected;
+  final String bestValueLabel;
+  final String lifetimeLabel;
+  final bool showSelector;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = AppColors.isDark(context);
+    final text = AppColors.adaptiveText(context);
+    final muted = AppColors.adaptiveSecondaryText(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final onAccent = isDark ? AppColors.darkBackground : Colors.white;
+
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Material(
+        color: AppColors.adaptiveCard(context, lightAlpha: .92),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: selected
+                ? accent
+                : AppColors.adaptiveBorder(context, alpha: .12),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  plan.isBestValue ? 22 : 16,
+                  16,
+                  16,
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: isDark ? .16 : .1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(plan.icon, color: accent, size: 22),
                     ),
-                    child: Icon(icon, color: accent, size: 30),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            plan.title,
+                            style: TextStyle(
+                              color: text,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            plan.description,
+                            style: TextStyle(
+                              color: muted.withValues(alpha: .9),
+                              fontSize: 13,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          title,
+                          plan.price,
                           style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: textColor,
+                            color: accent,
+                            fontSize: showSelector ? 15 : 20,
+                            fontWeight: FontWeight.w900,
                           ),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          description,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: mutedColor.withValues(alpha: 0.86),
+                        if (!showSelector) ...[
+                          const SizedBox(height: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: accent.withValues(alpha: .16),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              lifetimeLabel,
+                              style: TextStyle(
+                                color: accent,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
+                        if (showSelector) const SizedBox(height: 8),
+                        if (showSelector)
+                          Icon(
+                            selected
+                                ? AppIcons.checkCircle
+                                : AppIcons.radioButtonOff,
+                            color: selected
+                                ? accent
+                                : muted.withValues(alpha: .5),
+                            size: 22,
+                          ),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    price,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.adaptiveAccent(context),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            if (isBestValue)
-              Positioned(
-                top: 0,
-                right: 20,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.adaptiveAccent(context),
-                    borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(10),
-                      bottomRight: Radius.circular(10),
+              if (plan.isBestValue)
+                Positioned(
+                  top: 0,
+                  left: 16,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 3,
                     ),
-                  ),
-                  child: Text(
-                    AppLocalizations.of(context).bestValue,
-                    style: TextStyle(
-                      color: isDark ? AppColors.darkBackground : Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
+                    decoration: BoxDecoration(
+                      color: accent,
+                      borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(10),
+                      ),
+                    ),
+                    child: Text(
+                      bestValueLabel,
+                      style: TextStyle(
+                        color: onAccent,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class _BenefitsCard extends StatelessWidget {
+  const _BenefitsCard({required this.items});
+
+  final List<(IconData, String)> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = AppColors.isDark(context);
+    final text = AppColors.adaptiveText(context);
+    final accent = AppColors.adaptiveAccent(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
+      decoration: BoxDecoration(
+        color: AppColors.adaptiveCard(context, lightAlpha: .86),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.softGold.withValues(alpha: .16)),
+      ),
+      child: Column(
+        children: [
+          for (final (icon, label) in items)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent.withValues(alpha: isDark ? .16 : .1),
+                    ),
+                    child: Icon(icon, color: accent, size: 18),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        color: text,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                  Icon(AppIcons.checkCircle, color: accent, size: 20),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

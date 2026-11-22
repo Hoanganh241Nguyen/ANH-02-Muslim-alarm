@@ -41,11 +41,36 @@ class MainBottomNavBar extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           child: Row(
             children: [
-              _buildNavItem(context, 0, 'assets/images/icon/nav/ic_home.svg', AppLocalizations.of(context).home),
-              _buildNavItem(context, 1, 'assets/images/icon/nav/ic_qibla.svg', AppLocalizations.of(context).qibla),
-              _buildNavItem(context, 2, 'assets/images/icon/nav/ic_quran.svg', AppLocalizations.of(context).quran),
-              _buildNavItem(context, 3, 'assets/images/icon/nav/ic_tasbih.svg', AppLocalizations.of(context).tasbih),
-              _buildNavItem(context, 4, 'assets/images/icon/nav/ic_setting.svg', AppLocalizations.of(context).settings),
+              _buildNavItem(
+                context,
+                0,
+                'assets/images/icon/nav/ic_home.svg',
+                AppLocalizations.of(context).home,
+              ),
+              _buildNavItem(
+                context,
+                1,
+                'assets/images/icon/nav/ic_qibla.svg',
+                AppLocalizations.of(context).qibla,
+              ),
+              _buildNavItem(
+                context,
+                2,
+                'assets/images/icon/nav/ic_quran.svg',
+                AppLocalizations.of(context).quran,
+              ),
+              _buildNavItem(
+                context,
+                3,
+                'assets/images/icon/nav/ic_tasbih.svg',
+                AppLocalizations.of(context).tasbih,
+              ),
+              _buildNavItem(
+                context,
+                4,
+                'assets/images/icon/nav/ic_setting.svg',
+                AppLocalizations.of(context).settings,
+              ),
             ],
           ),
         ),

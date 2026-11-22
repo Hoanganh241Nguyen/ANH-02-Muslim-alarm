@@ -104,16 +104,16 @@ class AppLocalizationsHmn extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah Lej Zauv: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current ntawm $total Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Xaiv Surah';
 
   @override
   String get meccan => 'MECCAN';
@@ -752,7 +752,7 @@ class AppLocalizationsHmn extends AppLocalizations {
   String get qiblaFinder => 'Nrhiav Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Qibla Daim Ntawv Qhia Chaw';
 
   @override
   String get quran => 'Qur\'an';
@@ -1024,69 +1024,906 @@ class AppLocalizationsHmn extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Tseem muaj siab ntso ntawm koj lub vijtsam tseem ceeb.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Chaw teeb tsa';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Zaus';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Ceeb toom thov Vajtswv thiab lub tswb tag vijtsam';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Ceeb toom txhua hnub';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Txhua yam chaw teeb tsa ntawm ib qho chaw';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Sijhawm thov Vajtswv, Qibla, nyeem Quran thiab Tasbih nyob hauv ib tug phooj ywg txhua hnub.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Xa koj cov lus pom zoo rau support@quranpro.app. Koj cov lus qhia pab txhim kho Kev Thov Vajtswv, Quran, Qibla thiab Tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Nres suab';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ayah dhau los';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Ayah tom ntej';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Qhib suab';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Tsuas tshee xwb';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Tua';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Hom tsaus';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Tsis txwv';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Hla';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Yam khoom no tsis muaj tam sim no. Thov sim dua tom qab.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Rov qab tau kev yuav khoom';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Tab tom kho… co koj lub xov tooj ua tus lej 8';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Qhov chaw kwv yees';
+
+  @override
+  String get exploreMore => 'Tshawb nrhiav';
+
+  @override
+  String get namesOfAllah => '99 Lub Npe ntawm Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Nrhiav npe lossis lub ntsiab lus';
+
+  @override
+  String get noNamesFound => 'Tsis pom npe';
+
+  @override
+  String get islamicCalendar => 'Hnub Hli Islam';
+
+  @override
+  String get hijriCalendarSubtitle => 'Hnub Hijri thiab cov xwm txheej Islam';
+
+  @override
+  String get upcomingIslamicEvents => 'Cov xwm txheej tom ntej';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nyob rau $count hnub',
+      one: 'Tag kis',
+      zero: 'Hnub no',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Xyoo Tshiab Islam';
+
+  @override
+  String get eventAshura => 'Hnub Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra thiab Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Nruab nrab Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Pib ntawm Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Hnub Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Hnub Hijri raug suav (Umm al-Qura) thiab tej zaum txawv ib hnub ntawm koj qhov pom hli tshiab hauv zos.';
+
+  @override
+  String get holyMessageText1 =>
+      'Cov zoo tshaj plaws hauv nej yog cov neeg uas muaj tus cwj pwm thiab tus cwm pwm zoo tshaj plaws. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Allah tsis saib nej tus txiaj ntxwv thiab nej cov khoom muaj nqis, tiam sis nws saib nej lub siab thiab nej tej haujlwm. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Tej haujlwm uas Allah hlub tshaj plaws yog cov uas ruaj khov tshaj plaws, txawm yog me me los xij. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Kev siab zoo yog ib lub cim ntawm txoj kev ntseeg, thiab tus uas tsis siab zoo tsis muaj kev ntseeg. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'Hais lus zoo los yog nyob ntsiag to. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Koj tus phooj ywg txhua hnub rau kev thov Vajtswv, Quran thiab nco txog Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'Muaj dab tsi hauv';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Sijhawm thov Vajtswv & Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Sijhawm raug rau koj qhov chaw, nrog lub tswb Adhan tag vijtsam.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Qibla kev taw qhia';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Ib lub compass taw rau Kaaba txawm koj nyob qhov twg.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Nyeem Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Tag nrho 114 surah, nrog cov cim kom txuas ntxiv qhov koj nyeem tseg.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih digital';
+
+  @override
+  String get aboutFeatureTasbihBody =>
+      'Suav koj dhikr nrog ib qho tapping xwb.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 Lub Npe & hnub hli Islam';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, hnub Hijri thiab hnub so Islam.';
+
+  @override
+  String get aboutFeatureReminderTitle =>
+      'Ceeb toom txhua hnub & kev txuas ntxiv';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Ib zaj hadith txhua hnub thiab kev txuas ntxiv pab koj ua tsis tu ncua.';
+
+  @override
+  String get prayerTracker => 'Taug qab Kev Thov Vajtswv';
+
+  @override
+  String get prayerTrackerSubtitle =>
+      'Cim kev thov Vajtswv thaum thov tag lawm';
+
+  @override
+  String prayedToday(int count) {
+    return 'Hnub no thov tau $count/5';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Cim $prayer tias thov tag lawm';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer tseem tsis tau pib';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer cim tias thov tag lawm (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Txuas ntxiv $count hnub',
+      one: 'Txuas ntxiv 1 hnub',
+      zero: 'Tseem tsis muaj kev txuas ntxiv',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Ua tiav';
+
+  @override
+  String get totalPrayersLogged => 'Kev thov Vajtswv sau tseg';
+
+  @override
+  String get todayPrayers => 'Hnub no';
+
+  @override
+  String get fullDayStreakHint =>
+      'Kev txuas ntxiv suav cov hnub uas cim tag nrho tsib zaug thov Vajtswv.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Tsom ntsoov rau koj txoj kev pe hawm, tsis muaj xov tooj tshaj tawm.';
+
+  @override
+  String get paywallChoosePlan => 'Xaiv koj txoj kev npaj';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Txuas ntxiv · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote =>
+      'Them ib zaug xwb. Tsis yog kev sau npe tas li.';
+
+  @override
+  String get paywallBenefitNoAds =>
+      'Tsis muaj xov tooj tshaj tawm ntawm txhua lub vijtsam';
+
+  @override
+  String get paywallBenefitFocus =>
+      'Nyeem Quran thiab thov Vajtswv tsis muaj kev cuam tshuam';
+
+  @override
+  String get paywallBenefitLifetime => 'Them ib zaug, khaws mus ib txhis';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Txhawb nqa Quran Pro cov kev hloov tshiab yav tom ntej';
+
+  @override
+  String get paywallLifetime => 'Tas mus li';
+
+  @override
+  String get periodModeTitle => 'Hom coj khaub ncaws';
+
+  @override
+  String get periodModeOff =>
+      'Nres taug qab rau cov hnub uas koj tsis thov Vajtswv. Koj txoj kev txuas ntxiv tseem nyob.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Qhib txij li $date. Cov hnub no tsis ua rau koj txoj kev txuas ntxiv tawg.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Zam';
+
+  @override
+  String get periodLongPressHint =>
+      'Nias ntev rau ib hnub kom cim tias yog hnub zam.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Hnub Friday: npaj rau Jumu\'ah thiab nyeem Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Ceeb toom hnub Friday';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah thiab Surah Al-Kahf, hnub Friday 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar sawv ntxov';
+
+  @override
+  String get azkarEvening => 'Azkar yav tsaus ntuj';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Pib koj hnub nrog kev nco txog sawv ntxov.';
+
+  @override
+  String get azkarEveningReminderBody =>
+      'Lub sijhawm rau kev nco txog yav tsaus ntuj.';
+
+  @override
+  String get azkarReminderSetting => 'Ceeb toom Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle =>
+      'Sawv ntxov 7:00 thiab yav tsaus ntuj 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Ceeb toom Islam';
+
+  @override
+  String get addHomeWidget => 'Ntxiv widget rau lub vijtsam tseem ceeb';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Kev thov Vajtswv tom ntej thiab suav rov qab saib sai';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Koj lub launcher tsis tuaj yeem ntxiv widget los ntawm app. Nias ntev lub vijtsam tseem ceeb, qhib Widgets thiab xaiv Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Suav rov qab hauv kev ceeb toom';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Khaws kev thov Vajtswv tom ntej thiab lub sijhawm seem hauv kab ceeb toom';
+
+  @override
+  String get azkarTitle => 'Dua & Azkar';
+
+  @override
+  String get azkarSubtitle =>
+      'Kev nco txog txhua hnub los ntawm Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Rov ua $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Tap daim npav kom suav';
+
+  @override
+  String get azkarDone => 'Tiav';
+
+  @override
+  String get azkarAllDone => 'Tiav tag lawm. Allah yuav txais nws ntawm koj.';
+
+  @override
+  String get azkarReset => 'Pib dua';
+
+  @override
+  String azkarSource(String source) {
+    return 'Qhov chaw: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Sawv ntxov';
+
+  @override
+  String get azkarCatEvening => 'Yav tsaus ntuj';
+
+  @override
+  String get azkarCatAfterPrayer => 'Tom qab thov Vajtswv';
+
+  @override
+  String get azkarCatSleep => 'Ua ntej pw';
+
+  @override
+  String get azkarCatWaking => 'Thaum sawv';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Tsev teev ntuj';
+
+  @override
+  String get azkarCatHome => 'Tawm thiab nkag hauv tsev';
+
+  @override
+  String get azkarCatFood => 'Noj mov';
+
+  @override
+  String get azkarCatTravel => 'Mus ncig';
+
+  @override
+  String get azkarCatDistress => 'Txhawj xeeb & kev nyuaj siab';
+
+  @override
+  String get azkarCatForgiveness => 'Thov kev zam txim';
+
+  @override
+  String get azkarCatPraise => 'Qhuas Allah';
+
+  @override
+  String get widgetPromptTitle =>
+      'Sijhawm thov Vajtswv ntawm koj lub vijtsam tseem ceeb';
+
+  @override
+  String get widgetPromptBody =>
+      'Saib kev thov Vajtswv tom ntej thiab suav rov qab ncaj qha yam tsis tas qhib app.';
+
+  @override
+  String get widgetPromptAdd => 'Ntxiv widget';
+
+  @override
+  String get widgetPromptLater => 'Tej zaum tom qab';
+
+  @override
+  String get khatmTitle => 'Khatm kev npaj';
+
+  @override
+  String get khatmSubtitle => 'Nyeem tag nrho Quran raws sijhawm';
+
+  @override
+  String get khatmChoosePlan => 'Nyeem Quran tag hauv';
+
+  @override
+  String khatmDays(int days) {
+    return '$days hnub';
+  }
+
+  @override
+  String get khatmStart => 'Pib txoj kev npaj';
+
+  @override
+  String get khatmToday => 'Kev nyeem hnub no';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Nplooj $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Kuv nyeem hnub no ib feem tag lawm';
+
+  @override
+  String get khatmTodayDone => 'Hnub no ib feem tiav lawm';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 nplooj';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return 'Seem $days hnub';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Nplooj nyeem lawm';
+
+  @override
+  String get khatmFinished => 'Koj nyeem Quran tag lawm! Allah yuav txais nws.';
+
+  @override
+  String get khatmStartAgain => 'Pib khatm tshiab';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Khatm tiav: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Hloov txoj kev npaj';
+
+  @override
+  String get qadaTitle => 'Kev thov Vajtswv Qada';
+
+  @override
+  String get qadaSubtitle =>
+      'Taug qab kev thov Vajtswv uas tsis tau ua kom them rov qab';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count zaug thov Vajtswv yuav them rov qab';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return 'Them rov qab $count';
+  }
+
+  @override
+  String get qadaMakeUp => 'Them rov qab ib zaug';
+
+  @override
+  String get qadaEstimate => 'Ntxiv hnub uas tsis tau ua';
+
+  @override
+  String get qadaEstimateHint => 'Ntxiv ib zaug rau txhua hnub';
+
+  @override
+  String get qadaDaysField => 'Hnub';
+
+  @override
+  String get qadaAdd => 'Ntxiv';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Kwv yees $pages nplooj ib hnub';
+  }
+
+  @override
+  String get zakatTitle => 'Zakat tus suav';
+
+  @override
+  String get zakatSubtitle => '2.5% ntawm cov nyiaj khaws dhau nisab';
+
+  @override
+  String get zakatAssets => 'Yam koj muaj';
+
+  @override
+  String get zakatCash => 'Nyiaj ntsuab & nyiaj hauv tsev txhab nyiaj';
+
+  @override
+  String get zakatGoldGrams => 'Kub (grams)';
+
+  @override
+  String get zakatSilverGrams => 'Nyiaj (grams)';
+
+  @override
+  String get zakatInvestments => 'Kev nqis peev & khoom lag luam';
+
+  @override
+  String get zakatReceivables => 'Nyiaj lwm tus tshuav koj';
+
+  @override
+  String get zakatDebts => 'Nuj nqis yuav tsum them tam sim no';
+
+  @override
+  String get zakatPrices => 'Nqe hnub no (ib gram)';
+
+  @override
+  String get zakatGoldPrice => 'Nqe kub';
+
+  @override
+  String get zakatSilverPrice => 'Nqe nyiaj';
+
+  @override
+  String get zakatNisabBasis => 'Nisab raws li';
+
+  @override
+  String get zakatGoldNisab => 'Kub (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Nyiaj (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Cov nyiaj txiag yuav them zakat';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat yuav tsum them';
+
+  @override
+  String get zakatBelowNisab => 'Qis dua nisab: tsis tas them zakat.';
+
+  @override
+  String get zakatNeedPrice => 'Sau nqe kub lossis nyiaj kom suav nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Zakat yuav tsum them rau cov nyiaj txiag uas khaws tau ib xyoos hli puv. Rau cov rooj plaub tshwj xeeb, nug ib tug kws tshawb fawb.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, iftar thiab koj kev yoo mov';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days hnub txog Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Hnub $day ntawm Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor xaus';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Txog iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Txog thaum suhoor xaus';
+
+  @override
+  String get ramadanFastLog => 'Kuv txoj kev yoo mov';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return 'Yoo mov $count / $total hnub';
+  }
+
+  @override
+  String get ramadanFastHint => 'Tap ib hnub kom cim tias yoo mov lawm.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Ceeb toom Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 feeb ua ntej Fajr, thaum Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Lub sijhawm noj suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr yog $time. Noj thiab haus ua ntej lub sijhawm ntawd.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'Yuav tsum muaj sijhawm thov Vajtswv rau suhoor thiab iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua thaum iftar';
+
+  @override
+  String get azkarCatIftar => 'Rhuav kev yoo mov';
+
+  @override
+  String get verseOfTheDay => 'Ayah ntawm hnub';
+
+  @override
+  String get shortcutsNow => 'Tam sim no';
+
+  @override
+  String get shortcutKhatmToday => 'Nyeem Quran hnub no';
+
+  @override
+  String get shortcutStartKhatm => 'Npaj ib qho khatm';
+
+  @override
+  String get hifzTitle => 'Kawm ntawv';
+
+  @override
+  String get hifzSubtitle => 'Rov hais ayah kom nco';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Rov hais txhua ayah';
+
+  @override
+  String get hifzRounds => 'Rov hais tag nrho';
+
+  @override
+  String get hifzEndless => 'Txog thaum kuv nres';
+
+  @override
+  String get hifzHideText => 'Zais cov ntawv Arabic';
+
+  @override
+  String get hifzHideTextHint =>
+      'Tap ib qho ayah kom tshawb xyuas koj tus kheej';
+
+  @override
+  String get hifzStart => 'Pib kawm ntawv';
+
+  @override
+  String get hifzStop => 'Nres';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · zaus $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Phau qhia Wudu & Salah';
+
+  @override
+  String get guideSubtitle => 'Kauj ruam zuj zus';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Raws li kev coj ua Sunni feem ntau. Qee yam txawv ntawm cov tsev kawm; ua raws li koj tau kawm.';
+
+  @override
+  String guideStep(int n) {
+    return 'Kauj ruam $n';
+  }
+
+  @override
+  String get wudu1T => 'Lub hom phiaj thiab Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Npaj siab hauv koj lub plawv ua wudu, ces hais Bismillah.';
+
+  @override
+  String get wudu2T => 'Ntxuav tes';
+
+  @override
+  String get wudu2B =>
+      'Ntxuav ob txhais tes mus txog dab teg peb zaug, thiab nruab nrab ntawm tus ntiv tes.';
+
+  @override
+  String get wudu3T => 'Ntxuav qhov ncauj';
+
+  @override
+  String get wudu3B =>
+      'Muab dej rau hauv qhov ncauj, ntxhov thiab nthuav tawm, peb zaug.';
+
+  @override
+  String get wudu4T => 'Ntxuav qhov ntswg';
+
+  @override
+  String get wudu4B =>
+      'Rub dej rau hauv qhov ntswg nrog txhais tes sab xis thiab tshuab tawm nrog sab laug, peb zaug.';
+
+  @override
+  String get wudu5T => 'Ntxuav lub ntsej muag';
+
+  @override
+  String get wudu5B =>
+      'Ntxuav tag nrho lub ntsej muag, txij hauv plaub hau mus txog puab tsaig thiab ntawm pob ntseg mus rau pob ntseg, peb zaug.';
+
+  @override
+  String get wudu6T => 'Ntxuav caj npab';
+
+  @override
+  String get wudu6B =>
+      'Ntxuav caj npab sab xis txij ntiv tes mus txog xub pwg ncaj suav nrog, peb zaug, ces sab laug.';
+
+  @override
+  String get wudu7T => 'Ntsiav taub hau';
+
+  @override
+  String get wudu7B =>
+      'Nrog tes ntub, so taub hau txij pem hauv ntej mus rau tom qab thiab rov qab, ib zaug.';
+
+  @override
+  String get wudu8T => 'Ntsiav pob ntseg';
+
+  @override
+  String get wudu8B =>
+      'So sab hauv pob ntseg nrog tus ntiv tes taw thiab sab nraum nrog tus ntiv tes xoo, ib zaug.';
+
+  @override
+  String get wudu9T => 'Ntxuav taw';
+
+  @override
+  String get wudu9B =>
+      'Ntxuav taw sab xis mus txog pob taws suav nrog, peb zaug, thiab nruab nrab ntawm tus ntiv taw, ces taw sab laug.';
+
+  @override
+  String get wudu10T => 'Dua tom qab wudu';
+
+  @override
+  String get wudu10B => 'Ua timkhawv thiab thov Allah ntxuav koj kom huv.';
+
+  @override
+  String get salah1T => 'Tig mus rau Qibla';
+
+  @override
+  String get salah1B =>
+      'Sawv tig mus rau Qibla nrog wudu thiab npaj siab hauv koj lub plawv rau kev thov Vajtswv.';
+
+  @override
+  String get salah2T => 'Takbir pib';
+
+  @override
+  String get salah2B => 'Tsa tes thiab hais Allahu Akbar kom pib.';
+
+  @override
+  String get salah3T => 'Sawv thiab nyeem';
+
+  @override
+  String get salah3B =>
+      'Muab txhais tes xis tso saum sab laug. Nyeem Surah Al-Fatiha, ces lwm surah lossis qee ayah.';
+
+  @override
+  String get salah4T => 'Khoov (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Hais Allahu Akbar thiab khoov nrog nraub qaum ncaj thiab tes tso rau ntawm hauv caug.';
+
+  @override
+  String get salah5T => 'Sawv ntawm rukoo';
+
+  @override
+  String get salah5B =>
+      'Sawv ntsug thaum hais kab lus thawj zaug, ces zaum ob thaum sawv ncaj.';
+
+  @override
+  String get salah6T => 'Poob siab (sujood)';
+
+  @override
+  String get salah6B =>
+      'Hais Allahu Akbar thiab poob siab nrog pliab hauv ntej thiab qhov ntswg, ob txhais tes, ob lub hauv caug thiab cov ntiv taw.';
+
+  @override
+  String get salah7T => 'Zaum nruab nrab ntawm sujood';
+
+  @override
+  String get salah7B =>
+      'Hais Allahu Akbar, zaum luv luv, ces ua sujood zaum ob ib yam. Qhov ntawd ua tiav ib rak\'ah.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Tom qab txhua rak\'ah thib ob, zaum thiab nyeem tashahhud.';
+
+  @override
+  String get salah9T => 'Foom koob hmoov rau tus Yaj Saub';
+
+  @override
+  String get salah9B =>
+      'Thaum zaum zaum kawg, tom qab tashahhud, foom koob hmoov rau tus Yaj Saub ﷺ.';
+
+  @override
+  String get salah10T => 'Salam xaus';
+
+  @override
+  String get salah10B =>
+      'Tig koj lub ntsej muag mus rau sab xis thiab ces sab laug, hais As-salamu alaykum wa rahmatullah txhua zaus.';
+
+  @override
+  String get salahRakahs =>
+      'Rak\'ah yuav tsum ua: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

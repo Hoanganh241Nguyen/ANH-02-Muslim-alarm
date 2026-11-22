@@ -589,60 +589,60 @@ class _BookmarkItem extends StatelessWidget {
         ),
       ),
       child: Material(
- type: MaterialType.transparency,
- child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 12,
-        ),
-        leading: AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: accent.withValues(alpha: isDark ? .16 : .12),
-            borderRadius: BorderRadius.circular(14),
+        type: MaterialType.transparency,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 12,
           ),
-          child: Icon(AppIcons.bookmark, color: accent, size: 22),
-        ),
-        title: Text(
-          l10n.surahVerse(surah.englishName, ayah.number),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            color: textColor,
-            fontSize: 16,
-          ),
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 8.0),
-          child: Text(
-            ayah.text,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.arabic(color: mutedColor, size: 18),
-          ),
-        ),
-        onTap: () {
-          AnalyticsService().trackButtonTap(
-            'quran',
-            'bookmark_item_open',
-            params: {
-              'surah_number': surah.number,
-              'surah_name': surah.englishName,
-              'ayah': ayah.number,
-            },
-          );
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => SurahDetailPage(surah: surah),
+          leading: AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: isDark ? .16 : .12),
+              borderRadius: BorderRadius.circular(14),
             ),
-          );
-        },
+            child: Icon(AppIcons.bookmark, color: accent, size: 22),
+          ),
+          title: Text(
+            l10n.surahVerse(surah.englishName, ayah.number),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              color: textColor,
+              fontSize: 16,
+            ),
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Text(
+              ayah.text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.arabic(color: mutedColor, size: 18),
+            ),
+          ),
+          onTap: () {
+            AnalyticsService().trackButtonTap(
+              'quran',
+              'bookmark_item_open',
+              params: {
+                'surah_number': surah.number,
+                'surah_name': surah.englishName,
+                'ayah': ayah.number,
+              },
+            );
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SurahDetailPage(surah: surah),
+              ),
+            );
+          },
+        ),
       ),
-),
     );
   }
 }

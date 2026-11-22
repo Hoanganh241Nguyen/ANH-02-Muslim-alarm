@@ -21,6 +21,8 @@ enum ScreenAds {
   noti,
   location1,
   location2,
+  language1,
+  language2,
   country,
   namesAllah,
   bookmark,
@@ -101,6 +103,8 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.noti:
       case ScreenAds.location1:
       case ScreenAds.location2:
+      case ScreenAds.language1:
+      case ScreenAds.language2:
       case ScreenAds.country:
       case ScreenAds.namesAllah:
       case ScreenAds.bookmark:
@@ -130,6 +134,10 @@ extension ScreenAdsExtension on ScreenAds {
         return 'native_location_1_on_off';
       case ScreenAds.location2:
         return 'native_location_2_on_off';
+      case ScreenAds.language1:
+        return 'native_language_1_on_off';
+      case ScreenAds.language2:
+        return 'native_language_2_on_off';
       case ScreenAds.country:
         return 'native_country_on_off';
       case ScreenAds.namesAllah:
@@ -182,6 +190,8 @@ extension ScreenAdsExtension on ScreenAds {
         return 'banner_splash_on_off';
       case ScreenAds.location1:
       case ScreenAds.location2:
+      case ScreenAds.language1:
+      case ScreenAds.language2:
       case ScreenAds.country:
       case ScreenAds.namesAllah:
       case ScreenAds.bookmark:
@@ -232,10 +242,12 @@ extension ScreenAdsExtension on ScreenAds {
         );
       case ScreenAds.splash:
         return AdUnitIds._banner(
-          release: 'ca-app-pub-7111629496407310/2481042267',
+          release: 'ca-app-pub-7111629496407310/5852434697',
         );
       case ScreenAds.location1:
       case ScreenAds.location2:
+      case ScreenAds.language1:
+      case ScreenAds.language2:
       case ScreenAds.country:
       case ScreenAds.namesAllah:
       case ScreenAds.bookmark:
@@ -267,6 +279,14 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.location2:
         return AdUnitIds._native(
           release: 'ca-app-pub-7111629496407310/4879978716',
+        );
+      case ScreenAds.language1:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7111629496407310/2610746576',
+        );
+      case ScreenAds.language2:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7111629496407310/4156209641',
         );
       case ScreenAds.country:
         return AdUnitIds._native(
@@ -313,12 +333,19 @@ extension ScreenAdsExtension on ScreenAds {
     }
   }
 
+  /// Large anchored adaptive banners are much taller (123dp on a Pixel 4a)
+  /// and leave a tall white strip under the nav bar, so every banner slot
+  /// uses the standard 320x50 size.
+  bool get usesLargeBanner => false;
+
   NativeAdFactoryId get nativeFactory {
     switch (this) {
       case ScreenAds.nativeFullscreen:
         return NativeAdFactoryId.fullscreen;
       case ScreenAds.quranDetailList:
       case ScreenAds.quranList:
+      case ScreenAds.language1:
+      case ScreenAds.language2:
         return NativeAdFactoryId.small;
       default:
         return NativeAdFactoryId.high;

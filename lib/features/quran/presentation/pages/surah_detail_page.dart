@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +14,8 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../provider/quran_provider.dart';
+import '../widgets/hifz_sheet.dart';
+import '../../domain/hifz.dart';
 import '../../domain/entities/ayah.dart';
 import '../../domain/entities/surah.dart';
 
@@ -30,6 +34,82 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   final Map<int, GlobalKey> _itemKeys = {};
   Ayah? _lastScrolledAyah;
   late final QuranProvider _quranProvider;
+
+  // Memorisation: hide the Arabic text, revealing an ayah on tap.
+  bool _hideText = false;
+  final Set<int> _revealed = {};
+
+  Future<void> _openHifz(QuranProvider provider) async {
+    final ayahs = provider.ayahs;
+    if (ayahs.isEmpty) return;
+    final current = provider.currentAyah;
+    final initial = current == null
+        ? 0
+        : ayahs
+              .indexWhere((a) => a.number == current.number)
+              .clamp(0, ayahs.length - 1);
+    AnalyticsService().trackButtonTap(
+      'surah_detail',
+      'hifz_open',
+      params: {'surah_number': widget.surah.number},
+    );
+    final settings = await showModalBottomSheet<HifzSettings>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => HifzSheet(ayahCount: ayahs.length, initialIndex: initial),
+    );
+    if (settings == null || !mounted) return;
+    AnalyticsService().trackButtonTap('surah_detail', 'hifz_start');
+    setState(() {
+      _hideText = settings.hideText;
+      _revealed.clear();
+    });
+    await provider.startHifz(settings);
+  }
+
+  Widget _hifzBanner(QuranProvider provider) {
+    final l10n = AppLocalizations.of(context);
+    final settings = provider.hifz!;
+    final progress = provider.hifzProgress;
+    final accent = AppColors.adaptiveAccent(context);
+    return Material(
+      color: AppColors.isDark(context) ? AppColors.darkCard : Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      elevation: 3,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+        child: Row(
+          children: [
+            Icon(Icons.psychology_rounded, color: accent),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                l10n.hifzStatus(
+                  provider.currentAyah?.number ?? settings.startIndex + 1,
+                  progress?.repetition ?? 1,
+                  settings.repeatEach,
+                  progress?.round ?? 1,
+                ),
+                style: AppTypography.body(
+                  context,
+                  size: 13,
+                  weight: FontWeight.w800,
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                setState(() => _hideText = false);
+                provider.stopHifz();
+              },
+              child: Text(l10n.hifzStop),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -98,11 +178,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
           appBar: AppBaseAppBar(
             backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
             leading: IconButton(
-              icon: Icon(
-                AppIcons.arrowBackIosNew,
-                color: textColor,
-                size: 20,
-              ),
+              icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
               onPressed: () {
                 AnalyticsService().trackButtonTap(
                   'surah_detail',
@@ -123,6 +199,11 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                 ).pageNumber(widget.surah.firstPage!),
             ].join(' • '),
             actions: [
+              IconButton(
+                tooltip: AppLocalizations.of(context).hifzTitle,
+                icon: Icon(Icons.psychology_rounded, color: textColor),
+                onPressed: () => _openHifz(provider),
+              ),
               IconButton(
                 icon: Icon(AppIcons.search, color: textColor),
                 onPressed: () {
@@ -298,16 +379,36 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                                 ),
                               ),
                               const SizedBox(height: 20),
-                              Text(
-                                ayah.text,
-                                textAlign: TextAlign.right,
-                                style: AppTypography.arabic(
-                                  color: textColor,
-                                  size: 28,
-                                  height: 2.2,
+                              GestureDetector(
+                                onTap: _hideText
+                                    ? () => setState(() {
+                                        if (!_revealed.remove(ayahIndex)) {
+                                          _revealed.add(ayahIndex);
+                                        }
+                                      })
+                                    : null,
+                                child: ImageFiltered(
+                                  enabled:
+                                      _hideText &&
+                                      !_revealed.contains(ayahIndex),
+                                  imageFilter: ImageFilter.blur(
+                                    sigmaX: 9,
+                                    sigmaY: 9,
+                                  ),
+                                  child: Text(
+                                    ayah.text,
+                                    textAlign: TextAlign.right,
+                                    style: AppTypography.arabic(
+                                      color: textColor,
+                                      size: 28,
+                                      height: 2.2,
+                                    ),
+                                  ),
                                 ),
                               ),
-                              if (ayah.transliteration.isNotEmpty) ...[
+                              if (ayah.transliteration.isNotEmpty &&
+                                  !(_hideText &&
+                                      !_revealed.contains(ayahIndex))) ...[
                                 const SizedBox(height: 14),
                                 Text(
                                   ayah.transliteration,
@@ -339,6 +440,13 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                         );
                       },
                     ),
+                    if (provider.hifz != null)
+                      Positioned(
+                        left: 16,
+                        right: 16,
+                        top: 8,
+                        child: _hifzBanner(provider),
+                      ),
                     if (showAudioPlayer)
                       Positioned(
                         left: 16,
@@ -450,11 +558,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                       );
                       unawaited(provider.stopAudio());
                     },
-                    icon: Icon(
-                      AppIcons.close,
-                      color: mutedColor,
-                      size: 20,
-                    ),
+                    icon: Icon(AppIcons.close, color: mutedColor, size: 20),
                   ),
                 ],
               ),

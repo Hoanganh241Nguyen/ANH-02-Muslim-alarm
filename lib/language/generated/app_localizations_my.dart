@@ -104,22 +104,22 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'အာယတ် အမှတ်: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$total ခုအနက် $current အာယတ်';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'ဆူရာ ရွေးပါ';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'မက္ကာ';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'မဒီနာ';
 
   @override
   String levelNumber(Object level) {
@@ -761,7 +761,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qiblaFinder => 'ကိဗ်လာ ရှာဖွေစနစ်';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'ကိဗ်လာ မြေပုံ';
 
   @override
   String get quran => 'ကုရ်အာန်';
@@ -1033,69 +1033,901 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'ပင်မစာမျက်နှာတွင် စိတ်ဓာတ်ခွန်အား ရယူပါ။';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'ဆက်တင်များ';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'အကြိမ်များ';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'ဆုတောင်းချိန် သတိပေးချက်နှင့် မျက်နှာပြင်အပြည့် နှိုးစက်';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'နေ့စဉ် သတိပေးချက်';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace => 'အက်ပ်ဆက်တင်အားလုံး တစ်နေရာတည်း';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'ဆုတောင်းချိန်၊ ကိဗ်လာ၊ ကုရ်အာန်ဖတ်ခြင်းနှင့် တက်စ်ဗီဟ် တစ်ခုတည်းသော နေ့စဉ်အဖော်။';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'support@quranpro.app သို့ အကြံပြုချက်ပို့ပါ။ သင့်အကြံပြုချက်များက ဆုတောင်း၊ ကုရ်အာန်၊ ကိဗ်လာနှင့် တက်စ်ဗီဟ်ကို တိုးတက်စေပါသည်။';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'အသံရပ်ရန်';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'ယခင် အာယတ်';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'နောက် အာယတ်';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'အသံဖွင့်';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'တုန်ခါရုံသာ';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'ပိတ်';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'အမှောင်မုဒ်';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'အကန့်အသတ်မရှိ';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'ကျော်ရန်';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'ဤပစ္စည်းကို ယခုမရနိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'ဝယ်ယူမှုများ ပြန်လည်ရယူရန်';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass => 'ချိန်ညှိနေသည်… ဖုန်းကို ၈ ပုံစံ လှုပ်ပါ';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'ခန့်မှန်းတည်နေရာ';
+
+  @override
+  String get exploreMore => 'ရှာဖွေရန်';
+
+  @override
+  String get namesOfAllah => 'အလ္လာဟ်၏ အမည်တော် ၉၉ ပါး';
+
+  @override
+  String get asmaUlHusna => 'အသ်မာအ်ဥလ်-ဟုစ်နာ';
+
+  @override
+  String get searchNames => 'အမည် သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်';
+
+  @override
+  String get noNamesFound => 'အမည် မတွေ့ပါ';
+
+  @override
+  String get islamicCalendar => 'အစ္စလာမ့် ပြက္ခဒိန်';
+
+  @override
+  String get hijriCalendarSubtitle =>
+      'ဟိဂျ်ရီရက်စွဲများနှင့် အစ္စလာမ့်ပွဲတော်များ';
+
+  @override
+  String get upcomingIslamicEvents => 'လာမည့် ပွဲတော်များ';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ရက်အကြာ',
+      one: 'မနက်ဖြန်',
+      zero: 'ယနေ့',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'အစ္စလာမ့် နှစ်သစ်ကူး';
+
+  @override
+  String get eventAshura => 'အာရှူရာ နေ့';
+
+  @override
+  String get eventMawlid => 'မဝ်လိဒ် အန်-နဘီ';
+
+  @override
+  String get eventIsraMiraj => 'အစ်စရာနှင့် မိအ်ရာဂျ်';
+
+  @override
+  String get eventMidShaban => 'ရှအ်ဘာန် လလယ်';
+
+  @override
+  String get eventRamadanStart => 'ရမ်ဇာန် စတင်ခြင်း';
+
+  @override
+  String get eventLaylatAlQadr => 'လိုင်လတ်အလ်-ကဒ်ရ်';
+
+  @override
+  String get eventEidAlFitr => 'အီဒ်အလ်-ဖိတ်ရ်';
+
+  @override
+  String get eventArafah => 'အရဖာ နေ့';
+
+  @override
+  String get eventEidAlAdha => 'အီဒ်အလ်-အဒ်ဟာ';
+
+  @override
+  String get hijriDateNote =>
+      'ဟိဂျ်ရီရက်စွဲများကို တွက်ချက်ထားခြင်း (ဥမ္မ အလ်-ကုရာ) ဖြစ်ပြီး ဒေသတွင်း လမြင်ချိန်နှင့် တစ်ရက်ကွာနိုင်ပါသည်။';
+
+  @override
+  String get holyMessageText1 =>
+      'သင်တို့အနက် အကောင်းဆုံးသူမှာ အကျင့်စာရိတ္တ အကောင်းဆုံးသူများ ဖြစ်သည်။ (စဟီဟ် ဗုခါရီ)';
+
+  @override
+  String get holyMessageText2 =>
+      'အလ္လာဟ်သည် သင်တို့၏ ရုပ်ရည်နှင့် ပစ္စည်းဥစ္စာကို မကြည့်ပါ။ သင်တို့၏ နှလုံးသားနှင့် ကောင်းမှုများကို ကြည့်တော်မူသည်။ (မုစ်လင်မ်)';
+
+  @override
+  String get holyMessageText3 =>
+      'အလ္လာဟ်ထံ အချစ်ဆုံး ကောင်းမှုများမှာ သေးငယ်စေကာမူ အဆက်မပြတ် ပြုလုပ်သောအရာများ ဖြစ်သည်။ (ဗုခါရီ)';
+
+  @override
+  String get holyMessageText4 =>
+      'ကြင်နာမှုသည် အီမာန်၏ လက္ခဏာဖြစ်ပြီး ကြင်နာမှုမရှိသူတွင် အီမာန်မရှိ။ (မုစ်လင်မ်)';
+
+  @override
+  String get holyMessageText5 =>
+      'ကောင်းသောစကားပြောပါ သို့မဟုတ် တိတ်ဆိတ်နေပါ။ (ဗုခါရီ)';
+
+  @override
+  String get aboutTagline =>
+      'ဆုတောင်း၊ ကုရ်အာန်နှင့် အလ္လာဟ်ကို အောက်မေ့ခြင်းအတွက် သင်၏ နေ့စဉ်အဖော်။';
+
+  @override
+  String get aboutFeaturesTitle => 'ပါဝင်သည်များ';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'ဆုတောင်းချိန်နှင့် အဇာန်';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'သင့်တည်နေရာအတွက် တိကျသော အချိန်များနှင့် မျက်နှာပြင်အပြည့် အဇာန်နှိုးစက်များ။';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'ကိဗ်လာ လားရာ';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'သင်ဘယ်မှာရှိရှိ ကအ်ဗဟ်ကို ညွှန်ပြသော သံလိုက်အိမ်မြှောင်။';
+
+  @override
+  String get aboutFeatureQuranTitle => 'ကုရ်အာန် ဖတ်ရန်';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'ဆူရာ ၁၁၄ ခုလုံးနှင့် ရပ်ထားရာမှ ဆက်ဖတ်ရန် စာညှပ်များ။';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'ဒစ်ဂျစ်တယ် တက်စ်ဗီဟ်';
+
+  @override
+  String get aboutFeatureTasbihBody =>
+      'တစ်ချက်တို့ရုံဖြင့် သင့်ဇိက်ရ်ကို ရေတွက်ပါ။';
+
+  @override
+  String get aboutFeatureNamesTitle =>
+      'အမည်တော် ၉၉ ပါးနှင့် အစ္စလာမ့်ပြက္ခဒိန်';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'အသ်မာအ်ဥလ်-ဟုစ်နာ၊ ဟိဂျ်ရီရက်စွဲများနှင့် အစ္စလာမ့်ပွဲတော်များ။';
+
+  @override
+  String get aboutFeatureReminderTitle =>
+      'နေ့စဉ် သတိပေးချက်နှင့် ဆက်တိုက်မှတ်တမ်း';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'နေ့စဉ် ဟဒီးသ်တစ်ခုနှင့် မပြတ်စဉ်ဆက်လုပ်ရန် ကူညီသော ဆက်တိုက်မှတ်တမ်းများ။';
+
+  @override
+  String get prayerTracker => 'ဆုတောင်း မှတ်တမ်း';
+
+  @override
+  String get prayerTrackerSubtitle => 'ဆုတောင်းပြီးသောအခါ အမှတ်ခြစ်ပါ';
+
+  @override
+  String prayedToday(int count) {
+    return 'ယနေ့ $count/5 ဆုတောင်းပြီး';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return '$prayer ကို ဆုတောင်းပြီးအဖြစ် မှတ်ပါ';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer အချိန် မစသေးပါ';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer ကို ဆုတောင်းပြီးအဖြစ် မှတ်ပြီး (+၁၀ ဟသနတ်)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ရက်ဆက်တိုက်',
+      one: '၁ ရက်ဆက်တိုက်',
+      zero: 'ဆက်တိုက်မှတ်တမ်း မရှိသေးပါ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'ပြီးမြောက်မှု';
+
+  @override
+  String get totalPrayersLogged => 'မှတ်တမ်းတင်ထားသော ဆုတောင်းများ';
+
+  @override
+  String get todayPrayers => 'ယနေ့';
+
+  @override
+  String get fullDayStreakHint =>
+      'ဆုတောင်းငါးချိန်လုံး မှတ်ထားသော ရက်များကို ဆက်တိုက်မှတ်တမ်းတွင် ရေတွက်သည်။';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'ကြော်ငြာမရှိဘဲ သင့်ဝတ်ပြုကိုးကွယ်မှုကို အပြည့်အဝ အာရုံစိုက်ပါ။';
+
+  @override
+  String get paywallChoosePlan => 'သင့်အစီအစဉ်ကို ရွေးပါ';
+
+  @override
+  String paywallContinue(String price) {
+    return 'ဆက်လက်ရန် · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote =>
+      'တစ်ကြိမ်တည်း ပေးချေမှု။ စာရင်းသွင်းမှု မဟုတ်ပါ။';
+
+  @override
+  String get paywallBenefitNoAds => 'မည်သည့်စာမျက်နှာတွင်မျှ ကြော်ငြာမရှိ';
+
+  @override
+  String get paywallBenefitFocus =>
+      'အနှောင့်အယှက်မရှိ ကုရ်အာန်ဖတ်ပြီး ဆုတောင်းပါ';
+
+  @override
+  String get paywallBenefitLifetime => 'တစ်ကြိမ်ပေးပြီး ထာဝရ အသုံးပြုပါ';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Quran Pro ၏ အနာဂတ် အပ်ဒိတ်များကို ပံ့ပိုးပါ';
+
+  @override
+  String get paywallLifetime => 'တစ်သက်တာ';
+
+  @override
+  String get periodModeTitle => 'ရာသီမုဒ်';
+
+  @override
+  String get periodModeOff =>
+      'ဆုတောင်းမပြုသောရက်များတွင် မှတ်တမ်းကို ခေတ္တရပ်ပါ။ သင့်ဆက်တိုက်မှတ်တမ်း ဆက်ရှိနေမည်။';
+
+  @override
+  String periodModeOn(String date) {
+    return '$date မှစ၍ ဖွင့်ထားသည်။ ဤရက်များက သင့်ဆက်တိုက်မှတ်တမ်းကို မဖြတ်ပါ။';
+  }
+
+  @override
+  String get periodExcusedDay => 'ကင်းလွတ်ခွင့်';
+
+  @override
+  String get periodLongPressHint =>
+      'ရက်စွဲကို ကင်းလွတ်ခွင့်ရက်အဖြစ်မှတ်ရန် ဖိထားပါ။';
+
+  @override
+  String get fridayReminderTitle => 'ဂျုမ်မုအဗ် မုဘာရက်';
+
+  @override
+  String get fridayReminderBody =>
+      'ယနေ့ သောကြာနေ့: ဂျုမ်မုအဗ်အတွက် ပြင်ဆင်ပြီး ဆူရာအလ်-ကဟ်ဖ် ဖတ်ပါ။';
+
+  @override
+  String get fridayReminderSetting => 'သောကြာနေ့ သတိပေးချက်';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'ဂျုမ်မုအဗ်နှင့် ဆူရာအလ်-ကဟ်ဖ်၊ သောကြာနံနက် ၁၀:၀၀';
+
+  @override
+  String get azkarMorning => 'နံနက် အစ်ကာရ်';
+
+  @override
+  String get azkarEvening => 'ညနေ အစ်ကာရ်';
+
+  @override
+  String get azkarMorningReminderBody => 'နံနက်ဇိက်ရ်ဖြင့် သင့်နေ့ကို စတင်ပါ။';
+
+  @override
+  String get azkarEveningReminderBody => 'ညနေဇိက်ရ်အတွက် အချိန်ရောက်ပါပြီ။';
+
+  @override
+  String get azkarReminderSetting => 'အစ်ကာရ် သတိပေးချက်များ';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'နံနက် ၇:၀၀ နှင့် ညနေ ၁၇:၀၀';
+
+  @override
+  String get islamicRemindersChannel => 'အစ္စလာမ့် သတိပေးချက်များ';
+
+  @override
+  String get addHomeWidget => 'ပင်မစာမျက်နှာတွင် ဝစ်ဂျက်ထည့်ရန်';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'နောက်ဆုတောင်းချိန်နှင့် ရေတွက်နေချိန်ကို တစ်ချက်တည်း ကြည့်ပါ';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'သင့် launcher က အက်ပ်မှ ဝစ်ဂျက်မထည့်နိုင်ပါ။ ပင်မစာမျက်နှာကို ဖိထားပြီး Widgets ကိုဖွင့်ကာ Quran Pro ကို ရွေးပါ။';
+
+  @override
+  String get countdownNotification => 'အသိပေးချက်တွင် ရေတွက်ချိန်';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'နောက်ဆုတောင်းချိန်နှင့် ကျန်ချိန်ကို အသိပေးဘားတွင် ထားပါ';
+
+  @override
+  String get azkarTitle => 'ဒူအာနှင့် အစ်ကာရ်';
+
+  @override
+  String get azkarSubtitle => 'ဟစ်စ်န် အလ်-မုစ်လင်မ်မှ နေ့စဉ်ဇိက်ရ်';
+
+  @override
+  String azkarCount(int count) {
+    return 'အစ်ကာရ် $count ခု';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return '$count× ထပ်ရန်';
+  }
+
+  @override
+  String get azkarTapToCount => 'ရေတွက်ရန် ကတ်ကို တို့ပါ';
+
+  @override
+  String get azkarDone => 'ပြီးပြီ';
+
+  @override
+  String get azkarAllDone =>
+      'အားလုံးပြီးပါပြီ။ အလ္လာဟ်က သင့်ထံမှ လက်ခံတော်မူပါစေ။';
+
+  @override
+  String get azkarReset => 'ပြန်စရန်';
+
+  @override
+  String azkarSource(String source) {
+    return 'ရင်းမြစ်: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'နံနက်';
+
+  @override
+  String get azkarCatEvening => 'ညနေ';
+
+  @override
+  String get azkarCatAfterPrayer => 'ဆုတောင်းပြီးနောက်';
+
+  @override
+  String get azkarCatSleep => 'အိပ်ခါနီး';
+
+  @override
+  String get azkarCatWaking => 'အိပ်ရာနိုးချိန်';
+
+  @override
+  String get azkarCatAdhan => 'အဇာန်';
+
+  @override
+  String get azkarCatWudu => 'ဝုဇူ';
+
+  @override
+  String get azkarCatMosque => 'ဗလီ';
+
+  @override
+  String get azkarCatHome => 'အိမ်မှထွက်ခြင်းနှင့် ဝင်ခြင်း';
+
+  @override
+  String get azkarCatFood => 'အစားအစာစားခြင်း';
+
+  @override
+  String get azkarCatTravel => 'ခရီးသွားခြင်း';
+
+  @override
+  String get azkarCatDistress => 'စိတ်ပူပန်မှုနှင့် ဒုက္ခ';
+
+  @override
+  String get azkarCatForgiveness => 'ခွင့်လွှတ်ခြင်းတောင်းခံခြင်း';
+
+  @override
+  String get azkarCatPraise => 'အလ္လာဟ်ကို ချီးမွမ်းခြင်း';
+
+  @override
+  String get widgetPromptTitle => 'ပင်မစာမျက်နှာတွင် ဆုတောင်းချိန်';
+
+  @override
+  String get widgetPromptBody =>
+      'အက်ပ်မဖွင့်ဘဲ နောက်ဆုတောင်းချိန်နှင့် တိုက်ရိုက်ရေတွက်ချိန်ကို ကြည့်ပါ။';
+
+  @override
+  String get widgetPromptAdd => 'ဝစ်ဂျက်ထည့်ရန်';
+
+  @override
+  String get widgetPromptLater => 'နောက်မှ';
+
+  @override
+  String get khatmTitle => 'ခတ်မ် အစီအစဉ်';
+
+  @override
+  String get khatmSubtitle => 'ကုရ်အာန်တစ်ခုလုံးကို အချိန်မီ အပြီးသတ်ပါ';
+
+  @override
+  String get khatmChoosePlan => 'ကုရ်အာန်ကို အပြီးသတ်ရန်';
+
+  @override
+  String khatmDays(int days) {
+    return '$days ရက်';
+  }
+
+  @override
+  String get khatmStart => 'အစီအစဉ် စတင်ရန်';
+
+  @override
+  String get khatmToday => 'ယနေ့ ဖတ်ရန်';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'စာမျက်နှာ $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'ယနေ့အပိုင်း ဖတ်ပြီးပါပြီ';
+
+  @override
+  String get khatmTodayDone => 'ယနေ့အပိုင်း ပြီးပါပြီ';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / ၆၀၄ စာမျက်နှာ';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days ရက် ကျန်သည်';
+  }
+
+  @override
+  String get khatmCurrentPage => 'ဖတ်ပြီးသော စာမျက်နှာများ';
+
+  @override
+  String get khatmFinished =>
+      'သင် ကုရ်အာန်ကို အပြီးသတ်ပါပြီ! အလ္လာဟ်က လက်ခံတော်မူပါစေ။';
+
+  @override
+  String get khatmStartAgain => 'ခတ်မ်အသစ် စတင်ရန်';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'ပြီးစီးသော ခတ်မ်: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'အစီအစဉ် ပြောင်းရန်';
+
+  @override
+  String get qadaTitle => 'ကဒါ ဆုတောင်းများ';
+
+  @override
+  String get qadaSubtitle => 'လွတ်သွားသော ဆုတောင်းများကို အစားချေရန် မှတ်ပါ';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return 'အစားချေရန် ဆုတောင်း $count ချိန်';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count ချိန် အစားချေပြီး';
+  }
+
+  @override
+  String get qadaMakeUp => 'တစ်ချိန် အစားချေပြီး';
+
+  @override
+  String get qadaEstimate => 'လွတ်သွားသောရက်များ ထည့်ရန်';
+
+  @override
+  String get qadaEstimateHint =>
+      'တစ်ရက်လျှင် ဆုတောင်းတစ်မျိုးစီ တစ်ချိန်စီ ထည့်သည်';
+
+  @override
+  String get qadaDaysField => 'ရက်';
+
+  @override
+  String get qadaAdd => 'ထည့်ရန်';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'တစ်ရက်လျှင် စာမျက်နှာ $pages ခန့်';
+  }
+
+  @override
+  String get zakatTitle => 'ဇကာသ် တွက်ချက်စက်';
+
+  @override
+  String get zakatSubtitle => 'နိစ်ဆာဘ်ထက်ကျော်သော စုဆောင်းငွေ၏ ၂.၅%';
+
+  @override
+  String get zakatAssets => 'သင်ပိုင်ဆိုင်သည်များ';
+
+  @override
+  String get zakatCash => 'ငွေသားနှင့် ဘဏ်လက်ကျန်';
+
+  @override
+  String get zakatGoldGrams => 'ရွှေ (ဂရမ်)';
+
+  @override
+  String get zakatSilverGrams => 'ငွေ (ဂရမ်)';
+
+  @override
+  String get zakatInvestments =>
+      'ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုန်သွယ်ကုန်ပစ္စည်း';
+
+  @override
+  String get zakatReceivables => 'သင့်ထံ ပေးရန်ကျန်သောငွေ';
+
+  @override
+  String get zakatDebts => 'ယခုပေးရမည့် အကြွေး';
+
+  @override
+  String get zakatPrices => 'ယနေ့ဈေးနှုန်း (တစ်ဂရမ်)';
+
+  @override
+  String get zakatGoldPrice => 'ရွှေဈေး';
+
+  @override
+  String get zakatSilverPrice => 'ငွေဈေး';
+
+  @override
+  String get zakatNisabBasis => 'နိစ်ဆာဘ် အခြေခံ';
+
+  @override
+  String get zakatGoldNisab => 'ရွှေ (၈၅ ဂရမ်)';
+
+  @override
+  String get zakatSilverNisab => 'ငွေ (၅၉၅ ဂရမ်)';
+
+  @override
+  String get zakatNetWealth => 'ဇကာသ်ပေးရမည့် စည်းစိမ်';
+
+  @override
+  String get zakatNisab => 'နိစ်ဆာဘ်';
+
+  @override
+  String get zakatDue => 'ပေးရမည့် ဇကာသ်';
+
+  @override
+  String get zakatBelowNisab => 'နိစ်ဆာဘ်အောက်: ဇကာသ် ပေးရန်မလို။';
+
+  @override
+  String get zakatNeedPrice =>
+      'နိစ်ဆာဘ်တွက်ရန် ရွှေ သို့မဟုတ် ငွေဈေးကို ထည့်ပါ။';
+
+  @override
+  String get zakatDisclaimer =>
+      'လပြက္ခဒိန်တစ်နှစ်ပြည့်အောင် ထားရှိသော စည်းစိမ်ကို ဇကာသ်ပေးရမည်။ အထူးအခြေအနေများတွင် ပညာရှင်ကို မေးပါ။';
+
+  @override
+  String get ramadanTitle => 'ရမ်ဇာန်';
+
+  @override
+  String get ramadanSubtitle => 'စဟူရ်၊ အီဖ်တာနှင့် သင်၏ အစာအဖြတ်များ';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return 'ရမ်ဇာန်သို့ $days ရက်';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'ရမ်ဇာန် ရက် $day';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'စဟူရ် ပြီးဆုံးချိန်';
+
+  @override
+  String get ramadanIftar => 'အီဖ်တာ';
+
+  @override
+  String get ramadanUntilIftar => 'အီဖ်တာအထိ';
+
+  @override
+  String get ramadanUntilSuhoor => 'စဟူရ်ပြီးဆုံးချိန်အထိ';
+
+  @override
+  String get ramadanFastLog => 'ကျွန်ုပ်၏ အစာအဖြတ်များ';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return 'အစာဝတ် $count / $total ရက်';
+  }
+
+  @override
+  String get ramadanFastHint => 'အစာဝတ်ကြောင်း မှတ်ရန် ရက်ကို တို့ပါ။';
+
+  @override
+  String get ramadanSuhoorReminder => 'စဟူရ် သတိပေးချက်';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      'ရမ်ဇာန်တွင် ဖဂျ်ရ်မတိုင်မီ ၄၅ မိနစ်';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'စဟူရ်စားချိန်';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'ဖဂျ်ရ်သည် $time တွင်ဖြစ်သည်။ ထိုမတိုင်မီ စားသောက်ပါ။';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'စဟူရ်နှင့် အီဖ်တာအတွက် ဆုတောင်းချိန်များ လိုအပ်သည်။';
+
+  @override
+  String get ramadanDuaIftar => 'အီဖ်တာ ဒူအာ';
+
+  @override
+  String get azkarCatIftar => 'အစာဖြေခြင်း';
+
+  @override
+  String get verseOfTheDay => 'ယနေ့၏ အာယတ်';
+
+  @override
+  String get shortcutsNow => 'ယခုအတွက်';
+
+  @override
+  String get shortcutKhatmToday => 'ယနေ့ ကုရ်အာန်ဖတ်ရန်';
+
+  @override
+  String get shortcutStartKhatm => 'ခတ်မ် စီစဉ်ရန်';
+
+  @override
+  String get hifzTitle => 'အလွတ်ကျက်ရန်';
+
+  @override
+  String get hifzSubtitle => 'အာယတ်များ စိတ်ထဲမှတ်မိသည်အထိ ထပ်ခါထပ်ခါ ရွတ်ပါ';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'အာယတ် $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'အာယတ်တိုင်း ထပ်ရွတ်ရန်';
+
+  @override
+  String get hifzRounds => 'အပိုင်းအားလုံး ထပ်ရွတ်ရန်';
+
+  @override
+  String get hifzEndless => 'ကျွန်ုပ်မရပ်မချင်း';
+
+  @override
+  String get hifzHideText => 'အာရဗီစာသား ဖျောက်ရန်';
+
+  @override
+  String get hifzHideTextHint => 'ကိုယ့်ကိုယ်ကို စစ်ရန် အာယတ်ကို တို့ပါ';
+
+  @override
+  String get hifzStart => 'အလွတ်ကျက်ခြင်း စတင်ရန်';
+
+  @override
+  String get hifzStop => 'ရပ်ရန်';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'အာယတ် $ayah · $rep/$reps · အကြိမ် $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'ဝုဇူနှင့် ဆုတောင်း လမ်းညွှန်';
+
+  @override
+  String get guideSubtitle => 'အဆင့်ဆင့်';
+
+  @override
+  String get guideWudu => 'ဝုဇူ';
+
+  @override
+  String get guideSalah => 'ဆုတောင်း (ဆလာ)';
+
+  @override
+  String get guideNote =>
+      'ဘုံ ဆွန်နီ အလေ့အကျင့်အတိုင်း ဖြစ်သည်။ ဂိုဏ်းများကြား အသေးစိတ်အချို့ ကွာခြားနိုင်သည်၊ သင်သင်ကြားခဲ့သည့်အတိုင်း လိုက်နာပါ။';
+
+  @override
+  String guideStep(int n) {
+    return 'အဆင့် $n';
+  }
+
+  @override
+  String get wudu1T => 'နီယတ်နှင့် ဗစ်စ်မီလ္လာဟ်';
+
+  @override
+  String get wudu1B =>
+      'ဝုဇူပြုရန် နှလုံးသားထဲတွင် နီယတ်ထားပြီး ဗစ်စ်မီလ္လာဟ် ဟုဆိုပါ။';
+
+  @override
+  String get wudu2T => 'လက်ဆေးပါ';
+
+  @override
+  String get wudu2B =>
+      'လက်နှစ်ဖက်စလုံးကို လက်ကောက်ဝတ်အထိ သုံးကြိမ်ဆေးပါ၊ လက်ချောင်းကြားများလည်း ဆေးပါ။';
+
+  @override
+  String get wudu3T => 'ပါးစပ်ဆေးပါ';
+
+  @override
+  String get wudu3B => 'ပါးစပ်ထဲ ရေထည့်ပြီး လှုပ်ကာ ထွေးထုတ်ပါ၊ သုံးကြိမ်။';
+
+  @override
+  String get wudu4T => 'နှာခေါင်းဆေးပါ';
+
+  @override
+  String get wudu4B =>
+      'ညာလက်ဖြင့် နှာခေါင်းထဲ ရေစုပ်ပြီး ဘယ်လက်ဖြင့် ချေထုတ်ပါ၊ သုံးကြိမ်။';
+
+  @override
+  String get wudu5T => 'မျက်နှာဆေးပါ';
+
+  @override
+  String get wudu5B =>
+      'ဆံပင်စပြတ်မှ မေးစေ့အထိနှင့် နားတစ်ဖက်မှ တစ်ဖက်အထိ မျက်နှာတစ်ခုလုံး သုံးကြိမ်ဆေးပါ။';
+
+  @override
+  String get wudu6T => 'လက်မောင်းဆေးပါ';
+
+  @override
+  String get wudu6B =>
+      'ညာလက်ကို လက်ချောင်းထိပ်မှ တံတောင်ဆစ်အထိ (တံတောင်ဆစ်ပါ) သုံးကြိမ်ဆေးပြီး ဘယ်လက်ကိုလည်း ဆေးပါ။';
+
+  @override
+  String get wudu7T => 'ဦးခေါင်းကို လက်ဖြင့်သုတ်ပါ';
+
+  @override
+  String get wudu7B =>
+      'လက်စို့စို့ဖြင့် ဦးခေါင်းကို ရှေ့မှနောက်၊ နောက်မှရှေ့ တစ်ကြိမ် သုတ်ပါ။';
+
+  @override
+  String get wudu8T => 'နားကို လက်ဖြင့်သုတ်ပါ';
+
+  @override
+  String get wudu8B =>
+      'နားအတွင်းပိုင်းကို လက်ညှိုးဖြင့်၊ နောက်ပိုင်းကို လက်မဖြင့် တစ်ကြိမ်သုတ်ပါ။';
+
+  @override
+  String get wudu9T => 'ခြေဆေးပါ';
+
+  @override
+  String get wudu9B =>
+      'ညာခြေကို ခြေကျင်းဝတ်အထိ (ခြေကျင်းဝတ်ပါ) သုံးကြိမ်ဆေးပါ၊ ခြေချောင်းကြားလည်းဆေးပြီး ဘယ်ခြေကိုလည်း ဆေးပါ။';
+
+  @override
+  String get wudu10T => 'ဝုဇူပြီးနောက် ဒူအာ';
+
+  @override
+  String get wudu10B =>
+      'သက်သေခံချက်ပြုပြီး အလ္လာဟ်အား သင့်ကို သန့်စင်စေရန် တောင်းဆိုပါ။';
+
+  @override
+  String get salah1T => 'ကိဗ်လာဘက်လှည့်ပါ';
+
+  @override
+  String get salah1B =>
+      'ဝုဇူပြုပြီး ကိဗ်လာဘက်လှည့်ကာ ရပ်ပြီး နှလုံးသားထဲတွင် ဆုတောင်းအတွက် နီယတ်ထားပါ။';
+
+  @override
+  String get salah2T => 'အစပြု တက်ဗီရ်';
+
+  @override
+  String get salah2B => 'စတင်ရန် လက်နှစ်ဖက်မြှောက်ပြီး အလ္လာဟု အက်ဘာ ဟုဆိုပါ။';
+
+  @override
+  String get salah3T => 'ရပ်ခြင်းနှင့် ရွတ်ဆိုခြင်း';
+
+  @override
+  String get salah3B =>
+      'ညာလက်ကို ဘယ်လက်ပေါ်တင်ပါ။ ဆူရာအလ်-ဖာတိဟာ ရွတ်ပြီး အခြားဆူရာ သို့မဟုတ် အာယတ်အချို့ ရွတ်ပါ။';
+
+  @override
+  String get salah4T => 'ရုကူအ် (ကိုင်းညွှတ်ခြင်း)';
+
+  @override
+  String get salah4B =>
+      'အလ္လာဟု အက်ဘာ ဟုဆိုပြီး ကျောမတ်မတ်၊ လက်များကို ဒူးပေါ်တင်ကာ ကိုင်းညွှတ်ပါ။';
+
+  @override
+  String get salah5T => 'ရုကူအ်မှ ထခြင်း';
+
+  @override
+  String get salah5B =>
+      'ပထမစကားစုကို ဆိုရင်း ထပြီး မတ်မတ်ရပ်ပြီးနောက် ဒုတိယစကားစုကို ဆိုပါ။';
+
+  @override
+  String get salah6T => 'ဆုဂျူဒ် (ဦးခိုက်ခြင်း)';
+
+  @override
+  String get salah6B =>
+      'အလ္လာဟု အက်ဘာ ဟုဆိုပြီး နဖူးနှင့်နှာခေါင်း၊ လက်ဝါးနှစ်ဖက်၊ ဒူးနှစ်ဖက်နှင့် ခြေချောင်းများကို မြေပေါ်ထားကာ ဦးခိုက်ပါ။';
+
+  @override
+  String get salah7T => 'ဆုဂျူဒ်နှစ်ကြိမ်ကြား ထိုင်ခြင်း';
+
+  @override
+  String get salah7B =>
+      'အလ္လာဟု အက်ဘာ ဟုဆိုပြီး ခဏထိုင်ကာ ဒုတိယဆုဂျူဒ်ကို ထိုနည်းတူ ပြုလုပ်ပါ။ ဤသို့ဖြင့် ရကအတ် တစ်ခု ပြီးဆုံးသည်။';
+
+  @override
+  String get salah8T => 'တရှဟ်ဟုဒ်';
+
+  @override
+  String get salah8B => 'ဒုတိယရကအတ်တိုင်းပြီးနောက် ထိုင်ပြီး တရှဟ်ဟုဒ် ရွတ်ပါ။';
+
+  @override
+  String get salah9T => 'ပရောဖက်အား ဆုတောင်းပေးခြင်း';
+
+  @override
+  String get salah9B =>
+      'နောက်ဆုံးထိုင်ချိန်တွင် တရှဟ်ဟုဒ်ပြီးနောက် ပရောဖက်မြတ် ﷺ အား ကောင်းချီးပေးရန် ဆုတောင်းပါ။';
+
+  @override
+  String get salah10T => 'အဆုံးသတ် ဆလာမ်';
+
+  @override
+  String get salah10B =>
+      'မျက်နှာကို ညာဘက်နှင့် ထို့နောက် ဘယ်ဘက်လှည့်ပြီး အကြိမ်တိုင်း အဿလာမု အလိုင်ကွမ် ဝရဟ်မတုလ္လာဟ် ဟုဆိုပါ။';
+
+  @override
+  String get salahRakahs =>
+      'မဖြစ်မနေ ရကအတ်များ: ဖဂျ်ရ် ၂ · ဇုဟ်ရ် ၄ · အဆ်ရ် ၄ · မဂ်ရိဘ် ၃ · အီရှာ ၄';
 }

@@ -1,4 +1,5 @@
 // ignore_for_file: depend_on_referenced_packages
+import 'dart:async' hide TimeoutException;
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -16,6 +17,8 @@ class FakeGeolocator extends GeolocatorPlatform
   LocationPermission permissionAfterRequest = LocationPermission.denied;
   Position? current;
   Position? lastKnown;
+  // When set, getCurrentPosition waits for it, like a slow GPS fix.
+  Completer<Position>? pendingFix;
   int requestCount = 0;
 
   @override
@@ -35,6 +38,8 @@ class FakeGeolocator extends GeolocatorPlatform
   Future<Position> getCurrentPosition({
     LocationSettings? locationSettings,
   }) async {
+    final pending = pendingFix;
+    if (pending != null) return pending.future;
     final p = current;
     if (p == null) throw TimeoutException('no fix');
     return p;
@@ -281,6 +286,42 @@ void main() {
 
     expect(provider.locationSource, LocationSource.device);
     expect(provider.currentAddress, 'Kuala Lumpur');
+  });
+
+  test('saved times show while a slow fresh fix is pending', () async {
+    geolocator.current = position(3.139, 101.687);
+    geocoding.offline = true;
+    await load();
+
+    geolocator.pendingFix = Completer<Position>();
+    final provider = PrayerTimeProvider(scheduleAlarms: false);
+    providers.add(provider);
+    final fetch = provider.fetchPrayerTimes();
+    await pumpEventQueue();
+
+    expect(provider.isLoading, isTrue);
+    expect(provider.prayerTimes, isNotEmpty);
+    expect(provider.locationSource, LocationSource.saved);
+    expect(provider.currentAddress, 'Kuala Lumpur');
+
+    geolocator.pendingFix!.complete(position(3.14, 101.69));
+    await fetch;
+    expect(provider.locationSource, LocationSource.device);
+  });
+
+  test('a fix from the last few minutes skips waiting for GPS', () async {
+    geolocator.pendingFix = Completer<Position>(); // would never finish
+    geolocator.lastKnown = position(
+      3.139,
+      101.687,
+      at: DateTime.now().subtract(const Duration(minutes: 2)),
+    );
+    geocoding.offline = true;
+
+    final provider = await load();
+
+    expect(provider.locationSource, LocationSource.device);
+    expect(provider.prayerTimes, isNotEmpty);
   });
 
   test('place names follow the app language', () async {

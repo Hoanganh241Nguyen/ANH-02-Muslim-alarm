@@ -64,6 +64,7 @@ object PrayerAlarmStore {
     private const val KEY_PLAYING_PRAYER = "playing_prayer"
     private const val HANDLED_PREFIX = "handled_"
     private const val FIRED_PREFIX = "fired_"
+    private const val VIBRATE_PREFIX = "vibrate_"
     private const val STATE_TTL_MS = 3L * 24 * 60 * 60 * 1000
 
     /** An alarm counts as the same athan when it is for the same minute. */
@@ -77,6 +78,24 @@ object PrayerAlarmStore {
             .apply()
         prune(context)
     }
+
+    /**
+     * The athan for [scheduledTime] is set to vibrate only. Remembered by time so a later
+     * start request that does not carry the flag (the Dart alarm screen) stays silent too.
+     */
+    fun setVibrateOnly(context: Context, scheduledTime: Long, vibrateOnly: Boolean) {
+        if (scheduledTime <= 0L) return
+        val key = VIBRATE_PREFIX + minuteKey(scheduledTime)
+        if (vibrateOnly) {
+            state(context).edit().putLong(key, System.currentTimeMillis()).apply()
+            prune(context)
+        } else {
+            state(context).edit().remove(key).apply()
+        }
+    }
+
+    fun isVibrateOnly(context: Context, scheduledTime: Long): Boolean =
+        state(context).contains(VIBRATE_PREFIX + minuteKey(scheduledTime))
 
     fun isHandled(context: Context, scheduledTime: Long): Boolean =
         state(context).contains(HANDLED_PREFIX + minuteKey(scheduledTime))
@@ -114,7 +133,8 @@ object PrayerAlarmStore {
         val prefs = state(context)
         val cutoff = System.currentTimeMillis() - STATE_TTL_MS
         val stale = prefs.all.filter { (k, v) ->
-            (k.startsWith(HANDLED_PREFIX) || k.startsWith(FIRED_PREFIX)) && (v as? Long ?: 0L) < cutoff
+            (k.startsWith(HANDLED_PREFIX) || k.startsWith(FIRED_PREFIX) || k.startsWith(VIBRATE_PREFIX)) &&
+                (v as? Long ?: 0L) < cutoff
         }.keys
         if (stale.isEmpty()) return
         val editor = prefs.edit()
@@ -140,6 +160,7 @@ object PrayerAlarmStore {
             .put("snoozeMinutes", alarm.snoozeMinutes)
             .put("enabled", alarm.enabled)
             .put("body", alarm.body)
+            .put("vibrateOnly", alarm.vibrateOnly)
 
     private fun fromJson(json: JSONObject): PrayerAlarmData =
         PrayerAlarmData(
@@ -152,5 +173,6 @@ object PrayerAlarmStore {
             snoozeMinutes = json.optInt("snoozeMinutes", 10),
             enabled = json.optBoolean("enabled", true),
             body = json.optString("body", "Đã đến giờ cầu nguyện"),
+            vibrateOnly = json.optBoolean("vibrateOnly", false),
         )
 }

@@ -104,22 +104,22 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah sz.: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current / $total Ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Szúra kiválasztása';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKKAI';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINAI';
 
   @override
   String levelNumber(Object level) {
@@ -750,7 +750,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get qiblaFinder => 'Kiblakereső';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Qibla térkép';
 
   @override
   String get quran => 'Korán';
@@ -1020,69 +1020,899 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Maradj inspirált a kezdőképernyőn.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Beállítások';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Körök';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Imaemlékeztetők és teljes képernyős riasztás';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Napi emlékeztető';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Az alkalmazás összes beállítása egy helyen';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Imaidők, Qibla, Quran-olvasás és Tasbih egyetlen napi társban.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Küldj visszajelzést a support@quranpro.app címre. Javaslataid segítenek az Ima, a Quran, a Qibla és a Tasbih fejlesztésében.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Hang leállítása';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Előző ayah';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Következő ayah';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Hang be';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Csak rezgés';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Ki';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Sötét mód';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Korlátlan';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Kihagyás';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Ez a termék jelenleg nem elérhető. Kérjük, próbáld újra később.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Vásárlások visszaállítása';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Kalibrálás… mozgasd a telefont nyolcas alakban';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Becsült helyzet';
+
+  @override
+  String get exploreMore => 'Felfedezés';
+
+  @override
+  String get namesOfAllah => 'Allah 99 neve';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Nevek vagy jelentések keresése';
+
+  @override
+  String get noNamesFound => 'Nem található név';
+
+  @override
+  String get islamicCalendar => 'Iszlám naptár';
+
+  @override
+  String get hijriCalendarSubtitle => 'Hidzsri dátumok és iszlám események';
+
+  @override
+  String get upcomingIslamicEvents => 'Közelgő események';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nap múlva',
+      one: 'Holnap',
+      zero: 'Ma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Iszlám újév';
+
+  @override
+  String get eventAshura => 'Asúrá napja';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra és Mi\'radzs';
+
+  @override
+  String get eventMidShaban => 'Sha\'ban közepe';
+
+  @override
+  String get eventRamadanStart => 'Ramadan kezdete';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Arafah napja';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'A hidzsri dátumok számítottak (Umm al-Qura), és egy nappal eltérhetnek a helyi holdlátástól.';
+
+  @override
+  String get holyMessageText1 =>
+      'Közületek a legjobbak azok, akiknek a legszebb a modora és a jelleme. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Allah nem a külsőtöket és a vagyonotokat nézi, hanem a szíveteket és a tetteiteket. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Allahnak a legkedvesebb cselekedetek a legrendszeresebbek, még ha kicsik is. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'A kedvesség a hit jele, és akiben nincs kedvesség, abban nincs hit. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'Mondj jó szót, vagy maradj csendben. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Napi társad az imához, a Qurant és Allah megemlékezéséhez.';
+
+  @override
+  String get aboutFeaturesTitle => 'Mit tartalmaz';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Imaidők és Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Pontos idők a tartózkodási helyedhez, teljes képernyős Adhan riasztásokkal.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Qibla irány';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Iránytű, amely bárhol a Kába felé mutat.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Quran olvasása';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Mind a 114 szúra, könyvjelzőkkel, hogy ott folytasd, ahol abbahagytad.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Digitális Tasbih';
+
+  @override
+  String get aboutFeatureTasbihBody =>
+      'Számold a dhikrodat egyetlen érintéssel.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 név és iszlám naptár';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, hidzsri dátumok és iszlám ünnepek.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'Napi emlékeztetők és sorozatok';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Naponta egy hadísz és sorozatok, amelyek segítenek kitartani.';
+
+  @override
+  String get prayerTracker => 'Imakövető';
+
+  @override
+  String get prayerTrackerSubtitle => 'Jelöld meg az imákat elvégzésük után';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 ima ma';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return '$prayer megjelölése elvégzettként';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return 'A(z) $prayer ideje még nem kezdődött el';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer elvégzettként megjelölve (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count napos sorozat',
+      one: '1 napos sorozat',
+      zero: 'Még nincs sorozat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Teljesítés';
+
+  @override
+  String get totalPrayersLogged => 'Rögzített imák';
+
+  @override
+  String get todayPrayers => 'Ma';
+
+  @override
+  String get fullDayStreakHint =>
+      'A sorozat azokat a napokat számolja, amikor mind az öt ima meg van jelölve.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Összpontosíts teljesen az istentiszteletedre, reklámok nélkül.';
+
+  @override
+  String get paywallChoosePlan => 'Válaszd ki a csomagod';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Tovább · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Egyszeri fizetés. Nem előfizetés.';
+
+  @override
+  String get paywallBenefitNoAds => 'Nincs reklám egyetlen képernyőn sem';
+
+  @override
+  String get paywallBenefitFocus =>
+      'Olvasd a Qurant és imádkozz megszakítás nélkül';
+
+  @override
+  String get paywallBenefitLifetime => 'Egyszer fizetsz, örökre a tiéd';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Támogasd a Quran Pro jövőbeli frissítéseit';
+
+  @override
+  String get paywallLifetime => 'Örökre';
+
+  @override
+  String get periodModeTitle => 'Menstruációs mód';
+
+  @override
+  String get periodModeOff =>
+      'Szüneteltesd a követést azokon a napokon, amikor nem imádkozol. A sorozatod megmarad.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Bekapcsolva ettől: $date. Ezek a napok nem szakítják meg a sorozatot.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Mentesített';
+
+  @override
+  String get periodLongPressHint =>
+      'Nyomd hosszan a dátumot, hogy mentesített napként jelöld meg.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Péntek van: készülj a Jumu\'ahra, és olvasd a Surah Al-Kahfot.';
+
+  @override
+  String get fridayReminderSetting => 'Pénteki emlékeztető';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah és Surah Al-Kahf, péntek 10:00';
+
+  @override
+  String get azkarMorning => 'Reggeli Azkar';
+
+  @override
+  String get azkarEvening => 'Esti Azkar';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Kezdd a napot a reggeli megemlékezéssel.';
+
+  @override
+  String get azkarEveningReminderBody => 'Itt az idő az esti megemlékezésre.';
+
+  @override
+  String get azkarReminderSetting => 'Azkar emlékeztetők';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Reggel 7:00 és este 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Iszlám emlékeztetők';
+
+  @override
+  String get addHomeWidget => 'Kezdőképernyő-widget hozzáadása';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'A következő ima és a visszaszámlálás egy pillantásra';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'A launchered nem tud widgetet hozzáadni az alkalmazásból. Nyomd hosszan a kezdőképernyőt, nyisd meg a Widgeteket, és válaszd a Quran Pro-t.';
+
+  @override
+  String get countdownNotification => 'Visszaszámlálás az értesítésekben';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'A következő ima és a hátralévő idő megjelenítése az értesítési sávban';
+
+  @override
+  String get azkarTitle => 'Dua és Azkar';
+
+  @override
+  String get azkarSubtitle => 'Napi megemlékezések a Hisn al-Muslimból';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Ismételd $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Érintsd meg a kártyát a számoláshoz';
+
+  @override
+  String get azkarDone => 'Kész';
+
+  @override
+  String get azkarAllDone => 'Minden kész. Fogadja el Allah tőled.';
+
+  @override
+  String get azkarReset => 'Újrakezdés';
+
+  @override
+  String azkarSource(String source) {
+    return 'Forrás: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Reggel';
+
+  @override
+  String get azkarCatEvening => 'Este';
+
+  @override
+  String get azkarCatAfterPrayer => 'Ima után';
+
+  @override
+  String get azkarCatSleep => 'Alvás előtt';
+
+  @override
+  String get azkarCatWaking => 'Ébredéskor';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Mecset';
+
+  @override
+  String get azkarCatHome => 'Otthonról távozás és belépés';
+
+  @override
+  String get azkarCatFood => 'Étkezés';
+
+  @override
+  String get azkarCatTravel => 'Utazás';
+
+  @override
+  String get azkarCatDistress => 'Szorongás és nyomorúság';
+
+  @override
+  String get azkarCatForgiveness => 'Bocsánatkérés';
+
+  @override
+  String get azkarCatPraise => 'Allah dicsőítése';
+
+  @override
+  String get widgetPromptTitle => 'Imaidők a kezdőképernyőn';
+
+  @override
+  String get widgetPromptBody =>
+      'Láthatod a következő imát és az élő visszaszámlálást az alkalmazás megnyitása nélkül.';
+
+  @override
+  String get widgetPromptAdd => 'Widget hozzáadása';
+
+  @override
+  String get widgetPromptLater => 'Talán később';
+
+  @override
+  String get khatmTitle => 'Khatm tervező';
+
+  @override
+  String get khatmSubtitle => 'Fejezd be a teljes Qurant ütemezés szerint';
+
+  @override
+  String get khatmChoosePlan => 'A Quran befejezése';
+
+  @override
+  String khatmDays(int days) {
+    return '$days nap';
+  }
+
+  @override
+  String get khatmStart => 'Terv indítása';
+
+  @override
+  String get khatmToday => 'Mai olvasmány';
+
+  @override
+  String khatmPages(int from, int to) {
+    return '$from–$to. oldal';
+  }
+
+  @override
+  String get khatmMarkDone => 'Elolvastam a mai adagot';
+
+  @override
+  String get khatmTodayDone => 'A mai adag kész';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 oldal';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days nap van hátra';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Elolvasott oldalak';
+
+  @override
+  String get khatmFinished => 'Befejezted a Qurant! Fogadja el Allah.';
+
+  @override
+  String get khatmStartAgain => 'Új khatm indítása';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Befejezett khatmok: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Terv módosítása';
+
+  @override
+  String get qadaTitle => 'Qada imák';
+
+  @override
+  String get qadaSubtitle => 'Kövesd a bepótolandó elmulasztott imákat';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count ima pótlandó';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count bepótolva';
+  }
+
+  @override
+  String get qadaMakeUp => 'Egyet bepótoltam';
+
+  @override
+  String get qadaEstimate => 'Elmulasztott napok hozzáadása';
+
+  @override
+  String get qadaEstimateHint => 'Naponta egy-egy imát ad hozzá';
+
+  @override
+  String get qadaDaysField => 'Napok';
+
+  @override
+  String get qadaAdd => 'Hozzáadás';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Naponta körülbelül $pages oldal';
+  }
+
+  @override
+  String get zakatTitle => 'Zakat kalkulátor';
+
+  @override
+  String get zakatSubtitle => 'A nisab feletti megtakarítás 2,5%-a';
+
+  @override
+  String get zakatAssets => 'Amit birtokolsz';
+
+  @override
+  String get zakatCash => 'Készpénz és bankszámlaegyenleg';
+
+  @override
+  String get zakatGoldGrams => 'Arany (gramm)';
+
+  @override
+  String get zakatSilverGrams => 'Ezüst (gramm)';
+
+  @override
+  String get zakatInvestments => 'Befektetések és kereskedelmi áru';
+
+  @override
+  String get zakatReceivables => 'Neked járó pénz';
+
+  @override
+  String get zakatDebts => 'Esedékes tartozások';
+
+  @override
+  String get zakatPrices => 'Mai árak (grammonként)';
+
+  @override
+  String get zakatGoldPrice => 'Aranyár';
+
+  @override
+  String get zakatSilverPrice => 'Ezüstár';
+
+  @override
+  String get zakatNisabBasis => 'A nisab alapja';
+
+  @override
+  String get zakatGoldNisab => 'Arany (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Ezüst (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Zakat köteles vagyon';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Fizetendő zakat';
+
+  @override
+  String get zakatBelowNisab => 'A nisab alatt: nem kell zakatot fizetni.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Add meg az arany vagy az ezüst árát a nisab kiszámításához.';
+
+  @override
+  String get zakatDisclaimer =>
+      'A zakat a teljes holdéven át birtokolt vagyon után fizetendő. Különleges esetekben kérdezz egy tudóst.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar és a böjtjeid';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days nap a Ramadanig';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'A Ramadan $day. napja';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'A Suhoor vége';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Az Iftarig';
+
+  @override
+  String get ramadanUntilSuhoor => 'A Suhoor végéig';
+
+  @override
+  String get ramadanFastLog => 'Böjtjeim';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total nap böjtölve';
+  }
+
+  @override
+  String get ramadanFastHint =>
+      'Érints meg egy napot, hogy böjtölt napként jelöld.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Suhoor emlékeztető';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 perccel a Fajr előtt, a Ramadan alatt';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Itt a Suhoor ideje';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'A Fajr ideje: $time. Egyél és igyál előtte.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'A Suhoorhoz és az Iftarhoz szükség van az imaidőkre.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua az Iftarnál';
+
+  @override
+  String get azkarCatIftar => 'A böjt megtörése';
+
+  @override
+  String get verseOfTheDay => 'A nap ayah-ja';
+
+  @override
+  String get shortcutsNow => 'Egyelőre';
+
+  @override
+  String get shortcutKhatmToday => 'A mai Quran-olvasás';
+
+  @override
+  String get shortcutStartKhatm => 'Khatm tervezése';
+
+  @override
+  String get hifzTitle => 'Memorizálás';
+
+  @override
+  String get hifzSubtitle => 'Ismételd az ayah-kat, amíg meg nem maradnak';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Minden ayah ismétlése';
+
+  @override
+  String get hifzRounds => 'A teljes tartomány ismétlése';
+
+  @override
+  String get hifzEndless => 'Amíg le nem állítom';
+
+  @override
+  String get hifzHideText => 'Az arab szöveg elrejtése';
+
+  @override
+  String get hifzHideTextHint => 'Érints meg egy ayah-t az ellenőrzéshez';
+
+  @override
+  String get hifzStart => 'Memorizálás indítása';
+
+  @override
+  String get hifzStop => 'Leállítás';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return '$ayah. ayah · $rep/$reps · $round. kör';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Wudu és Salah útmutató';
+
+  @override
+  String get guideSubtitle => 'Lépésről lépésre';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Az általános szunnita gyakorlatot követi. Egyes részletek iskolánként eltérnek; kövesd azt, amit tanítottak neked.';
+
+  @override
+  String guideStep(int n) {
+    return '$n. lépés';
+  }
+
+  @override
+  String get wudu1T => 'Szándék és Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Szívedben szánd el, hogy wudut végzel, majd mondd: Bismillah.';
+
+  @override
+  String get wudu2T => 'A kezek mosása';
+
+  @override
+  String get wudu2B =>
+      'Mosd meg mindkét kezet a csuklóig háromszor, az ujjak között is.';
+
+  @override
+  String get wudu3T => 'A száj kiöblítése';
+
+  @override
+  String get wudu3B =>
+      'Végy vizet a szádba, forgasd meg és köpd ki, háromszor.';
+
+  @override
+  String get wudu4T => 'Az orr kiöblítése';
+
+  @override
+  String get wudu4B =>
+      'Szívd fel a vizet az orrodba a jobb kezeddel, és fújd ki a bal kezeddel, háromszor.';
+
+  @override
+  String get wudu5T => 'Az arc mosása';
+
+  @override
+  String get wudu5B =>
+      'Mosd meg az egész arcot a hajvonaltól az államig és fültől fülig, háromszor.';
+
+  @override
+  String get wudu6T => 'A karok mosása';
+
+  @override
+  String get wudu6B =>
+      'Mosd meg a jobb kart az ujjhegyektől a könyökig (azt is beleértve) háromszor, majd a balt.';
+
+  @override
+  String get wudu7T => 'A fej megtörlése';
+
+  @override
+  String get wudu7B =>
+      'Nedves kézzel töröld meg a fejet elölről hátra, majd vissza, egyszer.';
+
+  @override
+  String get wudu8T => 'A fülek megtörlése';
+
+  @override
+  String get wudu8B =>
+      'Töröld meg a fülek belsejét mutatóujjal, a hátsó részét hüvelykujjal, egyszer.';
+
+  @override
+  String get wudu9T => 'A lábak mosása';
+
+  @override
+  String get wudu9B =>
+      'Mosd meg a jobb lábat a bokáig (azt is beleértve) háromszor, a lábujjak között is, majd a balt.';
+
+  @override
+  String get wudu10T => 'Dua a wudu után';
+
+  @override
+  String get wudu10B => 'Tégy tanúságot, és kérd Allahot, hogy tisztítson meg.';
+
+  @override
+  String get salah1T => 'Fordulj a Qibla felé';
+
+  @override
+  String get salah1B =>
+      'Állj a Qibla felé wudu állapotban, és szívedben szánd el az imát.';
+
+  @override
+  String get salah2T => 'Nyitó takbir';
+
+  @override
+  String get salah2B =>
+      'Emeld fel a kezed, és mondd: Allahu Akbar a kezdéshez.';
+
+  @override
+  String get salah3T => 'Állás és recitálás';
+
+  @override
+  String get salah3B =>
+      'Tedd a jobb kezed a bal fölé. Recitáld a Surah Al-Fatihát, majd egy másik szúrát vagy néhány ayah-t.';
+
+  @override
+  String get salah4T => 'Meghajlás (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Mondd: Allahu Akbar, és hajolj meg egyenes háttal, kezeddel a térdeden.';
+
+  @override
+  String get salah5T => 'Felegyenesedés a rukoo-ból';
+
+  @override
+  String get salah5B =>
+      'Egyenesedj fel, miközben az első mondatot mondod, majd a másodikat egyenesen állva.';
+
+  @override
+  String get salah6T => 'Leborulás (sujood)';
+
+  @override
+  String get salah6B =>
+      'Mondd: Allahu Akbar, és boruljon le homlokkal és orral, mindkét tenyérrel, mindkét térddel és a lábujjakkal.';
+
+  @override
+  String get salah7T => 'Ülés a leborulások között';
+
+  @override
+  String get salah7B =>
+      'Mondd: Allahu Akbar, ülj fel röviden, majd végezz egy második sujoodot ugyanígy. Ezzel egy rak\'ah befejeződött.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Minden második rak\'ah után ülj le, és recitáld a tashahhudot.';
+
+  @override
+  String get salah9T => 'Áldás a Prófétára';
+
+  @override
+  String get salah9B =>
+      'Az utolsó ülésben, a tashahhud után, kérj áldást a Prófétára ﷺ.';
+
+  @override
+  String get salah10T => 'Záró salam';
+
+  @override
+  String get salah10B =>
+      'Fordítsd arcod jobbra, majd balra, és mindkétszer mondd: As-salamu alaykum wa rahmatullah.';
+
+  @override
+  String get salahRakahs =>
+      'Kötelező rak\'ah-k: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

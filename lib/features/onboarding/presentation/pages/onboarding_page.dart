@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../../core/ads/ad_preloader.dart';
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/daily_goal_reminder_service.dart';
+import '../../../../core/services/islamic_reminders_service.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/app_language_options.dart';
@@ -36,6 +41,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   bool _hasSelectedLanguage = false;
   bool _hasConfirmedLanguage = false;
   String _languageSearchQuery = '';
+  int _languageAdLoadCount = 0;
   String _dailyGoal = '10 pages';
   TimeOfDay _reminderTime = const TimeOfDay(hour: 20, minute: 0);
 
@@ -82,10 +88,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final box = await Hive.openBox(OnboardingGate.boxName);
     await box.put(OnboardingGate.completedKey, true);
     await box.put('language', _language);
-    // Start in the theme the phone already uses; it can be changed in Settings.
-    final brightness =
-        WidgetsBinding.instance.platformDispatcher.platformBrightness;
-    await box.put('theme', brightness == Brightness.dark ? 'dark' : 'light');
     await box.put('daily_goal', _dailyGoal);
     await box.put('name', _nameController.text.trim());
     await box.put(
@@ -93,6 +95,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
       '${_reminderTime.hour.toString().padLeft(2, '0')}:'
           '${_reminderTime.minute.toString().padLeft(2, '0')}',
     );
+    await DailyGoalReminderService.instance.syncFromStorage();
+    await IslamicRemindersService.instance.syncFromStorage();
     await AnalyticsService().trackEvent('onboarding_completed');
     if (!mounted) return;
     Navigator.of(

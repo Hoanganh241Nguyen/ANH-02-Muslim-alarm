@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../language/generated/app_localizations.dart';
@@ -6,10 +7,14 @@ import '../constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../constants/app_colors.dart';
+import '../theme/app_typography.dart';
 import '../prayer_alarm/prayer_alarm_service.dart';
 import '../services/analytics_service.dart';
 import '../services/battery_service.dart';
+import '../services/daily_goal_reminder_service.dart';
 import '../services/notification_service.dart';
+import '../services/islamic_reminders_service.dart';
+import '../services/home_widget_service.dart';
 import '../../features/onboarding/presentation/pages/onboarding_gate.dart';
 import '../../features/shop/presentation/pages/shop_page.dart';
 import '../../language/app_language_options.dart';
@@ -38,10 +43,11 @@ class AppSettingsButton extends StatelessWidget {
             width: 42,
             height: 42,
             child: Center(
-              child: Image.asset(
-                'assets/images/icon/nav/ic_premium.webp',
-                width: 28,
-                height: 28,
+              // Golden crescent and star, CC0 from freesvg.org (#114168).
+              child: SvgPicture.asset(
+                'assets/images/icon/nav/ic_premium.svg',
+                width: 26,
+                height: 26,
                 fit: BoxFit.contain,
               ),
             ),
@@ -67,6 +73,13 @@ class AppSettingsSheet extends StatelessWidget {
   );
   static final Uri _termsOfUseUrl = Uri.parse(
     'https://doc-hosting.flycricket.io/quran-pro-al-quran-majeed-terms-of-use/7b4c7176-acbe-45ea-9c76-1e413b8d6481/terms',
+  );
+  static const _playStorePackage = 'com.hastudio.quran.pro';
+  static final Uri _playStoreAppUrl = Uri.parse(
+    'market://details?id=$_playStorePackage',
+  );
+  static final Uri _playStoreWebUrl = Uri.parse(
+    'https://play.google.com/store/apps/details?id=$_playStorePackage',
   );
 
   final bool showBackButton;
@@ -185,34 +198,34 @@ class AppSettingsSheet extends StatelessWidget {
                           ).chooseDisplayLanguage,
                           onTap: () => _showLanguageSheet(context),
                         ),
-                        ValueListenableBuilder<Box>(
-                          valueListenable: Hive.box(
-                            OnboardingGate.boxName,
-                          ).listenable(keys: ['theme']),
-                          builder: (context, box, _) {
-                            final theme =
-                                box.get('theme', defaultValue: 'light')
-                                    as String;
-                            final isLightTheme = theme == 'light';
-                            return _SettingsSwitchTile(
-                              icon: isLightTheme
-                                  ? AppIcons.lightMode
-                                  : AppIcons.darkMode,
-                              title: AppLocalizations.of(context).darkMode,
-                              subtitle: isLightTheme
-                                  ? AppLocalizations.of(
-                                      context,
-                                    ).brightIvoryInterface
-                                  : AppLocalizations.of(
-                                      context,
-                                    ).nightEmeraldInterface,
-                              value: !isLightTheme,
-                              onChanged: (isDarkOn) {
-                                box.put('theme', isDarkOn ? 'dark' : 'light');
-                              },
-                            );
-                          },
-                        ),
+                        // TEMP: Dark mode toggle hidden; the app is forced to
+                        // dark mode in app.dart (_themeModeFromBox). Uncomment
+                        // both to bring light mode back.
+                        // ValueListenableBuilder<Box>(
+                        //   valueListenable: Hive.box(
+                        //     OnboardingGate.boxName,
+                        //   ).listenable(keys: ['theme']),
+                        //   builder: (context, box, _) {
+                        //     final isLightTheme = box.get('theme') == 'light';
+                        //     return _SettingsSwitchTile(
+                        //       icon: isLightTheme
+                        //           ? AppIcons.lightMode
+                        //           : AppIcons.darkMode,
+                        //       title: AppLocalizations.of(context).darkMode,
+                        //       subtitle: isLightTheme
+                        //           ? AppLocalizations.of(
+                        //               context,
+                        //             ).brightIvoryInterface
+                        //           : AppLocalizations.of(
+                        //               context,
+                        //             ).nightEmeraldInterface,
+                        //       value: !isLightTheme,
+                        //       onChanged: (isDarkOn) {
+                        //         box.put('theme', isDarkOn ? 'dark' : 'light');
+                        //       },
+                        //     );
+                        //   },
+                        // ),
                         _SettingsTile(
                           icon: AppIcons.notificationsActive,
                           title: AppLocalizations.of(
@@ -223,6 +236,33 @@ class AppSettingsSheet extends StatelessWidget {
                           ).prayerRemindersFullScreenAlarm,
                           onTap: () => _showNotificationAlarmSheet(context),
                         ),
+                        const _DailyReminderTile(),
+                        const _IslamicReminderTiles(),
+                        if (HomeWidgetService.isSupported)
+                          _SettingsTile(
+                            icon: Icons.widgets_rounded,
+                            title: AppLocalizations.of(context).addHomeWidget,
+                            subtitle: AppLocalizations.of(
+                              context,
+                            ).addHomeWidgetSubtitle,
+                            onTap: () async {
+                              AnalyticsService().trackButtonTap(
+                                'main_settings',
+                                'add_home_widget',
+                              );
+                              final messenger = ScaffoldMessenger.of(context);
+                              final text = AppLocalizations.of(
+                                context,
+                              ).addHomeWidgetUnsupported;
+                              final ok = await HomeWidgetService.instance
+                                  .requestPin();
+                              if (!ok) {
+                                messenger.showSnackBar(
+                                  SnackBar(content: Text(text)),
+                                );
+                              }
+                            },
+                          ),
                         _SettingsTile(
                           icon: AppIcons.batterySaver,
                           title: AppLocalizations.of(
@@ -264,13 +304,7 @@ class AppSettingsSheet extends StatelessWidget {
                           subtitle: AppLocalizations.of(
                             context,
                           ).supportQuranProOnTheStore,
-                          onTap: () => _showInfo(
-                            context,
-                            AppLocalizations.of(context).rateQuranPro,
-                            AppLocalizations.of(
-                              context,
-                            ).storeRatingWillBeConnectedWhenTheProduction,
-                          ),
+                          onTap: () => _openStoreListing(context, 'rate_app'),
                         ),
                         _SettingsTile(
                           icon: AppIcons.mail,
@@ -278,11 +312,8 @@ class AppSettingsSheet extends StatelessWidget {
                           subtitle: AppLocalizations.of(
                             context,
                           ).tellUsWhatToImprove,
-                          onTap: () => _showInfo(
-                            context,
-                            AppLocalizations.of(context).feedback,
-                            AppLocalizations.of(context).feedbackDescription,
-                          ),
+                          // Reviews on the store listing are the feedback channel.
+                          onTap: () => _openStoreListing(context, 'feedback'),
                         ),
                         _SettingsTile(
                           icon: AppIcons.privacyTip,
@@ -305,10 +336,10 @@ class AppSettingsSheet extends StatelessWidget {
                           icon: AppIcons.info,
                           title: AppLocalizations.of(context).about,
                           subtitle: 'Quran Pro: Al Quran Majeed',
-                          onTap: () => _showInfo(
-                            context,
-                            AppLocalizations.of(context).aboutQuranPro,
-                            AppLocalizations.of(context).aboutQuranProDescription,
+                          onTap: () => showDialog<void>(
+                            context: context,
+                            barrierColor: Colors.black.withValues(alpha: .34),
+                            builder: (context) => const _AboutDialog(),
                           ),
                         ),
                       ],
@@ -499,20 +530,30 @@ class AppSettingsSheet extends StatelessWidget {
     );
   }
 
-  void _showInfo(BuildContext context, String title, String body) {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(AppLocalizations.of(context).close),
-          ),
-        ],
-      ),
-    );
+  /// Opens the app's Google Play page: the Play Store app when it is there,
+  /// otherwise the listing in a browser.
+  Future<void> _openStoreListing(BuildContext context, String source) async {
+    AnalyticsService().trackButtonTap('main_settings', source);
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        _playStoreAppUrl,
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      // No app handles market:// links; fall back to the web page.
+    }
+    if (!opened) {
+      opened = await launchUrl(
+        _playStoreWebUrl,
+        mode: LaunchMode.externalApplication,
+      );
+    }
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not open ${_playStoreWebUrl.host}')),
+      );
+    }
   }
 
   Future<void> _openLegalLink(BuildContext context, Uri uri) async {
@@ -543,39 +584,43 @@ class _SettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final text = isDark ? Colors.white : AppColors.ink;
+    final accent = isDark ? AppColors.softGold : AppColors.emerald;
     return Material(
- type: MaterialType.transparency,
- child: ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.emerald.withValues(alpha: isDark ? .18 : .1),
+      type: MaterialType.transparency,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: accent.withValues(alpha: isDark ? .18 : .1),
+          ),
+          child: Icon(icon, color: accent, size: 20),
         ),
-        child: Icon(icon, color: AppColors.emerald, size: 20),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          color: text,
-          fontSize: 14,
-          fontWeight: FontWeight.w900,
+        title: Text(
+          title,
+          style: TextStyle(
+            color: text,
+            fontSize: 14,
+            fontWeight: FontWeight.w900,
+          ),
         ),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          color: text.withValues(alpha: .52),
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(
+            color: text.withValues(alpha: .52),
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+          ),
         ),
+        trailing: Icon(
+          AppIcons.chevronRight,
+          color: text.withValues(alpha: .34),
+        ),
+        onTap: onTap,
       ),
-      trailing: Icon(AppIcons.chevronRight, color: text.withValues(alpha: .34)),
-      onTap: onTap,
-    ),
-);
+    );
   }
 }
 
@@ -586,6 +631,7 @@ class _SettingsSwitchTile extends StatelessWidget {
     required this.subtitle,
     required this.value,
     required this.onChanged,
+    this.onTap,
   });
 
   final IconData icon;
@@ -594,48 +640,192 @@ class _SettingsSwitchTile extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;
 
+  /// Tapping the row (outside the switch); null keeps the row inert.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final text = isDark ? Colors.white : AppColors.ink;
     final accent = isDark ? AppColors.softGold : AppColors.emerald;
     return Material(
- type: MaterialType.transparency,
- child: ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: accent.withValues(alpha: isDark ? .18 : .1),
+      type: MaterialType.transparency,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: accent.withValues(alpha: isDark ? .18 : .1),
+          ),
+          child: Icon(icon, color: accent, size: 20),
         ),
-        child: Icon(icon, color: accent, size: 20),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          color: text,
-          fontSize: 14,
-          fontWeight: FontWeight.w900,
+        title: Text(
+          title,
+          style: TextStyle(
+            color: text,
+            fontSize: 14,
+            fontWeight: FontWeight.w900,
+          ),
         ),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          color: text.withValues(alpha: .52),
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(
+            color: text.withValues(alpha: .52),
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+          ),
         ),
+        trailing: Switch.adaptive(
+          value: value,
+          onChanged: onChanged,
+          activeThumbColor: accent,
+          activeTrackColor: accent.withValues(alpha: .5),
+        ),
+        onTap: onTap,
       ),
-      trailing: Switch.adaptive(
-        value: value,
-        onChanged: onChanged,
-        activeThumbColor: accent,
-        activeTrackColor: accent.withValues(alpha: .5),
+    );
+  }
+}
+
+/// Friday and azkar reminder switches.
+class _IslamicReminderTiles extends StatelessWidget {
+  const _IslamicReminderTiles();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ValueListenableBuilder<Box>(
+      valueListenable: Hive.box(OnboardingGate.boxName).listenable(
+        keys: [
+          for (final r in IslamicReminder.values) r.key,
+          HomeWidgetService.countdownKey,
+        ],
       ),
-    ),
-);
+      builder: (context, box, _) {
+        final friday = IslamicRemindersService.isEnabledIn(
+          box,
+          IslamicReminder.friday,
+        );
+        final azkar = IslamicRemindersService.isEnabledIn(
+          box,
+          IslamicReminder.azkarMorning,
+        );
+        Future<void> askPermission(bool on) async {
+          if (on) await NotificationService().requestPermissions();
+        }
+
+        return Column(
+          children: [
+            _SettingsSwitchTile(
+              icon: Icons.mosque_rounded,
+              title: l10n.fridayReminderSetting,
+              subtitle: l10n.fridayReminderSettingSubtitle,
+              value: friday,
+              onChanged: (on) async {
+                AnalyticsService().trackButtonTap(
+                  'main_settings',
+                  on ? 'friday_reminder_on' : 'friday_reminder_off',
+                );
+                await askPermission(on);
+                await IslamicRemindersService.instance.setEnabled(
+                  IslamicReminder.friday,
+                  on,
+                );
+              },
+            ),
+            if (HomeWidgetService.isSupported)
+              _SettingsSwitchTile(
+                icon: Icons.timer_outlined,
+                title: l10n.countdownNotification,
+                subtitle: l10n.countdownNotificationSubtitle,
+                value: box.get(HomeWidgetService.countdownKey) == true,
+                onChanged: (on) async {
+                  AnalyticsService().trackButtonTap(
+                    'main_settings',
+                    on
+                        ? 'countdown_notification_on'
+                        : 'countdown_notification_off',
+                  );
+                  await askPermission(on);
+                  await box.put(HomeWidgetService.countdownKey, on);
+                  await HomeWidgetService.instance.setCountdownNotification(on);
+                },
+              ),
+            _SettingsSwitchTile(
+              icon: Icons.wb_twilight_rounded,
+              title: l10n.azkarReminderSetting,
+              subtitle: l10n.azkarReminderSettingSubtitle,
+              value: azkar,
+              onChanged: (on) async {
+                AnalyticsService().trackButtonTap(
+                  'main_settings',
+                  on ? 'azkar_reminder_on' : 'azkar_reminder_off',
+                );
+                await askPermission(on);
+                await IslamicRemindersService.instance.setAzkarEnabled(on);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Daily Quran reading reminder: switch to turn it off, tap to change time.
+class _DailyReminderTile extends StatelessWidget {
+  const _DailyReminderTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ValueListenableBuilder<Box>(
+      valueListenable: Hive.box(OnboardingGate.boxName).listenable(
+        keys: const [
+          DailyGoalReminderService.reminderTimeKey,
+          DailyGoalReminderService.enabledKey,
+        ],
+      ),
+      builder: (context, box, _) {
+        final enabled = DailyGoalReminderService.isEnabledIn(box);
+        final time =
+            DailyGoalReminderService.parseReminderTime(
+              box.get(DailyGoalReminderService.reminderTimeKey) as String?,
+            ) ??
+            const TimeOfDay(hour: 20, minute: 0);
+        return _SettingsSwitchTile(
+          icon: AppIcons.accessTime,
+          title: l10n.dailyReminders,
+          subtitle: enabled
+              ? '${l10n.remindMeAt} ${time.format(context)}'
+              : l10n.reminderSilent,
+          value: enabled,
+          onChanged: (on) async {
+            AnalyticsService().trackButtonTap(
+              'main_settings',
+              on ? 'daily_reminder_on' : 'daily_reminder_off',
+            );
+            if (on) await NotificationService().requestPermissions();
+            await DailyGoalReminderService.instance.setEnabled(on);
+          },
+          onTap: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: time,
+            );
+            if (picked == null) return;
+            AnalyticsService().trackButtonTap(
+              'main_settings',
+              'daily_reminder_time',
+            );
+            if (!enabled) await NotificationService().requestPermissions();
+            await DailyGoalReminderService.instance.setReminderTime(picked);
+          },
+        );
+      },
+    );
   }
 }
 
@@ -662,6 +852,7 @@ class _PickerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final text = isDark ? Colors.white : AppColors.ink;
+    final accent = isDark ? AppColors.softGold : AppColors.emerald;
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
@@ -670,12 +861,12 @@ class _PickerTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.emerald.withValues(alpha: .12)
+              ? accent.withValues(alpha: .12)
               : text.withValues(alpha: .04),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected
-                ? AppColors.emerald.withValues(alpha: .36)
+                ? accent.withValues(alpha: .36)
                 : Colors.transparent,
           ),
         ),
@@ -707,7 +898,208 @@ class _PickerTile extends StatelessWidget {
             ),
             Icon(
               selected ? AppIcons.checkCircle : AppIcons.radioButtonOff,
-              color: selected ? AppColors.emerald : text.withValues(alpha: .34),
+              color: selected ? accent : text.withValues(alpha: .34),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AboutDialog extends StatelessWidget {
+  const _AboutDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final text = isDark ? Colors.white : AppColors.ink;
+    final accent = isDark ? AppColors.softGold : AppColors.emerald;
+    final onAccent = isDark ? AppColors.darkBackground : Colors.white;
+    final features = [
+      (
+        AppIcons.notificationsActive,
+        l10n.aboutFeaturePrayerTitle,
+        l10n.aboutFeaturePrayerBody,
+      ),
+      (
+        AppIcons.explore,
+        l10n.aboutFeatureQiblaTitle,
+        l10n.aboutFeatureQiblaBody,
+      ),
+      (
+        AppIcons.menuBook,
+        l10n.aboutFeatureQuranTitle,
+        l10n.aboutFeatureQuranBody,
+      ),
+      (
+        AppIcons.selfImprovement,
+        l10n.aboutFeatureTasbihTitle,
+        l10n.aboutFeatureTasbihBody,
+      ),
+      (
+        AppIcons.nightlightRound,
+        l10n.aboutFeatureNamesTitle,
+        l10n.aboutFeatureNamesBody,
+      ),
+      (
+        AppIcons.localFireDepartment,
+        l10n.aboutFeatureReminderTitle,
+        l10n.aboutFeatureReminderBody,
+      ),
+    ];
+
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: 360,
+          maxHeight: MediaQuery.sizeOf(context).height * .82,
+        ),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.quranDarkBg : AppColors.selectorBg,
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: AppColors.softGold.withValues(alpha: .22)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(22, 24, 22, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      child: Container(
+                        width: 62,
+                        height: 62,
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: isDark ? .14 : .1),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.softGold.withValues(alpha: .38),
+                          ),
+                        ),
+                        child: Icon(AppIcons.mosque, color: accent, size: 30),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Quran Pro',
+                      textAlign: TextAlign.center,
+                      style: AppTypography.displayIslamic(
+                        color: text,
+                        size: 28,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Al Quran Majeed',
+                      textAlign: TextAlign.center,
+                      style: AppTypography.body(
+                        context,
+                        color: accent,
+                        size: 12,
+                        weight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.aboutTagline,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.body(
+                        context,
+                        color: text.withValues(alpha: .78),
+                        size: 13,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      l10n.aboutFeaturesTitle,
+                      style: AppTypography.body(
+                        context,
+                        color: text,
+                        size: 14,
+                        weight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    for (final (icon, title, body) in features)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: accent.withValues(
+                                  alpha: isDark ? .16 : .1,
+                                ),
+                              ),
+                              child: Icon(icon, color: accent, size: 18),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    title,
+                                    style: AppTypography.body(
+                                      context,
+                                      color: text,
+                                      size: 13,
+                                      weight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    body,
+                                    style: AppTypography.body(
+                                      context,
+                                      color: text.withValues(alpha: .7),
+                                      size: 12,
+                                      weight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 18),
+              child: FilledButton(
+                onPressed: () => Navigator.pop(context),
+                style: FilledButton.styleFrom(
+                  backgroundColor: accent,
+                  foregroundColor: onAccent,
+                  minimumSize: const Size(double.infinity, 46),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  textStyle: AppTypography.body(
+                    context,
+                    color: onAccent,
+                    size: 13,
+                    weight: FontWeight.w900,
+                  ),
+                ),
+                child: Text(l10n.close),
+              ),
             ),
           ],
         ),

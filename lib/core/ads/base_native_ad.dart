@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'ad_preloader.dart';
 import 'ad_shimmer.dart';
 import 'ad_unit_ids.dart';
 import '../../injection_container.dart';
@@ -74,6 +75,27 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
       _notifyUnavailable();
       return;
     }
+
+    final preloaded = AdPreloader.instance.takeNative(widget.type);
+    final readyAd = preloaded?.readyAd;
+    if (readyAd != null) {
+      // Loaded while the app was starting: show it at once, no shimmer.
+      debugPrint('[Ads] Using preloaded native: ${widget.type.name}');
+      setState(() {
+        _nativeAd = readyAd;
+        _canShowAd = true;
+        _hideAdSlot = false;
+        _notifiedUnavailable = false;
+        _loadCompleted = true;
+        _loadFailed = false;
+      });
+      // Callers may setState in onLoaded; this can run inside initState.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && token == _loadToken) widget.onLoaded?.call();
+      });
+      return;
+    }
+
     setState(() {
       _canShowAd = false;
       _hideAdSlot = false;
@@ -83,67 +105,72 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
     });
     _startMinimumShimmerTimer(token);
 
+    if (preloaded != null) {
+      // Still in flight from app start: wait for it instead of a 2nd request.
+      debugPrint('[Ads] Waiting for preloaded native: ${widget.type.name}');
+      final ad = await preloaded.result;
+      if (ad != null) {
+        _onAdLoaded(ad, token);
+      } else {
+        _onAdFailed(token);
+      }
+      return;
+    }
+
     debugPrint(
       '[Ads] Loading native: type=${widget.type.name}, '
       'unit=$adUnitId, factory=${widget.type.nativeFactory.id}',
     );
 
-    final ad = NativeAd(
-      adUnitId: adUnitId,
-      factoryId: widget.type.nativeFactory.id,
-      request: const AdRequest(),
-      listener: NativeAdListener(
-        onAdLoaded: (ad) {
-          if (!mounted || token != _loadToken || _hideAdSlot) {
-            ad.dispose();
-            return;
-          }
-          setState(() {
-            _nativeAd?.dispose();
-            _nativeAd = ad as NativeAd;
-            _loadCompleted = true;
-            if (_minimumShimmerTimer?.isActive != true) {
-              _canShowAd = true;
-            }
-          });
-          if (_canShowAd) {
-            widget.onLoaded?.call();
-          }
-        },
+    final ad = buildNativeAd(
+      widget.type,
+      NativeAdListener(
+        onAdLoaded: (ad) => _onAdLoaded(ad as NativeAd, token),
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
-          if (token != _loadToken) return;
           debugPrint(
             '[Ads] Native failed: type=${widget.type.name}, '
             'unit=$adUnitId, code=${error.code}, '
             'domain=${error.domain}, message=${error.message}',
           );
-          if (mounted) {
-            setState(() {
-              _loadCompleted = true;
-              _loadFailed = true;
-              if (_minimumShimmerTimer?.isActive != true) {
-                _hideAdSlot = true;
-              }
-            });
-            if (_hideAdSlot) {
-              _notifyUnavailable();
-            }
-          }
+          _onAdFailed(token);
         },
-      ),
-      nativeAdOptions: NativeAdOptions(
-        mediaAspectRatio: widget.type == ScreenAds.nativeFullscreen
-            ? MediaAspectRatio.portrait
-            : null,
-        videoOptions: VideoOptions(
-          startMuted: true,
-          customControlsRequested: false,
-        ),
       ),
     );
 
     await ad.load();
+  }
+
+  void _onAdLoaded(NativeAd ad, int token) {
+    if (!mounted || token != _loadToken || _hideAdSlot) {
+      ad.dispose();
+      return;
+    }
+    setState(() {
+      _nativeAd?.dispose();
+      _nativeAd = ad;
+      _loadCompleted = true;
+      if (_minimumShimmerTimer?.isActive != true) {
+        _canShowAd = true;
+      }
+    });
+    if (_canShowAd) {
+      widget.onLoaded?.call();
+    }
+  }
+
+  void _onAdFailed(int token) {
+    if (token != _loadToken || !mounted) return;
+    setState(() {
+      _loadCompleted = true;
+      _loadFailed = true;
+      if (_minimumShimmerTimer?.isActive != true) {
+        _hideAdSlot = true;
+      }
+    });
+    if (_hideAdSlot) {
+      _notifyUnavailable();
+    }
   }
 
   @override

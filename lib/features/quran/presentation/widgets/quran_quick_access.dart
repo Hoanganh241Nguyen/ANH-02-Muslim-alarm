@@ -4,10 +4,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class QuranQuickAccess extends StatelessWidget {
-  const QuranQuickAccess({
-    super.key,
-    required this.onOpenTab,
-  });
+  const QuranQuickAccess({super.key, required this.onOpenTab});
 
   final Function(int) onOpenTab;
 

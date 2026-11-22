@@ -14,13 +14,15 @@ import '../../../../core/widgets/app_settings_button.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../providers/prayer_time_provider.dart';
+import '../widgets/home_explore_row.dart';
+import '../widgets/home_smart_shortcuts.dart';
 import '../widgets/prayer_card.dart';
 
 part 'home_page_parts/home_battery_dialog.dart';
 part 'home_page_parts/home_sections.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key}); 
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -70,7 +72,7 @@ class _HomePageState extends State<HomePage> {
                     padding: EdgeInsets.symmetric(vertical: 28),
                     child: Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.emerald
+                        color: AppColors.emerald,
                       ),
                     ),
                   )
@@ -80,6 +82,10 @@ class _HomePageState extends State<HomePage> {
                   ...prayerProvider.prayerTimes.map(
                     (prayer) => PrayerCard(prayer: prayer),
                   ),
+                const SizedBox(height: 20),
+                HomeSmartShortcuts(prayers: prayerProvider.prayerTimes),
+                const SizedBox(height: 25),
+                const HomeExploreRow(),
                 const SizedBox(height: 30),
               ],
             ),

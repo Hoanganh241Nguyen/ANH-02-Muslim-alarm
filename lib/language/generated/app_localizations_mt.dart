@@ -104,22 +104,22 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ayah Nru: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current minn $total Ayahs';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Agħżel Surah';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKKIN';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDININ';
 
   @override
   String levelNumber(Object level) {
@@ -751,7 +751,7 @@ class AppLocalizationsMt extends AppLocalizations {
   String get qiblaFinder => 'Sib il-Qibla';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Mappa tal-Qibla';
 
   @override
   String get quran => 'Koran';
@@ -1022,69 +1022,896 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Ibqa ispirat fuq l-iskrin ewlieni tiegħek.';
 
   @override
   String get settings => 'Settings';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Rawnds';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Tfakkiriet tat-talb u allarm fuq l-iskrin sħiħ';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Tfakkira ta\' kuljum';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'L-issettjar kollu tal-app f\'post wieħed';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Ħinijiet tat-talb, Qibla, qari tal-Quran u Tasbih f\'sieħeb wieħed ta\' kuljum.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Ibgħat feedback lil support@quranpro.app. Is-suġġerimenti tiegħek jgħinu biex jitjiebu t-Talb, il-Quran, il-Qibla u t-Tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Waqqaf l-awdjo';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ayah preċedenti';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Ayah li jmiss';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Ħoss mixgħul';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Vibrazzjoni biss';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Mitfi';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Modalità skura';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Bla limitu';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Aqbeż';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Dan l-oġġett mhuwiex disponibbli bħalissa. Jekk jogħġbok erġa\' pprova aktar tard.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Irrestawra x-xiri';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Qed jikkalibra… mexxi t-telefon tiegħek f\'forma ta\' 8';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Pożizzjoni approssimata';
+
+  @override
+  String get exploreMore => 'Esplora';
+
+  @override
+  String get namesOfAllah => 'L-99 Isem t\'Allah';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Fittex ismijiet jew tifsiriet';
+
+  @override
+  String get noNamesFound => 'Ma nstabu ebda ismijiet';
+
+  @override
+  String get islamicCalendar => 'Kalendarju Iżlamiku';
+
+  @override
+  String get hijriCalendarSubtitle => 'Dati Hijri u avvenimenti Iżlamiċi';
+
+  @override
+  String get upcomingIslamicEvents => 'Avvenimenti li ġejjin';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fi $count ijiem',
+      one: 'Għada',
+      zero: 'Illum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Is-Sena l-Ġdida Iżlamika';
+
+  @override
+  String get eventAshura => 'Jum l-Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra u Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Nofs Sha\'ban';
+
+  @override
+  String get eventRamadanStart => 'Bidu tar-Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Jum Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Id-dati Hijri huma kkalkulati (Umm al-Qura) u jistgħu jvarjaw b\'ġurnata mill-osservazzjoni lokali tal-qamar tiegħek.';
+
+  @override
+  String get holyMessageText1 =>
+      'L-aqwa fostkom huma dawk li għandhom l-aħjar manjieri u karattru. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Allah ma jħarisx lejn id-dehra u l-ġid tagħkom, imma jħares lejn qlubkom u għemilkom. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'L-aktar għemejjel maħbuba għand Allah huma dawk l-aktar kostanti, anki jekk żgħar. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Il-qalb tajba hija sinjal ta\' fidi, u min m\'għandux qalb tajba m\'għandux fidi. (Muslim)';
+
+  @override
+  String get holyMessageText5 =>
+      'Kellem kelma tajba jew żomm sieket. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Is-sieħeb ta\' kuljum tiegħek għat-talb, il-Quran u t-tifkira ta\' Allah.';
+
+  @override
+  String get aboutFeaturesTitle => 'X\'hemm ġewwa';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Ħinijiet tat-talb u Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Ħinijiet eżatti għall-pożizzjoni tiegħek, b\'allarmi Adhan fuq l-iskrin sħiħ.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Direzzjoni tal-Qibla';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Kumpass li jindika lejn il-Kaaba kull fejn tkun.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Aqra l-Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'It-114-il surah kollha, b\'bookmarks biex tkompli minn fejn waqaft.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Tasbih diġitali';
+
+  @override
+  String get aboutFeatureTasbihBody => 'Għodd id-dhikr tiegħek b\'tap wieħed.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 Isem u kalendarju Iżlamiku';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, dati Hijri u festi Iżlamiċi.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'Tfakkiriet ta\' kuljum u serje';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Ħadit kuljum u serje li jgħinuk tibqa\' kostanti.';
+
+  @override
+  String get prayerTracker => 'Traċċar tat-Talb';
+
+  @override
+  String get prayerTrackerSubtitle => 'Immarka t-talb ladarba jsir';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/5 talb illum';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Immarka $prayer bħala mitlub';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer għadha ma bdietx';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer immarkata bħala mitluba (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Serje ta\' $count ijiem',
+      one: 'Serje ta\' ġurnata',
+      zero: 'Għad m\'hemm l-ebda serje',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Tlestija';
+
+  @override
+  String get totalPrayersLogged => 'Talb irreġistrat';
+
+  @override
+  String get todayPrayers => 'Illum';
+
+  @override
+  String get fullDayStreakHint =>
+      'Is-serje tgħodd il-jiem bil-ħames talb kollu mmarkat.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Iffoka għalkollox fuq l-qima tiegħek, mingħajr reklami fil-mod.';
+
+  @override
+  String get paywallChoosePlan => 'Agħżel il-pjan tiegħek';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Kompli · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Ħlas darba biss. Mhux abbonament.';
+
+  @override
+  String get paywallBenefitNoAds => 'Ebda reklami fuq xi skrin';
+
+  @override
+  String get paywallBenefitFocus =>
+      'Aqra l-Quran u itlob mingħajr interruzzjonijiet';
+
+  @override
+  String get paywallBenefitLifetime => 'Ħallas darba, żommha għal dejjem';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Appoġġja l-aġġornamenti futuri ta\' Quran Pro';
+
+  @override
+  String get paywallLifetime => 'Għal ħajja kollha';
+
+  @override
+  String get periodModeTitle => 'Modalità tal-mestrwazzjoni';
+
+  @override
+  String get periodModeOff =>
+      'Waqqaf it-traċċar fil-jiem li ma titlobx. Is-serje tiegħek tinżamm.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Mixgħul minn $date. Dawn il-jiem ma jwaqqfux is-serje tiegħek.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Skużat';
+
+  @override
+  String get periodLongPressHint =>
+      'Agħfas fit-tul fuq data biex timmarkaha bħala jum skużat.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Illum il-Ġimgħa: ħejji għal Jumu\'ah u aqra Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Tfakkira tal-Ġimgħa';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah u Surah Al-Kahf, il-Ġimgħa 10:00';
+
+  @override
+  String get azkarMorning => 'Azkar ta\' filgħodu';
+
+  @override
+  String get azkarEvening => 'Azkar ta\' filgħaxija';
+
+  @override
+  String get azkarMorningReminderBody =>
+      'Ibda jiemek bit-tifkira ta\' filgħodu.';
+
+  @override
+  String get azkarEveningReminderBody =>
+      'Wasal il-ħin tat-tifkira ta\' filgħaxija.';
+
+  @override
+  String get azkarReminderSetting => 'Tfakkiriet tal-Azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Filgħodu 7:00 u filgħaxija 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Tfakkiriet Iżlamiċi';
+
+  @override
+  String get addHomeWidget => 'Żid widget fuq l-iskrin ewlieni';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'It-talb li jmiss u l-countdown b\'daqqa t\'għajn';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Il-launcher tiegħek ma jistax iżid widgets mill-app. Agħfas fit-tul fuq l-iskrin ewlieni, iftaħ Widgets u agħżel Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Countdown fin-notifiki';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Żomm it-talb li jmiss u l-ħin li fadal fil-bar tan-notifiki';
+
+  @override
+  String get azkarTitle => 'Duas u Azkar';
+
+  @override
+  String get azkarSubtitle => 'Tifkira ta\' kuljum minn Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Irrepeti $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Agħfas il-kard biex tgħodd';
+
+  @override
+  String get azkarDone => 'Lest';
+
+  @override
+  String get azkarAllDone => 'Kollox lest. Allah jilqagħha minnek.';
+
+  @override
+  String get azkarReset => 'Ibda mill-ġdid';
+
+  @override
+  String azkarSource(String source) {
+    return 'Sors: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Filgħodu';
+
+  @override
+  String get azkarCatEvening => 'Filgħaxija';
+
+  @override
+  String get azkarCatAfterPrayer => 'Wara t-talb';
+
+  @override
+  String get azkarCatSleep => 'Qabel torqod';
+
+  @override
+  String get azkarCatWaking => 'Meta tqum';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Moskea';
+
+  @override
+  String get azkarCatHome => 'Ħruġ u dħul mid-dar';
+
+  @override
+  String get azkarCatFood => 'L-ikel';
+
+  @override
+  String get azkarCatTravel => 'Vjaġġ';
+
+  @override
+  String get azkarCatDistress => 'Ansjetà u inkwiet';
+
+  @override
+  String get azkarCatForgiveness => 'Talba għall-maħfra';
+
+  @override
+  String get azkarCatPraise => 'Tifħir ta\' Allah';
+
+  @override
+  String get widgetPromptTitle => 'Ħinijiet tat-talb fuq l-iskrin ewlieni';
+
+  @override
+  String get widgetPromptBody =>
+      'Ara t-talb li jmiss u countdown dirett mingħajr ma tiftaħ l-app.';
+
+  @override
+  String get widgetPromptAdd => 'Żid il-widget';
+
+  @override
+  String get widgetPromptLater => 'Jista\' jkun aktar tard';
+
+  @override
+  String get khatmTitle => 'Ippjanar tal-Khatm';
+
+  @override
+  String get khatmSubtitle => 'Itlesti l-Quran kollu skont l-iskeda';
+
+  @override
+  String get khatmChoosePlan => 'Itlesti l-Quran fi';
+
+  @override
+  String khatmDays(int days) {
+    return '$days ijiem';
+  }
+
+  @override
+  String get khatmStart => 'Ibda l-pjan';
+
+  @override
+  String get khatmToday => 'Il-qari ta\' llum';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Paġni $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Qrajt il-parti ta\' llum';
+
+  @override
+  String get khatmTodayDone => 'Il-parti ta\' llum hija lesta';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 paġni';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days ijiem fadal';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Paġni mqrijin';
+
+  @override
+  String get khatmFinished => 'Lestejt il-Quran! Allah jilqagħha.';
+
+  @override
+  String get khatmStartAgain => 'Ibda Khatm ġdid';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Khatm lesti: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Biddel il-pjan';
+
+  @override
+  String get qadaTitle => 'Talb Qada';
+
+  @override
+  String get qadaSubtitle => 'Segwi t-talb maqbuż biex jiġi kkumpensat';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count talb li jrid jiġi kkumpensat';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count ikkumpensati';
+  }
+
+  @override
+  String get qadaMakeUp => 'Wieħed ikkumpensat';
+
+  @override
+  String get qadaEstimate => 'Żid jiem maqbużin';
+
+  @override
+  String get qadaEstimateHint => 'Iżid wieħed minn kull talb għal kull jum';
+
+  @override
+  String get qadaDaysField => 'Jiem';
+
+  @override
+  String get qadaAdd => 'Żid';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Madwar $pages paġni kuljum';
+  }
+
+  @override
+  String get zakatTitle => 'Kalkulatur tal-Zakat';
+
+  @override
+  String get zakatSubtitle => '2.5% tat-tfaddil \'il fuq mill-nisab';
+
+  @override
+  String get zakatAssets => 'Dak li għandek';
+
+  @override
+  String get zakatCash => 'Flus kontanti u bilanċi tal-bank';
+
+  @override
+  String get zakatGoldGrams => 'Deheb (grammi)';
+
+  @override
+  String get zakatSilverGrams => 'Fidda (grammi)';
+
+  @override
+  String get zakatInvestments => 'Investimenti u oġġetti kummerċjali';
+
+  @override
+  String get zakatReceivables => 'Flus li jinsabu dovuti lilek';
+
+  @override
+  String get zakatDebts => 'Dejn li jmiss issa';
+
+  @override
+  String get zakatPrices => 'Prezzijiet ta\' llum (kull gramma)';
+
+  @override
+  String get zakatGoldPrice => 'Prezz tad-deheb';
+
+  @override
+  String get zakatSilverPrice => 'Prezz tal-fidda';
+
+  @override
+  String get zakatNisabBasis => 'Nisab ibbażat fuq';
+
+  @override
+  String get zakatGoldNisab => 'Deheb (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Fidda (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Ġid soġġett għaz-Zakat';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat dovut';
+
+  @override
+  String get zakatBelowNisab => 'Taħt in-nisab: ebda zakat mhu dovut.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Daħħal il-prezz tad-deheb jew tal-fidda biex jiġi kkalkulat in-nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Iz-Zakat huwa dovut fuq il-ġid miżmum għal sena lunari sħiħa. Għal każijiet speċjali, staqsi lil studjuż.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar u s-sawm tiegħek';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days ijiem sar-Ramadan';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Jum $day tar-Ramadan';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Is-Suhoor jintemm';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Sal-Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Sa tmiem is-Suhoor';
+
+  @override
+  String get ramadanFastLog => 'Is-sawm tiegħi';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total jiem sawm';
+  }
+
+  @override
+  String get ramadanFastHint => 'Agħfas jum biex timmarkah bħala sawm.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Tfakkira tas-Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 minuta qabel il-Fajr, matul ir-Ramadan';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Wasal il-ħin tas-Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Il-Fajr fil-$time. Kul u ixrob qabel.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'Il-ħinijiet tat-talb huma meħtieġa għas-Suhoor u l-Iftar.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua fl-Iftar';
+
+  @override
+  String get azkarCatIftar => 'Il-ftuħ tas-sawm';
+
+  @override
+  String get verseOfTheDay => 'Ayah tal-ġurnata';
+
+  @override
+  String get shortcutsNow => 'Għalissa';
+
+  @override
+  String get shortcutKhatmToday => 'Il-qari tal-Quran ta\' llum';
+
+  @override
+  String get shortcutStartKhatm => 'Ippjana Khatm';
+
+  @override
+  String get hifzTitle => 'Memorizzazzjoni';
+
+  @override
+  String get hifzSubtitle => 'Irrepeti l-ayahs sakemm jibqgħu miegħek';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayahs $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Irrepeti kull ayah';
+
+  @override
+  String get hifzRounds => 'Irrepeti l-medda kollha';
+
+  @override
+  String get hifzEndless => 'Sakemm nieqaf';
+
+  @override
+  String get hifzHideText => 'Aħbi t-test Għarbi';
+
+  @override
+  String get hifzHideTextHint => 'Agħfas ayah biex tiċċekkja lilek innifsek';
+
+  @override
+  String get hifzStart => 'Ibda memorizza';
+
+  @override
+  String get hifzStop => 'Waqqaf';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · rawnd $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Gwida tal-Wudu u s-Salah';
+
+  @override
+  String get guideSubtitle => 'Pass pass';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Isegwi l-prattika Sunnija komuni. Xi dettalji jvarjaw bejn l-iskejjel; segwi dak li tgħallimt.';
+
+  @override
+  String guideStep(int n) {
+    return 'Pass $n';
+  }
+
+  @override
+  String get wudu1T => 'Intenzjoni u Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Agħmel l-intenzjoni f\'qalbek li twettaq il-wudu, imbagħad għid Bismillah.';
+
+  @override
+  String get wudu2T => 'Aħsel l-idejn';
+
+  @override
+  String get wudu2B =>
+      'Aħsel iż-żewġ idejn sal-polz tliet darbiet, anki bejn is-swaba\'.';
+
+  @override
+  String get wudu3T => 'Laħlaħ il-ħalq';
+
+  @override
+  String get wudu3B => 'Ħu l-ilma fil-ħalq, dawwru u ibżaq, tliet darbiet.';
+
+  @override
+  String get wudu4T => 'Laħlaħ l-imnieħer';
+
+  @override
+  String get wudu4B =>
+      'Ġibed l-ilma fl-imnieħer bl-id il-leminija u onfoħ bix-xellugija, tliet darbiet.';
+
+  @override
+  String get wudu5T => 'Aħsel il-wiċċ';
+
+  @override
+  String get wudu5B =>
+      'Aħsel il-wiċċ kollu, mill-linja tax-xagħar sal-geddum u minn widna għall-oħra, tliet darbiet.';
+
+  @override
+  String get wudu6T => 'Aħsel id-dirgħajn';
+
+  @override
+  String get wudu6B =>
+      'Aħsel id-driegħ il-leminija minn ras is-swaba\' sal-minkeb inkluż tliet darbiet, imbagħad ix-xellugija.';
+
+  @override
+  String get wudu7T => 'Imsaħ ir-ras';
+
+  @override
+  String get wudu7B =>
+      'B\'idejn imxarrba, imsaħ ir-ras minn quddiem għal wara u lura, darba.';
+
+  @override
+  String get wudu8T => 'Imsaħ il-widnejn';
+
+  @override
+  String get wudu8B =>
+      'Imsaħ ġewwa l-widnejn bl-indiċi u fuq wara bil-pollici, darba.';
+
+  @override
+  String get wudu9T => 'Aħsel is-saqajn';
+
+  @override
+  String get wudu9B =>
+      'Aħsel is-sieq il-leminija sal-għaksa inkluża tliet darbiet, anki bejn is-swaba\' tas-sieq, imbagħad ix-xellugija.';
+
+  @override
+  String get wudu10T => 'Dua wara l-wudu';
+
+  @override
+  String get wudu10B => 'Xehed u itlob lil Allah biex jippurifikak.';
+
+  @override
+  String get salah1T => 'Wiċċek lejn il-Qibla';
+
+  @override
+  String get salah1B =>
+      'Qum bil-wiċċ lejn il-Qibla bil-wudu u agħmel l-intenzjoni għat-talb f\'qalbek.';
+
+  @override
+  String get salah2T => 'Takbir tal-ftuħ';
+
+  @override
+  String get salah2B => 'Għolli jdejk u għid Allahu Akbar biex tibda.';
+
+  @override
+  String get salah3T => 'Wieqfa u reċitazzjoni';
+
+  @override
+  String get salah3B =>
+      'Poġġi l-id il-leminija fuq ix-xellugija. Irreċita Surah Al-Fatiha, imbagħad surah oħra jew xi ayahs.';
+
+  @override
+  String get salah4T => 'Inkina (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Għid Allahu Akbar u inklina bid-dahar dritt u l-idejn fuq l-irkopptejn.';
+
+  @override
+  String get salah5T => 'Titla\' mir-rukoo';
+
+  @override
+  String get salah5B =>
+      'Qum wieqaf waqt li tgħid l-ewwel frażi, imbagħad it-tieni darba li tkun wieqaf.';
+
+  @override
+  String get salah6T => 'Prostrazzjoni (sujood)';
+
+  @override
+  String get salah6B =>
+      'Għid Allahu Akbar u ipprostra fuq il-ġbin u l-imnieħer, iż-żewġ pali, iż-żewġ irkopptejn u s-swaba\' tas-saqajn.';
+
+  @override
+  String get salah7T => 'Bilqiegħda bejn il-prostrazzjonijiet';
+
+  @override
+  String get salah7B =>
+      'Għid Allahu Akbar, oqgħod bilqiegħda fil-qosor, imbagħad agħmel sujood tieni bl-istess mod. Dan jikkompleta rak\'ah waħda.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Wara kull rak\'ah tieni, oqgħod bilqiegħda u irreċita t-tashahhud.';
+
+  @override
+  String get salah9T => 'Barkiet fuq il-Profeta';
+
+  @override
+  String get salah9B =>
+      'Fil-qagħda finali, wara t-tashahhud, ibgħat barkiet fuq il-Profeta ﷺ.';
+
+  @override
+  String get salah10T => 'Salam tal-għeluq';
+
+  @override
+  String get salah10B =>
+      'Dawwar wiċċek lejn il-lemin u mbagħad lejn ix-xellug, tgħid As-salamu alaykum wa rahmatullah kull darba.';
+
+  @override
+  String get salahRakahs =>
+      'Rak\'ahs obbligatorji: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

@@ -104,22 +104,22 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Číslo ayah: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current z $total ayah';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Vybrať súru';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKKÁNSKA';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDÍNSKA';
 
   @override
   String levelNumber(Object level) {
@@ -746,7 +746,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get qiblaFinder => 'Kompas qibly';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Mapa Qibly';
 
   @override
   String get quran => 'Korán';
@@ -1016,69 +1016,892 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Nechajte sa inšpirovať na domovskej obrazovke.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Nastavenia';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Kolá';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Pripomienky modlitieb a alarm na celú obrazovku';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Denná pripomienka';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Všetky nastavenia aplikácie na jednom mieste';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Časy modlitieb, Qibla, čítanie Quranu a Tasbih v jednom dennom spoločníkovi.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Pošlite spätnú väzbu na support@quranpro.app. Vaše návrhy pomáhajú zlepšiť modlitbu, Quran, Qiblu a Tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Zastaviť zvuk';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Predchádzajúca ayah';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Nasledujúca ayah';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Zvuk zapnutý';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Iba vibrácie';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Vypnuté';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Tmavý režim';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Neobmedzene';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Preskočiť';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Táto položka momentálne nie je dostupná. Skúste to prosím neskôr.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Obnoviť nákupy';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Kalibrácia… pohybujte telefónom v tvare osmičky';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Odhadovaná poloha';
+
+  @override
+  String get exploreMore => 'Preskúmať';
+
+  @override
+  String get namesOfAllah => '99 mien Alláha';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Hľadať mená alebo významy';
+
+  @override
+  String get noNamesFound => 'Nenašli sa žiadne mená';
+
+  @override
+  String get islamicCalendar => 'Islamský kalendár';
+
+  @override
+  String get hijriCalendarSubtitle => 'Dátumy Hijri a islamské udalosti';
+
+  @override
+  String get upcomingIslamicEvents => 'Nadchádzajúce udalosti';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Za $count dní',
+      one: 'Zajtra',
+      zero: 'Dnes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Islamský Nový rok';
+
+  @override
+  String get eventAshura => 'Deň Ashura';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra a Mi\'raj';
+
+  @override
+  String get eventMidShaban => 'Polovica Sha\'banu';
+
+  @override
+  String get eventRamadanStart => 'Začiatok Ramadanu';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Deň Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Dátumy Hijri sú vypočítané (Umm al-Qura) a môžu sa o deň líšiť od miestneho pozorovania mesiaca.';
+
+  @override
+  String get holyMessageText1 =>
+      'Najlepší spomedzi vás sú tí, ktorí majú najlepšie správanie a charakter. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Alláh nehľadí na vaše podoby a majetok, ale hľadí na vaše srdcia a vaše skutky. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Alláhovi sú najmilšie tie skutky, ktoré sú najstálejšie, aj keď sú malé. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Láskavosť je znakom viery a kto nie je láskavý, nemá vieru. (Muslim)';
+
+  @override
+  String get holyMessageText5 => 'Povedz dobré slovo alebo mlč. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Váš denný spoločník pre modlitbu, Quran a spomínanie na Alláha.';
+
+  @override
+  String get aboutFeaturesTitle => 'Čo nájdete vnútri';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Časy modlitieb a Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Presné časy pre vašu polohu s alarmami Adhan na celú obrazovku.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Smer Qibly';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Kompas ukazujúci na Kaabu, nech ste kdekoľvek.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Čítajte Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Všetkých 114 súr so záložkami, aby ste mohli pokračovať tam, kde ste skončili.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Digitálny Tasbih';
+
+  @override
+  String get aboutFeatureTasbihBody => 'Počítajte svoj dhikr jediným ťuknutím.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 mien a islamský kalendár';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, dátumy Hijri a islamské sviatky.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'Denné pripomienky a série';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Každý deň hadís a série, ktoré vám pomôžu zostať dôsledným.';
+
+  @override
+  String get prayerTracker => 'Sledovanie modlitieb';
+
+  @override
+  String get prayerTrackerSubtitle => 'Označte modlitby po vykonaní';
+
+  @override
+  String prayedToday(int count) {
+    return 'Dnes vykonané $count/5';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Označiť $prayer ako vykonanú';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer ešte nezačala';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer označená ako vykonaná (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Séria $count dní',
+      one: 'Séria 1 deň',
+      zero: 'Zatiaľ žiadna séria',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Splnenie';
+
+  @override
+  String get totalPrayersLogged => 'Zaznamenané modlitby';
+
+  @override
+  String get todayPrayers => 'Dnes';
+
+  @override
+  String get fullDayStreakHint =>
+      'Séria počíta dni, keď sú označené všetkých päť modlitieb.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Sústreďte sa plne na svoje uctievanie bez reklám.';
+
+  @override
+  String get paywallChoosePlan => 'Vyberte si plán';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Pokračovať · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Jednorazová platba. Nie je to predplatné.';
+
+  @override
+  String get paywallBenefitNoAds => 'Žiadne reklamy na žiadnej obrazovke';
+
+  @override
+  String get paywallBenefitFocus =>
+      'Čítajte Quran a modlite sa bez vyrušovania';
+
+  @override
+  String get paywallBenefitLifetime => 'Zaplaťte raz, majte navždy';
+
+  @override
+  String get paywallBenefitSupport => 'Podporte budúce aktualizácie Quran Pro';
+
+  @override
+  String get paywallLifetime => 'Doživotne';
+
+  @override
+  String get periodModeTitle => 'Režim menštruácie';
+
+  @override
+  String get periodModeOff =>
+      'Pozastavte sledovanie v dňoch, keď sa nemodlíte. Vaša séria sa zachová.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Zapnuté od $date. Tieto dni vašu sériu neprerušia.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Ospravedlnený';
+
+  @override
+  String get periodLongPressHint =>
+      'Dlhým stlačením dátumu ho označíte ako ospravedlnený deň.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Je piatok: pripravte sa na Jumu\'ah a čítajte Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Piatková pripomienka';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah a Surah Al-Kahf, piatok 10:00';
+
+  @override
+  String get azkarMorning => 'Ranné azkar';
+
+  @override
+  String get azkarEvening => 'Večerné azkar';
+
+  @override
+  String get azkarMorningReminderBody => 'Začnite deň ranným spomínaním.';
+
+  @override
+  String get azkarEveningReminderBody => 'Čas na večerné spomínanie.';
+
+  @override
+  String get azkarReminderSetting => 'Pripomienky azkar';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Ráno o 7:00 a večer o 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Islamské pripomienky';
+
+  @override
+  String get addHomeWidget => 'Pridať miniaplikáciu na domovskú obrazovku';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Ďalšia modlitba a odpočet na prvý pohľad';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Váš launcher nedokáže pridať miniaplikácie z aplikácie. Dlho podržte domovskú obrazovku, otvorte Miniaplikácie a vyberte Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Odpočet v oznámeniach';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Ponechať ďalšiu modlitbu a zostávajúci čas v paneli oznámení';
+
+  @override
+  String get azkarTitle => 'Duas a Azkar';
+
+  @override
+  String get azkarSubtitle => 'Denné spomínanie z Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Opakovať $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Ťuknutím na kartu počítajte';
+
+  @override
+  String get azkarDone => 'Hotovo';
+
+  @override
+  String get azkarAllDone => 'Všetko hotové. Nech to Alláh od vás prijme.';
+
+  @override
+  String get azkarReset => 'Začať odznova';
+
+  @override
+  String azkarSource(String source) {
+    return 'Zdroj: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Ráno';
+
+  @override
+  String get azkarCatEvening => 'Večer';
+
+  @override
+  String get azkarCatAfterPrayer => 'Po modlitbe';
+
+  @override
+  String get azkarCatSleep => 'Pred spaním';
+
+  @override
+  String get azkarCatWaking => 'Pri prebudení';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Mešita';
+
+  @override
+  String get azkarCatHome => 'Odchod z domu a príchod';
+
+  @override
+  String get azkarCatFood => 'Jedlo';
+
+  @override
+  String get azkarCatTravel => 'Cestovanie';
+
+  @override
+  String get azkarCatDistress => 'Úzkosť a trápenie';
+
+  @override
+  String get azkarCatForgiveness => 'Hľadanie odpustenia';
+
+  @override
+  String get azkarCatPraise => 'Oslava Alláha';
+
+  @override
+  String get widgetPromptTitle => 'Časy modlitieb na domovskej obrazovke';
+
+  @override
+  String get widgetPromptBody =>
+      'Pozrite si ďalšiu modlitbu a odpočet naživo bez otvorenia aplikácie.';
+
+  @override
+  String get widgetPromptAdd => 'Pridať miniaplikáciu';
+
+  @override
+  String get widgetPromptLater => 'Možno neskôr';
+
+  @override
+  String get khatmTitle => 'Plánovač Khatm';
+
+  @override
+  String get khatmSubtitle => 'Dokončite celý Quran podľa plánu';
+
+  @override
+  String get khatmChoosePlan => 'Dokončiť Quran za';
+
+  @override
+  String khatmDays(int days) {
+    return '$days dní';
+  }
+
+  @override
+  String get khatmStart => 'Spustiť plán';
+
+  @override
+  String get khatmToday => 'Dnešné čítanie';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Strany $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Prečítal/a som dnešnú časť';
+
+  @override
+  String get khatmTodayDone => 'Dnešná časť je hotová';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 strán';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return 'Zostáva $days dní';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Prečítané strany';
+
+  @override
+  String get khatmFinished => 'Dokončili ste Quran! Nech to Alláh prijme.';
+
+  @override
+  String get khatmStartAgain => 'Začať nový khatm';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Dokončené khatmy: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Zmeniť plán';
+
+  @override
+  String get qadaTitle => 'Modlitby Qada';
+
+  @override
+  String get qadaSubtitle => 'Sledujte zmeškané modlitby na nahradenie';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count modlitieb na nahradenie';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count nahradených';
+  }
+
+  @override
+  String get qadaMakeUp => 'Nahradená jedna';
+
+  @override
+  String get qadaEstimate => 'Pridať zmeškané dni';
+
+  @override
+  String get qadaEstimateHint => 'Pridá jednu od každej modlitby za deň';
+
+  @override
+  String get qadaDaysField => 'Dni';
+
+  @override
+  String get qadaAdd => 'Pridať';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Približne $pages strán denne';
+  }
+
+  @override
+  String get zakatTitle => 'Kalkulačka Zakat';
+
+  @override
+  String get zakatSubtitle => '2,5 % úspor nad nisab';
+
+  @override
+  String get zakatAssets => 'Čo vlastníte';
+
+  @override
+  String get zakatCash => 'Hotovosť a zostatky v banke';
+
+  @override
+  String get zakatGoldGrams => 'Zlato (gramy)';
+
+  @override
+  String get zakatSilverGrams => 'Striebro (gramy)';
+
+  @override
+  String get zakatInvestments => 'Investície a obchodný tovar';
+
+  @override
+  String get zakatReceivables => 'Peniaze, ktoré vám dlhujú';
+
+  @override
+  String get zakatDebts => 'Dlhy splatné teraz';
+
+  @override
+  String get zakatPrices => 'Dnešné ceny (za gram)';
+
+  @override
+  String get zakatGoldPrice => 'Cena zlata';
+
+  @override
+  String get zakatSilverPrice => 'Cena striebra';
+
+  @override
+  String get zakatNisabBasis => 'Nisab podľa';
+
+  @override
+  String get zakatGoldNisab => 'Zlato (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Striebro (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Majetok podliehajúci zakatu';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Zakat na zaplatenie';
+
+  @override
+  String get zakatBelowNisab => 'Pod nisabom: zakat sa neplatí.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Zadajte cenu zlata alebo striebra, aby sa vypočítal nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Zakat sa platí z majetku držaného celý lunárny rok. V osobitných prípadoch sa opýtajte učenca.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar a vaše posty';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days dní do Ramadanu';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return '$day. deň Ramadanu';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor sa končí';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Do Iftaru';
+
+  @override
+  String get ramadanUntilSuhoor => 'Do konca Suhooru';
+
+  @override
+  String get ramadanFastLog => 'Moje posty';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total dní postenia';
+  }
+
+  @override
+  String get ramadanFastHint => 'Ťuknutím na deň ho označíte ako postený.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Pripomienka Suhoor';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 minút pred Fajr počas Ramadanu';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Čas na Suhoor';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr je o $time. Najedzte sa a napite pred tým.';
+  }
+
+  @override
+  String get ramadanNeedLocation =>
+      'Pre Suhoor a Iftar sú potrebné časy modlitieb.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua pri Iftare';
+
+  @override
+  String get azkarCatIftar => 'Ukončenie pôstu';
+
+  @override
+  String get verseOfTheDay => 'Ayah dňa';
+
+  @override
+  String get shortcutsNow => 'Teraz';
+
+  @override
+  String get shortcutKhatmToday => 'Dnešné čítanie Quranu';
+
+  @override
+  String get shortcutStartKhatm => 'Naplánovať khatm';
+
+  @override
+  String get hifzTitle => 'Zapamätať si';
+
+  @override
+  String get hifzSubtitle => 'Opakujte ayah, kým vám nezostanú v pamäti';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ayah $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Opakovať každú ayah';
+
+  @override
+  String get hifzRounds => 'Opakovať celý rozsah';
+
+  @override
+  String get hifzEndless => 'Kým nezastavím';
+
+  @override
+  String get hifzHideText => 'Skryť arabský text';
+
+  @override
+  String get hifzHideTextHint => 'Ťuknite na ayah a otestujte sa';
+
+  @override
+  String get hifzStart => 'Začať zapamätávanie';
+
+  @override
+  String get hifzStop => 'Zastaviť';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ayah $ayah · $rep/$reps · kolo $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Sprievodca Wudu a Salah';
+
+  @override
+  String get guideSubtitle => 'Krok za krokom';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Vychádza zo bežnej sunnitskej praxe. Niektoré detaily sa medzi školami líšia; riaďte sa tým, čo ste sa naučili.';
+
+  @override
+  String guideStep(int n) {
+    return 'Krok $n';
+  }
+
+  @override
+  String get wudu1T => 'Úmysel a Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Vo svojom srdci vyslovte úmysel vykonať wudu a potom povedzte Bismillah.';
+
+  @override
+  String get wudu2T => 'Umytie rúk';
+
+  @override
+  String get wudu2B => 'Umyte obe ruky po zápästia trikrát, aj medzi prstami.';
+
+  @override
+  String get wudu3T => 'Vypláchnutie úst';
+
+  @override
+  String get wudu3B =>
+      'Naberte vodu do úst, prepláchnite ich a vypľujte, trikrát.';
+
+  @override
+  String get wudu4T => 'Vypláchnutie nosa';
+
+  @override
+  String get wudu4B =>
+      'Pravou rukou vdýchnite vodu do nosa a ľavou ju vysmrkajte, trikrát.';
+
+  @override
+  String get wudu5T => 'Umytie tváre';
+
+  @override
+  String get wudu5B =>
+      'Umyte celú tvár, od línie vlasov po bradu a od ucha k uchu, trikrát.';
+
+  @override
+  String get wudu6T => 'Umytie rúk po lakte';
+
+  @override
+  String get wudu6B =>
+      'Umyte pravú ruku od končekov prstov až po lakeť vrátane, trikrát, potom ľavú.';
+
+  @override
+  String get wudu7T => 'Poutieranie hlavy';
+
+  @override
+  String get wudu7B =>
+      'Mokrými rukami raz poutierajte hlavu od čela dozadu a späť.';
+
+  @override
+  String get wudu8T => 'Poutieranie uší';
+
+  @override
+  String get wudu8B =>
+      'Raz poutierajte vnútro uší ukazovákmi a zadnú stranu palcami.';
+
+  @override
+  String get wudu9T => 'Umytie nôh';
+
+  @override
+  String get wudu9B =>
+      'Umyte pravú nohu až po členok vrátane trikrát, aj medzi prstami, potom ľavú.';
+
+  @override
+  String get wudu10T => 'Dua po wudu';
+
+  @override
+  String get wudu10B => 'Vyznajte vieru a požiadajte Alláha, aby vás očistil.';
+
+  @override
+  String get salah1T => 'Obráťte sa ku Qible';
+
+  @override
+  String get salah1B =>
+      'Postavte sa čelom ku Qible s wudu a v srdci vyslovte úmysel na modlitbu.';
+
+  @override
+  String get salah2T => 'Úvodný takbír';
+
+  @override
+  String get salah2B => 'Zdvihnite ruky a povedzte Allahu Akbar na začiatok.';
+
+  @override
+  String get salah3T => 'Státie a recitácia';
+
+  @override
+  String get salah3B =>
+      'Položte pravú ruku na ľavú. Odrecitujte Surah Al-Fatiha, potom ďalšiu súru alebo niekoľko ayah.';
+
+  @override
+  String get salah4T => 'Predklon (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Povedzte Allahu Akbar a predkloňte sa s rovným chrbtom a rukami na kolenách.';
+
+  @override
+  String get salah5T => 'Vzpriamenie z rukoo';
+
+  @override
+  String get salah5B =>
+      'Vzpriamte sa a povedzte prvú frázu, po vzpriamení druhú.';
+
+  @override
+  String get salah6T => 'Poklona (sujood)';
+
+  @override
+  String get salah6B =>
+      'Povedzte Allahu Akbar a padnite na čelo a nos, obe dlane, obe kolená a prsty na nohách.';
+
+  @override
+  String get salah7T => 'Sed medzi poklonami';
+
+  @override
+  String get salah7B =>
+      'Povedzte Allahu Akbar, krátko sa posaďte a potom vykonajte druhý sujood rovnako. Tým sa dokončí jedna rak\'ah.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Po každej druhej rak\'ah sa posaďte a odrecitujte tashahhud.';
+
+  @override
+  String get salah9T => 'Požehnanie pre Proroka';
+
+  @override
+  String get salah9B =>
+      'V poslednom sede po tashahhud zošlite požehnanie na Proroka ﷺ.';
+
+  @override
+  String get salah10T => 'Záverečný salam';
+
+  @override
+  String get salah10B =>
+      'Otočte tvár doprava a potom doľava a zakaždým povedzte As-salamu alaykum wa rahmatullah.';
+
+  @override
+  String get salahRakahs =>
+      'Povinné rak\'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

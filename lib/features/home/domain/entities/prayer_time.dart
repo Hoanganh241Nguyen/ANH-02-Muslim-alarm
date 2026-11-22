@@ -19,21 +19,31 @@ class PrayerTime extends Equatable {
 
   String get name {
     switch (type) {
-      case PrayerType.fajr: return 'Fajr';
-      case PrayerType.dhuhr: return 'Dhuhr';
-      case PrayerType.asr: return 'Asr';
-      case PrayerType.maghrib: return 'Maghrib';
-      case PrayerType.isha: return 'Isha';
+      case PrayerType.fajr:
+        return 'Fajr';
+      case PrayerType.dhuhr:
+        return 'Dhuhr';
+      case PrayerType.asr:
+        return 'Asr';
+      case PrayerType.maghrib:
+        return 'Maghrib';
+      case PrayerType.isha:
+        return 'Isha';
     }
   }
 
   String get subtitle {
     switch (type) {
-      case PrayerType.fajr: return 'DAWN';
-      case PrayerType.dhuhr: return 'NOON';
-      case PrayerType.asr: return 'AFTERNOON';
-      case PrayerType.maghrib: return 'SUNSET';
-      case PrayerType.isha: return 'NIGHT';
+      case PrayerType.fajr:
+        return 'DAWN';
+      case PrayerType.dhuhr:
+        return 'NOON';
+      case PrayerType.asr:
+        return 'AFTERNOON';
+      case PrayerType.maghrib:
+        return 'SUNSET';
+      case PrayerType.isha:
+        return 'NIGHT';
     }
   }
 

@@ -248,34 +248,41 @@ extension _HomeSections on _HomePageState {
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              RepaintBoundary(
-                child: ValueListenableBuilder<String>(
-                  valueListenable: provider.countdown,
-                  builder: (context, value, _) => Text(
-                    value,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 52,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: -1,
+          // Scales down instead of overflowing on narrow screens / long
+          // translations of "left".
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                RepaintBoundary(
+                  child: ValueListenableBuilder<String>(
+                    valueListenable: provider.countdown,
+                    builder: (context, value, _) => Text(
+                      value,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 52,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: -1,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                l10n.left.toLowerCase(),
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
+                const SizedBox(width: 8),
+                Text(
+                  l10n.left.toLowerCase(),
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.7),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           if (nextPrayer != null) ...[
             const SizedBox(height: 24),

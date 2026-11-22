@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import com.ryanheise.audioservice.AudioServiceActivity
+import com.google.android.gms.ads.MobileAds
 import com.noorquran.app.ads.NativeAdTemplateFactory
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -20,10 +21,21 @@ class MainActivity : AudioServiceActivity() {
     private var batteryChannel: MethodChannel? = null
     private val LOCATION_CHANNEL = "com.noorquran.app/location"
     private var locationChannel: MethodChannel? = null
+    private val SPLASH_CHANNEL = "com.noorquran.app/splash"
+    private var splashChannel: MethodChannel? = null
+    private val HOME_WIDGET_CHANNEL = "com.noorquran.app/home_widget"
+    private var homeWidgetChannel: MethodChannel? = null
+    // True once the Flutter UI is really on screen, i.e. the launch theme is
+    // gone. Dart can run and render well before that on a cold start.
+    private var flutterUiDisplayed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         captureAlarmPayload(intent)
+        // Start the ads SDK now, alongside Firebase and Remote Config in Dart,
+        // so it is ready by the time Dart preloads the splash and onboarding
+        // ads. Dart's MobileAds.initialize() then just picks up this run.
+        Thread { MobileAds.initialize(applicationContext) }.start()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -85,7 +97,58 @@ class MainActivity : AudioServiceActivity() {
             }
         }
 
+        // Lets the splash time itself (and its banner) from when it can
+        // actually be seen.
+        splashChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SPLASH_CHANNEL)
+        splashChannel?.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "isUiDisplayed" -> result.success(flutterUiDisplayed)
+                else -> result.notImplemented()
+            }
+        }
+
+        // Prayer times for the home screen widget.
+        homeWidgetChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, HOME_WIDGET_CHANNEL)
+        homeWidgetChannel?.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "update" -> {
+                    val payload = call.argument<String>("payload")
+                    if (payload != null) {
+                        PrayerWidgetStore.save(applicationContext, payload)
+                        PrayerWidgetProvider.refreshAll(applicationContext)
+                    }
+                    result.success(payload != null)
+                }
+                "requestPin" -> result.success(PrayerWidgetProvider.requestPin(this))
+                "canPin" -> result.success(PrayerWidgetProvider.canPin(this))
+                "updateVerses" -> {
+                    val payload = call.argument<String>("payload")
+                    if (payload != null) {
+                        VerseWidgetProvider.save(applicationContext, payload)
+                        VerseWidgetProvider.refreshAll(applicationContext)
+                    }
+                    result.success(payload != null)
+                }
+                "hasWidget" -> result.success(PrayerWidgetProvider.hasWidget(this))
+                "setCountdownNotification" -> {
+                    PrayerWidgetStore.setCountdownEnabled(
+                        applicationContext,
+                        call.argument<Boolean>("enabled") == true,
+                    )
+                    PrayerWidgetProvider.refreshAll(applicationContext)
+                    result.success(true)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
         alarmBridge = PrayerAlarmBridge(this, flutterEngine)
+    }
+
+    override fun onFlutterUiDisplayed() {
+        super.onFlutterUiDisplayed()
+        flutterUiDisplayed = true
+        splashChannel?.invokeMethod("uiDisplayed", null)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -93,6 +156,10 @@ class MainActivity : AudioServiceActivity() {
         batteryChannel = null
         locationChannel?.setMethodCallHandler(null)
         locationChannel = null
+        splashChannel?.setMethodCallHandler(null)
+        splashChannel = null
+        homeWidgetChannel?.setMethodCallHandler(null)
+        homeWidgetChannel = null
         alarmBridge?.dispose()
         alarmBridge = null
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_temple_high")

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,6 +6,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'core/prayer_alarm/prayer_alarm_model.dart';
 import 'core/prayer_alarm/prayer_alarm_screen.dart';
+import 'core/services/daily_goal_reminder_service.dart';
+import 'core/services/islamic_reminders_service.dart';
 import 'core/services/in_app_prayer_scheduler.dart';
 import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
@@ -12,6 +15,14 @@ import 'features/home/presentation/pages/prayer_alarm_page.dart';
 import 'features/onboarding/presentation/pages/onboarding_gate.dart';
 import 'features/splash/presentation/pages/splash_page.dart';
 import 'language/generated/app_localizations.dart';
+
+ThemeMode _themeModeFromBox(Box? box) {
+  // TEMP: the Dark mode toggle is hidden in Settings, so the app is forced to
+  // dark mode. Restore the line below together with the toggle to bring back
+  // light mode.
+  // return box?.get('theme') == 'light' ? ThemeMode.light : ThemeMode.dark;
+  return ThemeMode.dark;
+}
 
 class PrayerAlarmApp extends StatelessWidget {
   const PrayerAlarmApp({super.key});
@@ -68,12 +79,6 @@ class PrayerAlarmApp extends StatelessWidget {
     );
   }
 
-  ThemeMode _themeModeFromBox(Box? box) {
-    final theme =
-        box?.get('theme', defaultValue: 'light') as String? ?? 'light';
-    return theme == 'dark' ? ThemeMode.dark : ThemeMode.light;
-  }
-
   Locale? _localeFromBox(Box? box) {
     final language =
         box?.get('language', defaultValue: 'en') as String? ?? 'en';
@@ -110,6 +115,9 @@ class _MyAppState extends State<MyApp> {
         _navigateToAlarm(payload);
       }
     });
+    // Re-arm the daily reading reminder (picks up language/time changes).
+    unawaited(DailyGoalReminderService.instance.syncFromStorage());
+    unawaited(IslamicRemindersService.instance.syncFromStorage());
 
     NotificationAppLaunchDetails? notificationAppLaunchDetails;
     try {
@@ -211,7 +219,7 @@ class _MyAppState extends State<MyApp> {
         final box = snapshot.data;
         if (box == null) {
           return _buildMaterialApp(
-            themeMode: ThemeMode.light,
+            themeMode: _themeModeFromBox(box),
             locale: const Locale('en'),
           );
         }
@@ -227,11 +235,6 @@ class _MyAppState extends State<MyApp> {
         );
       },
     );
-  }
-
-  ThemeMode _themeModeFromBox(Box box) {
-    final theme = box.get('theme', defaultValue: 'light') as String;
-    return theme == 'dark' ? ThemeMode.dark : ThemeMode.light;
   }
 
   Locale? _localeFromBox(Box box) {

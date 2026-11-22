@@ -52,12 +52,10 @@ class _AdShimmerState extends State<AdShimmer>
             return LinearGradient(
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
-              colors: [
-                Colors.black.withValues(alpha: .05),
-                Colors.black.withValues(alpha: .12),
-                Colors.black.withValues(alpha: .05),
-              ],
-              stops: const [0.25, 0.5, 0.75],
+              // srcATop paints these over the opaque skeleton blocks: grey
+              // blocks with a light band sweeping across them.
+              colors: const [_shimmerBase, _shimmerHighlight, _shimmerBase],
+              stops: const [0.35, 0.5, 0.65],
               transform: _SlidingGradientTransform(slide),
             ).createShader(bounds);
           },
@@ -83,6 +81,9 @@ class _AdShimmerState extends State<AdShimmer>
   }
 }
 
+const _shimmerBase = Color(0xFFE2E4E8);
+const _shimmerHighlight = Color(0xFFF8F9FA);
+
 class _AdSkeleton extends StatelessWidget {
   const _AdSkeleton({required this.fullscreen});
 
@@ -94,29 +95,29 @@ class _AdSkeleton extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(child: _Block(alpha: .05)),
+          Expanded(child: _Block()),
           const SizedBox(height: 18),
-          const _Block(height: 22, alpha: .08),
+          const _Block(height: 22),
           const SizedBox(height: 10),
-          const _Block(height: 16, alpha: .06),
+          const _Block(height: 16),
           const SizedBox(height: 16),
-          const _Block(height: 44, alpha: .10),
+          const _Block(height: 44),
         ],
       );
     }
 
     return Row(
       children: [
-        const _Block(width: 56, height: 56, alpha: .08),
+        const _Block(width: 56, height: 56),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: MainAxisAlignment.center,
             children: const [
-              _Block(height: 14, alpha: .08),
+              _Block(height: 14),
               SizedBox(height: 8),
-              _Block(height: 12, alpha: .06),
+              _Block(height: 12),
             ],
           ),
         ),
@@ -126,11 +127,10 @@ class _AdSkeleton extends StatelessWidget {
 }
 
 class _Block extends StatelessWidget {
-  const _Block({this.width, this.height, required this.alpha});
+  const _Block({this.width, this.height});
 
   final double? width;
   final double? height;
-  final double alpha;
 
   @override
   Widget build(BuildContext context) {
@@ -138,7 +138,8 @@ class _Block extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: alpha),
+        // Opaque: only the shape matters, the shimmer shader paints the color.
+        color: Colors.black,
         borderRadius: BorderRadius.circular(8),
       ),
     );

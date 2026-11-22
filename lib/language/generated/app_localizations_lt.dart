@@ -104,22 +104,22 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'Ajato nr.: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current iš $total ajatų';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'Pasirinkite surą';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'MEKOS';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'MEDINOS';
 
   @override
   String levelNumber(Object level) {
@@ -748,7 +748,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get qiblaFinder => 'Kiblos ieškiklis';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'Kiblos žemėlapis';
 
   @override
   String get quran => 'Koranas';
@@ -1019,69 +1019,895 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+      'Būkite įkvėpti savo pagrindiniame ekrane.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Nustatymai';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'Ratai';
 
   @override
   String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+      'Maldos priminimai ir viso ekrano žadintuvas';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'Dienos priminimas';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace =>
+      'Visi programėlės nustatymai vienoje vietoje';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'Maldos laikai, Kibla, Quran skaitymas ir tasbih viename kasdieniame palydove.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'Siųskite atsiliepimą adresu support@quranpro.app. Jūsų pasiūlymai padeda tobulinti maldą, Quran, Kiblą ir tasbih.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'Sustabdyti garsą';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'Ankstesnis ajatas';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'Kitas ajatas';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'Garsas įjungtas';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'Tik vibracija';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'Išjungta';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'Tamsusis režimas';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'Neribota';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Praleisti';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'Šis produktas šiuo metu nepasiekiamas. Bandykite vėliau.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'Atkurti pirkinius';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'Kalibruojama… judinkite telefoną aštuoneto formos judesiu';
 
   @override
-  String get estimatedLocation => 'Estimated location';
+  String get estimatedLocation => 'Apytikslė vieta';
+
+  @override
+  String get exploreMore => 'Naršyti';
+
+  @override
+  String get namesOfAllah => '99 Allah vardai';
+
+  @override
+  String get asmaUlHusna => 'Asma ul-Husna';
+
+  @override
+  String get searchNames => 'Ieškoti vardų ar reikšmių';
+
+  @override
+  String get noNamesFound => 'Vardų nerasta';
+
+  @override
+  String get islamicCalendar => 'Islamo kalendorius';
+
+  @override
+  String get hijriCalendarSubtitle => 'Hijri datos ir islamo įvykiai';
+
+  @override
+  String get upcomingIslamicEvents => 'Artėjantys įvykiai';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Po $count d.',
+      one: 'Rytoj',
+      zero: 'Šiandien',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'Islamo Naujieji metai';
+
+  @override
+  String get eventAshura => 'Ašuros diena';
+
+  @override
+  String get eventMawlid => 'Mawlid an-Nabi';
+
+  @override
+  String get eventIsraMiraj => 'Isra ir Miradž';
+
+  @override
+  String get eventMidShaban => 'Šabano vidurys';
+
+  @override
+  String get eventRamadanStart => 'Ramadan pradžia';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Arafato diena';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get hijriDateNote =>
+      'Hijri datos apskaičiuotos (Umm al-Qura) ir gali skirtis viena diena nuo jūsų vietovėje stebimo mėnulio.';
+
+  @override
+  String get holyMessageText1 =>
+      'Geriausi iš jūsų yra tie, kurie turi geriausią elgesį ir būdą. (Sahih Bukhari)';
+
+  @override
+  String get holyMessageText2 =>
+      'Allah nežiūri į jūsų išvaizdą ir turtą, bet žiūri į jūsų širdis ir darbus. (Muslim)';
+
+  @override
+  String get holyMessageText3 =>
+      'Mylimiausi Allah darbai yra patys nuolatiniai, nors ir maži. (Bukhari)';
+
+  @override
+  String get holyMessageText4 =>
+      'Gerumas yra tikėjimo ženklas, o kas nėra geras, neturi tikėjimo. (Muslim)';
+
+  @override
+  String get holyMessageText5 => 'Tark gerą žodį arba tylėk. (Bukhari)';
+
+  @override
+  String get aboutTagline =>
+      'Jūsų kasdienis palydovas maldai, Quran ir Allah prisiminimui.';
+
+  @override
+  String get aboutFeaturesTitle => 'Kas viduje';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'Maldos laikai ir Adhan';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'Tikslūs laikai jūsų vietai ir viso ekrano Adhan žadintuvai.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'Kiblos kryptis';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'Kompasas, rodantis į Kaabą, kad ir kur būtumėte.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'Skaitykite Quran';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'Visos 114 surų su žymėmis, kad galėtumėte tęsti ten, kur sustojote.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'Skaitmeninis Tasbih';
+
+  @override
+  String get aboutFeatureTasbihBody =>
+      'Skaičiuokite savo dhikr vienu palietimu.';
+
+  @override
+  String get aboutFeatureNamesTitle => '99 vardai ir islamo kalendorius';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'Asma ul-Husna, Hijri datos ir islamo šventės.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'Kasdieniai priminimai ir serijos';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'Kasdien po hadisą ir serijos, padedančios išlikti nuosekliems.';
+
+  @override
+  String get prayerTracker => 'Maldų sekimas';
+
+  @override
+  String get prayerTrackerSubtitle => 'Pažymėkite atliktas maldas';
+
+  @override
+  String prayedToday(int count) {
+    return 'Šiandien atlikta $count/5 maldų';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'Pažymėti $prayer kaip atliktą';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return '$prayer dar neprasidėjo';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer pažymėta kaip atlikta (+10 hasanat)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dienų serija',
+      one: '1 dienos serija',
+      zero: 'Serijos dar nėra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'Įvykdymas';
+
+  @override
+  String get totalPrayersLogged => 'Užregistruota maldų';
+
+  @override
+  String get todayPrayers => 'Šiandien';
+
+  @override
+  String get fullDayStreakHint =>
+      'Į seriją įskaičiuojamos dienos, kai pažymėtos visos penkios maldos.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle => 'Susitelkite į savo garbinimą, be reklamų.';
+
+  @override
+  String get paywallChoosePlan => 'Pasirinkite planą';
+
+  @override
+  String paywallContinue(String price) {
+    return 'Tęsti · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'Vienkartinis mokėjimas. Ne prenumerata.';
+
+  @override
+  String get paywallBenefitNoAds => 'Jokių reklamų jokiame ekrane';
+
+  @override
+  String get paywallBenefitFocus => 'Skaitykite Quran ir melskitės netrukdomi';
+
+  @override
+  String get paywallBenefitLifetime =>
+      'Sumokėkite vieną kartą, naudokitės visada';
+
+  @override
+  String get paywallBenefitSupport =>
+      'Paremkite būsimus Quran Pro atnaujinimus';
+
+  @override
+  String get paywallLifetime => 'Visam laikui';
+
+  @override
+  String get periodModeTitle => 'Mėnesinių režimas';
+
+  @override
+  String get periodModeOff =>
+      'Pristabdykite sekimą dienomis, kai nesimeldžiate. Jūsų serija išsaugoma.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'Įjungta nuo $date. Šios dienos nenutraukia serijos.';
+  }
+
+  @override
+  String get periodExcusedDay => 'Atleista';
+
+  @override
+  String get periodLongPressHint =>
+      'Ilgai palaikykite datą, kad pažymėtumėte ją kaip atleistą dieną.';
+
+  @override
+  String get fridayReminderTitle => 'Jumu\'ah Mubarak';
+
+  @override
+  String get fridayReminderBody =>
+      'Penktadienis: pasiruoškite Jumu\'ah ir perskaitykite Surah Al-Kahf.';
+
+  @override
+  String get fridayReminderSetting => 'Penktadienio priminimas';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'Jumu\'ah ir Surah Al-Kahf, penktadienį 10:00';
+
+  @override
+  String get azkarMorning => 'Rytiniai Azkar';
+
+  @override
+  String get azkarEvening => 'Vakariniai Azkar';
+
+  @override
+  String get azkarMorningReminderBody => 'Pradėkite dieną rytiniu prisiminimu.';
+
+  @override
+  String get azkarEveningReminderBody => 'Vakarinio prisiminimo metas.';
+
+  @override
+  String get azkarReminderSetting => 'Azkar priminimai';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'Ryte 7:00 ir vakare 17:00';
+
+  @override
+  String get islamicRemindersChannel => 'Islamo priminimai';
+
+  @override
+  String get addHomeWidget => 'Pridėti pagrindinio ekrano valdiklį';
+
+  @override
+  String get addHomeWidgetSubtitle =>
+      'Kita malda ir atgalinis skaičiavimas iš pirmo žvilgsnio';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'Jūsų paleidimo programa negali pridėti valdiklių iš programėlės. Ilgai palaikykite pagrindinį ekraną, atidarykite valdiklius ir pasirinkite Quran Pro.';
+
+  @override
+  String get countdownNotification => 'Atgalinis skaičiavimas pranešimuose';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'Rodyti kitą maldą ir likusį laiką pranešimų juostoje';
+
+  @override
+  String get azkarTitle => 'Dua ir Azkar';
+
+  @override
+  String get azkarSubtitle => 'Kasdienis prisiminimas iš Hisn al-Muslim';
+
+  @override
+  String azkarCount(int count) {
+    return '$count azkar';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return 'Kartoti $count×';
+  }
+
+  @override
+  String get azkarTapToCount => 'Palieskite kortelę skaičiuoti';
+
+  @override
+  String get azkarDone => 'Atlikta';
+
+  @override
+  String get azkarAllDone => 'Viskas atlikta. Tepriima tai iš jūsų Allah.';
+
+  @override
+  String get azkarReset => 'Pradėti iš naujo';
+
+  @override
+  String azkarSource(String source) {
+    return 'Šaltinis: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'Rytas';
+
+  @override
+  String get azkarCatEvening => 'Vakaras';
+
+  @override
+  String get azkarCatAfterPrayer => 'Po maldos';
+
+  @override
+  String get azkarCatSleep => 'Prieš miegą';
+
+  @override
+  String get azkarCatWaking => 'Pabudus';
+
+  @override
+  String get azkarCatAdhan => 'Adhan';
+
+  @override
+  String get azkarCatWudu => 'Wudu';
+
+  @override
+  String get azkarCatMosque => 'Mečetė';
+
+  @override
+  String get azkarCatHome => 'Išeinant iš namų ir grįžtant';
+
+  @override
+  String get azkarCatFood => 'Valgymas';
+
+  @override
+  String get azkarCatTravel => 'Kelionė';
+
+  @override
+  String get azkarCatDistress => 'Nerimas ir vargas';
+
+  @override
+  String get azkarCatForgiveness => 'Atleidimo prašymas';
+
+  @override
+  String get azkarCatPraise => 'Allah šlovinimas';
+
+  @override
+  String get widgetPromptTitle => 'Maldos laikai pagrindiniame ekrane';
+
+  @override
+  String get widgetPromptBody =>
+      'Matykite kitą maldą ir tiesioginį atgalinį skaičiavimą neatidarę programėlės.';
+
+  @override
+  String get widgetPromptAdd => 'Pridėti valdiklį';
+
+  @override
+  String get widgetPromptLater => 'Gal vėliau';
+
+  @override
+  String get khatmTitle => 'Khatm planuoklis';
+
+  @override
+  String get khatmSubtitle => 'Perskaitykite visą Quran pagal grafiką';
+
+  @override
+  String get khatmChoosePlan => 'Perskaityti Quran per';
+
+  @override
+  String khatmDays(int days) {
+    return '$days d.';
+  }
+
+  @override
+  String get khatmStart => 'Pradėti planą';
+
+  @override
+  String get khatmToday => 'Šiandienos skaitymas';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'Puslapiai $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'Perskaičiau šiandienos dalį';
+
+  @override
+  String get khatmTodayDone => 'Šiandienos dalis atlikta';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / 604 puslapiai';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return 'Liko $days d.';
+  }
+
+  @override
+  String get khatmCurrentPage => 'Perskaityta puslapių';
+
+  @override
+  String get khatmFinished => 'Perskaitėte visą Quran! Tepriima tai Allah.';
+
+  @override
+  String get khatmStartAgain => 'Pradėti naują khatm';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'Užbaigta khatm: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'Keisti planą';
+
+  @override
+  String get qadaTitle => 'Qada maldos';
+
+  @override
+  String get qadaSubtitle => 'Sekite praleistas maldas, kurias reikia atlikti';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return 'Reikia atlikti $count maldų';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return 'Atlikta $count';
+  }
+
+  @override
+  String get qadaMakeUp => 'Atlikau vieną';
+
+  @override
+  String get qadaEstimate => 'Pridėti praleistas dienas';
+
+  @override
+  String get qadaEstimateHint => 'Prideda po vieną kiekvienos maldos per dieną';
+
+  @override
+  String get qadaDaysField => 'Dienos';
+
+  @override
+  String get qadaAdd => 'Pridėti';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'Apie $pages puslapių per dieną';
+  }
+
+  @override
+  String get zakatTitle => 'Zakat skaičiuoklė';
+
+  @override
+  String get zakatSubtitle => '2,5 % santaupų, viršijančių nisab';
+
+  @override
+  String get zakatAssets => 'Ką turite';
+
+  @override
+  String get zakatCash => 'Grynieji ir banko sąskaitų likučiai';
+
+  @override
+  String get zakatGoldGrams => 'Auksas (gramai)';
+
+  @override
+  String get zakatSilverGrams => 'Sidabras (gramai)';
+
+  @override
+  String get zakatInvestments => 'Investicijos ir prekybos prekės';
+
+  @override
+  String get zakatReceivables => 'Jums skolingi pinigai';
+
+  @override
+  String get zakatDebts => 'Dabar mokėtinos skolos';
+
+  @override
+  String get zakatPrices => 'Šiandienos kainos (už gramą)';
+
+  @override
+  String get zakatGoldPrice => 'Aukso kaina';
+
+  @override
+  String get zakatSilverPrice => 'Sidabro kaina';
+
+  @override
+  String get zakatNisabBasis => 'Nisab remiasi';
+
+  @override
+  String get zakatGoldNisab => 'Auksas (85 g)';
+
+  @override
+  String get zakatSilverNisab => 'Sidabras (595 g)';
+
+  @override
+  String get zakatNetWealth => 'Zakat apmokestinamas turtas';
+
+  @override
+  String get zakatNisab => 'Nisab';
+
+  @override
+  String get zakatDue => 'Mokėtinas Zakat';
+
+  @override
+  String get zakatBelowNisab => 'Žemiau nisab: zakat nemokamas.';
+
+  @override
+  String get zakatNeedPrice =>
+      'Įveskite aukso ar sidabro kainą, kad apskaičiuotumėte nisab.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Zakat mokamas už turtą, laikytą visus mėnulio metus. Ypatingais atvejais klauskite mokslininko.';
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String get ramadanSubtitle => 'Suhoor, Iftar ir jūsų pasninkas';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return 'Iki Ramadan liko $days d.';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return '$day-oji Ramadan diena';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor pabaiga';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanUntilIftar => 'Iki Iftar';
+
+  @override
+  String get ramadanUntilSuhoor => 'Iki Suhoor pabaigos';
+
+  @override
+  String get ramadanFastLog => 'Mano pasninkas';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return 'Pasninkauta $count / $total d.';
+  }
+
+  @override
+  String get ramadanFastHint =>
+      'Palieskite dieną, kad pažymėtumėte ją kaip pasninkautą.';
+
+  @override
+  String get ramadanSuhoorReminder => 'Suhoor priminimas';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '45 minutės prieš Fajr Ramadan metu';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'Suhoor metas';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'Fajr yra $time. Pavalgykite ir atsigerkite prieš tai.';
+  }
+
+  @override
+  String get ramadanNeedLocation => 'Suhoor ir Iftar reikalingi maldos laikai.';
+
+  @override
+  String get ramadanDuaIftar => 'Dua per Iftar';
+
+  @override
+  String get azkarCatIftar => 'Pasninko nutraukimas';
+
+  @override
+  String get verseOfTheDay => 'Dienos Ayah';
+
+  @override
+  String get shortcutsNow => 'Dabar';
+
+  @override
+  String get shortcutKhatmToday => 'Šiandienos Quran skaitymas';
+
+  @override
+  String get shortcutStartKhatm => 'Suplanuoti khatm';
+
+  @override
+  String get hifzTitle => 'Įsiminimas';
+
+  @override
+  String get hifzSubtitle => 'Kartokite ajatus, kol jie įsimins';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'Ajatai $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'Kartoti kiekvieną ajatą';
+
+  @override
+  String get hifzRounds => 'Kartoti visą atkarpą';
+
+  @override
+  String get hifzEndless => 'Kol sustosiu';
+
+  @override
+  String get hifzHideText => 'Slėpti arabišką tekstą';
+
+  @override
+  String get hifzHideTextHint => 'Palieskite ajatą, kad pasitikrintumėte';
+
+  @override
+  String get hifzStart => 'Pradėti įsiminimą';
+
+  @override
+  String get hifzStop => 'Stop';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'Ajatas $ayah · $rep/$reps · $round ratas';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'Wudu ir Salah vadovas';
+
+  @override
+  String get guideSubtitle => 'Žingsnis po žingsnio';
+
+  @override
+  String get guideWudu => 'Wudu';
+
+  @override
+  String get guideSalah => 'Salah';
+
+  @override
+  String get guideNote =>
+      'Atitinka įprastą sunitų praktiką. Kai kurios detalės skiriasi tarp mokyklų; laikykitės to, ko buvote išmokyti.';
+
+  @override
+  String guideStep(int n) {
+    return '$n žingsnis';
+  }
+
+  @override
+  String get wudu1T => 'Ketinimas ir Bismillah';
+
+  @override
+  String get wudu1B =>
+      'Širdyje nusiteikite atlikti wudu, tada ištarkite Bismillah.';
+
+  @override
+  String get wudu2T => 'Rankų plovimas';
+
+  @override
+  String get wudu2B =>
+      'Tris kartus nuplaukite abi rankas iki riešų, taip pat tarp pirštų.';
+
+  @override
+  String get wudu3T => 'Burnos skalavimas';
+
+  @override
+  String get wudu3B =>
+      'Įsiimkite vandens į burną, pakrutinkite ir išspjaukite, tris kartus.';
+
+  @override
+  String get wudu4T => 'Nosies skalavimas';
+
+  @override
+  String get wudu4B =>
+      'Dešine ranka įtraukite vandens į nosį, o kaire išpūskite, tris kartus.';
+
+  @override
+  String get wudu5T => 'Veido plovimas';
+
+  @override
+  String get wudu5B =>
+      'Tris kartus nuplaukite visą veidą, nuo plaukų linijos iki smakro ir nuo ausies iki ausies.';
+
+  @override
+  String get wudu6T => 'Rankų plovimas iki alkūnių';
+
+  @override
+  String get wudu6B =>
+      'Tris kartus nuplaukite dešinę ranką nuo pirštų galiukų iki alkūnės imtinai, tada kairę.';
+
+  @override
+  String get wudu7T => 'Galvos perbraukimas';
+
+  @override
+  String get wudu7B =>
+      'Drėgnomis rankomis vieną kartą perbraukite galvą iš priekio atgal ir vėl atgal į priekį.';
+
+  @override
+  String get wudu8T => 'Ausų perbraukimas';
+
+  @override
+  String get wudu8B =>
+      'Smiliais vieną kartą perbraukite ausų vidų, nykščiais – užpakalinę dalį.';
+
+  @override
+  String get wudu9T => 'Kojų plovimas';
+
+  @override
+  String get wudu9B =>
+      'Tris kartus nuplaukite dešinę koją iki kulkšnies imtinai, taip pat tarp pirštų, tada kairę.';
+
+  @override
+  String get wudu10T => 'Dua po wudu';
+
+  @override
+  String get wudu10B => 'Paliudykite tikėjimą ir prašykite Allah jus apvalyti.';
+
+  @override
+  String get salah1T => 'Atsisukite į Kiblą';
+
+  @override
+  String get salah1B =>
+      'Pasiruošę su wudu atsistokite veidu į Kiblą ir širdyje nusiteikite maldai.';
+
+  @override
+  String get salah2T => 'Pradinis takbir';
+
+  @override
+  String get salah2B =>
+      'Pakelkite rankas ir ištarkite Allahu Akbar, kad pradėtumėte.';
+
+  @override
+  String get salah3T => 'Stovėjimas ir skaitymas';
+
+  @override
+  String get salah3B =>
+      'Dešinę ranką padėkite ant kairės. Skaitykite Surah Al-Fatiha, tada kitą surą ar kelis ajatus.';
+
+  @override
+  String get salah4T => 'Nusilenkimas (rukoo)';
+
+  @override
+  String get salah4B =>
+      'Ištarkite Allahu Akbar ir nusilenkite tiesia nugara, rankas pridėję prie kelių.';
+
+  @override
+  String get salah5T => 'Atsitiesimas iš rukoo';
+
+  @override
+  String get salah5B =>
+      'Atsitieskite tardami pirmąją frazę, o atsitiesę – antrąją.';
+
+  @override
+  String get salah6T => 'Parpuolimas (sujood)';
+
+  @override
+  String get salah6B =>
+      'Ištarkite Allahu Akbar ir parpulkite liesdami žemę kakta ir nosimi, abiem delnais, abiem keliais ir pirštų galais.';
+
+  @override
+  String get salah7T => 'Sėdėjimas tarp dviejų sujood';
+
+  @override
+  String get salah7B =>
+      'Ištarkite Allahu Akbar, trumpam atsisėskite, tada taip pat atlikite antrą sujood. Taip užbaigiamas vienas rak\'ah.';
+
+  @override
+  String get salah8T => 'Tashahhud';
+
+  @override
+  String get salah8B =>
+      'Po kiekvieno antro rak\'ah atsisėskite ir skaitykite tashahhud.';
+
+  @override
+  String get salah9T => 'Palaiminimas Pranašui';
+
+  @override
+  String get salah9B =>
+      'Paskutinio sėdėjimo metu, po tashahhud, siųskite palaiminimą Pranašui ﷺ.';
+
+  @override
+  String get salah10T => 'Baigiamasis salam';
+
+  @override
+  String get salah10B =>
+      'Pasukite veidą į dešinę, o paskui į kairę, kaskart tardami As-salamu alaykum wa rahmatullah.';
+
+  @override
+  String get salahRakahs =>
+      'Privalomi rak\'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
 }

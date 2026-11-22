@@ -104,22 +104,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String ayahNo(Object ayah) {
-    return 'Ayah No: $ayah';
+    return 'شماره آیه: $ayah';
   }
 
   @override
   String readingProgressAyahCount(Object current, Object total) {
-    return '$current of $total Ayahs';
+    return '$current از $total آیه';
   }
 
   @override
-  String get selectSurah => 'Select Surah';
+  String get selectSurah => 'انتخاب سوره';
 
   @override
-  String get meccan => 'MECCAN';
+  String get meccan => 'مکی';
 
   @override
-  String get medinan => 'MEDINAN';
+  String get medinan => 'مدنی';
 
   @override
   String levelNumber(Object level) {
@@ -743,7 +743,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get qiblaFinder => 'قبله‌نما';
 
   @override
-  String get qiblaMap => 'Qibla Map';
+  String get qiblaMap => 'نقشه قبله';
 
   @override
   String get quran => 'قرآن';
@@ -1013,70 +1013,884 @@ class AppLocalizationsFa extends AppLocalizations {
   String get left => 'left';
 
   @override
-  String get stayInspiredOnYourHomeScreen =>
-      'Stay inspired on your home screen.';
+  String get stayInspiredOnYourHomeScreen => 'در صفحه اصلی خود الهام بگیرید.';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'تنظیمات';
 
   @override
-  String get rounds => 'Rounds';
+  String get rounds => 'دورها';
 
   @override
-  String get prayerRemindersFullScreenAlarm =>
-      'Prayer reminders and full-screen alarm';
+  String get prayerRemindersFullScreenAlarm => 'یادآوری نماز و هشدار تمام‌صفحه';
 
   @override
-  String get holyMessage => 'Daily Reminder';
+  String get holyMessage => 'یادآوری روزانه';
 
   @override
-  String get allSettingsInOnePlace => 'All app settings in one place';
+  String get allSettingsInOnePlace => 'همه تنظیمات برنامه در یک جا';
 
   @override
   String get aboutQuranProDescription =>
-      'Prayer times, Qibla, Quran reading and Tasbih in one daily companion.';
+      'اوقات نماز، قبله، خواندن قرآن و تسبیح در یک همراه روزانه.';
 
   @override
   String get feedbackDescription =>
-      'Send feedback to support@quranpro.app. Your suggestions help improve Prayer, Quran, Qibla and Tasbih.';
+      'بازخورد خود را به support@quranpro.app بفرستید. پیشنهادهای شما به بهبود نماز، قرآن، قبله و تسبیح کمک می‌کند.';
 
   @override
-  String get stopAudio => 'Stop audio';
+  String get stopAudio => 'توقف صدا';
 
   @override
-  String get previousAyah => 'Previous ayah';
+  String get previousAyah => 'آیه قبلی';
 
   @override
-  String get nextAyah => 'Next ayah';
+  String get nextAyah => 'آیه بعدی';
 
   @override
-  String get reminderRing => 'Sound on';
+  String get reminderRing => 'صدا روشن';
 
   @override
-  String get reminderVibrate => 'Vibrate only';
+  String get reminderVibrate => 'فقط لرزش';
 
   @override
-  String get reminderSilent => 'Off';
+  String get reminderSilent => 'خاموش';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'حالت تاریک';
 
   @override
-  String get unlimited => 'Unlimited';
+  String get unlimited => 'نامحدود';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'رد کردن';
 
   @override
   String get productUnavailableFriendly =>
-      'This item is not available right now. Please try again later.';
+      'این مورد در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.';
 
   @override
-  String get restorePurchases => 'Restore purchases';
+  String get restorePurchases => 'بازیابی خریدها';
 
   @override
-  String get calibratingCompass => 'Calibrating… move your phone in a figure 8';
+  String get calibratingCompass =>
+      'در حال کالیبره… گوشی را به شکل عدد ۸ حرکت دهید';
 
   @override
   String get estimatedLocation => 'موقعیت تقریبی';
+
+  @override
+  String get exploreMore => 'کاوش';
+
+  @override
+  String get namesOfAllah => '۹۹ نام الله';
+
+  @override
+  String get asmaUlHusna => 'اسماء الحسنی';
+
+  @override
+  String get searchNames => 'جستجوی نام‌ها یا معانی';
+
+  @override
+  String get noNamesFound => 'نامی یافت نشد';
+
+  @override
+  String get islamicCalendar => 'تقویم اسلامی';
+
+  @override
+  String get hijriCalendarSubtitle => 'تاریخ‌های هجری و مناسبت‌های اسلامی';
+
+  @override
+  String get upcomingIslamicEvents => 'رویدادهای پیش‌رو';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count روز دیگر',
+      one: 'فردا',
+      zero: 'امروز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventIslamicNewYear => 'آغاز سال نو هجری';
+
+  @override
+  String get eventAshura => 'روز عاشورا';
+
+  @override
+  String get eventMawlid => 'میلاد پیامبر';
+
+  @override
+  String get eventIsraMiraj => 'اسرا و معراج';
+
+  @override
+  String get eventMidShaban => 'نیمه شعبان';
+
+  @override
+  String get eventRamadanStart => 'آغاز رمضان';
+
+  @override
+  String get eventLaylatAlQadr => 'شب قدر';
+
+  @override
+  String get eventEidAlFitr => 'عید فطر';
+
+  @override
+  String get eventArafah => 'روز عرفه';
+
+  @override
+  String get eventEidAlAdha => 'عید قربان';
+
+  @override
+  String get hijriDateNote =>
+      'تاریخ‌های هجری محاسبه‌شده‌اند (ام‌القری) و ممکن است یک روز با رؤیت هلال محلی شما تفاوت داشته باشند.';
+
+  @override
+  String get holyMessageText1 =>
+      'بهترینِ شما کسانی هستند که اخلاق و رفتارشان از همه نیکوتر باشد. (صحیح بخاری)';
+
+  @override
+  String get holyMessageText2 =>
+      'الله به چهره‌ها و دارایی‌های شما نمی‌نگرد، بلکه به دل‌ها و کردار شما می‌نگرد. (مسلم)';
+
+  @override
+  String get holyMessageText3 =>
+      'محبوب‌ترین کارها نزد الله پایدارترین آن‌هاست، هرچند اندک باشد. (بخاری)';
+
+  @override
+  String get holyMessageText4 =>
+      'مهربانی نشانه ایمان است و هر که مهربان نباشد ایمان ندارد. (مسلم)';
+
+  @override
+  String get holyMessageText5 => 'سخن نیک بگو یا خاموش بمان. (بخاری)';
+
+  @override
+  String get aboutTagline => 'همراه روزانه شما برای نماز، قرآن و یاد الله.';
+
+  @override
+  String get aboutFeaturesTitle => 'امکانات برنامه';
+
+  @override
+  String get aboutFeaturePrayerTitle => 'اوقات نماز و اذان';
+
+  @override
+  String get aboutFeaturePrayerBody =>
+      'اوقات دقیق برای موقعیت شما، با هشدارهای اذان تمام‌صفحه.';
+
+  @override
+  String get aboutFeatureQiblaTitle => 'جهت قبله';
+
+  @override
+  String get aboutFeatureQiblaBody =>
+      'قطب‌نمایی که هر کجا باشید به سوی کعبه است.';
+
+  @override
+  String get aboutFeatureQuranTitle => 'خواندن قرآن';
+
+  @override
+  String get aboutFeatureQuranBody =>
+      'هر ۱۱۴ سوره، با نشانک برای ادامه از جایی که ماندید.';
+
+  @override
+  String get aboutFeatureTasbihTitle => 'تسبیح دیجیتال';
+
+  @override
+  String get aboutFeatureTasbihBody => 'ذکر خود را با یک لمس بشمارید.';
+
+  @override
+  String get aboutFeatureNamesTitle => '۹۹ نام و تقویم اسلامی';
+
+  @override
+  String get aboutFeatureNamesBody =>
+      'اسماء الحسنی، تاریخ‌های هجری و مناسبت‌های اسلامی.';
+
+  @override
+  String get aboutFeatureReminderTitle => 'یادآوری‌های روزانه و تداوم';
+
+  @override
+  String get aboutFeatureReminderBody =>
+      'هر روز یک حدیث و تداومی که به پایداری شما کمک می‌کند.';
+
+  @override
+  String get prayerTracker => 'ردیاب نماز';
+
+  @override
+  String get prayerTrackerSubtitle => 'نمازها را پس از خواندن علامت بزنید';
+
+  @override
+  String prayedToday(int count) {
+    return '$count/۵ نماز امروز خوانده شد';
+  }
+
+  @override
+  String markAsPrayed(String prayer) {
+    return 'علامت‌گذاری $prayer به‌عنوان خوانده‌شده';
+  }
+
+  @override
+  String prayerNotYetTime(String prayer) {
+    return 'وقت $prayer هنوز نرسیده است';
+  }
+
+  @override
+  String prayedHasanat(String prayer) {
+    return '$prayer خوانده‌شده علامت خورد (+۱۰ حسنات)';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تداوم $count روزه',
+      one: 'تداوم ۱ روزه',
+      zero: 'هنوز تداومی نیست',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get completionRate => 'تکمیل';
+
+  @override
+  String get totalPrayersLogged => 'نمازهای ثبت‌شده';
+
+  @override
+  String get todayPrayers => 'امروز';
+
+  @override
+  String get fullDayStreakHint =>
+      'تداوم، روزهایی را می‌شمارد که هر پنج نماز علامت خورده باشد.';
+
+  @override
+  String get paywallTitle => 'Quran Pro Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'کاملاً بر عبادت خود تمرکز کنید، بدون تبلیغات مزاحم.';
+
+  @override
+  String get paywallChoosePlan => 'طرح خود را انتخاب کنید';
+
+  @override
+  String paywallContinue(String price) {
+    return 'ادامه · $price';
+  }
+
+  @override
+  String get paywallOneTimeNote => 'پرداخت یک‌باره. اشتراک نیست.';
+
+  @override
+  String get paywallBenefitNoAds => 'بدون تبلیغات در هیچ صفحه‌ای';
+
+  @override
+  String get paywallBenefitFocus => 'قرآن بخوانید و بدون وقفه نماز بگذارید';
+
+  @override
+  String get paywallBenefitLifetime =>
+      'یک بار بپردازید، برای همیشه داشته باشید';
+
+  @override
+  String get paywallBenefitSupport =>
+      'از به‌روزرسانی‌های آینده Quran Pro حمایت کنید';
+
+  @override
+  String get paywallLifetime => 'مادام‌العمر';
+
+  @override
+  String get periodModeTitle => 'حالت عادت ماهانه';
+
+  @override
+  String get periodModeOff =>
+      'ردیابی را در روزهایی که نماز نمی‌خوانید متوقف کنید. تداوم شما حفظ می‌شود.';
+
+  @override
+  String periodModeOn(String date) {
+    return 'روشن از $date. این روزها تداوم شما را نمی‌شکنند.';
+  }
+
+  @override
+  String get periodExcusedDay => 'معذور';
+
+  @override
+  String get periodLongPressHint =>
+      'برای علامت‌گذاری یک تاریخ به‌عنوان روز معذور، آن را نگه دارید.';
+
+  @override
+  String get fridayReminderTitle => 'جمعه مبارک';
+
+  @override
+  String get fridayReminderBody =>
+      'امروز جمعه است: برای نماز جمعه آماده شوید و سوره الکهف را بخوانید.';
+
+  @override
+  String get fridayReminderSetting => 'یادآوری جمعه';
+
+  @override
+  String get fridayReminderSettingSubtitle =>
+      'نماز جمعه و سوره الکهف، جمعه ساعت ۱۰:۰۰';
+
+  @override
+  String get azkarMorning => 'اذکار صبح';
+
+  @override
+  String get azkarEvening => 'اذکار عصر';
+
+  @override
+  String get azkarMorningReminderBody => 'روز خود را با ذکر صبحگاهی آغاز کنید.';
+
+  @override
+  String get azkarEveningReminderBody => 'وقت ذکر عصرگاهی است.';
+
+  @override
+  String get azkarReminderSetting => 'یادآوری اذکار';
+
+  @override
+  String get azkarReminderSettingSubtitle => 'صبح ۷:۰۰ و عصر ۱۷:۰۰';
+
+  @override
+  String get islamicRemindersChannel => 'یادآوری‌های اسلامی';
+
+  @override
+  String get addHomeWidget => 'افزودن ویجت به صفحه اصلی';
+
+  @override
+  String get addHomeWidgetSubtitle => 'نماز بعدی و شمارش معکوس در یک نگاه';
+
+  @override
+  String get addHomeWidgetUnsupported =>
+      'لانچر شما نمی‌تواند از داخل برنامه ویجت اضافه کند. صفحه اصلی را نگه دارید، ویجت‌ها را باز کنید و Quran Pro را انتخاب کنید.';
+
+  @override
+  String get countdownNotification => 'شمارش معکوس در اعلان‌ها';
+
+  @override
+  String get countdownNotificationSubtitle =>
+      'نماز بعدی و زمان باقی‌مانده را در نوار اعلان نگه دارید';
+
+  @override
+  String get azkarTitle => 'دعاها و اذکار';
+
+  @override
+  String get azkarSubtitle => 'ذکر روزانه از حصن المسلم';
+
+  @override
+  String azkarCount(int count) {
+    return '$count ذکر';
+  }
+
+  @override
+  String azkarRepeat(int count) {
+    return '$count× تکرار';
+  }
+
+  @override
+  String get azkarTapToCount => 'برای شمارش روی کارت بزنید';
+
+  @override
+  String get azkarDone => 'انجام شد';
+
+  @override
+  String get azkarAllDone => 'همه انجام شد. الله از شما بپذیرد.';
+
+  @override
+  String get azkarReset => 'شروع دوباره';
+
+  @override
+  String azkarSource(String source) {
+    return 'منبع: $source';
+  }
+
+  @override
+  String get azkarCatMorning => 'صبح';
+
+  @override
+  String get azkarCatEvening => 'عصر';
+
+  @override
+  String get azkarCatAfterPrayer => 'بعد از نماز';
+
+  @override
+  String get azkarCatSleep => 'پیش از خواب';
+
+  @override
+  String get azkarCatWaking => 'هنگام بیدار شدن';
+
+  @override
+  String get azkarCatAdhan => 'اذان';
+
+  @override
+  String get azkarCatWudu => 'وضو';
+
+  @override
+  String get azkarCatMosque => 'مسجد';
+
+  @override
+  String get azkarCatHome => 'خروج از خانه و ورود به آن';
+
+  @override
+  String get azkarCatFood => 'خوردن';
+
+  @override
+  String get azkarCatTravel => 'سفر';
+
+  @override
+  String get azkarCatDistress => 'اضطراب و گرفتاری';
+
+  @override
+  String get azkarCatForgiveness => 'طلب آمرزش';
+
+  @override
+  String get azkarCatPraise => 'تسبیح و ستایش الله';
+
+  @override
+  String get widgetPromptTitle => 'اوقات نماز در صفحه اصلی شما';
+
+  @override
+  String get widgetPromptBody =>
+      'نماز بعدی و شمارش معکوس زنده را بدون باز کردن برنامه ببینید.';
+
+  @override
+  String get widgetPromptAdd => 'افزودن ویجت';
+
+  @override
+  String get widgetPromptLater => 'شاید بعداً';
+
+  @override
+  String get khatmTitle => 'برنامه‌ریز ختم';
+
+  @override
+  String get khatmSubtitle => 'کل قرآن را طبق برنامه ختم کنید';
+
+  @override
+  String get khatmChoosePlan => 'ختم قرآن در';
+
+  @override
+  String khatmDays(int days) {
+    return '$days روز';
+  }
+
+  @override
+  String get khatmStart => 'شروع برنامه';
+
+  @override
+  String get khatmToday => 'تلاوت امروز';
+
+  @override
+  String khatmPages(int from, int to) {
+    return 'صفحه‌های $from – $to';
+  }
+
+  @override
+  String get khatmMarkDone => 'بخش امروز را خواندم';
+
+  @override
+  String get khatmTodayDone => 'بخش امروز انجام شد';
+
+  @override
+  String khatmProgress(int page) {
+    return '$page / ۶۰۴ صفحه';
+  }
+
+  @override
+  String khatmDaysLeft(int days) {
+    return '$days روز مانده';
+  }
+
+  @override
+  String get khatmCurrentPage => 'صفحه‌های خوانده‌شده';
+
+  @override
+  String get khatmFinished => 'قرآن را ختم کردید! الله از شما بپذیرد.';
+
+  @override
+  String get khatmStartAgain => 'شروع ختم جدید';
+
+  @override
+  String khatmCompleted(int count) {
+    return 'ختم‌های کامل‌شده: $count';
+  }
+
+  @override
+  String get khatmChangePlan => 'تغییر برنامه';
+
+  @override
+  String get qadaTitle => 'نمازهای قضا';
+
+  @override
+  String get qadaSubtitle => 'نمازهای ازدست‌رفته را برای قضا ثبت کنید';
+
+  @override
+  String qadaOwedTotal(int count) {
+    return '$count نماز برای قضا';
+  }
+
+  @override
+  String qadaMadeUp(int count) {
+    return '$count قضا شد';
+  }
+
+  @override
+  String get qadaMakeUp => 'یکی قضا کردم';
+
+  @override
+  String get qadaEstimate => 'افزودن روزهای ازدست‌رفته';
+
+  @override
+  String get qadaEstimateHint => 'برای هر روز یک نماز از هر وقت اضافه می‌کند';
+
+  @override
+  String get qadaDaysField => 'روز';
+
+  @override
+  String get qadaAdd => 'افزودن';
+
+  @override
+  String khatmPerDay(int pages) {
+    return 'حدود $pages صفحه در روز';
+  }
+
+  @override
+  String get zakatTitle => 'ماشین‌حساب زکات';
+
+  @override
+  String get zakatSubtitle => '۲٫۵٪ از پس‌انداز بیش از نصاب';
+
+  @override
+  String get zakatAssets => 'دارایی‌های شما';
+
+  @override
+  String get zakatCash => 'پول نقد و موجودی بانکی';
+
+  @override
+  String get zakatGoldGrams => 'طلا (گرم)';
+
+  @override
+  String get zakatSilverGrams => 'نقره (گرم)';
+
+  @override
+  String get zakatInvestments => 'سرمایه‌گذاری‌ها و کالاهای تجاری';
+
+  @override
+  String get zakatReceivables => 'پولی که به شما بدهکارند';
+
+  @override
+  String get zakatDebts => 'بدهی‌های سررسیدشده';
+
+  @override
+  String get zakatPrices => 'قیمت‌های امروز (هر گرم)';
+
+  @override
+  String get zakatGoldPrice => 'قیمت طلا';
+
+  @override
+  String get zakatSilverPrice => 'قیمت نقره';
+
+  @override
+  String get zakatNisabBasis => 'نصاب بر اساس';
+
+  @override
+  String get zakatGoldNisab => 'طلا (۸۵ گرم)';
+
+  @override
+  String get zakatSilverNisab => 'نقره (۵۹۵ گرم)';
+
+  @override
+  String get zakatNetWealth => 'ثروت مشمول زکات';
+
+  @override
+  String get zakatNisab => 'نصاب';
+
+  @override
+  String get zakatDue => 'زکات واجب';
+
+  @override
+  String get zakatBelowNisab => 'کمتر از نصاب: زکاتی واجب نیست.';
+
+  @override
+  String get zakatNeedPrice =>
+      'برای محاسبه نصاب، قیمت طلا یا نقره را وارد کنید.';
+
+  @override
+  String get zakatDisclaimer =>
+      'زکات بر ثروتی واجب است که یک سال قمری کامل نگهداری شده باشد. برای موارد خاص از یک عالم بپرسید.';
+
+  @override
+  String get ramadanTitle => 'رمضان';
+
+  @override
+  String get ramadanSubtitle => 'سحری، افطار و روزه‌های شما';
+
+  @override
+  String ramadanDaysUntil(int days) {
+    return '$days روز تا رمضان';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'روز $day رمضان';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'پایان سحری';
+
+  @override
+  String get ramadanIftar => 'افطار';
+
+  @override
+  String get ramadanUntilIftar => 'تا افطار';
+
+  @override
+  String get ramadanUntilSuhoor => 'تا پایان سحری';
+
+  @override
+  String get ramadanFastLog => 'روزه‌های من';
+
+  @override
+  String ramadanFastCount(int count, int total) {
+    return '$count / $total روز روزه';
+  }
+
+  @override
+  String get ramadanFastHint =>
+      'برای علامت‌گذاری یک روز به‌عنوان روزه‌گرفته، روی آن بزنید.';
+
+  @override
+  String get ramadanSuhoorReminder => 'یادآوری سحری';
+
+  @override
+  String get ramadanSuhoorReminderSubtitle =>
+      '۴۵ دقیقه پیش از اذان صبح، در ماه رمضان';
+
+  @override
+  String get ramadanSuhoorNotificationTitle => 'وقت سحری';
+
+  @override
+  String ramadanSuhoorNotificationBody(String time) {
+    return 'اذان صبح ساعت $time است. پیش از آن بخورید و بنوشید.';
+  }
+
+  @override
+  String get ramadanNeedLocation => 'برای سحری و افطار به اوقات نماز نیاز است.';
+
+  @override
+  String get ramadanDuaIftar => 'دعای افطار';
+
+  @override
+  String get azkarCatIftar => 'افطار کردن';
+
+  @override
+  String get verseOfTheDay => 'آیه روز';
+
+  @override
+  String get shortcutsNow => 'اکنون';
+
+  @override
+  String get shortcutKhatmToday => 'تلاوت قرآن امروز';
+
+  @override
+  String get shortcutStartKhatm => 'برنامه‌ریزی ختم';
+
+  @override
+  String get hifzTitle => 'حفظ';
+
+  @override
+  String get hifzSubtitle => 'آیه‌ها را تکرار کنید تا در ذهنتان بمانند';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'آیه‌های $from – $to';
+  }
+
+  @override
+  String get hifzRepeatEach => 'تکرار هر آیه';
+
+  @override
+  String get hifzRounds => 'تکرار کل محدوده';
+
+  @override
+  String get hifzEndless => 'تا زمانی که متوقف کنم';
+
+  @override
+  String get hifzHideText => 'پنهان کردن متن عربی';
+
+  @override
+  String get hifzHideTextHint => 'برای آزمودن خود روی یک آیه بزنید';
+
+  @override
+  String get hifzStart => 'شروع حفظ';
+
+  @override
+  String get hifzStop => 'توقف';
+
+  @override
+  String hifzStatus(int ayah, int rep, int reps, int round) {
+    return 'آیه $ayah · $rep/$reps · دور $round';
+  }
+
+  @override
+  String hifzTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get guideTitle => 'راهنمای وضو و نماز';
+
+  @override
+  String get guideSubtitle => 'گام به گام';
+
+  @override
+  String get guideWudu => 'وضو';
+
+  @override
+  String get guideSalah => 'نماز';
+
+  @override
+  String get guideNote =>
+      'مطابق رویه رایج اهل سنت است. برخی جزئیات میان مذاهب متفاوت است؛ آنچه را آموخته‌اید دنبال کنید.';
+
+  @override
+  String guideStep(int n) {
+    return 'گام $n';
+  }
+
+  @override
+  String get wudu1T => 'نیت و بسم‌الله';
+
+  @override
+  String get wudu1B => 'در دل نیت وضو کنید و سپس بگویید بسم‌الله.';
+
+  @override
+  String get wudu2T => 'شستن دست‌ها';
+
+  @override
+  String get wudu2B => 'هر دو دست را تا مچ سه بار بشویید، میان انگشتان را هم.';
+
+  @override
+  String get wudu3T => 'مضمضه';
+
+  @override
+  String get wudu3B => 'آب را در دهان بگردانید و بیرون بریزید، سه بار.';
+
+  @override
+  String get wudu4T => 'استنشاق';
+
+  @override
+  String get wudu4B =>
+      'با دست راست آب را به بینی بکشید و با دست چپ بیرون بدهید، سه بار.';
+
+  @override
+  String get wudu5T => 'شستن صورت';
+
+  @override
+  String get wudu5B =>
+      'تمام صورت را از رستنگاه مو تا چانه و از گوش تا گوش سه بار بشویید.';
+
+  @override
+  String get wudu6T => 'شستن بازوها';
+
+  @override
+  String get wudu6B =>
+      'دست راست را از نوک انگشتان تا آرنج (با آرنج) سه بار بشویید، سپس دست چپ را.';
+
+  @override
+  String get wudu7T => 'مسح سر';
+
+  @override
+  String get wudu7B =>
+      'با دست‌های تر، سر را از جلو به عقب و دوباره به جلو یک بار مسح کنید.';
+
+  @override
+  String get wudu8T => 'مسح گوش‌ها';
+
+  @override
+  String get wudu8B =>
+      'داخل گوش‌ها را با انگشت‌های اشاره و پشت آن‌ها را با شست‌ها یک بار مسح کنید.';
+
+  @override
+  String get wudu9T => 'شستن پاها';
+
+  @override
+  String get wudu9B =>
+      'پای راست را تا مچ (با مچ) سه بار بشویید، میان انگشتان پا را هم، سپس پای چپ را.';
+
+  @override
+  String get wudu10T => 'دعای بعد از وضو';
+
+  @override
+  String get wudu10B => 'شهادت بدهید و از الله بخواهید شما را پاک گرداند.';
+
+  @override
+  String get salah1T => 'رو به قبله ایستادن';
+
+  @override
+  String get salah1B => 'با وضو رو به قبله بایستید و در دل نیت نماز کنید.';
+
+  @override
+  String get salah2T => 'تکبیرة الاحرام';
+
+  @override
+  String get salah2B => 'دست‌ها را بالا ببرید و برای آغاز بگویید الله اکبر.';
+
+  @override
+  String get salah3T => 'قیام و قرائت';
+
+  @override
+  String get salah3B =>
+      'دست راست را بر چپ بگذارید. سوره الفاتحه و سپس سوره‌ای دیگر یا چند آیه بخوانید.';
+
+  @override
+  String get salah4T => 'رکوع';
+
+  @override
+  String get salah4B =>
+      'بگویید الله اکبر و با پشت صاف و دست‌ها بر زانوها به رکوع بروید.';
+
+  @override
+  String get salah5T => 'برخاستن از رکوع';
+
+  @override
+  String get salah5B =>
+      'هنگام برخاستن عبارت اول را بگویید و پس از ایستادن کامل عبارت دوم را.';
+
+  @override
+  String get salah6T => 'سجود';
+
+  @override
+  String get salah6B =>
+      'بگویید الله اکبر و بر پیشانی و بینی، هر دو کف دست، هر دو زانو و انگشتان پا سجده کنید.';
+
+  @override
+  String get salah7T => 'نشستن میان دو سجده';
+
+  @override
+  String get salah7B =>
+      'بگویید الله اکبر، کوتاه بنشینید و سجده دوم را به همان شکل انجام دهید. با این، یک رکعت کامل می‌شود.';
+
+  @override
+  String get salah8T => 'تشهد';
+
+  @override
+  String get salah8B => 'پس از هر دو رکعت بنشینید و تشهد بخوانید.';
+
+  @override
+  String get salah9T => 'صلوات بر پیامبر';
+
+  @override
+  String get salah9B => 'در نشستن آخر، پس از تشهد، بر پیامبر ﷺ صلوات بفرستید.';
+
+  @override
+  String get salah10T => 'سلام پایانی';
+
+  @override
+  String get salah10B =>
+      'صورت را به راست و سپس به چپ بگردانید و هر بار بگویید السلام علیکم و رحمة الله.';
+
+  @override
+  String get salahRakahs =>
+      'رکعت‌های واجب: فجر ۲ · ظهر ۴ · عصر ۴ · مغرب ۳ · عشاء ۴';
 }
