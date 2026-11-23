@@ -1523,5 +1523,13 @@
   "salah9B": "അവസാന ഇരിപ്പിൽ, tashahhud ന് ശേഷം, പ്രവാചകന്റെ ﷺ മേൽ സ്വലാത്ത് ചൊല്ലുക.",
   "salah10T": "സമാപന salam",
   "salah10B": "മുഖം വലത്തോട്ടും പിന്നെ ഇടത്തോട്ടും തിരിച്ച് ഓരോ തവണയും As-salamu alaykum wa rahmatullah എന്ന് പറയുക.",
-  "salahRakahs": "നിർബന്ധ rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "നിർബന്ധ rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} പൂർത്തിയായി",
+  "prayerDoneAccept": "അല്ലാഹു നിങ്ങളുടെ നമസ്കാരം സ്വീകരിക്കട്ടെ",
+  "prayerDoneToday": "ഇന്ന്: {count}/5 നമസ്കാരങ്ങൾ",
+  "prayerDoneAllFive": "ഇന്നത്തെ അഞ്ച് നമസ്കാരങ്ങളും പൂർത്തിയായി!",
+  "prayerDoneHasanat": "+{count} ഹസനാത്ത്",
+  "prayerDoneContinue": "തുടരുക",
+  "prayerDoneDouble": "x2 · പരസ്യം കാണുക",
+  "prayerDoneDoubled": "ഇരട്ടിയായി!"
 }

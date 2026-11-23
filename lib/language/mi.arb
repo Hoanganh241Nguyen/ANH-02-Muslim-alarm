@@ -1523,5 +1523,13 @@
   "salah9B": "I te noho whakamutunga, whai muri i te tashahhud, tukuna ngā manaakitanga ki te Poropiti ﷺ.",
   "salah10T": "Salam whakamutunga",
   "salah10B": "Huri tō kanohi ki te matau, ā, ki te mauī, e kōrero ana i te As-salamu alaykum wa rahmatullah ia wā.",
-  "salahRakahs": "Ngā rak'ah herenga: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Ngā rak'ah herenga: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "Kua oti te {prayer}",
+  "prayerDoneAccept": "Mā Allah e whakaae tō karakia",
+  "prayerDoneToday": "Āianei: {count}/5 karakia",
+  "prayerDoneAllFive": "Kua oti ngā karakia e rima katoa i tēnei rā!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Haere tonu",
+  "prayerDoneDouble": "x2 · Matakitaki i tētahi pānui",
+  "prayerDoneDoubled": "Kua rua ngā wā!"
 }

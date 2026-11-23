@@ -1911,4 +1911,34 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rak\'ah za faradhi: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'Sala ya $prayer imekamilika';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Mwenyezi Mungu apokee swala yako';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Leo: swala $count/5';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Swala zote tano za leo zimekamilika!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Endelea';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Tazama tangazo';
+
+  @override
+  String get prayerDoneDoubled => 'Imeongezwa mara mbili!';
 }

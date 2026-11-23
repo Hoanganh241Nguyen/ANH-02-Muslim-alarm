@@ -1926,4 +1926,34 @@ class AppLocalizationsHmn extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rak\'ah yuav tsum ua: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer ua tiav';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Allah thov txais koj txoj kev thov Vajtswv';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Hnub no: $count/5 zaug thov Vajtswv';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Tau thov tag ttsib zaug hnub no!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Mus ntxiv';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Saib xov xwm tshaj tawm';
+
+  @override
+  String get prayerDoneDoubled => 'Ob npaug lawm!';
 }

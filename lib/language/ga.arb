@@ -1523,5 +1523,13 @@
   "salah9B": "Sa suí deiridh, tar éis an tashahhud, seol beannachtaí ar an bhFáidh ﷺ.",
   "salah10T": "Salam deiridh",
   "salah10B": "Cas d'aghaidh ar dheis agus ansin ar chlé, ag rá As-salamu alaykum wa rahmatullah gach uair.",
-  "salahRakahs": "Rak'ah éigeantacha: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah éigeantacha: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} déanta",
+  "prayerDoneAccept": "Go nglacfadh Allah le do ghuí",
+  "prayerDoneToday": "Inniu: {count}/5 paidir",
+  "prayerDoneAllFive": "Gach ceann de na cúig phaidir déanta inniu!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Lean ar aghaidh",
+  "prayerDoneDouble": "x2 · Féach ar fógra",
+  "prayerDoneDoubled": "Dúbailte!"
 }

@@ -1523,5 +1523,13 @@
   "salah9B": "Thaum zaum zaum kawg, tom qab tashahhud, foom koob hmoov rau tus Yaj Saub ﷺ.",
   "salah10T": "Salam xaus",
   "salah10B": "Tig koj lub ntsej muag mus rau sab xis thiab ces sab laug, hais As-salamu alaykum wa rahmatullah txhua zaus.",
-  "salahRakahs": "Rak'ah yuav tsum ua: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah yuav tsum ua: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} ua tiav",
+  "prayerDoneAccept": "Allah thov txais koj txoj kev thov Vajtswv",
+  "prayerDoneToday": "Hnub no: {count}/5 zaug thov Vajtswv",
+  "prayerDoneAllFive": "Tau thov tag ttsib zaug hnub no!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Mus ntxiv",
+  "prayerDoneDouble": "x2 · Saib xov xwm tshaj tawm",
+  "prayerDoneDoubled": "Ob npaug lawm!"
 }

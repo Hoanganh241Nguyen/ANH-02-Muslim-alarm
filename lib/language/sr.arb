@@ -1523,5 +1523,13 @@
   "salah10T": "Завршни селам",
   "salah10B": "Окрените лице удесно, а затим улево, говорећи сваки пут Ас-саламу алејкум ва рахматуллах.",
   "salahRakahs": "Обавезни рекати: Фаџр 2 · Зухр 4 · Аср 4 · Магриб 3 · Иша 4",
-  "inDays": "{count, plural, =0{Данас} =1{Сутра} other{За {count} дана}}"
+  "inDays": "{count, plural, =0{Данас} =1{Сутра} other{За {count} дана}}",
+  "prayerDoneTitle": "{prayer} обављен",
+  "prayerDoneAccept": "Нека Аллах прими твој намаз",
+  "prayerDoneToday": "Данас: {count}/5 намаза",
+  "prayerDoneAllFive": "Свих пет намаза обављено данас!",
+  "prayerDoneHasanat": "+{count} хасената",
+  "prayerDoneContinue": "Настави",
+  "prayerDoneDouble": "x2 · Погледај рекламу",
+  "prayerDoneDoubled": "Удвостручено!"
 }

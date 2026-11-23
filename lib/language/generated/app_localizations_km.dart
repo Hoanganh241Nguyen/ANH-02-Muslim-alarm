@@ -1908,4 +1908,34 @@ class AppLocalizationsKm extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rak\'ah កាតព្វកិច្ច៖ Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'បានសម្រាប់ $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'សូមអល់ឡោះទទួលសឡាតរបស់អ្នក';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'ថ្ងៃនេះ៖ សឡាត $count/5';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'បានសឡាតទាំងប្រាំនៅថ្ងៃនេះ!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ហាសាណាត';
+  }
+
+  @override
+  String get prayerDoneContinue => 'បន្ត';
+
+  @override
+  String get prayerDoneDouble => 'x2 · មើលពាណិជ្ជកម្ម';
+
+  @override
+  String get prayerDoneDoubled => 'ទ្វេដងហើយ!';
 }

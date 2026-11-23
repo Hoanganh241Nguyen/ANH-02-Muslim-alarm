@@ -1930,4 +1930,34 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get salahRakahs =>
       'မဖြစ်မနေ ရကအတ်များ: ဖဂျ်ရ် ၂ · ဇုဟ်ရ် ၄ · အဆ်ရ် ၄ · မဂ်ရိဘ် ၃ · အီရှာ ၄';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer ပြီးပါပြီ';
+  }
+
+  @override
+  String get prayerDoneAccept => 'အလ္လာဟ်က သင့်ဆုတောင်းနမာဇ်ကို လက်ခံပါစေ';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'ယနေ့ - နမာဇ် $count/5 ကြိမ်';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'ယနေ့ ငါးကြိမ်သော နမာဇ်အားလုံး ပြီးပါပြီ။';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ဟာဆာနတ်';
+  }
+
+  @override
+  String get prayerDoneContinue => 'ဆက်လက်ရန်';
+
+  @override
+  String get prayerDoneDouble => 'x2 · ကြော်ငြာကြည့်ရန်';
+
+  @override
+  String get prayerDoneDoubled => 'နှစ်ဆဖြစ်ပါပြီ။';
 }

@@ -1523,5 +1523,13 @@
   "salah9B": "आख़िरी बैठक में, तशह्हुद के बाद, नबी ﷺ पर दुरूद भेजें।",
   "salah10T": "आख़िरी सलाम",
   "salah10B": "चेहरा पहले दाएँ फिर बाएँ फेरें और हर बार अस्सलामु अलैकुम व रहमतुल्लाह कहें।",
-  "salahRakahs": "फ़र्ज़ रकअतें: फ़ज्र 2 · ज़ुहर 4 · असर 4 · मग़रिब 3 · इशा 4"
+  "salahRakahs": "फ़र्ज़ रकअतें: फ़ज्र 2 · ज़ुहर 4 · असर 4 · मग़रिब 3 · इशा 4",
+  "prayerDoneTitle": "{prayer} पूरी हुई",
+  "prayerDoneAccept": "अल्लाह आपकी नमाज़ क़ुबूल करे",
+  "prayerDoneToday": "आज: {count}/5 नमाज़ें",
+  "prayerDoneAllFive": "आज की पाँचों नमाज़ें पूरी हुईं!",
+  "prayerDoneHasanat": "+{count} हसनात",
+  "prayerDoneContinue": "जारी रखें",
+  "prayerDoneDouble": "x2 · विज्ञापन देखें",
+  "prayerDoneDoubled": "दोगुना हुआ!"
 }

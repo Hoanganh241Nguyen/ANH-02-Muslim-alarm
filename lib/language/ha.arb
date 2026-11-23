@@ -1523,5 +1523,13 @@
   "salah9B": "A zaman ƙarshe, bayan tahiya, yi salati ga Annabi ﷺ.",
   "salah10T": "Sallama ta ƙarshe",
   "salah10B": "Juya fuskarka dama sannan hagu, kana cewa As-salamu alaykum wa rahmatullah kowane lokaci.",
-  "salahRakahs": "Raka'o'in farilla: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Raka'o'in farilla: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "An yi sallar {prayer}",
+  "prayerDoneAccept": "Allah ya karɓi sallarka",
+  "prayerDoneToday": "Yau: sallolin {count}/5",
+  "prayerDoneAllFive": "An kammala dukkan sallolin guda biyar yau!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Ci gaba",
+  "prayerDoneDouble": "x2 · Kalli talla",
+  "prayerDoneDoubled": "An ninka!"
 }

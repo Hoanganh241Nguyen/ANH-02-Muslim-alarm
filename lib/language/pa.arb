@@ -1523,5 +1523,13 @@
   "salah9B": "ਆਖ਼ਰੀ ਬੈਠਕ ਵਿੱਚ ਤਸ਼ਹੁਦ ਤੋਂ ਬਾਅਦ ਨਬੀ ﷺ ਉੱਤੇ ਦਰੂਦ ਭੇਜੋ।",
   "salah10T": "ਆਖ਼ਰੀ ਸਲਾਮ",
   "salah10B": "ਮੂੰਹ ਸੱਜੇ ਅਤੇ ਫਿਰ ਖੱਬੇ ਮੋੜੋ, ਹਰ ਵਾਰ ਅੱਸਲਾਮੁ ਅਲੈਕੁਮ ਵ ਰਹਮਤੁੱਲਾਹ ਕਹੋ।",
-  "salahRakahs": "ਫ਼ਰਜ਼ ਰਕਅਤਾਂ: ਫ਼ਜਰ 2 · ਜ਼ੁਹਰ 4 · ਅਸਰ 4 · ਮਗ਼ਰਿਬ 3 · ਇਸ਼ਾ 4"
+  "salahRakahs": "ਫ਼ਰਜ਼ ਰਕਅਤਾਂ: ਫ਼ਜਰ 2 · ਜ਼ੁਹਰ 4 · ਅਸਰ 4 · ਮਗ਼ਰਿਬ 3 · ਇਸ਼ਾ 4",
+  "prayerDoneTitle": "{prayer} ਪੂਰੀ ਹੋਈ",
+  "prayerDoneAccept": "ਅੱਲ੍ਹਾ ਤੁਹਾਡੀ ਨਮਾਜ਼ ਕਬੂਲ ਕਰੇ",
+  "prayerDoneToday": "ਅੱਜ: {count}/5 ਨਮਾਜ਼ਾਂ",
+  "prayerDoneAllFive": "ਅੱਜ ਦੀਆਂ ਪੰਜੇ ਨਮਾਜ਼ਾਂ ਪੂਰੀਆਂ ਹੋਈਆਂ!",
+  "prayerDoneHasanat": "+{count} ਹਸਨਾਤ",
+  "prayerDoneContinue": "ਜਾਰੀ ਰੱਖੋ",
+  "prayerDoneDouble": "x2 · ਇਸ਼ਤਿਹਾਰ ਦੇਖੋ",
+  "prayerDoneDoubled": "ਦੁੱਗਣਾ ਹੋ ਗਿਆ!"
 }

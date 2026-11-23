@@ -1523,5 +1523,13 @@
   "salah9B": "ბოლო ჯდომისას, tashahhud-ის შემდეგ, თქვით კურთხევა წინასწარმეტყველზე ﷺ.",
   "salah10T": "დამასრულებელი salam",
   "salah10B": "მიაბრუნეთ სახე მარჯვნივ და შემდეგ მარცხნივ და ორივეჯერ თქვით As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "სავალდებულო rak'ah-ები: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "სავალდებულო rak'ah-ები: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} შესრულებულია",
+  "prayerDoneAccept": "ალაჰმა მიიღოს თქვენი ლოცვა",
+  "prayerDoneToday": "დღეს: {count}/5 ლოცვა",
+  "prayerDoneAllFive": "დღეს ხუთივე ლოცვა შესრულებულია!",
+  "prayerDoneHasanat": "+{count} ჰასანათი",
+  "prayerDoneContinue": "გაგრძელება",
+  "prayerDoneDouble": "x2 · რეკლამის ნახვა",
+  "prayerDoneDoubled": "გაორმაგდა!"
 }

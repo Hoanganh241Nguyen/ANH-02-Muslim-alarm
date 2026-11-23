@@ -1523,5 +1523,13 @@
   "salah9B": "În ultima ședere, după tashahhud, trimite binecuvântări asupra Profetului ﷺ.",
   "salah10T": "Salam final",
   "salah10B": "Întoarce fața spre dreapta și apoi spre stânga, spunând de fiecare dată As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Rak'ah-uri obligatorii: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah-uri obligatorii: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} efectuată",
+  "prayerDoneAccept": "Fie ca Allah să-ți primească rugăciunea",
+  "prayerDoneToday": "Astăzi: {count}/5 rugăciuni",
+  "prayerDoneAllFive": "Toate cele cinci rugăciuni de azi au fost efectuate!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Continuă",
+  "prayerDoneDouble": "x2 · Vezi o reclamă",
+  "prayerDoneDoubled": "Dublat!"
 }

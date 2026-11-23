@@ -1523,5 +1523,13 @@
   "salah9B": "Fil-qagħda finali, wara t-tashahhud, ibgħat barkiet fuq il-Profeta ﷺ.",
   "salah10T": "Salam tal-għeluq",
   "salah10B": "Dawwar wiċċek lejn il-lemin u mbagħad lejn ix-xellug, tgħid As-salamu alaykum wa rahmatullah kull darba.",
-  "salahRakahs": "Rak'ahs obbligatorji: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ahs obbligatorji: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} magħmula",
+  "prayerDoneAccept": "Jalla Allah jaċċetta t-talb tiegħek",
+  "prayerDoneToday": "Illum: {count}/5 talb",
+  "prayerDoneAllFive": "Il-ħames talb kollha magħmula llum!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Kompli",
+  "prayerDoneDouble": "x2 · Ara riklam",
+  "prayerDoneDoubled": "Imdoppjat!"
 }

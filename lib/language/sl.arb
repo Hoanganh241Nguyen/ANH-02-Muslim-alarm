@@ -1523,5 +1523,13 @@
   "salah10T": "Sklepni salam",
   "salah10B": "Obrnite obraz na desno in nato na levo ter vsakič recite As-salamu alaykum wa rahmatullah.",
   "salahRakahs": "Obvezne rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
-  "inDays": "{count, plural, =0{Danes} =1{Jutri} other{Čez {count} dni}}"
+  "inDays": "{count, plural, =0{Danes} =1{Jutri} other{Čez {count} dni}}",
+  "prayerDoneTitle": "{prayer} opravljena",
+  "prayerDoneAccept": "Naj Allah sprejme tvojo molitev",
+  "prayerDoneToday": "Danes: {count}/5 molitev",
+  "prayerDoneAllFive": "Vseh pet molitev danes opravljenih!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Nadaljuj",
+  "prayerDoneDouble": "x2 · Poglej oglas",
+  "prayerDoneDoubled": "Podvojeno!"
 }

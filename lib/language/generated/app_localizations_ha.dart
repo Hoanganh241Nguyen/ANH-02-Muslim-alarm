@@ -1908,4 +1908,34 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Raka\'o\'in farilla: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'An yi sallar $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Allah ya karɓi sallarka';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Yau: sallolin $count/5';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'An kammala dukkan sallolin guda biyar yau!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Ci gaba';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Kalli talla';
+
+  @override
+  String get prayerDoneDoubled => 'An ninka!';
 }

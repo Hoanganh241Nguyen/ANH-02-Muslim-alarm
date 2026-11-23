@@ -1928,4 +1928,34 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get salahRakahs =>
       'கடமையான ரக்அத்கள்: ஃபஜ்ர் 2 · லுஹர் 4 · அஸ்ர் 4 · மஃரிப் 3 · இஷா 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer முடிந்தது';
+  }
+
+  @override
+  String get prayerDoneAccept => 'அல்லாஹ் உங்கள் தொழுகையை ஏற்றுக்கொள்வானாக';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'இன்று: $count/5 தொழுகைகள்';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'இன்றைய ஐந்து தொழுகைகளும் முடிந்தன!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ஹஸனாத்';
+  }
+
+  @override
+  String get prayerDoneContinue => 'தொடரவும்';
+
+  @override
+  String get prayerDoneDouble => 'x2 · விளம்பரம் பார்க்கவும்';
+
+  @override
+  String get prayerDoneDoubled => 'இரட்டிப்பானது!';
 }

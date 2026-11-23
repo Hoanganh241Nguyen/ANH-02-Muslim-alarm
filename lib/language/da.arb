@@ -1523,5 +1523,13 @@
   "salah9B": "I den sidste siddende stilling efter tashahhud sendes velsignelser over Profeten ﷺ.",
   "salah10T": "Afsluttende salam",
   "salah10B": "Vend ansigtet mod højre og derefter mod venstre, og sig hver gang As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Obligatoriske rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Obligatoriske rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} færdig",
+  "prayerDoneAccept": "Måtte Allah modtage din bøn",
+  "prayerDoneToday": "I dag: {count}/5 bønner",
+  "prayerDoneAllFive": "Alle fem bønner er udført i dag!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Fortsæt",
+  "prayerDoneDouble": "x2 · Se en reklame",
+  "prayerDoneDoubled": "Fordoblet!"
 }

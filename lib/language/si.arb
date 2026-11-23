@@ -1523,5 +1523,13 @@
   "salah10T": "අවසන් සලාම්",
   "salah10B": "මුහුණ දකුණට සහ පසුව වමට හරවා, සෑම වරම අස්සලාමු අලෛකුම් වරහ්මතුල්ලාහ් කියන්න.",
   "salahRakahs": "අනිවාර්ය රකඅත්: ෆජ්ර් 2 · ධුහ්ර් 4 · අස්ර් 4 · මග්රිබ් 3 · ඉෂා 4",
-  "inDays": "{count, plural, =0{අද} =1{හෙට} other{දින {count} කින්}}"
+  "inDays": "{count, plural, =0{අද} =1{හෙට} other{දින {count} කින්}}",
+  "prayerDoneTitle": "{prayer} සම්පූර්ණයි",
+  "prayerDoneAccept": "අල්ලාහ් ඔබගේ නමස්කාරය පිළිගනීවා",
+  "prayerDoneToday": "අද: නමස්කාර {count}/5",
+  "prayerDoneAllFive": "අද නමස්කාර පහම සම්පූර්ණයි!",
+  "prayerDoneHasanat": "+{count} හසනාත්",
+  "prayerDoneContinue": "ඉදිරියට",
+  "prayerDoneDouble": "x2 · දැන්වීමක් බලන්න",
+  "prayerDoneDoubled": "දෙගුණ විය!"
 }

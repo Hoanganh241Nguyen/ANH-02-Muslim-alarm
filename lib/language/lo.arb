@@ -1523,5 +1523,13 @@
   "salah9B": "ໃນການນັ່ງຄັ້ງສຸດທ້າຍ ຫຼັງ tashahhud ໃຫ້ອວຍພອນຕໍ່ສາສະດາ ﷺ.",
   "salah10T": "Salam ປິດທ້າຍ",
   "salah10B": "ຫັນໜ້າໄປທາງຂວາ ແລ້ວທາງຊ້າຍ ໂດຍເວົ້າ As-salamu alaykum wa rahmatullah ທຸກຄັ້ງ.",
-  "salahRakahs": "Rak'ah ທີ່ເປັນຟັຣດູ: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah ທີ່ເປັນຟັຣດູ: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} ສຳເລັດແລ້ວ",
+  "prayerDoneAccept": "ຂໍໃຫ້ອັນລໍຮ໌ຮັບການຄ໌ລະຫມາດຂອງທ່ານ",
+  "prayerDoneToday": "ມື້ນີ້: {count}/5 ການລະຫມາດ",
+  "prayerDoneAllFive": "ລະຫມາດຄົບທັງຫ້າເວລາມື້ນີ້ແລ້ວ!",
+  "prayerDoneHasanat": "+{count} ຮະສະນາດ",
+  "prayerDoneContinue": "ສືບຕໍ່",
+  "prayerDoneDouble": "x2 · ເບິ່ງໂຄສະນາ",
+  "prayerDoneDoubled": "ເພີ່ມເປັນສອງເທົ່າແລ້ວ!"
 }

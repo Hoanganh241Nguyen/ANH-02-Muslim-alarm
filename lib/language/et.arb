@@ -1523,5 +1523,13 @@
   "salah9B": "Viimases istumises pärast tashahhudi saada õnnistusi Prohvetile ﷺ.",
   "salah10T": "Lõpetav salam",
   "salah10B": "Pööra nägu paremale ja seejärel vasakule, öeldes iga kord As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Kohustuslikud rak'ah'd: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Kohustuslikud rak'ah'd: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} sooritatud",
+  "prayerDoneAccept": "Allah võtku sinu palve vastu",
+  "prayerDoneToday": "Täna: {count}/5 palvet",
+  "prayerDoneAllFive": "Kõik viis palvet täna sooritatud!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Jätka",
+  "prayerDoneDouble": "x2 · Vaata reklaami",
+  "prayerDoneDoubled": "Kahekordistatud!"
 }

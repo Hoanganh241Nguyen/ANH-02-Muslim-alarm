@@ -1523,5 +1523,13 @@
   "salah9B": "При последното сядане, след tashahhud, изпратете благослов за Пророка ﷺ.",
   "salah10T": "Заключителен salam",
   "salah10B": "Обърнете лицето си надясно, а после наляво, като всеки път казвате As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Задължителни rak'ah: Фаджр 2 · Дхухр 4 · Аср 4 · Магриб 3 · Иша 4"
+  "salahRakahs": "Задължителни rak'ah: Фаджр 2 · Дхухр 4 · Аср 4 · Магриб 3 · Иша 4",
+  "prayerDoneTitle": "{prayer} – извършена",
+  "prayerDoneAccept": "Нека Аллах приеме молитвата ви",
+  "prayerDoneToday": "Днес: {count}/5 молитви",
+  "prayerDoneAllFive": "Всичките пет молитви са извършени днес!",
+  "prayerDoneHasanat": "+{count} хасанат",
+  "prayerDoneContinue": "Продължи",
+  "prayerDoneDouble": "x2 · Гледай реклама",
+  "prayerDoneDoubled": "Удвоено!"
 }

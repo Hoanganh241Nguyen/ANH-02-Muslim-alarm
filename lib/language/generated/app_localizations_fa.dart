@@ -1893,4 +1893,34 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get salahRakahs =>
       'رکعت‌های واجب: فجر ۲ · ظهر ۴ · عصر ۴ · مغرب ۳ · عشاء ۴';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer ادا شد';
+  }
+
+  @override
+  String get prayerDoneAccept => 'خداوند نمازتان را قبول کند';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'امروز: $count از ۵ نماز';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'هر پنج نماز امروز ادا شد!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count حسنات';
+  }
+
+  @override
+  String get prayerDoneContinue => 'ادامه';
+
+  @override
+  String get prayerDoneDouble => 'x2 · تماشای تبلیغ';
+
+  @override
+  String get prayerDoneDoubled => 'دو برابر شد!';
 }

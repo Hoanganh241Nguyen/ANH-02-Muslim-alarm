@@ -114,6 +114,10 @@ class AdsService {
     );
   }
 
+  /// Whether a rewarded ad is loaded and can be shown now.
+  bool get isRewardedReady =>
+      enabled && _rewardedAd != null && !_isShowingFullScreenAd;
+
   Future<bool> showRewarded({
     required void Function(RewardItem reward) onRewarded,
     VoidCallback? onClosed,

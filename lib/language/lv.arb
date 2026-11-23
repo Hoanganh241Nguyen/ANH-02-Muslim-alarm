@@ -1523,5 +1523,13 @@
   "salah9B": "Pēdējā sēdē pēc tashahhud sūti svētījumus Pravietim ﷺ.",
   "salah10T": "Noslēguma salam",
   "salah10B": "Pagriez seju pa labi un tad pa kreisi, katru reizi sakot As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Obligātās rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Obligātās rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} izpildīta",
+  "prayerDoneAccept": "Lai Allāhs pieņem tavu lūgšanu",
+  "prayerDoneToday": "Šodien: {count}/5 lūgšanas",
+  "prayerDoneAllFive": "Visas piecas lūgšanas šodien izpildītas!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Turpināt",
+  "prayerDoneDouble": "x2 · Skatīties reklāmu",
+  "prayerDoneDoubled": "Dubultots!"
 }

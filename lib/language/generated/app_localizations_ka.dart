@@ -1903,4 +1903,34 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get salahRakahs =>
       'სავალდებულო rak\'ah-ები: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer შესრულებულია';
+  }
+
+  @override
+  String get prayerDoneAccept => 'ალაჰმა მიიღოს თქვენი ლოცვა';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'დღეს: $count/5 ლოცვა';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'დღეს ხუთივე ლოცვა შესრულებულია!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ჰასანათი';
+  }
+
+  @override
+  String get prayerDoneContinue => 'გაგრძელება';
+
+  @override
+  String get prayerDoneDouble => 'x2 · რეკლამის ნახვა';
+
+  @override
+  String get prayerDoneDoubled => 'გაორმაგდა!';
 }

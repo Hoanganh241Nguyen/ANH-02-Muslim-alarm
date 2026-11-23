@@ -1532,5 +1532,13 @@
   "salah9B": "Ở lần ngồi cuối, sau tashahhud, đọc lời cầu phúc cho Nabi ﷺ.",
   "salah10T": "Salam kết thúc",
   "salah10B": "Quay mặt sang phải rồi sang trái, mỗi lần đọc As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Số rak'ah bắt buộc: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Số rak'ah bắt buộc: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "Đã hoàn thành {prayer}",
+  "prayerDoneAccept": "Cầu Allah chấp nhận lễ nguyện của bạn",
+  "prayerDoneToday": "Hôm nay: {count}/5 buổi",
+  "prayerDoneAllFive": "Đã đủ 5 buổi hôm nay!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Tiếp tục",
+  "prayerDoneDouble": "x2 · Xem quảng cáo",
+  "prayerDoneDoubled": "Đã nhân đôi!"
 }

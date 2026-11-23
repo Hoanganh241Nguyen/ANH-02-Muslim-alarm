@@ -1523,5 +1523,13 @@
   "salah9B": "Amin'ny fipetrahana farany, aorian'ny tashahhud, alefaso ny fitahiana ho an'ny Mpaminany ﷺ.",
   "salah10T": "Salam famaranana",
   "salah10B": "Atodiho ny tarehy mankany ankavanana ary avy eo mankany ankavia, ary lazao ny As-salamu alaykum wa rahmatullah isaky ny mitodika.",
-  "salahRakahs": "Rak'ah tsy maintsy: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah tsy maintsy: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "Vita ny {prayer}",
+  "prayerDoneAccept": "Hanaiky ny fivavahanao anie i Allah",
+  "prayerDoneToday": "Androany: {count}/5 ny vavaka",
+  "prayerDoneAllFive": "Vita ny vavaka dimy rehetra androany!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Tohizo",
+  "prayerDoneDouble": "x2 · Jereo ny dokambarotra",
+  "prayerDoneDoubled": "Nitombo avo roa heny!"
 }

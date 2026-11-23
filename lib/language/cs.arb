@@ -1523,5 +1523,13 @@
   "salah9B": "V posledním sedu po tashahhud vzývejte požehnání pro Proroka ﷺ.",
   "salah10T": "Závěrečný salam",
   "salah10B": "Otočte obličej doprava a poté doleva a pokaždé řekněte As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Povinné rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Povinné rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} hotovo",
+  "prayerDoneAccept": "Kéž Alláh přijme tvou modlitbu",
+  "prayerDoneToday": "Dnes: {count}/5 modliteb",
+  "prayerDoneAllFive": "Všech pět modliteb dnes splněno!",
+  "prayerDoneHasanat": "+{count} hasanát",
+  "prayerDoneContinue": "Pokračovat",
+  "prayerDoneDouble": "x2 · Sledovat reklamu",
+  "prayerDoneDoubled": "Zdvojnásobeno!"
 }

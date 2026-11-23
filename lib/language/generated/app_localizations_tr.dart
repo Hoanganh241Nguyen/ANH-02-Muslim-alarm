@@ -1901,4 +1901,34 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Farz rekâtlar: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer kılındı';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Allah namazınızı kabul etsin';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Bugün: $count/5 namaz';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Bugünün beş vakit namazı tamamlandı!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count sevap';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Devam';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Reklam izle';
+
+  @override
+  String get prayerDoneDoubled => 'İkiye katlandı!';
 }

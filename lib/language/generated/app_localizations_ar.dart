@@ -1880,4 +1880,34 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get salahRakahs =>
       'عدد الركعات (rak\'ah) المفروضة: الفجر 2 · الظهر 4 · العصر 4 · المغرب 3 · العشاء 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'تمت صلاة $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'تقبّل الله صلاتك';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'اليوم: $count/5 صلوات';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'أتممت الصلوات الخمس اليوم!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count حسنات';
+  }
+
+  @override
+  String get prayerDoneContinue => 'متابعة';
+
+  @override
+  String get prayerDoneDouble => 'x2 · شاهد إعلانًا';
+
+  @override
+  String get prayerDoneDoubled => 'تضاعفت!';
 }

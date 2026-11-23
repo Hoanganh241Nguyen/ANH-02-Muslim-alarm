@@ -1908,4 +1908,35 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Заавал rak\'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer дууслаа';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Аллах таны залбирлыг хүлээн авах болтугай';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Өнөөдөр: $count/5 залбирал';
+  }
+
+  @override
+  String get prayerDoneAllFive =>
+      'Өнөөдрийн таван залбирлыг бүгдийг нь хийлээ!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count хасанат';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Үргэлжлүүлэх';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Сурталчилгаа үзэх';
+
+  @override
+  String get prayerDoneDoubled => 'Хоёр дахин нэмэгдлээ!';
 }

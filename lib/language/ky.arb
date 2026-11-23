@@ -1523,5 +1523,13 @@
   "salah9B": "Акыркы отурганда tashahhud'дан кийин Пайгамбарыбызга ﷺ салават айтыңыз.",
   "salah10T": "Жыйынтыктоочу salam",
   "salah10B": "Жүзүңүздү оңго, андан кийин солго буруп, ар жолу As-salamu alaykum wa rahmatullah айтыңыз.",
-  "salahRakahs": "Парз rak'ah'тар: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Парз rak'ah'тар: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} окулду",
+  "prayerDoneAccept": "Алла намазыңызды кабыл кылсын",
+  "prayerDoneToday": "Бүгүн: {count}/5 намаз",
+  "prayerDoneAllFive": "Бүгүн беш убак намаздын баары окулду!",
+  "prayerDoneHasanat": "+{count} сооп",
+  "prayerDoneContinue": "Улантуу",
+  "prayerDoneDouble": "x2 · Жарнама көрүү",
+  "prayerDoneDoubled": "Эки эсе болду!"
 }

@@ -1523,5 +1523,13 @@
   "salah10T": "Záverečný salam",
   "salah10B": "Otočte tvár doprava a potom doľava a zakaždým povedzte As-salamu alaykum wa rahmatullah.",
   "salahRakahs": "Povinné rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
-  "inDays": "{count, plural, =0{Dnes} =1{Zajtra} other{Za {count} dní}}"
+  "inDays": "{count, plural, =0{Dnes} =1{Zajtra} other{Za {count} dní}}",
+  "prayerDoneTitle": "{prayer} hotová",
+  "prayerDoneAccept": "Nech Alah prijme tvoju modlitbu",
+  "prayerDoneToday": "Dnes: {count}/5 modlitieb",
+  "prayerDoneAllFive": "Všetkých päť modlitieb dnes splnených!",
+  "prayerDoneHasanat": "+{count} hasanát",
+  "prayerDoneContinue": "Pokračovať",
+  "prayerDoneDouble": "x2 · Pozrieť reklamu",
+  "prayerDoneDoubled": "Zdvojnásobené!"
 }

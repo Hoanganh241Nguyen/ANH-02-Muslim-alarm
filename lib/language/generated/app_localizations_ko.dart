@@ -1841,4 +1841,34 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get salahRakahs =>
       '의무 rak\'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer 완료';
+  }
+
+  @override
+  String get prayerDoneAccept => '알라께서 당신의 기도를 받아주시기를';
+
+  @override
+  String prayerDoneToday(int count) {
+    return '오늘: $count/5 예배';
+  }
+
+  @override
+  String get prayerDoneAllFive => '오늘의 다섯 번의 예배를 모두 마쳤습니다!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count 하사나트';
+  }
+
+  @override
+  String get prayerDoneContinue => '계속';
+
+  @override
+  String get prayerDoneDouble => 'x2 · 광고 보기';
+
+  @override
+  String get prayerDoneDoubled => '2배 적용!';
 }

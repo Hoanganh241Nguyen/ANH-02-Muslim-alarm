@@ -1908,4 +1908,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Obligatory rak\'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer done';
+  }
+
+  @override
+  String get prayerDoneAccept => 'May Allah accept your prayer';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Today: $count/5 prayers';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'All five prayers done today!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Continue';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Watch an ad';
+
+  @override
+  String get prayerDoneDoubled => 'Doubled!';
 }

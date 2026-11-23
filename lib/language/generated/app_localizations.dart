@@ -3639,6 +3639,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Obligatory rak\'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4'**
   String get salahRakahs;
+
+  /// No description provided for @prayerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} done'**
+  String prayerDoneTitle(String prayer);
+
+  /// No description provided for @prayerDoneAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah accept your prayer'**
+  String get prayerDoneAccept;
+
+  /// No description provided for @prayerDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {count}/5 prayers'**
+  String prayerDoneToday(int count);
+
+  /// No description provided for @prayerDoneAllFive.
+  ///
+  /// In en, this message translates to:
+  /// **'All five prayers done today!'**
+  String get prayerDoneAllFive;
+
+  /// No description provided for @prayerDoneHasanat.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} hasanat'**
+  String prayerDoneHasanat(int count);
+
+  /// No description provided for @prayerDoneContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get prayerDoneContinue;
+
+  /// No description provided for @prayerDoneDouble.
+  ///
+  /// In en, this message translates to:
+  /// **'x2 · Watch an ad'**
+  String get prayerDoneDouble;
+
+  /// No description provided for @prayerDoneDoubled.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubled!'**
+  String get prayerDoneDoubled;
 }
 
 class _AppLocalizationsDelegate

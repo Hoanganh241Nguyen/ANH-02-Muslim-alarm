@@ -1903,5 +1903,34 @@
   "salah9B": "In the final sitting, after the tashahhud, send blessings on the Prophet ﷺ.",
   "salah10T": "Closing salam",
   "salah10B": "Turn your face to the right and then to the left, saying As-salamu alaykum wa rahmatullah each time.",
-  "salahRakahs": "Obligatory rak'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Obligatory rak'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} done",
+  "@prayerDoneTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerDoneAccept": "May Allah accept your prayer",
+  "prayerDoneToday": "Today: {count}/5 prayers",
+  "@prayerDoneToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerDoneAllFive": "All five prayers done today!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "@prayerDoneHasanat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerDoneContinue": "Continue",
+  "prayerDoneDouble": "x2 · Watch an ad",
+  "prayerDoneDoubled": "Doubled!"
 }

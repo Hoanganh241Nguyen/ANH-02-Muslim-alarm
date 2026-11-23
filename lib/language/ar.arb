@@ -1529,5 +1529,13 @@
   "salah9B": "في الجلوس الأخير بعد tashahhud صلِّ على النبي ﷺ.",
   "salah10T": "التسليم (salam)",
   "salah10B": "التفت بوجهك يميناً ثم يساراً قائلاً في كل مرة As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "عدد الركعات (rak'ah) المفروضة: الفجر 2 · الظهر 4 · العصر 4 · المغرب 3 · العشاء 4"
+  "salahRakahs": "عدد الركعات (rak'ah) المفروضة: الفجر 2 · الظهر 4 · العصر 4 · المغرب 3 · العشاء 4",
+  "prayerDoneTitle": "تمت صلاة {prayer}",
+  "prayerDoneAccept": "تقبّل الله صلاتك",
+  "prayerDoneToday": "اليوم: {count}/5 صلوات",
+  "prayerDoneAllFive": "أتممت الصلوات الخمس اليوم!",
+  "prayerDoneHasanat": "+{count} حسنات",
+  "prayerDoneContinue": "متابعة",
+  "prayerDoneDouble": "x2 · شاهد إعلانًا",
+  "prayerDoneDoubled": "تضاعفت!"
 }

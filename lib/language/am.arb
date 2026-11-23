@@ -1523,5 +1523,13 @@
   "salah9B": "በመጨረሻው መቀመጥ ከtashahhud በኋላ በነብዩ ﷺ ላይ ሶላዋት ያውርዱ።",
   "salah10T": "የመዝጊያ salam",
   "salah10B": "ፊትዎን ወደ ቀኝ ከዚያ ወደ ግራ አዙረው በእያንዳንዱ ጊዜ As-salamu alaykum wa rahmatullah ይበሉ።",
-  "salahRakahs": "የግዴታ rak'ah: ፈጅር 2 · ዘህር 4 · ዐስር 4 · መግሪብ 3 · ዒሻእ 4"
+  "salahRakahs": "የግዴታ rak'ah: ፈጅር 2 · ዘህር 4 · ዐስር 4 · መግሪብ 3 · ዒሻእ 4",
+  "prayerDoneTitle": "{prayer} ተጠናቀቀ",
+  "prayerDoneAccept": "አላህ ሶላትዎን ይቀበል",
+  "prayerDoneToday": "ዛሬ፦ {count}/5 ሶላቶች",
+  "prayerDoneAllFive": "ዛሬ አምስቱም ሶላቶች ተጠናቅቀዋል!",
+  "prayerDoneHasanat": "+{count} ሐሰናት",
+  "prayerDoneContinue": "ቀጥል",
+  "prayerDoneDouble": "x2 · ማስታወቂያ ይመልከቱ",
+  "prayerDoneDoubled": "ተደርቧል!"
 }

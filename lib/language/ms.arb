@@ -1523,5 +1523,13 @@
   "salah9B": "Pada duduk terakhir, selepas tahiyat, berselawat ke atas Nabi ﷺ.",
   "salah10T": "Salam penutup",
   "salah10B": "Palingkan muka ke kanan kemudian ke kiri, sambil mengucapkan As-salamu alaykum wa rahmatullah setiap kali.",
-  "salahRakahs": "Rakaat wajib: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rakaat wajib: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} selesai",
+  "prayerDoneAccept": "Semoga Allah menerima solat anda",
+  "prayerDoneToday": "Hari ini: {count}/5 solat",
+  "prayerDoneAllFive": "Kelima-lima solat hari ini selesai!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Teruskan",
+  "prayerDoneDouble": "x2 · Tonton iklan",
+  "prayerDoneDoubled": "Digandakan!"
 }

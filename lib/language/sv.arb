@@ -1523,5 +1523,13 @@
   "salah10T": "Avslutande salam",
   "salah10B": "Vänd ansiktet åt höger och sedan åt vänster och säg As-salamu alaykum wa rahmatullah varje gång.",
   "salahRakahs": "Obligatoriska rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
-  "inDays": "{count, plural, =0{I dag} =1{I morgon} other{Om {count} dagar}}"
+  "inDays": "{count, plural, =0{I dag} =1{I morgon} other{Om {count} dagar}}",
+  "prayerDoneTitle": "{prayer} utförd",
+  "prayerDoneAccept": "Måtte Allah acceptera din bön",
+  "prayerDoneToday": "Idag: {count}/5 böner",
+  "prayerDoneAllFive": "Alla fem böner utförda i dag!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Fortsätt",
+  "prayerDoneDouble": "x2 · Se en annons",
+  "prayerDoneDoubled": "Fördubblat!"
 }

@@ -1906,4 +1906,34 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get salahRakahs =>
       'ਫ਼ਰਜ਼ ਰਕਅਤਾਂ: ਫ਼ਜਰ 2 · ਜ਼ੁਹਰ 4 · ਅਸਰ 4 · ਮਗ਼ਰਿਬ 3 · ਇਸ਼ਾ 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer ਪੂਰੀ ਹੋਈ';
+  }
+
+  @override
+  String get prayerDoneAccept => 'ਅੱਲ੍ਹਾ ਤੁਹਾਡੀ ਨਮਾਜ਼ ਕਬੂਲ ਕਰੇ';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'ਅੱਜ: $count/5 ਨਮਾਜ਼ਾਂ';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'ਅੱਜ ਦੀਆਂ ਪੰਜੇ ਨਮਾਜ਼ਾਂ ਪੂਰੀਆਂ ਹੋਈਆਂ!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ਹਸਨਾਤ';
+  }
+
+  @override
+  String get prayerDoneContinue => 'ਜਾਰੀ ਰੱਖੋ';
+
+  @override
+  String get prayerDoneDouble => 'x2 · ਇਸ਼ਤਿਹਾਰ ਦੇਖੋ';
+
+  @override
+  String get prayerDoneDoubled => 'ਦੁੱਗਣਾ ਹੋ ਗਿਆ!';
 }

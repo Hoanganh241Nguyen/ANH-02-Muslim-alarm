@@ -1914,4 +1914,34 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rak\'ah éigeantacha: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer déanta';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Go nglacfadh Allah le do ghuí';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Inniu: $count/5 paidir';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Gach ceann de na cúig phaidir déanta inniu!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Lean ar aghaidh';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Féach ar fógra';
+
+  @override
+  String get prayerDoneDoubled => 'Dúbailte!';
 }

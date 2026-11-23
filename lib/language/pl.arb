@@ -1523,5 +1523,13 @@
   "salah9B": "W ostatnim siedzeniu, po tashahhud, wypowiedz błogosławieństwo dla Proroka ﷺ.",
   "salah10T": "Końcowy salam",
   "salah10B": "Zwróć twarz w prawo, a potem w lewo, za każdym razem mówiąc As-salamu alejkum wa rahmatullah.",
-  "salahRakahs": "Obowiązkowe rakaty: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Obowiązkowe rakaty: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} wykonana",
+  "prayerDoneAccept": "Niech Allah przyjmie twoją modlitwę",
+  "prayerDoneToday": "Dziś: {count}/5 modlitw",
+  "prayerDoneAllFive": "Wszystkie pięć modlitw dziś wykonanych!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Kontynuuj",
+  "prayerDoneDouble": "x2 · Obejrzyj reklamę",
+  "prayerDoneDoubled": "Podwojono!"
 }

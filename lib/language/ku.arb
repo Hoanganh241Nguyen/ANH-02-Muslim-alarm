@@ -1523,5 +1523,13 @@
   "salah9B": "Di rûniştina dawî de, piştî tashahhudê, silav û dirûdan li Pêxember ﷺ bişîne.",
   "salah10T": "Salama dawî",
   "salah10B": "Rûyê xwe berbi rastê û paşê berbi çepê bizivirîne û her carê As-salamu alaykum wa rahmatullah bêje.",
-  "salahRakahs": "Rak'ahên ferz: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ahên ferz: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} hat kirin",
+  "prayerDoneAccept": "Xwedê nimêja te qebûl bike",
+  "prayerDoneToday": "Îro: {count}/5 nimêj",
+  "prayerDoneAllFive": "Her pênc nimêjên îro hatin kirin!",
+  "prayerDoneHasanat": "+{count} hesenat",
+  "prayerDoneContinue": "Bidomîne",
+  "prayerDoneDouble": "x2 · Reklamekê bibîne",
+  "prayerDoneDoubled": "Du qat bû!"
 }

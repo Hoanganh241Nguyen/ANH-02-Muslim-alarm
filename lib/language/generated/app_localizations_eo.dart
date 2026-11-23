@@ -1907,4 +1907,34 @@ class AppLocalizationsEo extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Devigaj rak\'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer farita';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Allah akceptu vian preĝon';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Hodiaŭ: $count/5 preĝoj';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Ĉiuj kvin preĝoj hodiaŭ faritaj!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Daŭrigi';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Spekti reklamon';
+
+  @override
+  String get prayerDoneDoubled => 'Duobligita!';
 }

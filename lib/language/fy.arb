@@ -1523,5 +1523,13 @@
   "salah9B": "Stjoer yn de lêste sit, nei de tashahhud, segeningen oer de Profeet ﷺ.",
   "salah10T": "Slútende salam",
   "salah10B": "Draai it gesicht nei rjochts en dan nei links en sis eltse kear As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Ferplichte rak'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Ferplichte rak'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} dien",
+  "prayerDoneAccept": "Mei Allah dyn gebed oannimme",
+  "prayerDoneToday": "Hjoed: {count}/5 gebeden",
+  "prayerDoneAllFive": "Alle fiif gebeden hjoed dien!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Trochgean",
+  "prayerDoneDouble": "x2 · Sjoch in advertinsje",
+  "prayerDoneDoubled": "Ferdûbele!"
 }

@@ -1523,5 +1523,13 @@
   "salah9B": "Viimeisessä istumisessa tashahhudin jälkeen lähetä siunauksia Profeetalle ﷺ.",
   "salah10T": "Päättävä salam",
   "salah10B": "Käännä kasvosi oikealle ja sitten vasemmalle sanoen joka kerta As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Pakolliset rak'ahit: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Pakolliset rak'ahit: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} suoritettu",
+  "prayerDoneAccept": "Allah hyväksyköön rukouksesi",
+  "prayerDoneToday": "Tänään: {count}/5 rukousta",
+  "prayerDoneAllFive": "Kaikki viisi rukousta suoritettu tänään!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Jatka",
+  "prayerDoneDouble": "x2 · Katso mainos",
+  "prayerDoneDoubled": "Tuplattu!"
 }

@@ -1523,5 +1523,13 @@
   "salah9B": "Paskutinio sėdėjimo metu, po tashahhud, siųskite palaiminimą Pranašui ﷺ.",
   "salah10T": "Baigiamasis salam",
   "salah10B": "Pasukite veidą į dešinę, o paskui į kairę, kaskart tardami As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Privalomi rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Privalomi rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} atlikta",
+  "prayerDoneAccept": "Tegul Allahas priima tavo maldą",
+  "prayerDoneToday": "Šiandien: {count}/5 maldos",
+  "prayerDoneAllFive": "Visos penkios šiandienos maldos atliktos!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Tęsti",
+  "prayerDoneDouble": "x2 · Žiūrėti reklamą",
+  "prayerDoneDoubled": "Padvigubinta!"
 }

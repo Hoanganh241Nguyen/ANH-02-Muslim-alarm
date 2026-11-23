@@ -1523,5 +1523,13 @@
   "salah9B": "Son oturuşda tashahhuddan sonra Peyğəmbərə ﷺ salavat gətirin.",
   "salah10T": "Bitirmə salamı (salam)",
   "salah10B": "Üzünüzü əvvəl sağa, sonra sola çevirərək hər dəfə As-salamu alaykum wa rahmatullah deyin.",
-  "salahRakahs": "Fərz rak'ahlar: Fəcr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Fərz rak'ahlar: Fəcr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} qılındı",
+  "prayerDoneAccept": "Allah namazınızı qəbul etsin",
+  "prayerDoneToday": "Bu gün: {count}/5 namaz",
+  "prayerDoneAllFive": "Bu gün beş vaxt namazın hamısı qılındı!",
+  "prayerDoneHasanat": "+{count} həsənat",
+  "prayerDoneContinue": "Davam et",
+  "prayerDoneDouble": "x2 · Reklama bax",
+  "prayerDoneDoubled": "İkiqat artdı!"
 }

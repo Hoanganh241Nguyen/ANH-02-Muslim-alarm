@@ -1523,5 +1523,13 @@
   "salah9B": "Az utolsó ülésben, a tashahhud után, kérj áldást a Prófétára ﷺ.",
   "salah10T": "Záró salam",
   "salah10B": "Fordítsd arcod jobbra, majd balra, és mindkétszer mondd: As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Kötelező rak'ah-k: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Kötelező rak'ah-k: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} elvégezve",
+  "prayerDoneAccept": "Fogadja el Allah az imádat",
+  "prayerDoneToday": "Ma: {count}/5 ima",
+  "prayerDoneAllFive": "Mind az öt ima elvégezve ma!",
+  "prayerDoneHasanat": "+{count} haszanát",
+  "prayerDoneContinue": "Tovább",
+  "prayerDoneDouble": "x2 · Hirdetés megtekintése",
+  "prayerDoneDoubled": "Megduplázva!"
 }

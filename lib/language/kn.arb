@@ -1523,5 +1523,13 @@
   "salah9B": "ಕೊನೆಯ ಕುಳಿತುಕೊಳ್ಳುವಿಕೆಯಲ್ಲಿ, tashahhud ನಂತರ, ಪ್ರವಾದಿ ﷺ ಅವರ ಮೇಲೆ ಸಲಾತ್ ಹೇಳಿ.",
   "salah10T": "ಮುಕ್ತಾಯದ salam",
   "salah10B": "ಮುಖವನ್ನು ಬಲಕ್ಕೆ ಮತ್ತು ನಂತರ ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ, ಪ್ರತಿ ಬಾರಿ As-salamu alaykum wa rahmatullah ಹೇಳಿ.",
-  "salahRakahs": "ಕಡ್ಡಾಯ rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "ಕಡ್ಡಾಯ rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} ಪೂರ್ಣಗೊಂಡಿದೆ",
+  "prayerDoneAccept": "ಅಲ್ಲಾಹ್ ನಿಮ್ಮ ನಮಾಜ್ ಅನ್ನು ಸ್ವೀಕರಿಸಲಿ",
+  "prayerDoneToday": "ಇಂದು: {count}/5 ನಮಾಜ್‌ಗಳು",
+  "prayerDoneAllFive": "ಇಂದಿನ ಐದೂ ನಮಾಜ್‌ಗಳು ಪೂರ್ಣಗೊಂಡಿವೆ!",
+  "prayerDoneHasanat": "+{count} ಹಸನಾತ್",
+  "prayerDoneContinue": "ಮುಂದುವರಿಸಿ",
+  "prayerDoneDouble": "x2 · ಜಾಹೀರಾತು ವೀಕ್ಷಿಸಿ",
+  "prayerDoneDoubled": "ದ್ವಿಗುಣಗೊಂಡಿದೆ!"
 }

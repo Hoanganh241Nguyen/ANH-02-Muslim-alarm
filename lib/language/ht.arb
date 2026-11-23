@@ -1523,5 +1523,13 @@
   "salah9B": "Nan dènye chita a, apre tashahhud la, voye benediksyon sou Pwofèt la ﷺ.",
   "salah10T": "Salam final",
   "salah10B": "Vire figi w adwat epi agòch, e di chak fwa As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Rak'ah obligatwa: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah obligatwa: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} fini",
+  "prayerDoneAccept": "Se pou Allah aksepte lapriyè w",
+  "prayerDoneToday": "Jodi a: {count}/5 priyè",
+  "prayerDoneAllFive": "Tout senk priyè yo fini jodi a!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Kontinye",
+  "prayerDoneDouble": "x2 · Gade yon piblisite",
+  "prayerDoneDoubled": "Double!"
 }

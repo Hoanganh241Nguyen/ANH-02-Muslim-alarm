@@ -1523,5 +1523,13 @@
   "salah9B": "En la lasta sidado, post la tashahhud, sendu benojn al la Profeto ﷺ.",
   "salah10T": "Fina salam",
   "salah10B": "Turnu la vizaĝon dekstren kaj poste maldekstren, dirante ĉiufoje As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Devigaj rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Devigaj rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} farita",
+  "prayerDoneAccept": "Allah akceptu vian preĝon",
+  "prayerDoneToday": "Hodiaŭ: {count}/5 preĝoj",
+  "prayerDoneAllFive": "Ĉiuj kvin preĝoj hodiaŭ faritaj!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Daŭrigi",
+  "prayerDoneDouble": "x2 · Spekti reklamon",
+  "prayerDoneDoubled": "Duobligita!"
 }

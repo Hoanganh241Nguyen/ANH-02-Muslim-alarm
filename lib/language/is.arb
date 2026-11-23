@@ -1523,5 +1523,13 @@
   "salah9B": "Í síðustu setunni, eftir tashahhud, biddu um blessun yfir spámanninn ﷺ.",
   "salah10T": "Lokasalam",
   "salah10B": "Snúðu andlitinu til hægri og síðan til vinstri og segðu í hvort sinn As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Skyldu-rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Skyldu-rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} lokið",
+  "prayerDoneAccept": "Megi Allah þiggja bæn þína",
+  "prayerDoneToday": "Í dag: {count}/5 bænir",
+  "prayerDoneAllFive": "Allar fimm bænirnar búnar í dag!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Áfram",
+  "prayerDoneDouble": "x2 · Horfa á auglýsingu",
+  "prayerDoneDoubled": "Tvöfaldað!"
 }

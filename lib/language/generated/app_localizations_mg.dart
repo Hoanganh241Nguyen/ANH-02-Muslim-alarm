@@ -1927,4 +1927,34 @@ class AppLocalizationsMg extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rak\'ah tsy maintsy: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'Vita ny $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Hanaiky ny fivavahanao anie i Allah';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Androany: $count/5 ny vavaka';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Vita ny vavaka dimy rehetra androany!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Tohizo';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Jereo ny dokambarotra';
+
+  @override
+  String get prayerDoneDoubled => 'Nitombo avo roa heny!';
 }

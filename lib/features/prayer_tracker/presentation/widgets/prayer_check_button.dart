@@ -9,6 +9,7 @@ import '../../../../language/generated/app_localizations.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
 import '../../../home/domain/entities/prayer_time.dart';
 import '../../data/prayer_tracker_store.dart';
+import 'prayer_done_popup.dart';
 
 /// Hasanat for marking a prayer; taken back if it is unmarked.
 const prayerHasanat = 10;
@@ -72,9 +73,14 @@ class PrayerCheckButton extends StatelessWidget {
       params: {'prayer': prayer.name},
     );
     await gamification.addHasanat(prayed ? prayerHasanat : -prayerHasanat);
-    if (prayed) {
-      HapticFeedback.lightImpact();
-      show(l10n.prayedHasanat(name));
+    if (prayed && context.mounted) {
+      HapticFeedback.mediumImpact();
+      await showPrayerDonePopup(
+        context,
+        prayer: prayer,
+        day: day,
+        hasanat: prayerHasanat,
+      );
     }
   }
 

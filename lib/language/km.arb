@@ -1523,5 +1523,13 @@
   "salah9B": "ក្នុងការអង្គុយចុងក្រោយ បន្ទាប់ពី tashahhud សូមពរដល់ព្យាការី ﷺ។",
   "salah10T": "Salam បញ្ចប់",
   "salah10B": "បែរមុខទៅស្តាំ ហើយបន្ទាប់មកទៅឆ្វេង ដោយនិយាយ As-salamu alaykum wa rahmatullah រាល់ពេល។",
-  "salahRakahs": "Rak'ah កាតព្វកិច្ច៖ Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ah កាតព្វកិច្ច៖ Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "បានសម្រាប់ {prayer}",
+  "prayerDoneAccept": "សូមអល់ឡោះទទួលសឡាតរបស់អ្នក",
+  "prayerDoneToday": "ថ្ងៃនេះ៖ សឡាត {count}/5",
+  "prayerDoneAllFive": "បានសឡាតទាំងប្រាំនៅថ្ងៃនេះ!",
+  "prayerDoneHasanat": "+{count} ហាសាណាត",
+  "prayerDoneContinue": "បន្ត",
+  "prayerDoneDouble": "x2 · មើលពាណិជ្ជកម្ម",
+  "prayerDoneDoubled": "ទ្វេដងហើយ!"
 }

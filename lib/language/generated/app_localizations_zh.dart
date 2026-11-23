@@ -1825,4 +1825,34 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get salahRakahs =>
       '主命拜数：Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer已完成';
+  }
+
+  @override
+  String get prayerDoneAccept => '愿真主接受你的礼拜';
+
+  @override
+  String prayerDoneToday(int count) {
+    return '今日：$count/5 次礼拜';
+  }
+
+  @override
+  String get prayerDoneAllFive => '今日五次礼拜已全部完成！';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count 哈桑奈提（善功）';
+  }
+
+  @override
+  String get prayerDoneContinue => '继续';
+
+  @override
+  String get prayerDoneDouble => 'x2 · 观看广告';
+
+  @override
+  String get prayerDoneDoubled => '已翻倍！';
 }

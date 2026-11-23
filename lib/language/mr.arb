@@ -1523,5 +1523,13 @@
   "salah9B": "शेवटच्या बैठकीत tashahhud नंतर पैगंबरांवर ﷺ दरूद पाठवा.",
   "salah10T": "समाप्तीचा salam",
   "salah10B": "चेहरा उजवीकडे आणि मग डावीकडे वळवा, प्रत्येक वेळी As-salamu alaykum wa rahmatullah म्हणा.",
-  "salahRakahs": "फर्ज rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "फर्ज rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} पूर्ण झाली",
+  "prayerDoneAccept": "अल्लाह तुमची नमाज स्वीकारो",
+  "prayerDoneToday": "आज: {count}/5 नमाज",
+  "prayerDoneAllFive": "आजच्या पाचही नमाज पूर्ण झाल्या!",
+  "prayerDoneHasanat": "+{count} हसनात",
+  "prayerDoneContinue": "पुढे चला",
+  "prayerDoneDouble": "x2 · जाहिरात पहा",
+  "prayerDoneDoubled": "दुप्पट झाले!"
 }

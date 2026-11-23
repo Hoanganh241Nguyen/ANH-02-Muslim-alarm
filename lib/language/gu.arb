@@ -1523,5 +1523,13 @@
   "salah9B": "છેલ્લી બેઠકમાં, તશહ્હુદ પછી, નબી ﷺ પર દુરૂદ મોકલો.",
   "salah10T": "અંતિમ સલામ",
   "salah10B": "ચહેરો જમણી તરફ અને પછી ડાબી તરફ ફેરવો, દરેક વખતે અસ્સલામુ અલૈકુમ વ રહમતુલ્લાહ કહો.",
-  "salahRakahs": "ફર્ઝ રકઅત: ફજર 2 · ઝુહર 4 · અસર 4 · મગરિબ 3 · ઇશા 4"
+  "salahRakahs": "ફર્ઝ રકઅત: ફજર 2 · ઝુહર 4 · અસર 4 · મગરિબ 3 · ઇશા 4",
+  "prayerDoneTitle": "{prayer} પૂર્ણ",
+  "prayerDoneAccept": "અલ્લાહ તમારી નમાઝ કબૂલ કરે",
+  "prayerDoneToday": "આજે: {count}/5 નમાઝ",
+  "prayerDoneAllFive": "આજની પાંચેય નમાઝ પૂર્ણ!",
+  "prayerDoneHasanat": "+{count} હસનાત",
+  "prayerDoneContinue": "ચાલુ રાખો",
+  "prayerDoneDouble": "x2 · જાહેરાત જુઓ",
+  "prayerDoneDoubled": "બમણું થયું!"
 }

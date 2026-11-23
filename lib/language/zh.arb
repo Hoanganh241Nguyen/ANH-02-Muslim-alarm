@@ -1523,5 +1523,13 @@
   "salah10B": "先向右再向左转头，每次说 As-salamu alaykum wa rahmatullah。",
   "salahRakahs": "主命拜数：Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
   "inDays": "{count, plural, =0{今天} =1{明天} other{{count} 天后}}",
-  "streakDays": "{count, plural, =0{暂无连续记录} =1{连续 1 天} other{连续 {count} 天}}"
+  "streakDays": "{count, plural, =0{暂无连续记录} =1{连续 1 天} other{连续 {count} 天}}",
+  "prayerDoneTitle": "{prayer}已完成",
+  "prayerDoneAccept": "愿真主接受你的礼拜",
+  "prayerDoneToday": "今日：{count}/5 次礼拜",
+  "prayerDoneAllFive": "今日五次礼拜已全部完成！",
+  "prayerDoneHasanat": "+{count} 哈桑奈提（善功）",
+  "prayerDoneContinue": "继续",
+  "prayerDoneDouble": "x2 · 观看广告",
+  "prayerDoneDoubled": "已翻倍！"
 }

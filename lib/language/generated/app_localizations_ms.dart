@@ -1915,4 +1915,34 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rakaat wajib: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer selesai';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Semoga Allah menerima solat anda';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Hari ini: $count/5 solat';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Kelima-lima solat hari ini selesai!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Teruskan';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Tonton iklan';
+
+  @override
+  String get prayerDoneDoubled => 'Digandakan!';
 }

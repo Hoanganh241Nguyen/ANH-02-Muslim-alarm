@@ -1854,4 +1854,34 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get salahRakahs =>
       'የግዴታ rak\'ah: ፈጅር 2 · ዘህር 4 · ዐስር 4 · መግሪብ 3 · ዒሻእ 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer ተጠናቀቀ';
+  }
+
+  @override
+  String get prayerDoneAccept => 'አላህ ሶላትዎን ይቀበል';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'ዛሬ፦ $count/5 ሶላቶች';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'ዛሬ አምስቱም ሶላቶች ተጠናቅቀዋል!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ሐሰናት';
+  }
+
+  @override
+  String get prayerDoneContinue => 'ቀጥል';
+
+  @override
+  String get prayerDoneDouble => 'x2 · ማስታወቂያ ይመልከቱ';
+
+  @override
+  String get prayerDoneDoubled => 'ተደርቧል!';
 }

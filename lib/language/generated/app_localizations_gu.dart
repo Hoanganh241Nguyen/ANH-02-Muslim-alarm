@@ -1898,4 +1898,34 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get salahRakahs =>
       'ફર્ઝ રકઅત: ફજર 2 · ઝુહર 4 · અસર 4 · મગરિબ 3 · ઇશા 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer પૂર્ણ';
+  }
+
+  @override
+  String get prayerDoneAccept => 'અલ્લાહ તમારી નમાઝ કબૂલ કરે';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'આજે: $count/5 નમાઝ';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'આજની પાંચેય નમાઝ પૂર્ણ!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count હસનાત';
+  }
+
+  @override
+  String get prayerDoneContinue => 'ચાલુ રાખો';
+
+  @override
+  String get prayerDoneDouble => 'x2 · જાહેરાત જુઓ';
+
+  @override
+  String get prayerDoneDoubled => 'બમણું થયું!';
 }

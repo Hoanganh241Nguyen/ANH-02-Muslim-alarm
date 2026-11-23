@@ -1523,5 +1523,13 @@
   "salah9B": "Վերջին նստելիս, tashahhud-ից հետո, օրհնություն խնդրեք Մարգարեի ﷺ վրա։",
   "salah10T": "Եզրափակիչ salam",
   "salah10B": "Դեմքը դարձրեք աջ, ապա ձախ՝ ամեն անգամ ասելով As-salamu alaykum wa rahmatullah։",
-  "salahRakahs": "Պարտադիր rak'ah-եր՝ Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Պարտադիր rak'ah-եր՝ Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer}-ը կատարված է",
+  "prayerDoneAccept": "Թող Ալլահը ընդունի ձեր աղոթքը",
+  "prayerDoneToday": "Այսօր՝ {count}/5 աղոթք",
+  "prayerDoneAllFive": "Այսօր բոլոր հինգ աղոթքները կատարված են։",
+  "prayerDoneHasanat": "+{count} հասանաթ",
+  "prayerDoneContinue": "Շարունակել",
+  "prayerDoneDouble": "x2 · Դիտել գովազդ",
+  "prayerDoneDoubled": "Կրկնապատկվեց։"
 }

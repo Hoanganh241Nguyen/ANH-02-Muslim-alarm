@@ -1523,5 +1523,13 @@
   "salah9B": "最後の座位で、Tashahhud の後に預言者ﷺへの祝福を唱えます。",
   "salah10T": "終わりの Salam",
   "salah10B": "顔を右、次に左へ向け、それぞれ As-salamu alaykum wa rahmatullah と唱えます。",
-  "salahRakahs": "義務の rak'ah 数: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "義務の rak'ah 数: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer}を完了",
+  "prayerDoneAccept": "アッラーがあなたの礼拝を受け入れられますように",
+  "prayerDoneToday": "今日：{count}/5 回の礼拝",
+  "prayerDoneAllFive": "今日の5回の礼拝をすべて完了しました！",
+  "prayerDoneHasanat": "+{count} ハサナート",
+  "prayerDoneContinue": "続ける",
+  "prayerDoneDouble": "x2 · 広告を見る",
+  "prayerDoneDoubled": "2倍になりました！"
 }

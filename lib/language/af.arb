@@ -1523,5 +1523,13 @@
   "salah9B": "In die laaste sit, na die tashahhud, stuur seëninge oor die Profeet ﷺ.",
   "salah10T": "Slot-salam",
   "salah10B": "Draai jou gesig na regs en dan na links, en sê elke keer As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Verpligte rak'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Verpligte rak'ahs: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} voltooi",
+  "prayerDoneAccept": "Mag Allah jou gebed aanvaar",
+  "prayerDoneToday": "Vandag: {count}/5 gebede",
+  "prayerDoneAllFive": "Al vyf gebede vandag voltooi!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Gaan voort",
+  "prayerDoneDouble": "x2 · Kyk 'n advertensie",
+  "prayerDoneDoubled": "Verdubbel!"
 }

@@ -1917,4 +1917,34 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rekatet farz: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer u krye';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Allahu ta pranoftë namazin tënd';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Sot: $count/5 namaze';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Të pesë namazet e sotme u kryen!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasenate';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Vazhdo';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Shiko një reklamë';
+
+  @override
+  String get prayerDoneDoubled => 'U dyfishua!';
 }

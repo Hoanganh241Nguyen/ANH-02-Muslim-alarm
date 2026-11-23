@@ -1523,5 +1523,13 @@
   "salah9B": "En la última posición sentada, tras el tashahhud, invoca bendiciones sobre el Profeta ﷺ.",
   "salah10T": "Salam final",
   "salah10B": "Gira el rostro a la derecha y luego a la izquierda, diciendo cada vez As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Rak'ahs obligatorias: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ahs obligatorias: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} completada",
+  "prayerDoneAccept": "Que Alá acepte tu oración",
+  "prayerDoneToday": "Hoy: {count}/5 oraciones",
+  "prayerDoneAllFive": "¡Las cinco oraciones de hoy completadas!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Continuar",
+  "prayerDoneDouble": "x2 · Ver un anuncio",
+  "prayerDoneDoubled": "¡Duplicado!"
 }

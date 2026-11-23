@@ -93,9 +93,9 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
               const SizedBox(height: 10),
               FeatureCard(
                 padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const QadaPage()),
-                ),
+                onTap: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const QadaPage())),
                 child: ListenableBuilder(
                   listenable: QadaStore.instance..ensureLoaded(),
                   builder: (context, _) => Row(

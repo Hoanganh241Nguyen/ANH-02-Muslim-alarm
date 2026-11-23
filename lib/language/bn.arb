@@ -1560,5 +1560,13 @@
   "salah9B": "শেষ বৈঠকে tashahhud-এর পর নবীর ﷺ ওপর দুরুদ পাঠ করুন।",
   "salah10T": "সমাপনী salam",
   "salah10B": "মুখ ডানে ও তারপর বামে ফিরিয়ে প্রতিবার As-salamu alaykum wa rahmatullah বলুন।",
-  "salahRakahs": "ফরজ rak'ah: ফজর ২ · যোহর ৪ · আসর ৪ · মাগরিব ৩ · এশা ৪"
+  "salahRakahs": "ফরজ rak'ah: ফজর ২ · যোহর ৪ · আসর ৪ · মাগরিব ৩ · এশা ৪",
+  "prayerDoneTitle": "{prayer} সম্পন্ন",
+  "prayerDoneAccept": "আল্লাহ আপনার নামাজ কবুল করুন",
+  "prayerDoneToday": "আজ: {count}/৫ ওয়াক্ত নামাজ",
+  "prayerDoneAllFive": "আজ পাঁচ ওয়াক্ত নামাজ সম্পন্ন!",
+  "prayerDoneHasanat": "+{count} হাসানাত",
+  "prayerDoneContinue": "চালিয়ে যান",
+  "prayerDoneDouble": "x2 · বিজ্ঞাপন দেখুন",
+  "prayerDoneDoubled": "দ্বিগুণ হয়েছে!"
 }

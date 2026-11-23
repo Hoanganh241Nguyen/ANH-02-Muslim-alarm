@@ -1838,4 +1838,34 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get salahRakahs =>
       '義務の rak\'ah 数: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayerを完了';
+  }
+
+  @override
+  String get prayerDoneAccept => 'アッラーがあなたの礼拝を受け入れられますように';
+
+  @override
+  String prayerDoneToday(int count) {
+    return '今日：$count/5 回の礼拝';
+  }
+
+  @override
+  String get prayerDoneAllFive => '今日の5回の礼拝をすべて完了しました！';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ハサナート';
+  }
+
+  @override
+  String get prayerDoneContinue => '続ける';
+
+  @override
+  String get prayerDoneDouble => 'x2 · 広告を見る';
+
+  @override
+  String get prayerDoneDoubled => '2倍になりました！';
 }

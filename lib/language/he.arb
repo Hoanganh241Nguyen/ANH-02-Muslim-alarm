@@ -1523,5 +1523,13 @@
   "salah9B": "בישיבה האחרונה, אחרי ה-tashahhud, שלחו ברכות על הנביא ﷺ.",
   "salah10T": "Salam סיום",
   "salah10B": "סובבו את הפנים ימינה ואז שמאלה, ואמרו בכל פעם As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Rak'ahs חובה: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Rak'ahs חובה: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} הושלמה",
+  "prayerDoneAccept": "שאללה יקבל את תפילתך",
+  "prayerDoneToday": "היום: {count}/5 תפילות",
+  "prayerDoneAllFive": "כל חמש התפילות הושלמו היום!",
+  "prayerDoneHasanat": "+{count} חסנאת",
+  "prayerDoneContinue": "המשך",
+  "prayerDoneDouble": "x2 · צפה בפרסומת",
+  "prayerDoneDoubled": "הוכפל!"
 }

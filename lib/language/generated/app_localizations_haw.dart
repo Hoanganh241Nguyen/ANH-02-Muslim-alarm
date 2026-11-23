@@ -1922,4 +1922,34 @@ class AppLocalizationsHaw extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Nā rak\'ah koi ʻia: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'Hoʻokō ʻia ka $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Na Allah e ʻae mai i kāu pule';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'I kēia lā: $count/5 pule';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Ua pau nā pule ʻelima i kēia lā!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Hoʻomau';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Nānā i kahi hoʻolaha';
+
+  @override
+  String get prayerDoneDoubled => 'Ua hoʻonui ʻia!';
 }

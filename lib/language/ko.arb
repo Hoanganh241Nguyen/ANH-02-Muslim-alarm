@@ -1523,5 +1523,13 @@
   "salah9B": "마지막 앉은 자세에서 tashahhud 후 예언자 ﷺ께 축복을 기원합니다.",
   "salah10T": "마무리 salam",
   "salah10B": "얼굴을 오른쪽으로, 이어서 왼쪽으로 돌리며 매번 As-salamu alaykum wa rahmatullah를 말합니다.",
-  "salahRakahs": "의무 rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "의무 rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} 완료",
+  "prayerDoneAccept": "알라께서 당신의 기도를 받아주시기를",
+  "prayerDoneToday": "오늘: {count}/5 예배",
+  "prayerDoneAllFive": "오늘의 다섯 번의 예배를 모두 마쳤습니다!",
+  "prayerDoneHasanat": "+{count} 하사나트",
+  "prayerDoneContinue": "계속",
+  "prayerDoneDouble": "x2 · 광고 보기",
+  "prayerDoneDoubled": "2배 적용!"
 }

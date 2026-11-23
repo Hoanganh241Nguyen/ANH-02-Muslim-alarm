@@ -87,7 +87,11 @@ class PrayerTrackerStore extends ChangeNotifier {
     final start = periodStart;
     if (start == null) return;
     final last = _dateOnly(today ?? DateTime.now());
-    for (var d = start; !d.isAfter(last); d = DateTime(d.year, d.month, d.day + 1)) {
+    for (
+      var d = start;
+      !d.isAfter(last);
+      d = DateTime(d.year, d.month, d.day + 1)
+    ) {
       await _box!.put(dayKey(d), _raw(d) | _excusedBit);
     }
     await _box!.delete(_periodStartKey);

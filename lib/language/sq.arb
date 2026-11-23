@@ -1523,5 +1523,13 @@
   "salah10T": "Selami i mbylljes",
   "salah10B": "Kthe fytyrën djathtas e pastaj majtas, duke thënë çdo herë As-salamu alejkum ue rahmetullah.",
   "salahRakahs": "Rekatet farz: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
-  "inDays": "{count, plural, =0{Sot} =1{Nesër} other{Pas {count} ditësh}}"
+  "inDays": "{count, plural, =0{Sot} =1{Nesër} other{Pas {count} ditësh}}",
+  "prayerDoneTitle": "{prayer} u krye",
+  "prayerDoneAccept": "Allahu ta pranoftë namazin tënd",
+  "prayerDoneToday": "Sot: {count}/5 namaze",
+  "prayerDoneAllFive": "Të pesë namazet e sotme u kryen!",
+  "prayerDoneHasanat": "+{count} hasenate",
+  "prayerDoneContinue": "Vazhdo",
+  "prayerDoneDouble": "x2 · Shiko një reklamë",
+  "prayerDoneDoubled": "U dyfishua!"
 }

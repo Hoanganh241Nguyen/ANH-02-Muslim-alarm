@@ -1915,4 +1915,34 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Kötelező rak\'ah-k: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer elvégezve';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Fogadja el Allah az imádat';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Ma: $count/5 ima';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Mind az öt ima elvégezve ma!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count haszanát';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Tovább';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Hirdetés megtekintése';
+
+  @override
+  String get prayerDoneDoubled => 'Megduplázva!';
 }

@@ -1523,5 +1523,13 @@
   "salah9B": "U posljednjem sjedenju, poslije tashahhuda, donesite salavat na Poslanika ﷺ.",
   "salah10T": "Završni selam (salam)",
   "salah10B": "Okrenite lice udesno, a zatim ulijevo, govoreći svaki put As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Obavezni rak'ati: Sabah 2 · Podne 4 · Ikindija 4 · Akšam 3 · Jacija 4"
+  "salahRakahs": "Obavezni rak'ati: Sabah 2 · Podne 4 · Ikindija 4 · Akšam 3 · Jacija 4",
+  "prayerDoneTitle": "{prayer} obavljen",
+  "prayerDoneAccept": "Neka Allah primi tvoj namaz",
+  "prayerDoneToday": "Danas: {count}/5 namaza",
+  "prayerDoneAllFive": "Svih pet namaza obavljeno danas!",
+  "prayerDoneHasanat": "+{count} hasenata",
+  "prayerDoneContinue": "Nastavi",
+  "prayerDoneDouble": "x2 · Pogledaj reklamu",
+  "prayerDoneDoubled": "Udvostručeno!"
 }

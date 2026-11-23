@@ -1903,4 +1903,34 @@ class AppLocalizationsLo extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Rak\'ah ທີ່ເປັນຟັຣດູ: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return '$prayer ສຳເລັດແລ້ວ';
+  }
+
+  @override
+  String get prayerDoneAccept => 'ຂໍໃຫ້ອັນລໍຮ໌ຮັບການຄ໌ລະຫມາດຂອງທ່ານ';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'ມື້ນີ້: $count/5 ການລະຫມາດ';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'ລະຫມາດຄົບທັງຫ້າເວລາມື້ນີ້ແລ້ວ!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count ຮະສະນາດ';
+  }
+
+  @override
+  String get prayerDoneContinue => 'ສືບຕໍ່';
+
+  @override
+  String get prayerDoneDouble => 'x2 · ເບິ່ງໂຄສະນາ';
+
+  @override
+  String get prayerDoneDoubled => 'ເພີ່ມເປັນສອງເທົ່າແລ້ວ!';
 }

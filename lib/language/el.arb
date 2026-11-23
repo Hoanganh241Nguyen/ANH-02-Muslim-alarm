@@ -1523,5 +1523,13 @@
   "salah9B": "Στο τελευταίο κάθισμα, μετά το tashahhud, στείλτε ευλογίες στον Προφήτη ﷺ.",
   "salah10T": "Salam λήξης",
   "salah10B": "Γυρίστε το πρόσωπο δεξιά και μετά αριστερά, λέγοντας κάθε φορά As-salamu alaykum wa rahmatullah.",
-  "salahRakahs": "Υποχρεωτικές rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Υποχρεωτικές rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} ολοκληρώθηκε",
+  "prayerDoneAccept": "Είθε ο Αλλάχ να δεχτεί την προσευχή σου",
+  "prayerDoneToday": "Σήμερα: {count}/5 προσευχές",
+  "prayerDoneAllFive": "Και οι πέντε προσευχές ολοκληρώθηκαν σήμερα!",
+  "prayerDoneHasanat": "+{count} χασανάτ",
+  "prayerDoneContinue": "Συνέχεια",
+  "prayerDoneDouble": "x2 · Δες μια διαφήμιση",
+  "prayerDoneDoubled": "Διπλασιάστηκε!"
 }

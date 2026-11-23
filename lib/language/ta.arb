@@ -1523,5 +1523,13 @@
   "salah10T": "முடிவு ஸலாம்",
   "salah10B": "முகத்தை வலப்புறமும் பின் இடப்புறமும் திருப்பி, ஒவ்வொரு முறையும் அஸ்ஸலாமு அலைக்கும் வரஹ்மத்துல்லாஹ் சொல்லுங்கள்.",
   "salahRakahs": "கடமையான ரக்அத்கள்: ஃபஜ்ர் 2 · லுஹர் 4 · அஸ்ர் 4 · மஃரிப் 3 · இஷா 4",
-  "inDays": "{count, plural, =0{இன்று} =1{நாளை} other{{count} நாட்களில்}}"
+  "inDays": "{count, plural, =0{இன்று} =1{நாளை} other{{count} நாட்களில்}}",
+  "prayerDoneTitle": "{prayer} முடிந்தது",
+  "prayerDoneAccept": "அல்லாஹ் உங்கள் தொழுகையை ஏற்றுக்கொள்வானாக",
+  "prayerDoneToday": "இன்று: {count}/5 தொழுகைகள்",
+  "prayerDoneAllFive": "இன்றைய ஐந்து தொழுகைகளும் முடிந்தன!",
+  "prayerDoneHasanat": "+{count} ஹஸனாத்",
+  "prayerDoneContinue": "தொடரவும்",
+  "prayerDoneDouble": "x2 · விளம்பரம் பார்க்கவும்",
+  "prayerDoneDoubled": "இரட்டிப்பானது!"
 }

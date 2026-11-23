@@ -1909,4 +1909,34 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Số rak\'ah bắt buộc: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'Đã hoàn thành $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Cầu Allah chấp nhận lễ nguyện của bạn';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Hôm nay: $count/5 buổi';
+  }
+
+  @override
+  String get prayerDoneAllFive => 'Đã đủ 5 buổi hôm nay!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Tiếp tục';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Xem quảng cáo';
+
+  @override
+  String get prayerDoneDoubled => 'Đã nhân đôi!';
 }

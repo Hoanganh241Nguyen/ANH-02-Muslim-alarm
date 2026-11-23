@@ -1921,4 +1921,35 @@ class AppLocalizationsMi extends AppLocalizations {
   @override
   String get salahRakahs =>
       'Ngā rak\'ah herenga: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4';
+
+  @override
+  String prayerDoneTitle(String prayer) {
+    return 'Kua oti te $prayer';
+  }
+
+  @override
+  String get prayerDoneAccept => 'Mā Allah e whakaae tō karakia';
+
+  @override
+  String prayerDoneToday(int count) {
+    return 'Āianei: $count/5 karakia';
+  }
+
+  @override
+  String get prayerDoneAllFive =>
+      'Kua oti ngā karakia e rima katoa i tēnei rā!';
+
+  @override
+  String prayerDoneHasanat(int count) {
+    return '+$count hasanat';
+  }
+
+  @override
+  String get prayerDoneContinue => 'Haere tonu';
+
+  @override
+  String get prayerDoneDouble => 'x2 · Matakitaki i tētahi pānui';
+
+  @override
+  String get prayerDoneDoubled => 'Kua rua ngā wā!';
 }

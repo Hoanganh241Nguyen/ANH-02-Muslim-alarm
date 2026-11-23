@@ -1523,5 +1523,13 @@
   "salah9B": "Сүүлийн суултад tashahhud-ын дараа Бошиглогч ﷺ-д ерөөл илгээ.",
   "salah10T": "Төгсгөлийн salam",
   "salah10B": "Нүүрээ баруун, дараа нь зүүн тийш эргүүлж, тухай бүрт As-salamu alaykum wa rahmatullah гэж хэл.",
-  "salahRakahs": "Заавал rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Заавал rak'ah: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "{prayer} дууслаа",
+  "prayerDoneAccept": "Аллах таны залбирлыг хүлээн авах болтугай",
+  "prayerDoneToday": "Өнөөдөр: {count}/5 залбирал",
+  "prayerDoneAllFive": "Өнөөдрийн таван залбирлыг бүгдийг нь хийлээ!",
+  "prayerDoneHasanat": "+{count} хасанат",
+  "prayerDoneContinue": "Үргэлжлүүлэх",
+  "prayerDoneDouble": "x2 · Сурталчилгаа үзэх",
+  "prayerDoneDoubled": "Хоёр дахин нэмэгдлээ!"
 }

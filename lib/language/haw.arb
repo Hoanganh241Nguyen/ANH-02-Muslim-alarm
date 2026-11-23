@@ -1523,5 +1523,13 @@
   "salah9B": "Ma ka noho hope loa, ma hope o ka tashahhud, e hoʻouna i nā pōmaikaʻi i ke Kāula ﷺ.",
   "salah10T": "Salam hoʻopau",
   "salah10B": "E huli i kou maka i ka ʻākau a laila i ka hema, me ka ʻōlelo ʻana i As-salamu alaykum wa rahmatullah i kēlā me kēia manawa.",
-  "salahRakahs": "Nā rak'ah koi ʻia: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4"
+  "salahRakahs": "Nā rak'ah koi ʻia: Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4",
+  "prayerDoneTitle": "Hoʻokō ʻia ka {prayer}",
+  "prayerDoneAccept": "Na Allah e ʻae mai i kāu pule",
+  "prayerDoneToday": "I kēia lā: {count}/5 pule",
+  "prayerDoneAllFive": "Ua pau nā pule ʻelima i kēia lā!",
+  "prayerDoneHasanat": "+{count} hasanat",
+  "prayerDoneContinue": "Hoʻomau",
+  "prayerDoneDouble": "x2 · Nānā i kahi hoʻolaha",
+  "prayerDoneDoubled": "Ua hoʻonui ʻia!"
 }

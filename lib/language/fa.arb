@@ -1523,5 +1523,13 @@
   "salah9B": "در نشستن آخر، پس از تشهد، بر پیامبر ﷺ صلوات بفرستید.",
   "salah10T": "سلام پایانی",
   "salah10B": "صورت را به راست و سپس به چپ بگردانید و هر بار بگویید السلام علیکم و رحمة الله.",
-  "salahRakahs": "رکعت‌های واجب: فجر ۲ · ظهر ۴ · عصر ۴ · مغرب ۳ · عشاء ۴"
+  "salahRakahs": "رکعت‌های واجب: فجر ۲ · ظهر ۴ · عصر ۴ · مغرب ۳ · عشاء ۴",
+  "prayerDoneTitle": "{prayer} ادا شد",
+  "prayerDoneAccept": "خداوند نمازتان را قبول کند",
+  "prayerDoneToday": "امروز: {count} از ۵ نماز",
+  "prayerDoneAllFive": "هر پنج نماز امروز ادا شد!",
+  "prayerDoneHasanat": "+{count} حسنات",
+  "prayerDoneContinue": "ادامه",
+  "prayerDoneDouble": "x2 · تماشای تبلیغ",
+  "prayerDoneDoubled": "دو برابر شد!"
 }
