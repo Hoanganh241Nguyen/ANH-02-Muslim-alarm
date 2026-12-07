@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#03392F</color>
-    <!-- Matches the top of assets/images/img_splash_background.webp -->
-    <color name="splash_background">#F8E9CC</color>
+    <color name="ic_launcher_background">#001816</color>
+    <!-- Neutral near-black: every app skin is dark, so the system launch
+         window must not flash a light color before the skin's splash. -->
+    <color name="splash_background">#0B0B0D</color>
 </resources>

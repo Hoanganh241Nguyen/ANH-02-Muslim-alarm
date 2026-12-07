@@ -70,6 +70,17 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
     super.dispose();
   }
 
+  // Set once the athan was stopped or snoozed, so the screen may close.
+  bool _allowPop = false;
+
+  void _leave() {
+    if (!mounted) return;
+    setState(() => _allowPop = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Navigator.of(context).maybePop();
+    });
+  }
+
   Future<void> _dismiss() async {
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
@@ -77,7 +88,7 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
       params: {'prayer': _controller.alarm.prayerName},
     );
     await _controller.dismiss();
-    if (mounted) Navigator.of(context).maybePop();
+    _leave();
   }
 
   Future<void> _dismissBySwipe() async {
@@ -89,6 +100,16 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
     await _dismiss();
   }
 
+  Future<void> _openApp() async {
+    AnalyticsService().trackButtonTap(
+      'prayer_alarm',
+      'open_app',
+      params: {'prayer': _controller.alarm.prayerName},
+    );
+    await _controller.openApp();
+    _leave();
+  }
+
   Future<void> _snooze() async {
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
@@ -96,124 +117,152 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
       params: {'prayer': _controller.alarm.prayerName},
     );
     await _controller.snooze();
-    if (mounted) Navigator.of(context).maybePop();
+    _leave();
   }
 
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
 
-    return Scaffold(
-      backgroundColor: AppColors.midnight,
-      body: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) {
-          final alarm = _controller.alarm;
-          return GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onVerticalDragEnd: (details) {
-              final velocity = details.primaryVelocity ?? 0;
-              if (velocity.abs() > 220) {
-                _dismissBySwipe();
-              }
-            },
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  'assets/images/img_background_noti.webp',
-                  fit: BoxFit.cover,
-                ),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        AppColors.darkOverlay,
-                        AppColors.shadowBlack,
-                        AppColors.deepOverlay,
-                      ],
+    // Back stops the athan like "Tắt": leaving the screen must not leave it
+    // ringing with no way to stop it.
+    return PopScope(
+      canPop: _allowPop,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_allowPop) _dismiss();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.midnight,
+        body: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) {
+            final alarm = _controller.alarm;
+            return GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onVerticalDragEnd: (details) {
+                final velocity = details.primaryVelocity ?? 0;
+                if (velocity.abs() > 220) {
+                  _dismissBySwipe();
+                }
+              },
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    'assets/images/img_background_noti.webp',
+                    fit: BoxFit.cover,
+                  ),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.darkOverlay,
+                          AppColors.shadowBlack,
+                          AppColors.deepOverlay,
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(34, 18, 34, 10),
-                    child: Column(
-                      children: [
-                        _StatusRow(now: now),
-                        const SizedBox(height: 34),
-                        ScaleTransition(
-                          scale: _pulse,
-                          child: const _PrayerIcon(),
-                        ),
-                        const SizedBox(height: 22),
-                        Text(
-                          AppLocalizations.of(
-                            context,
-                          ).prayerTimeArrived(alarm.prayerNameLocalized),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
+                  SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(34, 18, 34, 10),
+                      child: Column(
+                        children: [
+                          _StatusRow(now: now),
+                          const SizedBox(height: 34),
+                          ScaleTransition(
+                            scale: _pulse,
+                            child: const _PrayerIcon(),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Spacer(flex: 5),
-                        _QuoteCard(quote: alarm.quote),
-                        const SizedBox(height: 16),
-                        Text(
-                          DateFormat('HH:mm').format(now),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 43,
-                            height: .95,
-                            fontWeight: FontWeight.w500,
+                          const SizedBox(height: 22),
+                          Text(
+                            AppLocalizations.of(
+                              context,
+                            ).prayerTimeArrived(alarm.prayerNameLocalized),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '${_gregorianDateText(now)}\n(${_hijriDateText(now)})',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: .7),
-                            fontSize: 11,
-                            height: 1.35,
+                          const SizedBox(height: 8),
+                          const Spacer(flex: 5),
+                          _QuoteCard(quote: alarm.quote),
+                          const SizedBox(height: 16),
+                          Text(
+                            DateFormat('HH:mm').format(now),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 43,
+                              height: .95,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 18),
-                        _ActionButton(
-                          label: AppLocalizations.of(context).adjustPosition,
-                          icon: AppIcons.selfImprovement,
-                          filled: true,
-                          onPressed: _dismiss,
-                        ),
-                        const SizedBox(height: 12),
-                        _ActionButton(
-                          label: AppLocalizations.of(
-                            context,
-                          ).snoozeMinutes(alarm.snoozeMinutes),
-                          icon: AppIcons.notificationsNone,
-                          onPressed: _snooze,
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          AppLocalizations.of(context).clickOrSwipeToCount,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: .55),
-                            fontSize: 13,
+                          const SizedBox(height: 6),
+                          Text(
+                            '${_gregorianDateText(now)}\n(${_hijriDateText(now)})',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: .7),
+                              fontSize: 11,
+                              height: 1.35,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 18),
+                          _ActionButton(
+                            label: AppLocalizations.of(context).alarmStop,
+                            icon: Icons.alarm_off_rounded,
+                            filled: true,
+                            onPressed: _dismiss,
+                          ),
+                          const SizedBox(height: 12),
+                          _ActionButton(
+                            label: AppLocalizations.of(
+                              context,
+                            ).snoozeMinutes(alarm.snoozeMinutes),
+                            icon: AppIcons.notificationsNone,
+                            onPressed: _snooze,
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton.icon(
+                            onPressed: _openApp,
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white.withValues(
+                                alpha: .85,
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.open_in_new_rounded,
+                              size: 18,
+                            ),
+                            label: Text(
+                              AppLocalizations.of(context).alarmOpenApp,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            AppLocalizations.of(context).alarmSwipeHint,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: .55),
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

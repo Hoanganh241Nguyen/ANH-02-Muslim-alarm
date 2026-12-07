@@ -1,8 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import '../../../../core/ads/ad_preloader.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/constants/app_colors.dart';
@@ -10,6 +11,7 @@ import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/daily_goal_reminder_service.dart';
 import '../../../../core/services/islamic_reminders_service.dart';
 import '../../../../core/services/notification_service.dart';
+import '../../../../core/services/onboarding_funnel.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/app_language_options.dart';
 import '../../../../language/generated/app_localizations.dart';
@@ -21,8 +23,8 @@ part 'onboarding_page_parts/onboarding_widgets.dart';
 part 'onboarding_page_parts/onboarding_controls.dart';
 part 'onboarding_page_parts/onboarding_language.dart';
 
-const _gold = AppColors.softGold;
-const _panelGreen = AppColors.darkEmerald;
+Color get _gold => AppColors.softGold;
+Color get _panelGreen => AppColors.darkEmerald;
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -41,15 +43,27 @@ class _OnboardingPageState extends State<OnboardingPage> {
   bool _hasSelectedLanguage = false;
   bool _hasConfirmedLanguage = false;
   String _languageSearchQuery = '';
-  int _languageAdLoadCount = 0;
   String _dailyGoal = '10 pages';
   TimeOfDay _reminderTime = const TimeOfDay(hour: 20, minute: 0);
+  bool _notificationsEnabled = false;
 
   @override
   void initState() {
     super.initState();
     _language = _initialLanguageCode;
     AnalyticsService().trackScreenView('onboarding', source: 'after_splash');
+    OnboardingFunnel.onboardingStart().then(
+      (_) => OnboardingFunnel.stepView(0),
+    );
+    _refreshNotificationsEnabled();
+  }
+
+  /// The reminders step shows "Notifications on" once they are allowed.
+  Future<void> _refreshNotificationsEnabled() async {
+    final enabled = await NotificationService().areNotificationsEnabled();
+    if (mounted && enabled != _notificationsEnabled) {
+      setState(() => _notificationsEnabled = enabled);
+    }
   }
 
   @override
@@ -68,9 +82,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
       final box = await Hive.openBox(OnboardingGate.boxName);
       await box.put('language', _language);
+      unawaited(OnboardingFunnel.languageDone(_language));
       if (mounted) {
         setState(() => _hasConfirmedLanguage = true);
       }
+    }
+
+    // Leaving the notification step without allowing ("Maybe later" or
+    // Next): record it, unless the prompt was already answered.
+    if (_index == 2 && !_notificationsEnabled) {
+      unawaited(
+        OnboardingFunnel.notificationResult(granted: false, action: 'later'),
+      );
     }
 
     if (_index == _pagesCount - 1) {
@@ -84,7 +107,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
-  Future<void> _finish() async {
+  Future<void> _finish({bool skipped = false}) async {
+    unawaited(OnboardingFunnel.onboardingDone(skipped: skipped));
     final box = await Hive.openBox(OnboardingGate.boxName);
     await box.put(OnboardingGate.completedKey, true);
     await box.put('language', _language);
@@ -99,9 +123,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
     await IslamicRemindersService.instance.syncFromStorage();
     await AnalyticsService().trackEvent('onboarding_completed');
     if (!mounted) return;
-    Navigator.of(
-      context,
-    ).pushReplacement(MaterialPageRoute(builder: (_) => const MainPage()));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const MainPage(fromOnboarding: true)),
+    );
   }
 
   Future<void> _enableNotifications() async {
@@ -110,6 +134,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
       'enable_notifications',
     );
     await NotificationService().requestPermissions(includeAlarmSettings: true);
+    await _refreshNotificationsEnabled();
+    unawaited(
+      OnboardingFunnel.notificationResult(
+        granted: _notificationsEnabled,
+        action: 'allow',
+      ),
+    );
   }
 
   Future<void> _pickReminderTime() async {
@@ -273,12 +304,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 Expanded(
                   child: PageView(
                     controller: _pageController,
-                    onPageChanged: (value) => setState(() => _index = value),
+                    onPageChanged: (value) {
+                      setState(() => _index = value);
+                      OnboardingFunnel.stepView(value);
+                    },
                     children: [
-                      _languagePage(),
-                      _featuresPage(),
+                      _KeepAlivePage(child: _languagePage()),
+                      // Kept alive so going back and on does not request
+                      // their natives again.
+                      _KeepAlivePage(child: _featuresPage()),
                       _permissionPage(),
-                      _setupPage(),
+                      _KeepAlivePage(child: _setupPage()),
                     ],
                   ),
                 ),
@@ -314,7 +350,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       if (_index == _pagesCount - 1) ...[
                         const SizedBox(height: 8),
                         TextButton(
-                          onPressed: _finish,
+                          onPressed: () => _finish(skipped: true),
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white70,
                             textStyle: AppTypography.body(

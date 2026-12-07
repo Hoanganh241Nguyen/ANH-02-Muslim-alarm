@@ -19,37 +19,48 @@ extension _OnboardingPages on _OnboardingPageState {
     final l10n = _onboardingL10n;
     return _OnboardingContent(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _TitleBlock(
-            title: l10n.allInOneQuranApp,
-            subtitle: l10n.everythingYouNeedForABetterQuranExperience,
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _TitleBlock(
+                      title: l10n.allInOneQuranApp,
+                      subtitle: l10n.everythingYouNeedForABetterQuranExperience,
+                    ),
+                    const SizedBox(height: 26),
+                    _FeatureItem(
+                      icon: AppIcons.menuBook,
+                      title: l10n.readListen,
+                      subtitle: l10n.readTheQuranWithBeautifulRecitations,
+                      gold: _gold,
+                    ),
+                    _FeatureItem(
+                      icon: AppIcons.notificationsActive,
+                      title: l10n.dailyReminders,
+                      subtitle: l10n.getRemindedToReadAndStayConsistent,
+                      gold: _gold,
+                    ),
+                    _FeatureItem(
+                      icon: AppIcons.factCheck,
+                      title: l10n.trackProgress,
+                      subtitle: l10n.trackYourReadingAndAchievements,
+                      gold: _gold,
+                    ),
+                    _FeatureItem(
+                      icon: AppIcons.widgets,
+                      title: l10n.beautifulWidgets,
+                      subtitle: l10n.stayInspiredOnYourHomeScreen,
+                      gold: _gold,
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const SizedBox(height: 26),
-          _FeatureItem(
-            icon: AppIcons.menuBook,
-            title: l10n.readListen,
-            subtitle: l10n.readTheQuranWithBeautifulRecitations,
-            gold: _gold,
-          ),
-          _FeatureItem(
-            icon: AppIcons.notificationsActive,
-            title: l10n.dailyReminders,
-            subtitle: l10n.getRemindedToReadAndStayConsistent,
-            gold: _gold,
-          ),
-          _FeatureItem(
-            icon: AppIcons.factCheck,
-            title: l10n.trackProgress,
-            subtitle: l10n.trackYourReadingAndAchievements,
-            gold: _gold,
-          ),
-          _FeatureItem(
-            icon: AppIcons.widgets,
-            title: l10n.beautifulWidgets,
-            subtitle: l10n.stayInspiredOnYourHomeScreen,
-            gold: _gold,
-          ),
+          _onboardingNativeAd(ScreenAds.onboardingFeatures),
+          const SizedBox(height: 4),
         ],
       ),
     );
@@ -137,33 +148,32 @@ extension _OnboardingPages on _OnboardingPageState {
       FocusManager.instance.primaryFocus?.unfocus();
       _language = code;
       _hasSelectedLanguage = true;
-      // Every pick swaps in a fresh "language 2" ad.
-      _languageAdLoadCount++;
     });
-    // The new slot takes the ad preloaded for this pick; start the next one
-    // after that so a later pick also gets a loaded ad straight away.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => AdPreloader.instance.preloadNative(ScreenAds.language2),
-    );
   }
 
-  // "Language 1" shows until a language is picked; after that each pick
-  // reloads "language 2". A new key gives BaseNativeAd a fresh state, so it
-  // requests a new ad. A disabled unit collapses to nothing.
+  // At most two ad requests on this screen: "language 1" when it opens, and
+  // "language 2" (preloaded at launch) on the first pick. The key only
+  // follows the unit, so later picks keep the same "language 2" widget: no
+  // new request, no shimmer, and no retry if it failed. A disabled unit
+  // collapses to nothing.
   Widget _languageNativeAd() {
     final type = _hasSelectedLanguage
         ? ScreenAds.language2
         : ScreenAds.language1;
     return BaseNativeAd(
-      key: ValueKey('${type.name}_$_languageAdLoadCount'),
+      key: ValueKey(type.name),
       type: type,
       // Twice a language row (_SelectableRow is about 57dp tall).
       height: 114,
       margin: const EdgeInsets.only(top: 14),
+      // Same translucent card as the language rows (_SelectableRow); the
+      // native template is transparent and draws light text on top.
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        color: Colors.white.withValues(alpha: .07),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: .12)),
       ),
+      darkShimmer: true,
     );
   }
 
@@ -185,8 +195,11 @@ extension _OnboardingPages on _OnboardingPageState {
           _PermissionPoint(text: l10n.specialOccasionsAndMore, gold: _gold),
           const SizedBox(height: 22),
           _PrimaryButton(
-            label: l10n.enableNotifications,
-            onPressed: _enableNotifications,
+            label: _notificationsEnabled
+                ? l10n.notificationsEnabled
+                : l10n.enableNotifications,
+            onPressed: _notificationsEnabled ? null : _enableNotifications,
+            done: _notificationsEnabled,
           ),
         ],
       ),
@@ -195,60 +208,117 @@ extension _OnboardingPages on _OnboardingPageState {
 
   Widget _setupPage() {
     final l10n = _onboardingL10n;
+    // Hidden while typing (the form sits right above it) but kept alive,
+    // so closing the keyboard does not request another ad.
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
     return _OnboardingContent(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 18),
-          _TitleBlock(
-            title: l10n.letSPersonalizeYourExperience,
-            subtitle: l10n.thisHelpsUsCustomizeRemindersAndTrackYour,
-          ),
-          const SizedBox(height: 24),
-          _InputLabel(l10n.nameOptional),
-          _TextFieldShell(
-            child: TextField(
-              controller: _nameController,
-              style: AppTypography.body(context, color: Colors.white),
-              decoration: InputDecoration(
-                hintText: l10n.enterYourName,
-                suffixIcon: const Icon(AppIcons.personOutline),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 18),
+                  _TitleBlock(
+                    title: l10n.letSPersonalizeYourExperience,
+                    subtitle: l10n.thisHelpsUsCustomizeRemindersAndTrackYour,
+                  ),
+                  const SizedBox(height: 24),
+                  _InputLabel(l10n.nameOptional),
+                  _TextFieldShell(
+                    child: TextField(
+                      controller: _nameController,
+                      style: AppTypography.body(context, color: Colors.white),
+                      decoration: InputDecoration(
+                        hintText: l10n.enterYourName,
+                        suffixIcon: const Icon(AppIcons.personOutline),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _InputLabel(l10n.dailyGoal),
+                  _GoalDropdown(
+                    value: _dailyGoal,
+                    options: _dailyGoalOptions(l10n),
+                    onChanged: (value) => _rebuild(() => _dailyGoal = value),
+                  ),
+                  const SizedBox(height: 14),
+                  _InputLabel(l10n.remindMeAt),
+                  _TextFieldShell(
+                    onTap: _pickReminderTime,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _reminderTime.format(context),
+                            style: AppTypography.body(
+                              context,
+                              color: Colors.white,
+                              weight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          AppIcons.accessTime,
+                          color: Colors.white70,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 14),
-          _InputLabel(l10n.dailyGoal),
-          _GoalDropdown(
-            value: _dailyGoal,
-            options: _dailyGoalOptions(l10n),
-            onChanged: (value) => _rebuild(() => _dailyGoal = value),
+          Offstage(
+            offstage: typing,
+            child: _onboardingNativeAd(ScreenAds.onboardingSetup),
           ),
-          const SizedBox(height: 14),
-          _InputLabel(l10n.remindMeAt),
-          _TextFieldShell(
-            onTap: _pickReminderTime,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _reminderTime.format(context),
-                    style: AppTypography.body(
-                      context,
-                      color: Colors.white,
-                      weight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const Icon(
-                  AppIcons.accessTime,
-                  color: Colors.white70,
-                  size: 20,
-                ),
-              ],
-            ),
-          ),
+          const SizedBox(height: 4),
         ],
       ),
     );
+  }
+
+  /// Native under an onboarding step, in the same translucent card and
+  /// dark template as the language one. A disabled unit collapses to
+  /// nothing.
+  Widget _onboardingNativeAd(ScreenAds type) {
+    return BaseNativeAd(
+      type: type,
+      height: 114,
+      margin: const EdgeInsets.only(top: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: .07),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: .12)),
+      ),
+      darkShimmer: true,
+    );
+  }
+}
+
+/// Keeps an onboarding page alive in the PageView, so going on and back does
+/// not rebuild it (and its native ad, which would request a third ad).
+class _KeepAlivePage extends StatefulWidget {
+  const _KeepAlivePage({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_KeepAlivePage> createState() => _KeepAlivePageState();
+}
+
+class _KeepAlivePageState extends State<_KeepAlivePage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
   }
 }

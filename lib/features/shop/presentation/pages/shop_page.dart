@@ -9,9 +9,16 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/iap_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/tool_page.dart';
+import '../../../skins/presentation/pages/skin_page.dart';
+import '../widgets/purchase_result_dialog.dart';
+import '../../../../core/services/premium_service.dart';
 
 class ShopPage extends StatefulWidget {
-  const ShopPage({super.key});
+  const ShopPage({super.key, this.initialProductId});
+
+  /// Plan selected when the page opens (e.g. the skin product from Skins).
+  final String? initialProductId;
 
   @override
   State<ShopPage> createState() => _ShopPageState();
@@ -20,11 +27,13 @@ class ShopPage extends StatefulWidget {
 class _ShopPageState extends State<ShopPage> {
   final IAPService _iapService = IAPService();
   StreamSubscription<PurchaseDetails>? _purchaseSubscription;
+  StreamSubscription<PurchaseDetails>? _failureSubscription;
   bool _isLoading = true;
 
   static const Set<String> _kProductIds = {
+    ...PremiumService.productIds,
     'remove_ads',
-    'premium_themes',
+    ...IAPService.allSkinProductIds,
     'custom_sounds',
     'full_bundle',
   };
@@ -32,6 +41,7 @@ class _ShopPageState extends State<ShopPage> {
   @override
   void initState() {
     super.initState();
+    _selectedId = widget.initialProductId ?? _selectedId;
     _initIAP();
   }
 
@@ -46,58 +56,156 @@ class _ShopPageState extends State<ShopPage> {
       });
     }
 
-    _purchaseSubscription = _iapService.purchaseStream.listen((
-      purchaseDetails,
-    ) {
-      if (mounted) {
-        final l10n = AppLocalizations.of(context);
-        final name =
-            _allPlans(l10n)
-                .where((p) => p.id == purchaseDetails.productID)
-                .map((p) => p.title)
-                .firstOrNull ??
-            purchaseDetails.productID;
-        final message = purchaseDetails.status == PurchaseStatus.restored
-            ? l10n.purchaseRestored(name)
-            : l10n.purchaseSuccessful(name);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: AppColors.emerald),
-        );
-        setState(() {}); // Refresh to update UI if needed
-      }
-    });
+    _purchaseSubscription = _iapService.purchaseStream.listen(_onPurchased);
+    _failureSubscription = _iapService.failureStream.listen(_onFailed);
+  }
+
+  /// Set while a result dialog is up, so a restore that brings back several
+  /// products shows one dialog, not a stack.
+  bool _resultShowing = false;
+
+  /// Product the user last tapped buy on, for "Try again".
+  String? _lastTriedId;
+
+  static bool _isSkinProduct(String id) => IAPService.isSkinProduct(id);
+
+  List<PurchasePerk> _perksFor(String id, AppLocalizations l10n) => [
+    if (PremiumService.grantsPremium(id))
+      (AppIcons.headphones, l10n.paywallBenefitOfflineAudio),
+    if (id == 'remove_ads' || PremiumService.grantsPremium(id))
+      (AppIcons.block, l10n.paywallBenefitNoAds),
+    if (id == 'remove_ads') (AppIcons.menuBook, l10n.paywallBenefitFocus),
+    if (_isSkinProduct(id) || PremiumService.grantsPremium(id))
+      (AppIcons.palette, l10n.iapUnlockSkins),
+    if (!PremiumService.isSubscription(id))
+      (AppIcons.localFireDepartment, l10n.paywallBenefitLifetime),
+  ];
+
+  String _titleOf(String? id, AppLocalizations l10n) =>
+      _allPlans(
+        l10n,
+      ).where((p) => p.id == id).map((p) => p.title).firstOrNull ??
+      (id != null && _isSkinProduct(id) ? l10n.premiumThemes : id ?? '');
+
+  Future<void> _onPurchased(PurchaseDetails details) async {
+    if (!mounted) return;
+    setState(() {});
+    if (_resultShowing) return;
+    final l10n = AppLocalizations.of(context);
+    final id = details.productID;
+    final opensSkins = _isSkinProduct(id) || id == _bundleId;
+    AnalyticsService().trackEvent(
+      'purchase_result',
+      params: {'product': id, 'status': details.status.name},
+    );
+    _resultShowing = true;
+    final action = await showPurchaseResultDialog(
+      context,
+      kind: details.status == PurchaseStatus.restored
+          ? PurchaseResultKind.restored
+          : PurchaseResultKind.success,
+      productTitle: _titleOf(id, l10n),
+      perks: _perksFor(id, l10n),
+      primaryLabel: opensSkins ? l10n.iapChooseTheme : null,
+    );
+    _resultShowing = false;
+    if (!mounted || !opensSkins || action != PurchaseResultAction.primary) {
+      return;
+    }
+    final navigator = Navigator.of(context);
+    navigator.pop();
+    // Opened from the skins page: going back lands there already.
+    final fromSkins =
+        widget.initialProductId != null &&
+        _isSkinProduct(widget.initialProductId!);
+    if (!fromSkins) SkinPage.open(navigator.context);
+  }
+
+  Future<void> _onFailed(PurchaseDetails details) =>
+      _showFailure(details.error?.code ?? details.error?.message);
+
+  Future<void> _showFailure(String? detail) async {
+    if (!mounted || _resultShowing) return;
+    final l10n = AppLocalizations.of(context);
+    final id = _lastTriedId;
+    AnalyticsService().trackEvent(
+      'purchase_result',
+      params: {'product': id ?? '', 'status': 'error'},
+    );
+    _resultShowing = true;
+    final action = await showPurchaseResultDialog(
+      context,
+      kind: PurchaseResultKind.failed,
+      productTitle: _titleOf(id, l10n),
+      errorDetail: detail,
+    );
+    _resultShowing = false;
+    if (mounted && action == PurchaseResultAction.primary && id != null) {
+      _handlePurchase(id);
+    }
   }
 
   @override
   void dispose() {
     _purchaseSubscription?.cancel();
+    _failureSubscription?.cancel();
     super.dispose();
   }
 
   static const _bundleId = 'full_bundle';
-  String _selectedId = 'remove_ads';
+  String _selectedId = PremiumService.yearlyId;
 
   /// Products that nothing in the app unlocks yet. They stay hidden until
   /// the feature ships, so nobody pays for something they cannot use.
   /// The bundle only adds the hidden products on top of remove_ads, so it is
   /// hidden too until it is worth more than remove_ads alone.
+  /// Remove ads and Premium themes are no longer sold on their own: Premium
+  /// (yearly / lifetime) covers both. Older buyers keep them (restore still
+  /// recognises the ids).
   static const Set<String> _hiddenProductIds = {
-    'premium_themes',
+    // Not sold any more (Premium is the monthly / yearly subscription);
+    // earlier buyers keep it.
+    PremiumService.lifetimeId,
     'custom_sounds',
     _bundleId,
+    'remove_ads',
   };
 
-  List<_Plan> _plans(AppLocalizations l10n) =>
-      _allPlans(l10n).where((p) => !_hiddenProductIds.contains(p.id)).toList();
+  List<_Plan> _plans(AppLocalizations l10n) => _allPlans(l10n)
+      .where((p) => !_hiddenProductIds.contains(p.id) && !_isSkinProduct(p.id))
+      .toList();
 
   List<_Plan> _allPlans(AppLocalizations l10n) => [
+    _Plan(
+      id: PremiumService.yearlyId,
+      title: l10n.premiumYearlyTitle,
+      description: l10n.premiumYearlyDesc,
+      price: _getPrice(PremiumService.yearlyId, r'$14.99'),
+      icon: AppIcons.star,
+      isBestValue: true,
+      trialDays: _iapService.freeTrialDays(PremiumService.yearlyId),
+    ),
+    _Plan(
+      id: PremiumService.monthlyId,
+      title: l10n.premiumMonthlyTitle,
+      description: l10n.premiumMonthlyDesc,
+      price: _getPrice(PremiumService.monthlyId, r'$2.99'),
+      icon: AppIcons.autoAwesome,
+      trialDays: _iapService.freeTrialDays(PremiumService.monthlyId),
+    ),
+    _Plan(
+      id: PremiumService.lifetimeId,
+      title: l10n.premiumLifetimeTitle,
+      description: l10n.premiumLifetimeDesc,
+      price: _getPrice(PremiumService.lifetimeId, r'$29.99'),
+      icon: AppIcons.localFireDepartment,
+    ),
     _Plan(
       id: _bundleId,
       title: l10n.fullBundle,
       description: l10n.allPremiumFeaturesAtADiscountedPrice,
       price: _getPrice(_bundleId, l10n.text799usd),
       icon: AppIcons.star,
-      isBestValue: true,
     ),
     _Plan(
       id: 'remove_ads',
@@ -107,10 +215,10 @@ class _ShopPageState extends State<ShopPage> {
       icon: AppIcons.block,
     ),
     _Plan(
-      id: 'premium_themes',
+      id: _iapService.skinProductId,
       title: l10n.premiumThemes,
       description: l10n.unlockAllAppThemesAndCustomizations,
-      price: _getPrice('premium_themes', l10n.text499usd),
+      price: _getPrice(_iapService.skinProductId, l10n.text499usd),
       icon: AppIcons.palette,
     ),
     _Plan(
@@ -130,11 +238,12 @@ class _ShopPageState extends State<ShopPage> {
     final muted = AppColors.adaptiveSecondaryText(context);
     final accent = AppColors.adaptiveAccent(context);
     final mediaQuery = MediaQuery.of(context);
-    final backgroundCacheWidth =
-        (mediaQuery.size.width * mediaQuery.devicePixelRatio).round();
     final plans = _plans(l10n);
     final selected = plans.firstWhere(
-      (p) => p.id == _selectedId,
+      // Any skin id selects the skin plan, whichever id Play sells it under.
+      (p) => _isSkinProduct(_selectedId)
+          ? _isSkinProduct(p.id)
+          : p.id == _selectedId,
       orElse: () => plans.first,
     );
     final sheetColor = isDark ? AppColors.darkBackground : AppColors.ivory;
@@ -144,20 +253,7 @@ class _ShopPageState extends State<ShopPage> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(
-            isDark
-                ? 'assets/images/bg_darkmode.webp'
-                : 'assets/images/img_background.webp',
-            fit: BoxFit.cover,
-            cacheWidth: backgroundCacheWidth,
-            filterQuality: FilterQuality.low,
-          ),
-          if (isDark)
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.darkBackground.withValues(alpha: .18),
-              ),
-            ),
+          const AppBackground(),
           SafeArea(
             bottom: false,
             child: Column(
@@ -187,53 +283,70 @@ class _ShopPageState extends State<ShopPage> {
                     ],
                   ),
                 ),
+                // Icon and title stay put; only the content below scrolls.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+                  child: _Hero(
+                    title: l10n.paywallTitle,
+                    subtitle: l10n.paywallSubtitle,
+                  ),
+                ),
                 Expanded(
                   child: _isLoading
                       ? Center(child: CircularProgressIndicator(color: accent))
-                      : ListView(
-                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                          children: [
-                            _Hero(
-                              title: l10n.paywallTitle,
-                              subtitle: l10n.paywallSubtitle,
-                            ),
-                            const SizedBox(height: 22),
-                            _BenefitsCard(
-                              items: [
-                                (AppIcons.block, l10n.paywallBenefitNoAds),
-                                (AppIcons.menuBook, l10n.paywallBenefitFocus),
-                                (
-                                  AppIcons.localFireDepartment,
-                                  l10n.paywallBenefitLifetime,
+                      : ShaderMask(
+                          // Content fades out under the fixed header.
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (rect) => const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.transparent, Colors.black],
+                            stops: [0, .04],
+                          ).createShader(rect),
+                          child: ListView(
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                            children: [
+                              _BenefitsCard(
+                                items: [
+                                  (
+                                    AppIcons.headphones,
+                                    l10n.paywallBenefitOfflineAudio,
+                                  ),
+                                  (AppIcons.block, l10n.paywallBenefitNoAds),
+                                  (AppIcons.menuBook, l10n.paywallBenefitFocus),
+                                  (AppIcons.palette, l10n.iapUnlockSkins),
+                                  (
+                                    AppIcons.favorite,
+                                    l10n.paywallBenefitSupport,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 22),
+                              if (plans.length > 1) ...[
+                                Text(
+                                  l10n.paywallChoosePlan,
+                                  style: TextStyle(
+                                    color: text,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800,
+                                  ),
                                 ),
-                                (AppIcons.favorite, l10n.paywallBenefitSupport),
+                                const SizedBox(height: 10),
                               ],
-                            ),
-                            const SizedBox(height: 22),
-                            if (plans.length > 1) ...[
-                              Text(
-                                l10n.paywallChoosePlan,
-                                style: TextStyle(
-                                  color: text,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
+                              for (final plan in plans) ...[
+                                _PlanTile(
+                                  plan: plan,
+                                  selected: plan.id == selected.id,
+                                  bestValueLabel: l10n.bestValue,
+                                  lifetimeLabel: l10n.paywallLifetime,
+                                  showSelector: plans.length > 1,
+                                  onTap: () =>
+                                      setState(() => _selectedId = plan.id),
                                 ),
-                              ),
-                              const SizedBox(height: 10),
+                                const SizedBox(height: 10),
+                              ],
                             ],
-                            for (final plan in plans) ...[
-                              _PlanTile(
-                                plan: plan,
-                                selected: plan.id == selected.id,
-                                bestValueLabel: l10n.bestValue,
-                                lifetimeLabel: l10n.paywallLifetime,
-                                showSelector: plans.length > 1,
-                                onTap: () =>
-                                    setState(() => _selectedId = plan.id),
-                              ),
-                              const SizedBox(height: 10),
-                            ],
-                          ],
+                          ),
                         ),
                 ),
                 // Solid footer so the CTA never sits on the background art.
@@ -274,11 +387,30 @@ class _ShopPageState extends State<ShopPage> {
                             fontWeight: FontWeight.w900,
                           ),
                         ),
-                        child: Text(l10n.paywallContinue(selected.price)),
+                        child: Text(
+                          selected.trialDays != null
+                              ? l10n.paywallStartTrial(selected.trialDays!)
+                              : l10n.paywallContinue(selected.price),
+                        ),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        l10n.paywallOneTimeNote,
+                        switch (selected.id) {
+                          _ when selected.trialDays != null =>
+                            selected.id == PremiumService.monthlyId
+                                ? l10n.paywallTrialNoteMonthly(
+                                    selected.trialDays!,
+                                    selected.price,
+                                  )
+                                : l10n.paywallTrialNote(
+                                    selected.trialDays!,
+                                    selected.price,
+                                  ),
+                          PremiumService.monthlyId => l10n.paywallMonthlyNote,
+                          PremiumService.yearlyId =>
+                            l10n.paywallSubscriptionNote,
+                          _ => l10n.paywallOneTimeNote,
+                        },
                         textAlign: TextAlign.center,
                         style: TextStyle(color: muted, fontSize: 12),
                       ),
@@ -298,29 +430,21 @@ class _ShopPageState extends State<ShopPage> {
     _iapService.restorePurchases();
   }
 
-  String _getPrice(String id, String fallback) {
-    try {
-      final product = _iapService.products.firstWhere((p) => p.id == id);
-      return product.price;
-    } catch (_) {
-      return fallback;
-    }
-  }
+  /// [id]'s regular price from Play (for a subscription, what renews),
+  /// else [fallback] while Play has not answered.
+  String _getPrice(String id, String fallback) =>
+      _iapService.product(id)?.price ?? fallback;
 
   void _handlePurchase(String id) {
     AnalyticsService().trackButtonTap('shop', 'buy_$id');
-    try {
-      final product = _iapService.products.firstWhere((p) => p.id == id);
-      _iapService.buyProduct(product);
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context).productUnavailableFriendly,
-          ),
-        ),
-      );
+    _lastTriedId = id;
+    // The free trial offer when Play gives this user one, else the plan.
+    final product = _iapService.freeTrial(id) ?? _iapService.product(id);
+    if (product == null) {
+      _showFailure(AppLocalizations.of(context).productUnavailableFriendly);
+      return;
     }
+    _iapService.buyProduct(product);
   }
 }
 
@@ -332,12 +456,16 @@ class _Plan {
     required this.price,
     required this.icon,
     this.isBestValue = false,
+    this.trialDays,
   });
 
   final String id;
   final String title;
   final String description;
   final String price;
+
+  /// Days of free trial Play offers this user on the plan, if any.
+  final int? trialDays;
   final IconData icon;
   final bool isBestValue;
 }
@@ -472,6 +600,19 @@ class _PlanTile extends StatelessWidget {
                               height: 1.3,
                             ),
                           ),
+                          if (plan.trialDays != null) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              AppLocalizations.of(
+                                context,
+                              ).paywallFreeTrialDays(plan.trialDays!),
+                              style: TextStyle(
+                                color: accent,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),

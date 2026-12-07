@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
@@ -21,6 +24,66 @@ String prayerLabel(AppLocalizations l10n, PrayerType type) => switch (type) {
   PrayerType.maghrib => l10n.maghrib,
   PrayerType.isha => l10n.isha,
 };
+
+/// Marks or unmarks [prayer] of [day]: refused (with a note) before the
+/// prayer's time, adds or takes back hasanat, and celebrates a new mark.
+/// Shared by the check buttons and the Home timeline.
+Future<void> togglePrayerMark(
+  BuildContext context, {
+  required PrayerType prayer,
+  required DateTime day,
+  DateTime? startsAt,
+  String source = 'home',
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final name = prayerLabel(l10n, prayer);
+  void show(String text) => messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+
+  final store = PrayerTrackerStore.instance;
+  if (!store.isPrayed(day, prayer) &&
+      startsAt != null &&
+      DateTime.now().isBefore(startsAt)) {
+    show(l10n.prayerNotYetTime(name));
+    return;
+  }
+
+  final gamification = context.read<GamificationProvider>();
+  final prayed = await store.toggle(day, prayer);
+  AnalyticsService().trackButtonTap(
+    source,
+    prayed ? 'prayer_marked' : 'prayer_unmarked',
+    params: {'prayer': prayer.name},
+  );
+  await gamification.addHasanat(prayed ? prayerHasanat : -prayerHasanat);
+  if (prayed && context.mounted) {
+    HapticFeedback.mediumImpact();
+    // Loads the after-prayer interstitial only if this mark may show it,
+    // while the popup is up, so it is ready when the popup closes.
+    final today = DateUtils.isSameDay(day, DateTime.now());
+    if (today) AdsService.instance.warmPrayerDone();
+    await showPrayerDonePopup(
+      context,
+      prayer: prayer,
+      day: day,
+      hasanat: prayerHasanat,
+    );
+    // Once the popup is gone: maybe the after-prayer interstitial, for
+    // today's prayers only (editing past days never shows one). AdPolicy
+    // keeps it rare and away from a rewarded ad watched in the popup.
+    if (today) {
+      unawaited(AdsService.instance.onPrayerDone());
+    }
+  }
+}
 
 /// Round check that marks [prayer] of [day] as prayed. A prayer can only be
 /// marked once its time has come; past days can always be edited.
@@ -42,47 +105,13 @@ class PrayerCheckButton extends StatelessWidget {
   final double size;
   final String source;
 
-  Future<void> _onTap(BuildContext context) async {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final name = prayerLabel(l10n, prayer);
-    void show(String text) => messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(text),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-
-    final store = PrayerTrackerStore.instance;
-    final startsAt = this.startsAt;
-    if (!store.isPrayed(day, prayer) &&
-        startsAt != null &&
-        DateTime.now().isBefore(startsAt)) {
-      show(l10n.prayerNotYetTime(name));
-      return;
-    }
-
-    final gamification = context.read<GamificationProvider>();
-    final prayed = await store.toggle(day, prayer);
-    AnalyticsService().trackButtonTap(
-      source,
-      prayed ? 'prayer_marked' : 'prayer_unmarked',
-      params: {'prayer': prayer.name},
-    );
-    await gamification.addHasanat(prayed ? prayerHasanat : -prayerHasanat);
-    if (prayed && context.mounted) {
-      HapticFeedback.mediumImpact();
-      await showPrayerDonePopup(
-        context,
-        prayer: prayer,
-        day: day,
-        hasanat: prayerHasanat,
-      );
-    }
-  }
+  Future<void> _onTap(BuildContext context) => togglePrayerMark(
+    context,
+    prayer: prayer,
+    day: day,
+    startsAt: startsAt,
+    source: source,
+  );
 
   @override
   Widget build(BuildContext context) {

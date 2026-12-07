@@ -43,7 +43,8 @@ class _CurvedBeadStrand extends StatelessWidget {
                 Positioned.fill(
                   child: CustomPaint(
                     painter: _CurvedStringPainter(
-                      color: _ink.withValues(alpha: .24),
+                      // Silk thread in the bead's own highlight tone.
+                      color: shape.highlightColor.withValues(alpha: .45),
                       accentColor: _gold.withValues(alpha: .22),
                       beadRadius: beadSize / 2,
                     ),

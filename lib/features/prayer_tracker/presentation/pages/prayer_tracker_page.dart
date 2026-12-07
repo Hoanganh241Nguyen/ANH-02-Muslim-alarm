@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/prayer_screen_ads.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
@@ -15,6 +17,7 @@ import '../../../home/domain/entities/prayer_time.dart';
 import '../../../home/presentation/providers/prayer_time_provider.dart';
 import '../../data/prayer_tracker_store.dart';
 import '../widgets/prayer_check_button.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
 
 class PrayerTrackerPage extends StatefulWidget {
   const PrayerTrackerPage({super.key});
@@ -42,125 +45,142 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
         prayer.type: prayer.time,
     };
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
-      appBar: AppBaseAppBar(
-        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-        leading: IconButton(
-          icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-          onPressed: () => Navigator.pop(context),
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
+        extendBodyBehindAppBar: true,
+        appBar: AppBaseAppBar(
+          backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
+          leading: IconButton(
+            icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
+            onPressed: () => Navigator.pop(context),
+          ),
+          title: l10n.prayerTracker,
+          subtitle: l10n.prayerTrackerSubtitle,
         ),
-        title: l10n.prayerTracker,
-        subtitle: l10n.prayerTrackerSubtitle,
-      ),
-      body: ListenableBuilder(
-        listenable: store,
-        builder: (context, _) {
-          final now = DateTime.now();
-          final today = DateTime(now.year, now.month, now.day);
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: _StatCard(
-                      icon: AppIcons.localFireDepartment,
-                      value: '${store.currentStreak(today)}',
-                      label: l10n.currentStreak,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _StatCard(
-                      icon: AppIcons.factCheck,
-                      value: '${(store.completionRate(today) * 100).round()}%',
-                      label: '${l10n.completionRate} • ${l10n.last7Days}',
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _StatCard(
-                      icon: AppIcons.stars,
-                      value: '${store.totalPrayed}',
-                      label: l10n.totalPrayersLogged,
-                    ),
-                  ),
-                ],
+        body: ListenableBuilder(
+          listenable: store,
+          builder: (context, _) {
+            final now = DateTime.now();
+            final today = DateTime(now.year, now.month, now.day);
+            return ListView(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                AppBaseAppBar.bodyInset(context) + 16,
+                20,
+                28 + MediaQuery.paddingOf(context).bottom,
               ),
-              const SizedBox(height: 12),
-              const _PeriodModeCard(),
-              const SizedBox(height: 10),
-              FeatureCard(
-                padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
-                onTap: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const QadaPage())),
-                child: ListenableBuilder(
-                  listenable: QadaStore.instance..ensureLoaded(),
-                  builder: (context, _) => Row(
-                    children: [
-                      const FeatureIcon(Icons.history_rounded),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.qadaTitle,
-                              style: AppTypography.body(
-                                context,
-                                size: 14,
-                                weight: FontWeight.w800,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: _StatCard(
+                        icon: AppIcons.localFireDepartment,
+                        value: '${store.currentStreak(today)}',
+                        label: l10n.currentStreak,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _StatCard(
+                        icon: AppIcons.factCheck,
+                        value:
+                            '${(store.completionRate(today) * 100).round()}%',
+                        label: '${l10n.completionRate} • ${l10n.last7Days}',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _StatCard(
+                        icon: AppIcons.stars,
+                        value: '${store.totalPrayed}',
+                        label: l10n.totalPrayersLogged,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const _PeriodModeCard(),
+                const SizedBox(height: 10),
+                FeatureCard(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PrayerScreenAds(
+                        nativeType: ScreenAds.qada,
+                        bannerType: ScreenAds.qada,
+                        child: QadaPage(),
+                      ),
+                    ),
+                  ),
+                  child: ListenableBuilder(
+                    listenable: QadaStore.instance..ensureLoaded(),
+                    builder: (context, _) => Row(
+                      children: [
+                        const FeatureIcon(Icons.history_rounded),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.qadaTitle,
+                                style: AppTypography.body(
+                                  context,
+                                  size: 14,
+                                  weight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                            Text(
-                              l10n.qadaOwedTotal(QadaStore.instance.totalOwed),
-                              style: AppTypography.caption(context, size: 11),
-                            ),
-                          ],
+                              Text(
+                                l10n.qadaOwedTotal(
+                                  QadaStore.instance.totalOwed,
+                                ),
+                                style: AppTypography.caption(context, size: 11),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Icon(
-                        AppIcons.chevronRight,
-                        color: AppColors.adaptiveSecondaryText(context),
-                      ),
+                        Icon(
+                          AppIcons.chevronRight,
+                          color: AppColors.adaptiveSecondaryText(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                _SectionTitle(
+                  title: l10n.todayPrayers,
+                  trailing: l10n.prayedToday(store.prayedCount(today)),
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  decoration: _cardDecoration(context),
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Column(
+                    children: [
+                      for (final prayer in PrayerType.values)
+                        _TodayRow(
+                          prayer: prayer,
+                          day: today,
+                          startsAt: prayerTimes[prayer],
+                        ),
                     ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 22),
-              _SectionTitle(
-                title: l10n.todayPrayers,
-                trailing: l10n.prayedToday(store.prayedCount(today)),
-              ),
-              const SizedBox(height: 10),
-              Container(
-                decoration: _cardDecoration(context),
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Column(
-                  children: [
-                    for (final prayer in PrayerType.values)
-                      _TodayRow(
-                        prayer: prayer,
-                        day: today,
-                        startsAt: prayerTimes[prayer],
-                      ),
-                  ],
+                const SizedBox(height: 22),
+                _SectionTitle(title: l10n.last7Days),
+                const SizedBox(height: 10),
+                _WeekGrid(today: today, prayerTimes: prayerTimes),
+                const SizedBox(height: 12),
+                Text(
+                  '${l10n.fullDayStreakHint} ${l10n.periodLongPressHint}',
+                  style: AppTypography.caption(context),
                 ),
-              ),
-              const SizedBox(height: 22),
-              _SectionTitle(title: l10n.last7Days),
-              const SizedBox(height: 10),
-              _WeekGrid(today: today, prayerTimes: prayerTimes),
-              const SizedBox(height: 12),
-              Text(
-                '${l10n.fullDayStreakHint} ${l10n.periodLongPressHint}',
-                style: AppTypography.caption(context),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -439,13 +459,43 @@ class _PeriodModeCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  active
-                      ? l10n.periodModeOn(
-                          DateFormat.MMMd(l10n.localeName).format(start),
-                        )
-                      : l10n.periodModeOff,
-                  style: AppTypography.caption(context, size: 11),
+                // The on/off text can differ by a line in some languages:
+                // the card eases to its new height and the text cross-fades,
+                // instead of jumping.
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 340),
+                  curve: Curves.easeOutCubic,
+                  alignment: AlignmentDirectional.topStart,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 240),
+                    switchInCurve: Curves.easeOut,
+                    switchOutCurve: Curves.easeIn,
+                    // Only the new text sizes the card; the old one fades
+                    // out on top of it.
+                    layoutBuilder: (current, previous) => Stack(
+                      clipBehavior: Clip.none,
+                      alignment: AlignmentDirectional.topStart,
+                      children: [
+                        for (final old in previous)
+                          PositionedDirectional(
+                            top: 0,
+                            start: 0,
+                            end: 0,
+                            child: old,
+                          ),
+                        ?current,
+                      ],
+                    ),
+                    child: Text(
+                      active
+                          ? l10n.periodModeOn(
+                              DateFormat.MMMd(l10n.localeName).format(start),
+                            )
+                          : l10n.periodModeOff,
+                      key: ValueKey(active),
+                      style: AppTypography.caption(context, size: 11),
+                    ),
+                  ),
                 ),
               ],
             ),

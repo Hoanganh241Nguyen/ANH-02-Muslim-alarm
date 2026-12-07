@@ -1,7 +1,12 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_icons.dart';
 import '../theme/app_typography.dart';
+import 'app_bar_scroll_hide.dart';
+import 'tool_page.dart';
 
 class AppBarTextStyles {
   const AppBarTextStyles._();
@@ -69,100 +74,141 @@ class AppTopBar extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
-    this.leadingIcon,
     this.leading,
     this.actions = const [],
     this.padding = const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-    this.surfaceOpacity = 0,
+    this.surfaceOpacity,
     this.titleColor,
-    this.iconColor,
   });
 
   final String title;
   final String? subtitle;
-  final IconData? leadingIcon;
   final Widget? leading;
   final List<Widget> actions;
   final EdgeInsetsGeometry padding;
-  final double surfaceOpacity;
+
+  /// Tint of the frosted background; null picks one that suits the title.
+  final double? surfaceOpacity;
   final Color? titleColor;
-  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
     final isDark = AppColors.isDark(context);
     final fg = titleColor ?? AppColors.adaptiveInk(context);
-    final accent = iconColor ?? AppColors.adaptiveAccent(context);
-    final surface = isDark ? AppColors.darkSurface : Colors.white;
+    // Pages opened from the Home toolkit get a back button.
+    final leading =
+        this.leading ??
+        (ToolPageScope.of(context)
+            ? AppTopBarIcon(
+                icon: AppIcons.arrowBackIosNew,
+                color: fg,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                onTap: () => Navigator.of(context).maybePop(),
+              )
+            : null);
 
-    return Padding(
-      padding: padding,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 58),
-        padding: EdgeInsets.fromLTRB(
-          surfaceOpacity > 0 ? 12 : 0,
-          surfaceOpacity > 0 ? 8 : 0,
-          surfaceOpacity > 0 ? 10 : 0,
-          surfaceOpacity > 0 ? 8 : 0,
-        ),
-        decoration: BoxDecoration(
-          color: surface.withValues(alpha: surfaceOpacity),
-          borderRadius: BorderRadius.circular(18),
-          border: surfaceOpacity > 0
-              ? Border.all(color: AppColors.adaptiveBorder(context))
-              : null,
-          boxShadow: surfaceOpacity > 0
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? .18 : .06),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
-                  ),
-                ]
-              : null,
-        ),
-        child: Row(
-          children: [
-            if (leading != null) ...[
-              leading!,
-              const SizedBox(width: 12),
-            ] else if (leadingIcon != null) ...[
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: isDark ? .16 : .1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(leadingIcon, color: accent, size: 21),
+    // Frosted glass: a tint that keeps the title readable, over a blur of
+    // whatever is behind the bar.
+    final tint =
+        surfaceOpacity ??
+        (ThemeData.estimateBrightnessForColor(fg) == Brightness.light
+            ? .42
+            : .58);
+    final surface = ThemeData.estimateBrightnessForColor(fg) == Brightness.light
+        ? AppColors.darkSurface
+        : Colors.white;
+
+    return CollapsibleAppBar(
+      child: Padding(
+        padding: padding,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? .16 : .06),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
               ),
-              const SizedBox(width: 12),
             ],
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+          child: FrostedSurface(
+            borderRadius: BorderRadius.circular(20),
+            color: surface.withValues(alpha: tint),
+            border: Border.all(color: AppColors.adaptiveBorder(context)),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 58),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 8, 6),
+              child: Row(
                 children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppBarTextStyles.title(context, color: fg),
-                  ),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppBarTextStyles.subtitle(context),
+                  if (leading != null) ...[leading, const SizedBox(width: 12)],
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppBarTextStyles.title(context, color: fg),
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 3),
+                          Text(
+                            subtitle!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppBarTextStyles.subtitle(context),
+                          ),
+                        ],
+                      ],
                     ),
+                  ),
+                  for (final action in actions) ...[
+                    const SizedBox(width: 8),
+                    action,
                   ],
                 ],
               ),
             ),
-            for (final action in actions) ...[const SizedBox(width: 8), action],
-          ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Blurs what is behind [child] and lays a translucent [color] over it.
+class FrostedSurface extends StatelessWidget {
+  const FrostedSurface({
+    super.key,
+    required this.child,
+    required this.color,
+    this.borderRadius = BorderRadius.zero,
+    this.border,
+    this.sigma = 18,
+  });
+
+  final Widget child;
+  final Color color;
+  final BorderRadius borderRadius;
+  final BoxBorder? border;
+  final double sigma;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: borderRadius,
+            border: border,
+          ),
+          child: child,
         ),
       ),
     );
@@ -176,50 +222,131 @@ class AppBaseAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.subtitle,
     this.actions,
     this.leading,
+    this.leadingWidth,
     this.centerTitle = true,
     this.backgroundColor,
+    this.titleBuilder,
   });
 
   final String title;
   final String? subtitle;
   final List<Widget>? actions;
   final Widget? leading;
+  final double? leadingWidth;
   final bool centerTitle;
   final Color? backgroundColor;
 
+  /// Wraps the title block, e.g. in an ornamental frame (Quran reader).
+  final Widget Function(BuildContext context, Widget title)? titleBuilder;
+
   @override
-  Size get preferredSize => Size.fromHeight(subtitle == null ? 64 : 72);
+  Size get preferredSize =>
+      Size.fromHeight(titleBuilder != null ? 84 : (subtitle == null ? 64 : 72));
+
+  /// Space above the first content of a page whose body scrolls under this
+  /// bar (Scaffold.extendBodyBehindAppBar): the status bar plus the bar.
+  /// Fixed, so the content does not move while the bar hides on scroll.
+  ///
+  /// Call it with a context above the Scaffold (the page's own build). Inside
+  /// the Scaffold body Flutter already counts the bar in
+  /// `MediaQuery.paddingOf(context).top`: use [bodyInset] there.
+  static double contentInset(
+    BuildContext context, {
+    bool subtitle = true,
+    bool framed = false,
+  }) =>
+      MediaQuery.paddingOf(context).top + (framed ? 84 : (subtitle ? 72 : 64));
+
+  /// [contentInset] for a context inside the Scaffold body.
+  static double bodyInset(BuildContext context) =>
+      MediaQuery.paddingOf(context).top;
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor:
-          backgroundColor ??
-          (AppColors.isDark(context) ? AppColors.darkSurface : Colors.white),
-      elevation: 0,
-      centerTitle: centerTitle,
-      leading: leading,
-      actions: actions,
-      title: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppBarTextStyles.title(context, size: 18),
+    final background =
+        backgroundColor ??
+        (AppColors.isDark(context) ? AppColors.darkSurface : Colors.white);
+    // Frosted glass over whatever is behind the bar; the status-bar strip
+    // keeps it while the bar folds away.
+    // Its layout height never changes, so pages that scroll under it keep
+    // a fixed top inset (see contentInset).
+    return CollapsibleAppBar(
+      keepHeight: MediaQuery.paddingOf(context).top,
+      keepLayout: true,
+      fadeChild: false,
+      child: FrostedSurface(
+        color: background.withValues(alpha: .74),
+        border: Border(
+          bottom: BorderSide(
+            color: AppColors.adaptiveBorder(context, alpha: .12),
           ),
-          if (subtitle != null) ...[
-            const SizedBox(height: 3),
-            Text(
-              subtitle!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppBarTextStyles.subtitle(context),
-            ),
-          ],
-        ],
+        ),
+        child: AppBarScrollFade(child: _buildBar(context)),
       ),
     );
   }
+
+  Widget _buildBar(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      elevation: 0,
+      centerTitle: centerTitle,
+      leading: leading,
+      leadingWidth: leadingWidth,
+      actions: actions,
+      toolbarHeight: preferredSize.height,
+      title: titleBuilder == null
+          ? _plainTitle(context)
+          : _framedTitle(context),
+    );
+  }
+
+  Widget _plainTitle(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppBarTextStyles.title(context, size: 18),
+      ),
+      if (subtitle != null) ...[
+        const SizedBox(height: 3),
+        Text(
+          subtitle!,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppBarTextStyles.subtitle(context),
+        ),
+      ],
+    ],
+  );
+
+  /// Only the name goes in the frame, so it stays large; the subtitle sits
+  /// under the frame at full size instead of being shrunk inside it.
+  Widget _framedTitle(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      titleBuilder!(
+        context,
+        Text(
+          title,
+          maxLines: 1,
+          style: AppBarTextStyles.title(context, size: 19),
+        ),
+      ),
+      if (subtitle != null) ...[
+        const SizedBox(height: 4),
+        Text(
+          subtitle!,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppBarTextStyles.subtitle(context),
+        ),
+      ],
+    ],
+  );
 }

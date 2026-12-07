@@ -964,6 +964,12 @@ abstract class AppLocalizations {
   /// **'Enable Notifications'**
   String get enableNotifications;
 
+  /// Onboarding button label once notification permission is granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications enabled'**
+  String get notificationsEnabled;
+
   /// Extracted visible text from lib/features/onboarding/presentation/pages/onboarding_page.dart.
   ///
   /// In en, this message translates to:
@@ -2230,6 +2236,12 @@ abstract class AppLocalizations {
   /// **'Explore'**
   String get exploreMore;
 
+  /// Home section title for the grid of everyday tools (Qibla, Quran, Tasbih...).
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Islamic Toolkit'**
+  String get dailyToolkit;
+
   /// No description provided for @namesOfAllah.
   ///
   /// In en, this message translates to:
@@ -2487,6 +2499,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{prayer} has not started yet'**
   String prayerNotYetTime(String prayer);
+
+  /// Home hint under today's prayer progress: tapping a prayer dot on the banner timeline marks it as prayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a prayer time above to mark it'**
+  String get tapTimelineToMark;
 
   /// No description provided for @prayedHasanat.
   ///
@@ -3687,6 +3705,1020 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Doubled!'**
   String get prayerDoneDoubled;
+
+  /// No description provided for @alarmStop.
+  ///
+  /// In en, this message translates to:
+  /// **'STOP'**
+  String get alarmStop;
+
+  /// No description provided for @alarmSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up or down to stop'**
+  String get alarmSwipeHint;
+
+  /// No description provided for @alarmOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app'**
+  String get alarmOpenApp;
+
+  /// No description provided for @splashAdsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This action may contain ads'**
+  String get splashAdsNotice;
+
+  /// No description provided for @azkarReminderAfterPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'After {fajr} and after {asr}'**
+  String azkarReminderAfterPrayers(String fajr, String asr);
+
+  /// No description provided for @azkarDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get azkarDoneToday;
+
+  /// No description provided for @skinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skins'**
+  String get skinsTitle;
+
+  /// No description provided for @skinsSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App skins and tasbih beads'**
+  String get skinsSettingsSubtitle;
+
+  /// No description provided for @skinsTabApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App skin'**
+  String get skinsTabApp;
+
+  /// No description provided for @skinsTabBeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih beads'**
+  String get skinsTabBeads;
+
+  /// No description provided for @skinEmerald.
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald'**
+  String get skinEmerald;
+
+  /// No description provided for @skinEmeraldDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep emerald with soft gold'**
+  String get skinEmeraldDesc;
+
+  /// No description provided for @skinDesert.
+  ///
+  /// In en, this message translates to:
+  /// **'Desert Dusk'**
+  String get skinDesert;
+
+  /// No description provided for @skinDesertDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm sand, amber light, dunes'**
+  String get skinDesertDesc;
+
+  /// No description provided for @skinMedina.
+  ///
+  /// In en, this message translates to:
+  /// **'Medina Night'**
+  String get skinMedina;
+
+  /// No description provided for @skinMedinaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight indigo, crescent and stars'**
+  String get skinMedinaDesc;
+
+  /// No description provided for @skinAndalus.
+  ///
+  /// In en, this message translates to:
+  /// **'Andalus Ruby'**
+  String get skinAndalus;
+
+  /// No description provided for @skinAndalusDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Burgundy and rose gold under horseshoe arches'**
+  String get skinAndalusDesc;
+
+  /// No description provided for @skinIsfahan.
+  ///
+  /// In en, this message translates to:
+  /// **'Isfahan Tiles'**
+  String get skinIsfahan;
+
+  /// No description provided for @skinIsfahanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turquoise tilework with eight-pointed stars'**
+  String get skinIsfahanDesc;
+
+  /// No description provided for @skinAmethyst.
+  ///
+  /// In en, this message translates to:
+  /// **'Amethyst'**
+  String get skinAmethyst;
+
+  /// No description provided for @skinAmethystDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet night with interlaced circles'**
+  String get skinAmethystDesc;
+
+  /// No description provided for @skinOnyxGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Onyx & Gold'**
+  String get skinOnyxGold;
+
+  /// No description provided for @skinOnyxGoldDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Jet black, pure gold lattice and frame'**
+  String get skinOnyxGoldDesc;
+
+  /// No description provided for @skinRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan Night'**
+  String get skinRamadan;
+
+  /// No description provided for @skinRamadanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal blue, golden lanterns, domes and crescent'**
+  String get skinRamadanDesc;
+
+  /// No description provided for @beadWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Agarwood'**
+  String get beadWood;
+
+  /// No description provided for @beadJade.
+  ///
+  /// In en, this message translates to:
+  /// **'Green Jade'**
+  String get beadJade;
+
+  /// No description provided for @beadOnyx.
+  ///
+  /// In en, this message translates to:
+  /// **'Black Onyx'**
+  String get beadOnyx;
+
+  /// No description provided for @beadLapis.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapis Lazuli'**
+  String get beadLapis;
+
+  /// No description provided for @beadCarnelian.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Carnelian'**
+  String get beadCarnelian;
+
+  /// No description provided for @beadPearl.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl'**
+  String get beadPearl;
+
+  /// No description provided for @beadAmethyst.
+  ///
+  /// In en, this message translates to:
+  /// **'Amethyst'**
+  String get beadAmethyst;
+
+  /// No description provided for @beadTurquoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Turquoise'**
+  String get beadTurquoise;
+
+  /// No description provided for @beadTigersEye.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiger\'s Eye'**
+  String get beadTigersEye;
+
+  /// No description provided for @beadGolden.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Filigree'**
+  String get beadGolden;
+
+  /// No description provided for @skinInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get skinInUse;
+
+  /// No description provided for @skinApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get skinApply;
+
+  /// No description provided for @skinFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get skinFree;
+
+  /// No description provided for @skinLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get skinLocked;
+
+  /// No description provided for @skinUnlockHasanat.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {count} Hasanat'**
+  String skinUnlockHasanat(String count);
+
+  /// No description provided for @beadUnlockDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {count} dhikr'**
+  String beadUnlockDhikr(String count);
+
+  /// No description provided for @skinWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad: try it for 3 days'**
+  String get skinWatchAd;
+
+  /// No description provided for @skinPremiumOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium only'**
+  String get skinPremiumOnly;
+
+  /// No description provided for @skinGetPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock forever with Premium'**
+  String get skinGetPremium;
+
+  /// No description provided for @skinAdNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The ad isn\'t ready yet. Please try again in a moment.'**
+  String get skinAdNotReady;
+
+  /// No description provided for @skinUnlockedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlocked!'**
+  String skinUnlockedToast(String name);
+
+  /// No description provided for @skinYourHasanat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Hasanat: {count}'**
+  String skinYourHasanat(String count);
+
+  /// No description provided for @beadYourDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dhikr: {count}'**
+  String beadYourDhikr(String count);
+
+  /// No description provided for @skinChooseBeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose beads'**
+  String get skinChooseBeads;
+
+  /// No description provided for @skinTrialLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial · {time} left'**
+  String skinTrialLeft(String time);
+
+  /// No description provided for @skinTrialToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlocked for 3 days'**
+  String skinTrialToast(String name);
+
+  /// No description provided for @skinRamadanFreeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Free every Ramadan'**
+  String get skinRamadanFreeHint;
+
+  /// No description provided for @skinsTabFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Frames'**
+  String get skinsTabFrames;
+
+  /// No description provided for @frameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame around the surah title. All free.'**
+  String get frameHint;
+
+  /// No description provided for @skinsTabCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get skinsTabCompass;
+
+  /// No description provided for @compassFollowTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Match theme'**
+  String get compassFollowTheme;
+
+  /// No description provided for @compassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium compasses with live effects'**
+  String get compassHint;
+
+  /// No description provided for @compassChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change compass'**
+  String get compassChange;
+
+  /// No description provided for @compassCrystalEmerald.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal Emerald'**
+  String get compassCrystalEmerald;
+
+  /// No description provided for @compassBrassFiligree.
+  ///
+  /// In en, this message translates to:
+  /// **'Brass Filigree'**
+  String get compassBrassFiligree;
+
+  /// No description provided for @compassMalachite.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Malachite'**
+  String get compassMalachite;
+
+  /// No description provided for @compassIvoryEbony.
+  ///
+  /// In en, this message translates to:
+  /// **'Ivory & Ebony'**
+  String get compassIvoryEbony;
+
+  /// No description provided for @compassStainedGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Stained Glass'**
+  String get compassStainedGlass;
+
+  /// No description provided for @compassAstrolabe.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrolabe'**
+  String get compassAstrolabe;
+
+  /// No description provided for @frameNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No frame'**
+  String get frameNone;
+
+  /// No description provided for @frameCartouche.
+  ///
+  /// In en, this message translates to:
+  /// **'Cartouche'**
+  String get frameCartouche;
+
+  /// No description provided for @frameClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic gold'**
+  String get frameClassic;
+
+  /// No description provided for @frameMihrab.
+  ///
+  /// In en, this message translates to:
+  /// **'Mihrab arch'**
+  String get frameMihrab;
+
+  /// No description provided for @frameOttoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Ottoman'**
+  String get frameOttoman;
+
+  /// No description provided for @frameStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star ends'**
+  String get frameStar;
+
+  /// No description provided for @frameVine.
+  ///
+  /// In en, this message translates to:
+  /// **'Vine scroll'**
+  String get frameVine;
+
+  /// No description provided for @frameBeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl border'**
+  String get frameBeads;
+
+  /// No description provided for @frameRoyal.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal crown'**
+  String get frameRoyal;
+
+  /// No description provided for @notificationPermissionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications in Settings to get this reminder.'**
+  String get notificationPermissionNeeded;
+
+  /// No description provided for @skinLaunchTrialBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'New themes & beads: try them all free for 7 days. {time} left'**
+  String skinLaunchTrialBanner(String time);
+
+  /// No description provided for @newBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get newBadge;
+
+  /// No description provided for @iapSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase complete'**
+  String get iapSuccessTitle;
+
+  /// No description provided for @iapSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{product} is now yours. Thank you for supporting the app!'**
+  String iapSuccessBody(String product);
+
+  /// No description provided for @iapRestoredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase restored'**
+  String get iapRestoredTitle;
+
+  /// No description provided for @iapRestoredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{product} is active again on this device.'**
+  String iapRestoredBody(String product);
+
+  /// No description provided for @iapFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase didn\'t go through'**
+  String get iapFailedTitle;
+
+  /// No description provided for @iapFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not been charged. Check your connection and payment method, then try again.'**
+  String get iapFailedBody;
+
+  /// No description provided for @iapUnlockSkins.
+  ///
+  /// In en, this message translates to:
+  /// **'Every theme and tasbih bead unlocked'**
+  String get iapUnlockSkins;
+
+  /// No description provided for @iapChooseTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a theme'**
+  String get iapChooseTheme;
+
+  /// No description provided for @hifzGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap here to memorize: repeat ayahs and hide the text to test yourself'**
+  String get hifzGuide;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
+
+  /// No description provided for @skinWatchAdDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Watch an ad: try it for 1 day} other{Watch an ad: try it for {days} days}}'**
+  String skinWatchAdDays(int days);
+
+  /// No description provided for @skinWatchAdHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{Watch an ad: try it for 1 hour} other{Watch an ad: try it for {hours} hours}}'**
+  String skinWatchAdHours(int hours);
+
+  /// No description provided for @skinTrialToastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{{name} unlocked for 1 day} other{{name} unlocked for {days} days}}'**
+  String skinTrialToastDays(String name, int days);
+
+  /// No description provided for @skinTrialToastHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{{name} unlocked for 1 hour} other{{name} unlocked for {hours} hours}}'**
+  String skinTrialToastHours(String name, int hours);
+
+  /// No description provided for @skinUnlockButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get skinUnlockButton;
+
+  /// No description provided for @offlineDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline downloads'**
+  String get offlineDownloads;
+
+  /// No description provided for @offlineDownloadsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and listen to the Quran without internet'**
+  String get offlineDownloadsSubtitle;
+
+  /// No description provided for @offlineTranslationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran translation'**
+  String get offlineTranslationTitle;
+
+  /// No description provided for @offlineTranslationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of 114 surahs saved'**
+  String offlineTranslationSaved(int saved);
+
+  /// No description provided for @offlineTranslationBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'The Arabic text and English translation are built in and always work offline.'**
+  String get offlineTranslationBuiltIn;
+
+  /// No description provided for @offlineDownloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all'**
+  String get offlineDownloadAll;
+
+  /// No description provided for @offlineAudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation audio'**
+  String get offlineAudioTitle;
+
+  /// No description provided for @offlineAudioUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{reciter} · {size} on this device'**
+  String offlineAudioUsed(String reciter, String size);
+
+  /// No description provided for @offlineAudioFreeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: keep up to {count} surahs offline. Premium: unlimited, and download the whole Quran in one tap.'**
+  String offlineAudioFreeLimit(int count);
+
+  /// No description provided for @offlineAudioDownloadQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the whole Quran'**
+  String get offlineAudioDownloadQuran;
+
+  /// No description provided for @offlineDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download stopped. Check your connection and try again.'**
+  String get offlineDownloadFailed;
+
+  /// No description provided for @offlineRemoveDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove download'**
+  String get offlineRemoveDownload;
+
+  /// No description provided for @offlineLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free download limit reached'**
+  String get offlineLimitTitle;
+
+  /// No description provided for @offlineLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep {count} surahs offline for free. Remove one, or go Premium for unlimited offline audio.'**
+  String offlineLimitBody(int count);
+
+  /// No description provided for @offlineGoPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Premium'**
+  String get offlineGoPremium;
+
+  /// No description provided for @offlineDownloadAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Download audio'**
+  String get offlineDownloadAudio;
+
+  /// No description provided for @offlineAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline'**
+  String get offlineAvailable;
+
+  /// No description provided for @premiumYearlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium · Yearly'**
+  String get premiumYearlyTitle;
+
+  /// No description provided for @premiumYearlyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, all themes, unlimited offline Quran audio'**
+  String get premiumYearlyDesc;
+
+  /// No description provided for @premiumLifetimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium · Lifetime'**
+  String get premiumLifetimeTitle;
+
+  /// No description provided for @premiumLifetimeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in Premium, pay once'**
+  String get premiumLifetimeDesc;
+
+  /// No description provided for @paywallBenefitOfflineAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the whole Quran offline'**
+  String get paywallBenefitOfflineAudio;
+
+  /// No description provided for @paywallSubscriptionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every year. Cancel anytime in Google Play.'**
+  String get paywallSubscriptionNote;
+
+  /// No description provided for @premiumMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium · Monthly'**
+  String get premiumMonthlyTitle;
+
+  /// No description provided for @premiumMonthlyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in Premium, billed monthly'**
+  String get premiumMonthlyDesc;
+
+  /// No description provided for @paywallFreeTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial'**
+  String paywallFreeTrialDays(int days);
+
+  /// No description provided for @paywallStartTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {days}-day free trial'**
+  String paywallStartTrial(int days);
+
+  /// No description provided for @paywallTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free for {days} days, then {price}/year. Cancel anytime in Google Play.'**
+  String paywallTrialNote(int days, String price);
+
+  /// No description provided for @paywallTrialNoteMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Free for {days} days, then {price}/month. Cancel anytime in Google Play.'**
+  String paywallTrialNoteMonthly(int days, String price);
+
+  /// No description provided for @paywallMonthlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every month. Cancel anytime in Google Play.'**
+  String get paywallMonthlyNote;
+
+  /// No description provided for @skinPrayerTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Times'**
+  String get skinPrayerTime;
+
+  /// No description provided for @skinPrayerTimeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha'**
+  String get skinPrayerTimeDesc;
+
+  /// No description provided for @skinPrayerTimeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get skinPrayerTimeBadge;
+
+  /// No description provided for @pointsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String pointsBalance(int points);
+
+  /// No description provided for @pointsTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s tasks'**
+  String get pointsTasksTitle;
+
+  /// No description provided for @pointsTasksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn points to unlock skins and beads forever'**
+  String get pointsTasksSubtitle;
+
+  /// No description provided for @pointsTaskPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all 5 prayers'**
+  String get pointsTaskPrayers;
+
+  /// No description provided for @pointsTaskQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Quran for 2 minutes'**
+  String get pointsTaskQuran;
+
+  /// No description provided for @pointsTaskTasbih.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih 100 times'**
+  String get pointsTaskTasbih;
+
+  /// No description provided for @pointsTaskAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish one azkar'**
+  String get pointsTaskAzkar;
+
+  /// No description provided for @pointsTaskWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad ({done}/{total})'**
+  String pointsTaskWatchAd(int done, int total);
+
+  /// No description provided for @pointsRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {points} points · unlock forever'**
+  String pointsRedeem(int points);
+
+  /// No description provided for @pointsNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} more points needed'**
+  String pointsNeedMore(int points);
+
+  /// No description provided for @pointsUnlockedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlocked forever'**
+  String pointsUnlockedToast(String name);
+
+  /// No description provided for @pointsEarnedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} points'**
+  String pointsEarnedToast(int points);
+
+  /// No description provided for @pointsTasksButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get pointsTasksButton;
+
+  /// No description provided for @reciterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciter'**
+  String get reciterTitle;
+
+  /// No description provided for @reciterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reciter is free to listen to. Tap play to hear a sample.'**
+  String get reciterSubtitle;
+
+  /// No description provided for @reciterStyleMurattal.
+  ///
+  /// In en, this message translates to:
+  /// **'Murattal'**
+  String get reciterStyleMurattal;
+
+  /// No description provided for @reciterStyleMujawwad.
+  ///
+  /// In en, this message translates to:
+  /// **'Mujawwad'**
+  String get reciterStyleMujawwad;
+
+  /// No description provided for @reciterStyleMuallim.
+  ///
+  /// In en, this message translates to:
+  /// **'Muallim (teaching)'**
+  String get reciterStyleMuallim;
+
+  /// No description provided for @reciterWordHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Word-by-word highlight'**
+  String get reciterWordHighlight;
+
+  /// No description provided for @reciterDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} surahs downloaded'**
+  String reciterDownloaded(int count);
+
+  /// No description provided for @reciterPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get reciterPreview;
+
+  /// No description provided for @reciterChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get reciterChange;
+
+  /// No description provided for @reciterChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Now reciting: {name}'**
+  String reciterChanged(String name);
+
+  /// No description provided for @galleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Gallery'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get galleryTabAll;
+
+  /// No description provided for @galleryRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get galleryRamadan;
+
+  /// No description provided for @galleryJumma.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumma'**
+  String get galleryJumma;
+
+  /// No description provided for @galleryHajj.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj'**
+  String get galleryHajj;
+
+  /// No description provided for @galleryEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Al Adha'**
+  String get galleryEidAdha;
+
+  /// No description provided for @galleryEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Al Fitr'**
+  String get galleryEidFitr;
+
+  /// No description provided for @galleryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load cards. Check your connection and try again.'**
+  String get galleryLoadError;
+
+  /// No description provided for @galleryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards here yet.'**
+  String get galleryEmpty;
+
+  /// No description provided for @galleryDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get galleryDownload;
+
+  /// No description provided for @galleryShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get galleryShare;
+
+  /// No description provided for @galleryDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {percent}%'**
+  String galleryDownloading(int percent);
+
+  /// No description provided for @galleryPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing…'**
+  String get galleryPreparing;
+
+  /// No description provided for @gallerySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Photos'**
+  String get gallerySaved;
+
+  /// No description provided for @gallerySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the image. Try again.'**
+  String get gallerySaveFailed;
+
+  /// No description provided for @galleryShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the image. Try again.'**
+  String get galleryShareFailed;
+
+  /// No description provided for @galleryPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo access'**
+  String get galleryPermissionTitle;
+
+  /// No description provided for @galleryPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To save cards, allow {app} to add photos in Settings.'**
+  String galleryPermissionBody(String app);
+
+  /// No description provided for @galleryOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get galleryOpenSettings;
+
+  /// No description provided for @galleryShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent from {app}'**
+  String galleryShareText(String app);
+
+  /// No description provided for @galleryQuotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes'**
+  String get galleryQuotes;
 }
 
 class _AppLocalizationsDelegate

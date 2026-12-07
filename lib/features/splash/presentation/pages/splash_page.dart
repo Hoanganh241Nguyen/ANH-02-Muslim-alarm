@@ -6,15 +6,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:just_audio/just_audio.dart';
+import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/base_banner_ad.dart';
 import '../../../../core/ads/native_fullscreen_ad_page.dart';
 import '../../../../core/ads/ads_service.dart';
+import '../../../../core/prayer_alarm/alarm_launch_gate.dart';
+import '../../../../core/services/onboarding_funnel.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/services/audio_download_service.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/iap_service.dart';
 import '../../../../core/services/remote_config_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/skin_controller.dart';
 import '../../../../injection_container.dart';
 import '../../../../features/onboarding/presentation/pages/onboarding_gate.dart';
 
@@ -27,11 +32,16 @@ class SplashPage extends StatefulWidget {
 
 class _SplashPageState extends State<SplashPage>
     with SingleTickerProviderStateMixin {
+  // Whether "Remove ads" was bought: hides the ads notice.
+  late final Future<bool> _adsRemoved = IAPService().isAdsRemoved();
+
   static const _splashVolume = 1.0;
   static const _minimumSplashDuration = Duration(milliseconds: 2200);
   // With the splash banner on, the splash stays until the banner has been on
   // screen for [_bannerVisibleDuration], but never past this.
-  static const _maximumSplashDuration = Duration(seconds: 6);
+  // Remote Config `splash_max_duration_ms` (default 4 s).
+  static Duration get _maximumSplashDuration =>
+      Duration(milliseconds: sl<RemoteConfigService>().splashMaxDurationMs);
   static const _bannerVisibleDuration = Duration(seconds: 2);
   static const _fadeOutDuration = Duration(milliseconds: 420);
   static const _fadeOutSteps = 10;
@@ -51,6 +61,7 @@ class _SplashPageState extends State<SplashPage>
   @override
   void initState() {
     super.initState();
+    AlarmLaunchGate.instance.splashStarted();
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1800),
@@ -88,10 +99,7 @@ class _SplashPageState extends State<SplashPage>
     super.didChangeDependencies();
     if (_didPrecache) return;
     _didPrecache = true;
-    precacheImage(
-      const AssetImage('assets/images/img_splash_background.webp'),
-      context,
-    );
+    precacheImage(AssetImage(SkinController.current.splashAsset), context);
     precacheImage(const AssetImage('assets/images/app_icon.webp'), context);
   }
 
@@ -115,6 +123,12 @@ class _SplashPageState extends State<SplashPage>
     await _waitUntilOnScreen();
     final visibleAt = DateTime.now();
     debugPrint('[Splash] visible');
+    final onboardingBox = await Hive.openBox(OnboardingGate.boxName);
+    unawaited(
+      OnboardingFunnel.splashVisible(
+        onboardingDone: onboardingBox.get(OnboardingGate.completedKey) == true,
+      ),
+    );
 
     await Future.delayed(_minimumSplashDuration);
 
@@ -215,12 +229,18 @@ class _SplashPageState extends State<SplashPage>
     final box = await Hive.openBox(OnboardingGate.boxName);
     final openCount = (box.get('app_open_count', defaultValue: 0) as int) + 1;
     await box.put('app_open_count', openCount);
+    unawaited(OnboardingFunnel.splashDone());
 
     if (mounted) {
       Widget nextScreen = const OnboardingGate();
 
-      if (openCount >= 4 &&
+      // AdPolicy: `native_fullscreen_min_open_count` / `_max_per_day`, global
+      // daily caps, no ad when
+      // opened from a prayer notification, quiet window around prayers.
+      // Never in the first-run flow: only once onboarding is done.
+      if (OnboardingGate.isCompleted(box) &&
           AdsService.instance.interstitialSplashEnabled &&
+          AdPolicy.instance.canShow(FullscreenAd.interSplash) &&
           sl<RemoteConfigService>().isNativeAdEnabled(
             ScreenAds.nativeFullscreen,
           )) {
@@ -246,6 +266,9 @@ class _SplashPageState extends State<SplashPage>
           transitionDuration: const Duration(milliseconds: 520),
         ),
       );
+      // A prayer alarm opened from a notification during this launch goes on
+      // top of the first screen, not under the splash's replacement.
+      AlarmLaunchGate.instance.splashDone();
     }
   }
 
@@ -260,7 +283,7 @@ class _SplashPageState extends State<SplashPage>
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'assets/images/img_splash_background.webp',
+            SkinController.current.splashAsset,
             fit: BoxFit.cover,
             cacheWidth: backgroundCacheWidth,
             filterQuality: FilterQuality.low,
@@ -288,8 +311,8 @@ class _SplashPageState extends State<SplashPage>
                 top: false,
                 child: BaseBannerAd(
                   type: ScreenAds.splash,
-                  // No load timeout: the shimmer stays until the banner
-                  // arrives, and the splash itself decides when to move on.
+                  // The splash decides when to move on (its own cap is shorter
+                  // than the banner's load timeout).
                   onLoaded: _onBannerShown,
                   onUnavailable: _onBannerUnavailable,
                 ),
@@ -313,11 +336,27 @@ class _SplashPageState extends State<SplashPage>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Spacer(flex: 4),
-                Image.asset(
-                  'assets/images/app_icon.webp',
-                  width: 108,
-                  height: 108,
-                  filterQuality: FilterQuality.medium,
+                // The icon art is square; round it like a launcher icon.
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(26),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: .28),
+                        blurRadius: 24,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(26),
+                    child: Image.asset(
+                      'assets/images/app_icon.webp',
+                      width: 108,
+                      height: 108,
+                      filterQuality: FilterQuality.medium,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 30),
                 Column(
@@ -431,6 +470,26 @@ class _SplashPageState extends State<SplashPage>
                     size: 12,
                     weight: FontWeight.w500,
                   ).copyWith(fontStyle: FontStyle.italic, letterSpacing: .7),
+                ),
+                // Ads may follow the splash: say so unless ads were removed.
+                FutureBuilder<bool>(
+                  future: _adsRemoved,
+                  builder: (context, snapshot) {
+                    if (snapshot.data != false) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        AppLocalizations.of(context).splashAdsNotice,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.caption(
+                          context,
+                          color: Colors.white.withValues(alpha: 0.5),
+                          size: 11,
+                          weight: FontWeight.w500,
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 const Spacer(flex: 1),
               ],

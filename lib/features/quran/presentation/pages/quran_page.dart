@@ -10,6 +10,9 @@ import '../widgets/continue_reading_card.dart';
 import '../widgets/quran_header.dart';
 import '../widgets/quran_surah_list.dart';
 import '../widgets/surah_picker_sheet.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../../../../core/constants/app_icons.dart';
+import 'quran_downloads_page.dart';
 
 class QuranPage extends StatefulWidget {
   const QuranPage({super.key});
@@ -108,93 +111,100 @@ class _QuranPageState extends State<QuranPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent, // Reveal global background
-      body: SafeArea(
-        child: Column(
-          children: [
-            QuranHeader(
-              isSearching: _isSearching,
-              searchController: _searchController,
-              tabIndex: _tabController.index,
-              onSearchToggle: () {
-                HapticFeedback.lightImpact();
-                AnalyticsService().trackButtonTap(
-                  'quran',
-                  _isSearching ? 'search_close' : 'search_open',
-                );
-                if (_isSearching) {
-                  _scrollController.animateTo(
-                    0,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOut,
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: Colors.transparent, // Reveal global background
+        body: SafeArea(
+          child: Column(
+            children: [
+              QuranHeader(
+                isSearching: _isSearching,
+                searchController: _searchController,
+                tabIndex: _tabController.index,
+                onSearchToggle: () {
+                  HapticFeedback.lightImpact();
+                  AnalyticsService().trackButtonTap(
+                    'quran',
+                    _isSearching ? 'search_close' : 'search_open',
                   );
-                }
-
-                setState(() {
-                  _isSearching = !_isSearching;
-                  if (!_isSearching) {
-                    _searchController.clear();
-                    context.read<QuranProvider>().searchSurah('');
-                  }
-                });
-              },
-              onSearchChanged: (value) {
-                if (value.trim().length == 1) {
-                  AnalyticsService().trackButtonTap('quran', 'search_type');
-                }
-                context.read<QuranProvider>().searchSurah(value);
-              },
-              onBookmarkTap: () {
-                HapticFeedback.lightImpact();
-                AnalyticsService().trackButtonTap('quran', 'bookmark_tab_open');
-                if (_isSearching) {
-                  setState(() {
-                    _isSearching = false;
-                    _searchController.clear();
-                    context.read<QuranProvider>().searchSurah('');
-                  });
-                }
-                _tabController.animateTo(2);
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  _scrollToQuranList();
-                });
-              },
-            ),
-            Expanded(
-              child: CustomScrollView(
-                controller: _scrollController,
-                physics: const BouncingScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: AnimatedSize(
+                  if (_isSearching) {
+                    _scrollController.animateTo(
+                      0,
                       duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      child: _isSearching
-                          ? const SizedBox.shrink()
-                          : ContinueReadingCard(
-                              onShowSurahPicker: _showSurahPicker,
-                            ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: KeyedSubtree(
-                      key: _tabsKey,
-                      child: _buildSegmentedTabs(),
-                    ),
-                  ),
-                  // Listen here so the list fills in once surahs finish
-                  // loading, even if this tab was built before that.
-                  Consumer<QuranProvider>(
-                    builder: (context, provider, _) => QuranSurahList(
-                      provider: provider,
-                      tabIndex: _tabController.index,
-                    ),
-                  ),
-                ],
+                      curve: Curves.easeOut,
+                    );
+                  }
+
+                  setState(() {
+                    _isSearching = !_isSearching;
+                    if (!_isSearching) {
+                      _searchController.clear();
+                      context.read<QuranProvider>().searchSurah('');
+                    }
+                  });
+                },
+                onSearchChanged: (value) {
+                  if (value.trim().length == 1) {
+                    AnalyticsService().trackButtonTap('quran', 'search_type');
+                  }
+                  context.read<QuranProvider>().searchSurah(value);
+                },
+                onBookmarkTap: () {
+                  HapticFeedback.lightImpact();
+                  AnalyticsService().trackButtonTap(
+                    'quran',
+                    'bookmark_tab_open',
+                  );
+                  if (_isSearching) {
+                    setState(() {
+                      _isSearching = false;
+                      _searchController.clear();
+                      context.read<QuranProvider>().searchSurah('');
+                    });
+                  }
+                  _tabController.animateTo(2);
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    _scrollToQuranList();
+                  });
+                },
               ),
-            ),
-          ],
+              Expanded(
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: AnimatedSize(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                        child: _isSearching
+                            ? const SizedBox.shrink()
+                            : ContinueReadingCard(
+                                onShowSurahPicker: _showSurahPicker,
+                              ),
+                      ),
+                    ),
+                    if (!_isSearching)
+                      const SliverToBoxAdapter(child: _OfflineEntry()),
+                    SliverToBoxAdapter(
+                      child: KeyedSubtree(
+                        key: _tabsKey,
+                        child: _buildSegmentedTabs(),
+                      ),
+                    ),
+                    // Listen here so the list fills in once surahs finish
+                    // loading, even if this tab was built before that.
+                    Consumer<QuranProvider>(
+                      builder: (context, provider, _) => QuranSurahList(
+                        provider: provider,
+                        tabIndex: _tabController.index,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -230,6 +240,70 @@ class _QuranPageState extends State<QuranPage>
                 l10n.page.substring(1).toLowerCase(),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Row under "Continue reading" that opens the offline downloads page.
+class _OfflineEntry extends StatelessWidget {
+  const _OfflineEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final muted = AppColors.adaptiveSecondaryText(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+      child: Material(
+        color: AppColors.adaptiveCard(context, lightAlpha: .92),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: accent.withValues(alpha: .25)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => QuranDownloadsPage.open(context),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+            child: Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: .14),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(AppIcons.download, color: accent, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.offlineDownloads,
+                        style: TextStyle(
+                          color: AppColors.adaptiveText(context),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.offlineDownloadsSubtitle,
+                        style: TextStyle(color: muted, fontSize: 12.5),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(AppIcons.arrowForwardIos, color: muted, size: 16),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

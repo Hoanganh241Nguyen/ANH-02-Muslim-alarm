@@ -6,6 +6,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/feature_scaffold.dart';
 import '../../../language/generated/app_localizations.dart';
 import '../data/khatm_store.dart';
+import '../../../core/widgets/base_app_bar.dart';
 
 class KhatmPage extends StatefulWidget {
   const KhatmPage({super.key});
@@ -36,7 +37,12 @@ class _KhatmPageState extends State<KhatmPage> {
         builder: (context, _) {
           final showChooser = _choosing || !_store.hasPlan;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              AppBaseAppBar.bodyInset(context) + 16,
+              20,
+              28,
+            ),
             children: [
               if (showChooser)
                 _PlanChooser(

@@ -229,6 +229,52 @@ void main() {
     expect(provider.prayerTimes, isEmpty);
   });
 
+  test('preload shows the saved times without touching GPS', () async {
+    geolocator.current = position(3.139, 101.687);
+    geocoding.places[FakeGeocoding.key(3.139, 101.687)] = Placemark(
+      locality: 'Kuala Lumpur',
+      country: 'Malaysia',
+      isoCountryCode: 'MY',
+    );
+    await load();
+
+    // Next launch, before Home: no permission prompt, no fix needed.
+    geolocator.current = null;
+    geolocator.permission = LocationPermission.denied;
+    final provider = PrayerTimeProvider(scheduleAlarms: false);
+    providers.add(provider);
+    await provider.preload();
+
+    expect(geolocator.requestCount, 0);
+    expect(provider.locationSource, LocationSource.saved);
+    expect(provider.currentAddress, 'Kuala Lumpur, Malaysia');
+    expect(provider.prayerTimes, hasLength(5));
+    expect(provider.nextPrayer, isNotNull);
+    expect(provider.hasLoadedOnce, isFalse);
+  });
+
+  test('preload estimates from the time zone on a first launch', () async {
+    timeZone = 'Asia/Jakarta';
+    final provider = PrayerTimeProvider(scheduleAlarms: false);
+    providers.add(provider);
+    await provider.preload();
+
+    expect(geolocator.requestCount, 0);
+    expect(provider.locationSource, LocationSource.estimated);
+    expect(provider.currentAddress, 'Jakarta');
+    expect(provider.prayerTimes, hasLength(5));
+  });
+
+  test('preload never overrides a fetch that already ran', () async {
+    geolocator.current = position(3.139, 101.687);
+    final provider = await load();
+    final before = provider.prayerTimes;
+    await provider.preload();
+
+    expect(identical(provider.prayerTimes, before), isTrue);
+    expect(provider.locationSource, LocationSource.device);
+  });
+
   test('a saved fix is reused in the same time zone', () async {
     geolocator.current = position(3.139, 101.687);
     geocoding.places[FakeGeocoding.key(3.139, 101.687)] = Placemark(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geolocator/geolocator.dart' show Geolocator;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../language/generated/app_localizations.dart';
@@ -18,7 +20,14 @@ import '../services/home_widget_service.dart';
 import '../../features/onboarding/presentation/pages/onboarding_gate.dart';
 import '../../features/shop/presentation/pages/shop_page.dart';
 import '../../language/app_language_options.dart';
+import 'app_bar_scroll_hide.dart';
 import 'base_app_bar.dart';
+import 'tool_page.dart';
+import '../../features/skins/presentation/pages/skin_page.dart';
+import '../../features/debug/remote_config_debug_page.dart';
+import '../services/premium_service.dart';
+import '../services/reward_points_service.dart';
+import '../ads/ads_service.dart';
 
 class AppSettingsButton extends StatelessWidget {
   const AppSettingsButton({super.key, this.onTap, this.tooltip = 'Premium'});
@@ -96,260 +105,326 @@ class AppSettingsSheet extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final text = isDark ? Colors.white : AppColors.ink;
     final muted = text.withValues(alpha: .58);
-    final mediaQuery = MediaQuery.of(context);
-    final backgroundCacheWidth =
-        (mediaQuery.size.width * mediaQuery.devicePixelRatio).round();
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            isDark
-                ? 'assets/images/bg_darkmode.webp'
-                : 'assets/images/img_background.webp',
-            fit: BoxFit.cover,
-            cacheWidth: backgroundCacheWidth,
-            filterQuality: FilterQuality.low,
-          ),
-          if (isDark)
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.darkBackground.withValues(alpha: .18),
-              ),
-            ),
-          SafeArea(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(
-                20,
-                14,
-                20,
-                showBackButton ? 28 : 128,
-              ),
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            const AppBackground(),
+            SafeArea(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AppTopBar(
-                    title: AppLocalizations.of(context).settings,
-                    leading: showBackButton
-                        ? AppTopBarIcon(
-                            icon: AppIcons.arrowBack,
-                            color: text,
-                            onTap: () => Navigator.pop(context),
-                          )
-                        : null,
-                    leadingIcon: showBackButton
-                        ? null
-                        : AppIcons.settingsSuggest,
-                    padding: EdgeInsets.zero,
-                    titleColor: text,
-                  ),
-                  const SizedBox(height: 18),
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.darkCard.withValues(alpha: .86)
-                          : Colors.white.withValues(alpha: .82),
-                      borderRadius: BorderRadius.circular(28),
-                      border: Border.all(
-                        color: isDark
-                            ? AppColors.softGold.withValues(alpha: .18)
-                            : Colors.white.withValues(alpha: .72),
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(
-                            alpha: isDark ? .24 : .08,
-                          ),
-                          blurRadius: 28,
-                          offset: const Offset(0, 14),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppLocalizations.of(context).quranProPreferences,
-                          style: TextStyle(
-                            color: text,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          AppLocalizations.of(context).allSettingsInOnePlace,
-                          style: TextStyle(
-                            color: muted,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        _SettingsTile(
-                          icon: AppIcons.language,
-                          title: AppLocalizations.of(context).language,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).chooseDisplayLanguage,
-                          onTap: () => _showLanguageSheet(context),
-                        ),
-                        // TEMP: Dark mode toggle hidden; the app is forced to
-                        // dark mode in app.dart (_themeModeFromBox). Uncomment
-                        // both to bring light mode back.
-                        // ValueListenableBuilder<Box>(
-                        //   valueListenable: Hive.box(
-                        //     OnboardingGate.boxName,
-                        //   ).listenable(keys: ['theme']),
-                        //   builder: (context, box, _) {
-                        //     final isLightTheme = box.get('theme') == 'light';
-                        //     return _SettingsSwitchTile(
-                        //       icon: isLightTheme
-                        //           ? AppIcons.lightMode
-                        //           : AppIcons.darkMode,
-                        //       title: AppLocalizations.of(context).darkMode,
-                        //       subtitle: isLightTheme
-                        //           ? AppLocalizations.of(
-                        //               context,
-                        //             ).brightIvoryInterface
-                        //           : AppLocalizations.of(
-                        //               context,
-                        //             ).nightEmeraldInterface,
-                        //       value: !isLightTheme,
-                        //       onChanged: (isDarkOn) {
-                        //         box.put('theme', isDarkOn ? 'dark' : 'light');
-                        //       },
-                        //     );
-                        //   },
-                        // ),
-                        _SettingsTile(
-                          icon: AppIcons.notificationsActive,
-                          title: AppLocalizations.of(
-                            context,
-                          ).notificationsAlarm,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).prayerRemindersFullScreenAlarm,
-                          onTap: () => _showNotificationAlarmSheet(context),
-                        ),
-                        const _DailyReminderTile(),
-                        const _IslamicReminderTiles(),
-                        if (HomeWidgetService.isSupported)
-                          _SettingsTile(
-                            icon: Icons.widgets_rounded,
-                            title: AppLocalizations.of(context).addHomeWidget,
-                            subtitle: AppLocalizations.of(
-                              context,
-                            ).addHomeWidgetSubtitle,
-                            onTap: () async {
-                              AnalyticsService().trackButtonTap(
-                                'main_settings',
-                                'add_home_widget',
-                              );
-                              final messenger = ScaffoldMessenger.of(context);
-                              final text = AppLocalizations.of(
-                                context,
-                              ).addHomeWidgetUnsupported;
-                              final ok = await HomeWidgetService.instance
-                                  .requestPin();
-                              if (!ok) {
-                                messenger.showSnackBar(
-                                  SnackBar(content: Text(text)),
-                                );
-                              }
-                            },
-                          ),
-                        _SettingsTile(
-                          icon: AppIcons.batterySaver,
-                          title: AppLocalizations.of(
-                            context,
-                          ).batteryOptimization,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).keepAdhanAlarmsReliable,
-                          onTap: () {
-                            AnalyticsService().trackButtonTap(
-                              'main_settings',
-                              'battery_optimization',
-                            );
-                            BatteryService.requestIgnoreBatteryOptimizations();
-                          },
-                        ),
-                      ],
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+                    child: AppTopBar(
+                      title: AppLocalizations.of(context).settings,
+                      leading: showBackButton
+                          ? AppTopBarIcon(
+                              icon: AppIcons.arrowBack,
+                              color: text,
+                              onTap: () => Navigator.pop(context),
+                            )
+                          : null,
+                      padding: EdgeInsets.zero,
+                      titleColor: text,
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.darkCard.withValues(alpha: .82)
-                          : Colors.white.withValues(alpha: .78),
-                      borderRadius: BorderRadius.circular(28),
-                      border: Border.all(
-                        color: isDark
-                            ? AppColors.softGold.withValues(alpha: .16)
-                            : Colors.white.withValues(alpha: .7),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.fromLTRB(
+                        20,
+                        0,
+                        20,
+                        showBackButton ? 28 : 128,
                       ),
-                    ),
-                    child: Column(
-                      children: [
-                        _SettingsTile(
-                          icon: AppIcons.starRate,
-                          title: AppLocalizations.of(context).rateApp,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).supportQuranProOnTheStore,
-                          onTap: () => _openStoreListing(context, 'rate_app'),
-                        ),
-                        _SettingsTile(
-                          icon: AppIcons.mail,
-                          title: AppLocalizations.of(context).feedback,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).tellUsWhatToImprove,
-                          // Reviews on the store listing are the feedback channel.
-                          onTap: () => _openStoreListing(context, 'feedback'),
-                        ),
-                        _SettingsTile(
-                          icon: AppIcons.privacyTip,
-                          title: AppLocalizations.of(context).privacyPolicy,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).howYourDataIsHandled,
-                          onTap: () =>
-                              _openLegalLink(context, _privacyPolicyUrl),
-                        ),
-                        _SettingsTile(
-                          icon: AppIcons.article,
-                          title: AppLocalizations.of(context).termsOfUse,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          ).useQuranProRespectfullyForPersonalWorshipLearning,
-                          onTap: () => _openLegalLink(context, _termsOfUseUrl),
-                        ),
-                        _SettingsTile(
-                          icon: AppIcons.info,
-                          title: AppLocalizations.of(context).about,
-                          subtitle: 'Quran Pro: Al Quran Majeed',
-                          onTap: () => showDialog<void>(
-                            context: context,
-                            barrierColor: Colors.black.withValues(alpha: .34),
-                            builder: (context) => const _AboutDialog(),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? AppColors.darkCard.withValues(alpha: .86)
+                                  : Colors.white.withValues(alpha: .82),
+                              borderRadius: BorderRadius.circular(28),
+                              border: Border.all(
+                                color: isDark
+                                    ? AppColors.softGold.withValues(alpha: .18)
+                                    : Colors.white.withValues(alpha: .72),
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(
+                                    alpha: isDark ? .24 : .08,
+                                  ),
+                                  blurRadius: 28,
+                                  offset: const Offset(0, 14),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).quranProPreferences,
+                                  style: TextStyle(
+                                    color: text,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).allSettingsInOnePlace,
+                                  style: TextStyle(
+                                    color: muted,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 18),
+                                _SettingsTile(
+                                  icon: AppIcons.language,
+                                  title: AppLocalizations.of(context).language,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).chooseDisplayLanguage,
+                                  onTap: () => _showLanguageSheet(context),
+                                ),
+                                _SettingsTile(
+                                  icon: AppIcons.palette,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).skinsTitle,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).skinsSettingsSubtitle,
+                                  onTap: () => SkinPage.open(context),
+                                ),
+                                // TEMP: Dark mode toggle hidden; the app is forced to
+                                // dark mode in app.dart (_themeModeFromBox). Uncomment
+                                // both to bring light mode back.
+                                // ValueListenableBuilder<Box>(
+                                //   valueListenable: Hive.box(
+                                //     OnboardingGate.boxName,
+                                //   ).listenable(keys: ['theme']),
+                                //   builder: (context, box, _) {
+                                //     final isLightTheme = box.get('theme') == 'light';
+                                //     return _SettingsSwitchTile(
+                                //       icon: isLightTheme
+                                //           ? AppIcons.lightMode
+                                //           : AppIcons.darkMode,
+                                //       title: AppLocalizations.of(context).darkMode,
+                                //       subtitle: isLightTheme
+                                //           ? AppLocalizations.of(
+                                //               context,
+                                //             ).brightIvoryInterface
+                                //           : AppLocalizations.of(
+                                //               context,
+                                //             ).nightEmeraldInterface,
+                                //       value: !isLightTheme,
+                                //       onChanged: (isDarkOn) {
+                                //         box.put('theme', isDarkOn ? 'dark' : 'light');
+                                //       },
+                                //     );
+                                //   },
+                                // ),
+                                _SettingsTile(
+                                  icon: AppIcons.notificationsActive,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).notificationsAlarm,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).prayerRemindersFullScreenAlarm,
+                                  onTap: () =>
+                                      _showNotificationAlarmSheet(context),
+                                ),
+                                const _DailyReminderTile(),
+                                const _IslamicReminderTiles(),
+                                if (HomeWidgetService.isSupported)
+                                  _SettingsTile(
+                                    icon: Icons.widgets_rounded,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).addHomeWidget,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).addHomeWidgetSubtitle,
+                                    onTap: () async {
+                                      AnalyticsService().trackButtonTap(
+                                        'main_settings',
+                                        'add_home_widget',
+                                      );
+                                      final messenger = ScaffoldMessenger.of(
+                                        context,
+                                      );
+                                      final text = AppLocalizations.of(
+                                        context,
+                                      ).addHomeWidgetUnsupported;
+                                      final ok = await HomeWidgetService
+                                          .instance
+                                          .requestPin();
+                                      if (!ok) {
+                                        messenger.showSnackBar(
+                                          SnackBar(content: Text(text)),
+                                        );
+                                      }
+                                    },
+                                  ),
+                                _SettingsTile(
+                                  icon: AppIcons.batterySaver,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).batteryOptimization,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).keepAdhanAlarmsReliable,
+                                  onTap: () {
+                                    AnalyticsService().trackButtonTap(
+                                      'main_settings',
+                                      'battery_optimization',
+                                    );
+                                    BatteryService.requestIgnoreBatteryOptimizations();
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 14),
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? AppColors.darkCard.withValues(alpha: .82)
+                                  : Colors.white.withValues(alpha: .78),
+                              borderRadius: BorderRadius.circular(28),
+                              border: Border.all(
+                                color: isDark
+                                    ? AppColors.softGold.withValues(alpha: .16)
+                                    : Colors.white.withValues(alpha: .7),
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                _SettingsTile(
+                                  icon: AppIcons.starRate,
+                                  title: AppLocalizations.of(context).rateApp,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).supportQuranProOnTheStore,
+                                  onTap: () =>
+                                      _openStoreListing(context, 'rate_app'),
+                                ),
+                                _SettingsTile(
+                                  icon: AppIcons.mail,
+                                  title: AppLocalizations.of(context).feedback,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).tellUsWhatToImprove,
+                                  // Reviews on the store listing are the feedback channel.
+                                  onTap: () =>
+                                      _openStoreListing(context, 'feedback'),
+                                ),
+                                _SettingsTile(
+                                  icon: AppIcons.privacyTip,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).privacyPolicy,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).howYourDataIsHandled,
+                                  onTap: () => _openLegalLink(
+                                    context,
+                                    _privacyPolicyUrl,
+                                  ),
+                                ),
+                                _SettingsTile(
+                                  icon: AppIcons.article,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).termsOfUse,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).useQuranProRespectfullyForPersonalWorshipLearning,
+                                  onTap: () =>
+                                      _openLegalLink(context, _termsOfUseUrl),
+                                ),
+                                _SettingsTile(
+                                  icon: AppIcons.info,
+                                  title: AppLocalizations.of(context).about,
+                                  subtitle: 'Quran Pro: Al Quran Majeed',
+                                  onTap: () => showDialog<void>(
+                                    context: context,
+                                    barrierColor: Colors.black.withValues(
+                                      alpha: .6,
+                                    ),
+                                    builder: (context) => const _AboutDialog(),
+                                  ),
+                                ),
+                                // Debug builds only: check the Remote Config
+                                // values the app actually receives.
+                                if (kDebugMode)
+                                  _SettingsTile(
+                                    icon: AppIcons.info,
+                                    title: 'Remote Config (debug)',
+                                    subtitle: 'Values received from Firebase',
+                                    onTap: () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            const RemoteConfigDebugPage(),
+                                      ),
+                                    ),
+                                  ),
+                                // Debug: test the paid features without
+                                // a store purchase.
+                                if (kDebugMode)
+                                  ValueListenableBuilder<bool>(
+                                    valueListenable:
+                                        PremiumService.instance.active,
+                                    builder: (context, premium, _) =>
+                                        _SettingsTile(
+                                          icon: AppIcons.star,
+                                          title: 'Premium (debug)',
+                                          subtitle: premium
+                                              ? 'On: tap to turn off'
+                                              : 'Off: tap to turn on',
+                                          onTap: () async {
+                                            await PremiumService.instance
+                                                .debugSet(!premium);
+                                            AdsService.instance.enabled =
+                                                premium;
+                                          },
+                                        ),
+                                  ),
+                                if (kDebugMode)
+                                  _SettingsTile(
+                                    icon: AppIcons.star,
+                                    title: '+500 points (debug)',
+                                    subtitle: 'Skins page: unlock with points',
+                                    onTap: () => RewardPointsService.instance
+                                        .debugAdd(500),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -393,11 +468,12 @@ class AppSettingsSheet extends StatelessWidget {
 
             return Container(
               constraints: BoxConstraints(maxHeight: maxHeight),
-              margin: const EdgeInsets.all(12),
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
               decoration: BoxDecoration(
                 color: isDark ? AppColors.quranDarkBg : Colors.white,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(28),
+                ),
               ),
               child: SafeArea(
                 top: false,
@@ -456,11 +532,10 @@ class AppSettingsSheet extends StatelessWidget {
         final text = isDark ? Colors.white : AppColors.ink;
 
         return Container(
-          margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
           decoration: BoxDecoration(
             color: isDark ? AppColors.quranDarkBg : Colors.white,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: SafeArea(
             top: false,
@@ -520,6 +595,7 @@ class AppSettingsSheet extends StatelessWidget {
                     final alarmService = PrayerAlarmService();
                     await alarmService.requestExactAlarmPermission();
                     await alarmService.openFullScreenIntentSettings();
+                    await alarmService.openOverlaySettings();
                   },
                 ),
               ],
@@ -689,6 +765,84 @@ class _SettingsSwitchTile extends StatelessWidget {
   }
 }
 
+/// Whether notifications are allowed, as last checked. Reminder switches
+/// show off while this is false: a reminder can't fire without it.
+final ValueNotifier<bool> _notificationsAllowed = ValueNotifier(true);
+
+Future<void> _refreshNotificationsAllowed() async {
+  _notificationsAllowed.value = await NotificationService()
+      .areNotificationsEnabled();
+}
+
+/// Rebuilds with the current notification permission, rechecked when the
+/// app comes back (e.g. from the system settings).
+class _NotificationPermissionBuilder extends StatefulWidget {
+  const _NotificationPermissionBuilder({required this.builder});
+
+  final Widget Function(BuildContext context, bool allowed) builder;
+
+  @override
+  State<_NotificationPermissionBuilder> createState() =>
+      _NotificationPermissionBuilderState();
+}
+
+class _NotificationPermissionBuilderState
+    extends State<_NotificationPermissionBuilder>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _refreshNotificationsAllowed();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refreshNotificationsAllowed();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: _notificationsAllowed,
+    builder: (context, allowed, _) => widget.builder(context, allowed),
+  );
+}
+
+/// Asks for the notification permission and says whether it is granted.
+/// When the user said no (the system won't ask again after that), the switch
+/// stays off and a snackbar offers the app's system settings.
+Future<bool> _ensureNotificationPermission(BuildContext context) async {
+  final service = NotificationService();
+  if (await service.areNotificationsEnabled()) {
+    _notificationsAllowed.value = true;
+    return true;
+  }
+  await service.requestPermissions();
+  final allowed = await service.areNotificationsEnabled();
+  _notificationsAllowed.value = allowed;
+  if (allowed) return true;
+  if (!context.mounted) return false;
+  final l10n = AppLocalizations.of(context);
+  ScaffoldMessenger.maybeOf(context)
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(l10n.notificationPermissionNeeded),
+        action: SnackBarAction(
+          label: l10n.settings,
+          onPressed: Geolocator.openAppSettings,
+        ),
+      ),
+    );
+  return false;
+}
+
 /// Friday and azkar reminder switches.
 class _IslamicReminderTiles extends StatelessWidget {
   const _IslamicReminderTiles();
@@ -703,73 +857,80 @@ class _IslamicReminderTiles extends StatelessWidget {
           HomeWidgetService.countdownKey,
         ],
       ),
-      builder: (context, box, _) {
-        final friday = IslamicRemindersService.isEnabledIn(
-          box,
-          IslamicReminder.friday,
-        );
-        final azkar = IslamicRemindersService.isEnabledIn(
-          box,
-          IslamicReminder.azkarMorning,
-        );
-        Future<void> askPermission(bool on) async {
-          if (on) await NotificationService().requestPermissions();
-        }
+      builder: (context, box, _) => _NotificationPermissionBuilder(
+        builder: (context, allowed) {
+          final friday =
+              allowed &&
+              IslamicRemindersService.isEnabledIn(box, IslamicReminder.friday);
+          final azkar =
+              allowed &&
+              IslamicRemindersService.isEnabledIn(
+                box,
+                IslamicReminder.azkarMorning,
+              );
+          // A reminder only turns on once notifications are really allowed.
+          Future<bool> askPermission(bool on) async =>
+              !on || await _ensureNotificationPermission(context);
 
-        return Column(
-          children: [
-            _SettingsSwitchTile(
-              icon: Icons.mosque_rounded,
-              title: l10n.fridayReminderSetting,
-              subtitle: l10n.fridayReminderSettingSubtitle,
-              value: friday,
-              onChanged: (on) async {
-                AnalyticsService().trackButtonTap(
-                  'main_settings',
-                  on ? 'friday_reminder_on' : 'friday_reminder_off',
-                );
-                await askPermission(on);
-                await IslamicRemindersService.instance.setEnabled(
-                  IslamicReminder.friday,
-                  on,
-                );
-              },
-            ),
-            if (HomeWidgetService.isSupported)
+          return Column(
+            children: [
               _SettingsSwitchTile(
-                icon: Icons.timer_outlined,
-                title: l10n.countdownNotification,
-                subtitle: l10n.countdownNotificationSubtitle,
-                value: box.get(HomeWidgetService.countdownKey) == true,
+                icon: Icons.mosque_rounded,
+                title: l10n.fridayReminderSetting,
+                subtitle: l10n.fridayReminderSettingSubtitle,
+                value: friday,
                 onChanged: (on) async {
                   AnalyticsService().trackButtonTap(
                     'main_settings',
-                    on
-                        ? 'countdown_notification_on'
-                        : 'countdown_notification_off',
+                    on ? 'friday_reminder_on' : 'friday_reminder_off',
                   );
-                  await askPermission(on);
-                  await box.put(HomeWidgetService.countdownKey, on);
-                  await HomeWidgetService.instance.setCountdownNotification(on);
+                  if (!await askPermission(on)) return;
+                  await IslamicRemindersService.instance.setEnabled(
+                    IslamicReminder.friday,
+                    on,
+                  );
                 },
               ),
-            _SettingsSwitchTile(
-              icon: Icons.wb_twilight_rounded,
-              title: l10n.azkarReminderSetting,
-              subtitle: l10n.azkarReminderSettingSubtitle,
-              value: azkar,
-              onChanged: (on) async {
-                AnalyticsService().trackButtonTap(
-                  'main_settings',
-                  on ? 'azkar_reminder_on' : 'azkar_reminder_off',
-                );
-                await askPermission(on);
-                await IslamicRemindersService.instance.setAzkarEnabled(on);
-              },
-            ),
-          ],
-        );
-      },
+              if (HomeWidgetService.isSupported)
+                _SettingsSwitchTile(
+                  icon: Icons.timer_outlined,
+                  title: l10n.countdownNotification,
+                  subtitle: l10n.countdownNotificationSubtitle,
+                  value:
+                      allowed &&
+                      box.get(HomeWidgetService.countdownKey) == true,
+                  onChanged: (on) async {
+                    AnalyticsService().trackButtonTap(
+                      'main_settings',
+                      on
+                          ? 'countdown_notification_on'
+                          : 'countdown_notification_off',
+                    );
+                    if (!await askPermission(on)) return;
+                    await box.put(HomeWidgetService.countdownKey, on);
+                    await HomeWidgetService.instance.setCountdownNotification(
+                      on,
+                    );
+                  },
+                ),
+              _SettingsSwitchTile(
+                icon: Icons.wb_twilight_rounded,
+                title: l10n.azkarReminderSetting,
+                subtitle: l10n.azkarReminderAfterPrayers(l10n.fajr, l10n.asr),
+                value: azkar,
+                onChanged: (on) async {
+                  AnalyticsService().trackButtonTap(
+                    'main_settings',
+                    on ? 'azkar_reminder_on' : 'azkar_reminder_off',
+                  );
+                  if (!await askPermission(on)) return;
+                  await IslamicRemindersService.instance.setAzkarEnabled(on);
+                },
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -788,43 +949,49 @@ class _DailyReminderTile extends StatelessWidget {
           DailyGoalReminderService.enabledKey,
         ],
       ),
-      builder: (context, box, _) {
-        final enabled = DailyGoalReminderService.isEnabledIn(box);
-        final time =
-            DailyGoalReminderService.parseReminderTime(
-              box.get(DailyGoalReminderService.reminderTimeKey) as String?,
-            ) ??
-            const TimeOfDay(hour: 20, minute: 0);
-        return _SettingsSwitchTile(
-          icon: AppIcons.accessTime,
-          title: l10n.dailyReminders,
-          subtitle: enabled
-              ? '${l10n.remindMeAt} ${time.format(context)}'
-              : l10n.reminderSilent,
-          value: enabled,
-          onChanged: (on) async {
-            AnalyticsService().trackButtonTap(
-              'main_settings',
-              on ? 'daily_reminder_on' : 'daily_reminder_off',
-            );
-            if (on) await NotificationService().requestPermissions();
-            await DailyGoalReminderService.instance.setEnabled(on);
-          },
-          onTap: () async {
-            final picked = await showTimePicker(
-              context: context,
-              initialTime: time,
-            );
-            if (picked == null) return;
-            AnalyticsService().trackButtonTap(
-              'main_settings',
-              'daily_reminder_time',
-            );
-            if (!enabled) await NotificationService().requestPermissions();
-            await DailyGoalReminderService.instance.setReminderTime(picked);
-          },
-        );
-      },
+      builder: (context, box, _) => _NotificationPermissionBuilder(
+        builder: (context, allowed) {
+          final enabled = allowed && DailyGoalReminderService.isEnabledIn(box);
+          final time =
+              DailyGoalReminderService.parseReminderTime(
+                box.get(DailyGoalReminderService.reminderTimeKey) as String?,
+              ) ??
+              const TimeOfDay(hour: 20, minute: 0);
+          return _SettingsSwitchTile(
+            icon: AppIcons.accessTime,
+            title: l10n.dailyReminders,
+            subtitle: enabled
+                ? '${l10n.remindMeAt} ${time.format(context)}'
+                : l10n.reminderSilent,
+            value: enabled,
+            onChanged: (on) async {
+              AnalyticsService().trackButtonTap(
+                'main_settings',
+                on ? 'daily_reminder_on' : 'daily_reminder_off',
+              );
+              if (on && !await _ensureNotificationPermission(context)) return;
+              await DailyGoalReminderService.instance.setEnabled(on);
+            },
+            onTap: () async {
+              final picked = await showTimePicker(
+                context: context,
+                initialTime: time,
+              );
+              if (picked == null) return;
+              AnalyticsService().trackButtonTap(
+                'main_settings',
+                'daily_reminder_time',
+              );
+              if (!enabled &&
+                  context.mounted &&
+                  !await _ensureNotificationPermission(context)) {
+                return;
+              }
+              await DailyGoalReminderService.instance.setReminderTime(picked);
+            },
+          );
+        },
+      ),
     );
   }
 }
@@ -1013,7 +1180,7 @@ class _AboutDialog extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: AppTypography.body(
                         context,
-                        color: text.withValues(alpha: .78),
+                        color: text.withValues(alpha: .92),
                         size: 13,
                         weight: FontWeight.w600,
                       ),

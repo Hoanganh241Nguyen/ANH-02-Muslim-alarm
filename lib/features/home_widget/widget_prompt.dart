@@ -74,6 +74,8 @@ class WidgetPrompt {
     final accepted = await showModalBottomSheet<bool>(
       context: context,
       backgroundColor: Colors.transparent,
+      // The sheet draws its own background; no themed outline around it.
+      shape: const RoundedRectangleBorder(),
       isScrollControlled: true,
       builder: (_) =>
           _PromptSheet(prayers: prayers, next: next, location: location),
@@ -110,12 +112,19 @@ class _PromptSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final isDark = AppColors.isDark(context);
     final accent = AppColors.adaptiveAccent(context);
+    // Docked to the bottom edge: only the top corners are rounded.
     return Container(
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : Colors.white,
-        borderRadius: BorderRadius.circular(28),
+        color: isDark ? AppColors.darkCard : Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        border: isDark
+            ? Border(
+                top: BorderSide(
+                  color: AppColors.softGold.withValues(alpha: .3),
+                ),
+              )
+            : null,
       ),
       child: SafeArea(
         top: false,
@@ -201,7 +210,7 @@ class _WidgetPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final format = DateFormat(l10n.hhMmA, l10n.localeName);
-    const gold = AppColors.softGold;
+    final gold = AppColors.softGold;
     final left = next.time.difference(DateTime.now());
     final countdown =
         '${left.inHours}:${(left.inMinutes % 60).toString().padLeft(2, '0')}';
@@ -209,7 +218,7 @@ class _WidgetPreview extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [AppColors.emerald, AppColors.darkBackground],
@@ -237,7 +246,7 @@ class _WidgetPreview extends StatelessWidget {
                       l10n.nextPrayer,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: gold,
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
@@ -256,7 +265,7 @@ class _WidgetPreview extends StatelessWidget {
                           ),
                           TextSpan(
                             text: format.format(next.time),
-                            style: const TextStyle(color: gold),
+                            style: TextStyle(color: gold),
                           ),
                         ],
                       ),

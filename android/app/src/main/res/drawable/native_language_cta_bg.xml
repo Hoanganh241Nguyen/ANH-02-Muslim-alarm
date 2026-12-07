@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CTA of the language screen native ad: the app's gold accent, pill shaped. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#ECC96B" />
+    <corners android:radius="12dp" />
+</shape>

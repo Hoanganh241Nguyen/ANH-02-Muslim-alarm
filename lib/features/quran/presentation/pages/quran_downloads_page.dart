@@ -1,0 +1,527 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/l10n/localizations_lookup.dart';
+import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/premium_service.dart';
+import '../../../../core/services/remote_config_service.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/widgets/feature_scaffold.dart';
+import '../../../../injection_container.dart';
+import '../../../../language/generated/app_localizations.dart';
+import '../../../shop/presentation/pages/shop_page.dart';
+import '../../data/quran_audio_downloads.dart';
+import '../../data/quran_translation_service.dart';
+import '../../domain/entities/surah.dart';
+import '../provider/quran_provider.dart';
+import '../widgets/reciter_picker_sheet.dart';
+
+/// Offline Quran: save the translation in the app language and the
+/// recitation audio, surah by surah (free up to a limit) or all at once
+/// (Premium).
+class QuranDownloadsPage extends StatefulWidget {
+  const QuranDownloadsPage({super.key});
+
+  static Future<void> open(BuildContext context) {
+    AnalyticsService().trackEvent('offline_downloads_open');
+    return Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute(builder: (_) => const QuranDownloadsPage()));
+  }
+
+  @override
+  State<QuranDownloadsPage> createState() => _QuranDownloadsPageState();
+}
+
+/// How many surahs a free user may keep downloaded at once.
+int freeAudioSurahLimit() {
+  try {
+    return sl<RemoteConfigService>().audioFreeSurahDownloads;
+  } catch (_) {
+    return 3;
+  }
+}
+
+/// Whether one more surah may be downloaded; otherwise shows the limit
+/// dialog (with the way to Premium) and returns false.
+Future<bool> ensureAudioDownloadAllowed(BuildContext context) async {
+  if (PremiumService.instance.isPremium) return true;
+  final limit = freeAudioSurahLimit();
+  if (QuranAudioDownloads.instance.usedSlots < limit) return true;
+  AnalyticsService().trackEvent('offline_limit_hit');
+  final l10n = AppLocalizations.of(context);
+  final goPremium = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.offlineLimitTitle),
+      content: Text(l10n.offlineLimitBody(limit)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(l10n.offlineGoPremium),
+        ),
+      ],
+    ),
+  );
+  if (goPremium == true && context.mounted) openPremiumPaywall(context);
+  return false;
+}
+
+/// The paywall with the yearly Premium plan selected.
+void openPremiumPaywall(BuildContext context) {
+  AnalyticsService().trackEvent('premium_paywall_open');
+  Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => const ShopPage(initialProductId: PremiumService.yearlyId),
+    ),
+  );
+}
+
+String formatBytes(int bytes) {
+  if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(0)} KB';
+  if (bytes < 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+  return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+}
+
+class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
+  final _audio = QuranAudioDownloads.instance;
+  final _translations = QuranTranslationService.instance;
+  late final String _language = appLanguageCode();
+
+  int _usedBytes = 0;
+  int _translationSaved = 0;
+  bool _translationBusy = false;
+  bool _translationCancelled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _audio.addListener(_onAudioChanged);
+    PremiumService.instance.active.addListener(_onChanged);
+    unawaited(_refreshSizes());
+  }
+
+  @override
+  void dispose() {
+    _audio.removeListener(_onAudioChanged);
+    PremiumService.instance.active.removeListener(_onChanged);
+    _translationCancelled = true;
+    super.dispose();
+  }
+
+  void _onChanged() {
+    if (mounted) setState(() {});
+  }
+
+  // Sizes are re-read when a surah finishes or is removed, not on every
+  // progress tick.
+  int _lastDoneCount = -1;
+  void _onAudioChanged() {
+    if (!mounted) return;
+    setState(() {});
+    if (_audio.downloadedSurahs.length != _lastDoneCount) {
+      unawaited(_refreshSizes());
+    }
+  }
+
+  Future<void> _refreshSizes() async {
+    _lastDoneCount = _audio.downloadedSurahs.length;
+    final bytes = await _audio.usedBytes();
+    final saved = await _translations.savedSurahCount(_language);
+    if (!mounted) return;
+    setState(() {
+      _usedBytes = bytes;
+      _translationSaved = saved;
+    });
+  }
+
+  void _showFailed() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).offlineDownloadFailed),
+      ),
+    );
+  }
+
+  Future<void> _downloadTranslation() async {
+    AnalyticsService().trackEvent(
+      'offline_translation_download',
+      params: {'language': _language},
+    );
+    setState(() {
+      _translationBusy = true;
+      _translationCancelled = false;
+    });
+    final ok = await _translations.downloadAll(
+      _language,
+      isCancelled: () => _translationCancelled,
+      onProgress: (_) {
+        if (mounted) unawaited(_refreshSizes());
+      },
+    );
+    if (!mounted) return;
+    setState(() => _translationBusy = false);
+    await _refreshSizes();
+    if (!ok && !_translationCancelled) _showFailed();
+  }
+
+  Future<void> _downloadSurah(QuranProvider provider, Surah surah) async {
+    if (!await ensureAudioDownloadAllowed(context)) return;
+    AnalyticsService().trackEvent(
+      'offline_audio_download',
+      params: {'surah': surah.number},
+    );
+    final ok = await provider.downloadSurahAudio(surah.number);
+    if (!ok && !_audio.takeCancelled(surah.number)) _showFailed();
+  }
+
+  Future<void> _downloadAll(QuranProvider provider) async {
+    if (!PremiumService.instance.isPremium) {
+      openPremiumPaywall(context);
+      return;
+    }
+    AnalyticsService().trackEvent('offline_audio_download_all');
+    final ok = await _audio.downloadAll(provider.globalAyahsBySurah);
+    if (!ok && !_audio.takeCancelled()) _showFailed();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final provider = context.watch<QuranProvider>();
+    final surahs = [...provider.surahsAll]
+      ..sort((a, b) => a.number.compareTo(b.number));
+    final premium = PremiumService.instance.isPremium;
+    final hasTranslation = QuranTranslationService.keyFor(_language) != null;
+
+    return FeatureScaffold(
+      title: l10n.offlineDownloads,
+      subtitle: l10n.offlineDownloadsSubtitle,
+      body: ListView.builder(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          AppBaseAppBar.contentInset(context) + 16,
+          20,
+          28 + MediaQuery.paddingOf(context).bottom,
+        ),
+        itemCount: surahs.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _translationCard(context, l10n, hasTranslation),
+                const SizedBox(height: 14),
+                _audioCard(context, l10n, provider, premium),
+                const SizedBox(height: 14),
+              ],
+            );
+          }
+          final surah = surahs[index - 1];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _SurahRow(
+              surah: surah,
+              downloaded: _audio.isDownloaded(surah.number),
+              progress: _audio.progressOf(surah.number),
+              onDownload: () => _downloadSurah(provider, surah),
+              onCancel: () => _audio.cancel(surah.number),
+              onDelete: () => _audio.delete(
+                surah.number,
+                provider.globalAyahsOf(surah.number),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _translationCard(
+    BuildContext context,
+    AppLocalizations l10n,
+    bool hasTranslation,
+  ) {
+    final muted = AppColors.adaptiveSecondaryText(context);
+    final complete = _translationSaved >= 114;
+    return FeatureCard(
+      child: Row(
+        children: [
+          const FeatureIcon(AppIcons.translate),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.offlineTranslationTitle,
+                  style: AppTypography.body(
+                    context,
+                    size: 15,
+                    weight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  hasTranslation
+                      ? l10n.offlineTranslationSaved(_translationSaved)
+                      : l10n.offlineTranslationBuiltIn,
+                  style: AppTypography.body(context, size: 12.5, color: muted),
+                ),
+                if (_translationBusy) ...[
+                  const SizedBox(height: 8),
+                  LinearProgressIndicator(value: _translationSaved / 114),
+                ],
+              ],
+            ),
+          ),
+          if (hasTranslation) ...[
+            const SizedBox(width: 10),
+            if (complete)
+              Icon(AppIcons.offlinePin, color: AppColors.emerald)
+            else if (_translationBusy)
+              IconButton(
+                tooltip: MaterialLocalizations.of(context).cancelButtonLabel,
+                onPressed: () => setState(() => _translationCancelled = true),
+                icon: const Icon(AppIcons.close),
+              )
+            else
+              FilledButton.tonal(
+                onPressed: _downloadTranslation,
+                child: Text(l10n.offlineDownloadAll),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _audioCard(
+    BuildContext context,
+    AppLocalizations l10n,
+    QuranProvider provider,
+    bool premium,
+  ) {
+    final muted = AppColors.adaptiveSecondaryText(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final allDone =
+        surahsDone(provider) >= 114 && provider.surahsAll.isNotEmpty;
+    return FeatureCard(
+      highlight: !premium,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const FeatureIcon(AppIcons.headphones),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.offlineAudioTitle,
+                      style: AppTypography.body(
+                        context,
+                        size: 15,
+                        weight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l10n.offlineAudioUsed(
+                        _audio.reciterName,
+                        formatBytes(_usedBytes),
+                      ),
+                      style: AppTypography.body(
+                        context,
+                        size: 12.5,
+                        color: muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () async {
+                  AnalyticsService().trackButtonTap('downloads', 'reciter');
+                  await ReciterPickerSheet.show(context);
+                  unawaited(_refreshSizes());
+                },
+                child: Text(l10n.reciterChange),
+              ),
+            ],
+          ),
+          if (!premium) ...[
+            const SizedBox(height: 10),
+            Text(
+              l10n.offlineAudioFreeLimit(freeAudioSurahLimit()),
+              style: AppTypography.body(context, size: 12.5, color: muted),
+            ),
+          ],
+          const SizedBox(height: 12),
+          if (allDone)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(AppIcons.offlinePin, color: AppColors.emerald),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.offlineAvailable,
+                  style: AppTypography.body(context, weight: FontWeight.w800),
+                ),
+              ],
+            )
+          else if (_audio.downloadingAll)
+            OutlinedButton.icon(
+              onPressed: _audio.cancelAll,
+              icon: const Icon(AppIcons.close),
+              label: Text(
+                '${MaterialLocalizations.of(context).cancelButtonLabel} · '
+                '${surahsDone(provider)}/114',
+              ),
+            )
+          else
+            FilledButton.icon(
+              onPressed: () => _downloadAll(provider),
+              style: FilledButton.styleFrom(
+                backgroundColor: accent,
+                foregroundColor: AppColors.isDark(context)
+                    ? AppColors.darkBackground
+                    : Colors.white,
+                minimumSize: const Size.fromHeight(46),
+              ),
+              icon: Icon(premium ? AppIcons.download : AppIcons.lock),
+              label: Text(l10n.offlineAudioDownloadQuran),
+            ),
+        ],
+      ),
+    );
+  }
+
+  int surahsDone(QuranProvider provider) => _audio.downloadedSurahs.length;
+}
+
+class _SurahRow extends StatelessWidget {
+  const _SurahRow({
+    required this.surah,
+    required this.downloaded,
+    required this.progress,
+    required this.onDownload,
+    required this.onCancel,
+    required this.onDelete,
+  });
+
+  final Surah surah;
+  final bool downloaded;
+  final double? progress;
+  final VoidCallback onDownload;
+  final VoidCallback onCancel;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final muted = AppColors.adaptiveSecondaryText(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final busy = progress != null;
+    return FeatureCard(
+      padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 32,
+            child: Text(
+              '${surah.number}',
+              textAlign: TextAlign.center,
+              style: AppTypography.body(
+                context,
+                color: accent,
+                weight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  surah.englishName,
+                  style: AppTypography.body(
+                    context,
+                    size: 14,
+                    weight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  downloaded
+                      ? l10n.offlineAvailable
+                      : l10n.surahAyahCount(surah.numberOfAyahs),
+                  style: AppTypography.body(
+                    context,
+                    size: 12,
+                    color: downloaded ? _offlineGreen(context) : muted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (busy)
+            SizedBox(
+              width: 48,
+              height: 48,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: 28,
+                    height: 28,
+                    child: CircularProgressIndicator(
+                      value: progress == 0 ? null : progress,
+                      strokeWidth: 3,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).cancelButtonLabel,
+                    onPressed: onCancel,
+                    icon: const Icon(AppIcons.close, size: 16),
+                  ),
+                ],
+              ),
+            )
+          else if (downloaded)
+            IconButton(
+              tooltip: l10n.offlineRemoveDownload,
+              onPressed: onDelete,
+              icon: Icon(AppIcons.deleteOutline, color: muted),
+            )
+          else
+            IconButton(
+              tooltip: l10n.offlineDownloadAudio,
+              onPressed: onDownload,
+              icon: Icon(AppIcons.download, color: accent),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Green for "available offline" that stays readable on the dark theme.
+Color _offlineGreen(BuildContext context) =>
+    AppColors.isDark(context) ? const Color(0xFF6EE7B7) : AppColors.emerald;

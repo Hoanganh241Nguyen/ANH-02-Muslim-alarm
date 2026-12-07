@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/ads/ad_shimmer.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/remote_config_service.dart';
+import '../../../../injection_container.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../data/names_of_allah_data.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
 
 class NamesOfAllahPage extends StatefulWidget {
   const NamesOfAllahPage({super.key});
@@ -18,8 +22,22 @@ class NamesOfAllahPage extends StatefulWidget {
 }
 
 class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
-  // The native ad sits after this many names, when not searching.
+  // The first native ad sits after this many names, then one every
+  // `native_99_names_every_n` names (Remote Config), when not searching.
   static const _adAfter = 6;
+
+  /// List positions (in the combined list) that hold a native ad.
+  Set<int> _adSlots(int nameCount) {
+    final every = sl<RemoteConfigService>().names99NativeEveryN;
+    final slots = <int>{};
+    var namesBefore = _adAfter;
+    while (namesBefore < nameCount) {
+      slots.add(namesBefore + slots.length);
+      if (every <= 0) break;
+      namesBefore += every;
+    }
+    return slots;
+  }
 
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
@@ -72,96 +90,106 @@ class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
     final textColor = AppColors.adaptiveText(context);
     final names = _filtered;
     final showAd = _query.trim().isEmpty;
+    final adSlots = showAd ? _adSlots(names.length) : const <int>{};
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
-      appBar: AppBaseAppBar(
-        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-        leading: IconButton(
-          icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-          onPressed: () => Navigator.pop(context),
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
+        extendBodyBehindAppBar: true,
+        appBar: AppBaseAppBar(
+          backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
+          leading: IconButton(
+            icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
+            onPressed: () => Navigator.pop(context),
+          ),
+          title: l10n.namesOfAllah,
+          subtitle: l10n.asmaUlHusna,
         ),
-        title: l10n.namesOfAllah,
-        subtitle: l10n.asmaUlHusna,
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-            child: TextField(
-              controller: _searchController,
-              onChanged: (value) => setState(() => _query = value),
-              style: AppTypography.body(context, size: 14),
-              decoration: InputDecoration(
-                hintText: l10n.searchNames,
-                prefixIcon: const Icon(AppIcons.search),
-                suffixIcon: _query.isEmpty
-                    ? null
-                    : IconButton(
-                        icon: const Icon(AppIcons.close),
-                        onPressed: () => setState(() {
-                          _searchController.clear();
-                          _query = '';
-                        }),
+        body: Column(
+          children: [
+            // Moves up with the app bar when it hides on scroll, so the
+            // search field never floats under an empty strip.
+            AppBarFollowingInset(
+              shownInset: AppBaseAppBar.contentInset(context) + 14,
+              hiddenInset: MediaQuery.paddingOf(context).top + 10,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: (value) => setState(() => _query = value),
+                  style: AppTypography.body(context, size: 14),
+                  decoration: InputDecoration(
+                    hintText: l10n.searchNames,
+                    prefixIcon: const Icon(AppIcons.search),
+                    suffixIcon: _query.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(AppIcons.close),
+                            onPressed: () => setState(() {
+                              _searchController.clear();
+                              _query = '';
+                            }),
+                          ),
+                    filled: true,
+                    fillColor: isDark ? AppColors.darkCard : Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: AppColors.adaptiveBorder(context),
                       ),
-                filled: true,
-                fillColor: isDark ? AppColors.darkCard : Colors.white,
-                contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(
-                    color: AppColors.adaptiveBorder(context),
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(
-                    color: AppColors.adaptiveBorder(context),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: AppColors.adaptiveBorder(context),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: names.isEmpty
-                ? Center(
-                    child: Text(
-                      l10n.noNamesFound,
-                      style: AppTypography.body(
-                        context,
-                        color: AppColors.adaptiveSecondaryText(context),
+            Expanded(
+              child: names.isEmpty
+                  ? Center(
+                      child: Text(
+                        l10n.noNamesFound,
+                        style: AppTypography.body(
+                          context,
+                          color: AppColors.adaptiveSecondaryText(context),
+                        ),
                       ),
-                    ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
-                    itemCount:
-                        names.length +
-                        (showAd && names.length > _adAfter ? 1 : 0),
-                    itemBuilder: (context, index) {
-                      if (showAd && names.length > _adAfter) {
-                        if (index == _adAfter) {
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
+                      itemCount: names.length + adSlots.length,
+                      itemBuilder: (context, index) {
+                        if (adSlots.contains(index)) {
                           return BaseNativeAd(
+                            // One widget per slot, so each keeps its ad
+                            // while the list scrolls.
+                            key: ValueKey('names-native-$index'),
                             type: ScreenAds.namesAllah,
                             height: 260,
                             margin: const EdgeInsets.only(bottom: 10),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: kAdBackground,
                               borderRadius: BorderRadius.circular(18),
                             ),
                           );
                         }
-                        if (index > _adAfter) index--;
-                      }
-                      final name = names[index];
-                      return _NameTile(
-                        name: name,
-                        onTap: () => _showName(name),
-                      );
-                    },
-                  ),
-          ),
-        ],
+                        final name =
+                            names[index -
+                                adSlots.where((slot) => slot < index).length];
+                        return _NameTile(
+                          name: name,
+                          onTap: () => _showName(name),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }

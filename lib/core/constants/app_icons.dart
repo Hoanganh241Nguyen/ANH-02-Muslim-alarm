@@ -80,6 +80,13 @@ class AppIcons {
   static const IconData skipNext = Icons.skip_next_rounded;
   static const IconData skipPrevious = Icons.skip_previous_rounded;
   static const IconData star = Icons.star_rounded;
+  static const IconData download = Icons.download_rounded;
+  static const IconData downloadDone = Icons.download_done_rounded;
+  static const IconData deleteOutline = Icons.delete_outline_rounded;
+  static const IconData offlinePin = Icons.offline_pin_rounded;
+  static const IconData lock = Icons.lock_rounded;
+  static const IconData translate = Icons.translate_rounded;
+  static const IconData headphones = Icons.headphones_rounded;
   static const IconData starRate = Icons.star_rate_rounded;
   static const IconData stars = Icons.stars_rounded;
   static const IconData sync = Icons.sync_rounded;

@@ -80,6 +80,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         private const val REQUEST_DISMISS_OFFSET = 20_000
         private const val REQUEST_SNOOZE_OFFSET = 30_000
         private const val REQUEST_FALLBACK_OFFSET = 40_000
+        private const val REQUEST_CONTENT_OFFSET = 50_000
 
         /** A screen or Dart call may not start the athan more than this long after its time. */
         private const val MAX_RING_DELAY_MS = 60 * 60 * 1000L
@@ -242,6 +243,15 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 activityIntent(context, alarm),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
+            // Tapping the notification opens the app on its in-app prayer screen. Only the
+            // full-screen intent opens the alarm overlay: when the user (or Android) does not
+            // allow the overlay, a tap must not bring it up anyway.
+            val contentPendingIntent = PendingIntent.getActivity(
+                context,
+                alarm.id + REQUEST_CONTENT_OFFSET,
+                appIntent(context, alarm),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
             val dismissPendingIntent = PendingIntent.getBroadcast(
                 context,
                 alarm.id + REQUEST_DISMISS_OFFSET,
@@ -272,11 +282,20 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 .setOngoing(true)
                 .setAutoCancel(false)
                 .setFullScreenIntent(openPendingIntent, true)
-                .setContentIntent(openPendingIntent)
+                .setContentIntent(contentPendingIntent)
                 .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Tắt", dismissPendingIntent)
                 .addAction(android.R.drawable.ic_popup_sync, "Nhắc lại 10 phút", snoozePendingIntent)
                 .build()
         }
+
+        /** MainActivity with the alarm payload: Flutter pushes its in-app prayer screen. */
+        private fun appIntent(context: Context, alarm: PrayerAlarmData): Intent =
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+                alarm.putInto(this)
+            }
 
         private fun activityIntent(context: Context, alarm: PrayerAlarmData): Intent =
             Intent(context, PrayerAlarmActivity::class.java).apply {
@@ -318,6 +337,9 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         }
 
         private fun launchAlarmActivity(context: Context, alarm: PrayerAlarmData) {
+            // On an unlocked screen in use, only an app with an overlay window may open
+            // the alarm screen from the background (the notification stays a heads-up).
+            if (AlarmOverlayLauncher.launch(context, activityIntent(context, alarm))) return
             val openPendingIntent = PendingIntent.getActivity(
                 context,
                 alarm.id + REQUEST_OPEN_OFFSET,

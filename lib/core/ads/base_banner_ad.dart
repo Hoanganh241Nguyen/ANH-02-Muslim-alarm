@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_preloader.dart';
+import 'ads_service.dart';
 import 'ad_shimmer.dart';
+import 'ad_revenue_logger.dart';
 import 'ad_unit_ids.dart';
 import '../../injection_container.dart';
 import '../services/remote_config_service.dart';
@@ -16,21 +18,24 @@ class BaseBannerAd extends StatefulWidget {
     super.key,
     required this.type,
     this.collapsibleDirection,
-    this.backgroundColor = Colors.white,
+    this.backgroundColor,
     this.useAdaptiveSize = true,
-    this.loadTimeout,
+    this.loadTimeout = const Duration(seconds: 15),
     this.onLoaded,
     this.onUnavailable,
   });
 
   final ScreenAds type;
   final CollapsibleDirection? collapsibleDirection;
-  final Color backgroundColor;
+
+  /// Strip behind the banner and its shimmer; the skin's surface when null,
+  /// so an empty slot never shows as a white band on the dark app.
+  final Color? backgroundColor;
   final bool useAdaptiveSize;
 
-  /// How long to wait for an ad before the slot collapses for good. When
-  /// null the shimmer stays until the request finishes, and the slot only
-  /// collapses if it fails.
+  /// How long to wait for an ad before the slot collapses for good, so a
+  /// request that never answers does not leave a placeholder forever. When
+  /// null the shimmer stays until the request finishes.
   final Duration? loadTimeout;
 
   /// Called once the banner is on screen.
@@ -45,7 +50,9 @@ class BaseBannerAd extends StatefulWidget {
 
 class _BaseBannerAdState extends State<BaseBannerAd>
     with WidgetsBindingObserver {
-  static const _minimumShimmerDuration = Duration(seconds: 2);
+  /// Shown the moment it loads (it used to wait out 2 s of shimmer); this
+  /// only avoids a one-frame shimmer flash.
+  static const _minimumShimmerDuration = Duration(milliseconds: 150);
 
   BannerAd? _bannerAd;
   Timer? _minimumShimmerTimer;
@@ -178,6 +185,10 @@ class _BaseBannerAdState extends State<BaseBannerAd>
         onAdClicked: (_) {
           _reloadOnResume = true;
         },
+        onPaidEvent: AdRevenueLogger.callback(
+          format: 'banner',
+          placement: 'banner_${widget.type.name}',
+        ),
       ),
     );
 
@@ -203,18 +214,22 @@ class _BaseBannerAdState extends State<BaseBannerAd>
   @override
   Widget build(BuildContext context) {
     final ad = _bannerAd;
-    if (_hideAdSlot) return const SizedBox.shrink();
+    if (_hideAdSlot || !AdsService.instance.enabled) {
+      return const SizedBox.shrink();
+    }
+    final background = widget.backgroundColor ?? kAdBackground;
     if (ad == null || !_canShowAd) {
       return AdShimmer(
         height: _expectedHeight ?? AdSize.banner.height.toDouble(),
-        backgroundColor: widget.backgroundColor,
+        backgroundColor: background,
+        layout: AdShimmerLayout.banner,
       );
     }
 
     // Full-width strip, so a fixed-size banner sits centered like the
     // shimmer before it.
     return ColoredBox(
-      color: widget.backgroundColor,
+      color: background,
       child: SizedBox(
         width: double.infinity,
         height: ad.size.height.toDouble(),

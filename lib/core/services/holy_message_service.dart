@@ -52,6 +52,22 @@ class HolyMessageService {
 
   int getRandomMessageIndex() => Random().nextInt(_messageCount);
 
+  /// Shows a reminder now (from the Home toolkit), whatever the date; also
+  /// counts as today's daily message.
+  Future<void> showMessage(BuildContext context) {
+    return showDialog(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: .6),
+      builder: (context) => _HolyMessageDialog(
+        messageIndex: getRandomMessageIndex(),
+        onClose: () {
+          markAsShown();
+          Navigator.pop(context);
+        },
+      ),
+    );
+  }
+
   /// Shows today's message once a day; completes when it is closed (or at
   /// once when there is nothing to show).
   Future<void> showDailyMessageIfNeeded(BuildContext context) async {
@@ -62,7 +78,7 @@ class HolyMessageService {
     final messageIndex = getRandomMessageIndex();
     await showDialog(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: .34),
+      barrierColor: Colors.black.withValues(alpha: .6),
       builder: (context) => _HolyMessageDialog(
         messageIndex: messageIndex,
         onClose: () {
@@ -150,7 +166,7 @@ class _HolyMessageDialog extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: AppTypography.body(
                   context,
-                  color: text.withValues(alpha: .82),
+                  color: text.withValues(alpha: .95),
                   size: 13,
                   weight: FontWeight.w600,
                 ),

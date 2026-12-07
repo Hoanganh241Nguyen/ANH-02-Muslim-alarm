@@ -8,9 +8,14 @@ import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/theme/compass_theme.dart';
+import '../../../../core/theme/skin_controller.dart';
 import '../../../../core/widgets/app_settings_button.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../providers/qibla_provider.dart';
+import '../widgets/compass_effects.dart';
+import '../../../skins/presentation/pages/skin_page.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
 
 part 'qibla_page_parts/qibla_painters.dart';
 part 'qibla_page_parts/qibla_compass.dart';
@@ -41,8 +46,24 @@ class _QiblaPageState extends State<QiblaPage> {
     AnalyticsService().trackScreenView('qibla_page', source: 'page_init');
   }
 
+  QiblaProvider? _visibilityProvider;
+
+  /// The compass only runs while this page is on screen: TickerMode is off
+  /// when its tab is hidden or another route covers it.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final provider = context.read<QiblaProvider>();
+    if (_visibilityProvider != provider) {
+      _visibilityProvider?.setTabVisible(false);
+      _visibilityProvider = provider;
+    }
+    provider.setTabVisible(TickerMode.valuesOf(context).enabled);
+  }
+
   @override
   void dispose() {
+    _visibilityProvider?.setTabVisible(false);
     _lastProvider?.removeListener(_onProviderUpdate);
     _mapController.dispose();
     super.dispose();
@@ -164,51 +185,53 @@ class _QiblaPageState extends State<QiblaPage> {
         final heading = provider.direction ?? 0;
         final isAligned = _wasAligned;
 
-        return Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            bottom: false,
-            child: Stack(
-              children: [
-                Positioned.fill(child: _buildBackgroundScrim()),
-                Column(
-                  children: [
-                    _buildHeader(),
-                    Expanded(
-                      child: _showMap
-                          ? _buildMapView(provider)
-                          : SingleChildScrollView(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
+        return AppBarScrollHide(
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            body: SafeArea(
+              bottom: false,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: _buildBackgroundScrim()),
+                  Column(
+                    children: [
+                      _buildHeader(),
+                      Expanded(
+                        child: _showMap
+                            ? _buildMapView(provider)
+                            : SingleChildScrollView(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                ),
+                                child: Column(
+                                  children: [
+                                    const SizedBox(height: 10),
+                                    _buildStatusTag(
+                                      isAligned,
+                                      isCalibrating: provider.direction == null,
+                                    ),
+                                    const SizedBox(height: 24),
+                                    _buildDirectionText(
+                                      heading,
+                                      provider.distanceToMecca,
+                                    ),
+                                    const SizedBox(height: 30),
+                                    _buildCompass(
+                                      _currentHeading,
+                                      _currentQiblaRel,
+                                      isAligned,
+                                    ),
+                                    const SizedBox(height: 40),
+                                    _buildInfoBox(),
+                                    const SizedBox(height: 20),
+                                  ],
+                                ),
                               ),
-                              child: Column(
-                                children: [
-                                  const SizedBox(height: 10),
-                                  _buildStatusTag(
-                                    isAligned,
-                                    isCalibrating: provider.direction == null,
-                                  ),
-                                  const SizedBox(height: 24),
-                                  _buildDirectionText(
-                                    heading,
-                                    provider.distanceToMecca,
-                                  ),
-                                  const SizedBox(height: 30),
-                                  _buildCompass(
-                                    _currentHeading,
-                                    _currentQiblaRel,
-                                    isAligned,
-                                  ),
-                                  const SizedBox(height: 40),
-                                  _buildInfoBox(),
-                                  const SizedBox(height: 20),
-                                ],
-                              ),
-                            ),
-                    ),
-                  ],
-                ),
-              ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         );
@@ -265,10 +288,8 @@ class _QiblaPageState extends State<QiblaPage> {
         : AppColors.emerald;
     return AppTopBar(
       title: AppLocalizations.of(context).qibla,
-      leadingIcon: AppIcons.locationOn,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       titleColor: titleColor,
-      iconColor: accent,
       actions: [
         AppTopBarIcon(
           icon: AppIcons.map,
@@ -277,6 +298,15 @@ class _QiblaPageState extends State<QiblaPage> {
           tooltip: AppLocalizations.of(context).qiblaMap,
           onTap: _showMapView,
         ),
+        if (SkinController.compassSkinsEnabled)
+          AppTopBarIcon(
+            icon: Icons.palette_outlined,
+            color: accent,
+            backgroundColor: accent.withValues(alpha: 0.14),
+            tooltip: AppLocalizations.of(context).compassChange,
+            onTap: () =>
+                SkinPage.open(context, initialTab: SkinPage.compassTab),
+          ),
         const AppSettingsButton(),
       ],
     );

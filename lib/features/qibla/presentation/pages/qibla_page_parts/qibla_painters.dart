@@ -139,330 +139,93 @@ class MapLinePainter extends CustomPainter {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// 3D Islamic Qibla compass — painters
-// The compass is drawn at a 320×320 reference and scaled to the given size,
-// so every radius below is expressed against that reference.
+// Qibla compass — painted layers over the bezel and dial artwork
+// (see CompassTheme). Sizes are expressed against a 320×320 reference.
 // ─────────────────────────────────────────────────────────────────────────
 
-const List<Color> _kGoldSweep = [
-  Color(0xFF6B4E0C),
-  Color(0xFFFFE58A),
-  Color(0xFFD4AF37),
-  Color(0xFF8A6410),
-  Color(0xFFFFF6D8),
-  Color(0xFFB8860B),
-  Color(0xFF6B4E0C),
-];
-const List<double> _kGoldSweepStops = [0, 0.18, 0.34, 0.5, 0.68, 0.85, 1];
+/// Cardinal letters on small metal badges, painted on the turning dial.
+class CardinalBadgesPainter extends CustomPainter {
+  const CardinalBadgesPainter({required this.theme});
 
-/// Builds an N-pointed star path centred on [c].
-Path _starPath(Offset c, double outer, double inner, int points, double rot) {
-  final path = Path();
-  final total = points * 2;
-  for (var i = 0; i < total; i++) {
-    final r = i.isEven ? outer : inner;
-    final a = rot + i * math.pi / points;
-    final p = Offset(c.dx + r * math.cos(a), c.dy + r * math.sin(a));
-    if (i == 0) {
-      path.moveTo(p.dx, p.dy);
-    } else {
-      path.lineTo(p.dx, p.dy);
-    }
-  }
-  return path..close();
-}
-
-void _drawLabel(
-  Canvas canvas,
-  Offset center,
-  String text,
-  double fontSize,
-  Color color,
-) {
-  final tp = TextPainter(
-    text: TextSpan(
-      text: text,
-      style: TextStyle(
-        color: color,
-        fontSize: fontSize,
-        fontWeight: FontWeight.w800,
-        fontFamily: 'serif',
-      ),
-    ),
-    textDirection: TextDirection.ltr,
-  )..layout();
-  tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
-}
-
-/// Static chrome: beveled gold rim, domed emerald band with embossed
-/// starlets, inner bezel and the cream dial face with an inset shadow.
-class CompassChromePainter extends CustomPainter {
-  const CompassChromePainter();
+  final CompassTheme theme;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final m = theme.metal;
     final w = size.width;
     final c = Offset(w / 2, w / 2);
     final u = w / 320;
-    double r(double v) => v * u;
+    final dialR = w / 2 * theme.dialScale;
+    final at = dialR * .8;
+    final badge = 12.5 * u;
 
-    Shader goldShader(double radius) => SweepGradient(
-      colors: _kGoldSweep,
-      stops: _kGoldSweepStops,
-    ).createShader(Rect.fromCircle(center: c, radius: radius));
-
-    // Lift the whole medallion off the background.
-    canvas.drawCircle(
-      c.translate(0, r(7)),
-      r(150),
-      Paint()
-        ..color = const Color(0x73000000)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(10)),
-    );
-
-    // Outer metallic gold rim.
-    canvas.drawCircle(c, r(150), Paint()..shader = goldShader(r(150)));
-    canvas.drawCircle(
-      c,
-      r(149),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r(1.5)
-        ..color = const Color(0x99FFF6D8),
-    );
-
-    // Domed emerald band.
-    canvas.drawCircle(
-      c,
-      r(140),
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.2, -0.34),
-          radius: 0.95,
-          colors: [Color(0xFF1A9C81), Color(0xFF0F6B5A), Color(0xFF053526)],
-          stops: [0, 0.55, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: r(140))),
-    );
-    canvas.drawCircle(
-      c,
-      r(140),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r(2)
-        ..color = const Color(0xFF04241A),
-    );
-
-    // Embossed gold starlets around the band.
-    for (var i = 0; i < 8; i++) {
-      final a = i * math.pi / 4 - math.pi / 2;
-      final cardinal = i.isEven;
-      final s = cardinal ? r(9) : r(7);
-      final center = Offset(
-        c.dx + r(131) * math.cos(a),
-        c.dy + r(131) * math.sin(a),
-      );
-      final star = _starPath(center, s, s * 0.42, 8, 0);
-      canvas.drawPath(
-        star.shift(Offset(0, r(1.2))),
+    const letters = ['N', 'E', 'S', 'W'];
+    for (var i = 0; i < 4; i++) {
+      final a = -math.pi / 2 + i * math.pi / 2;
+      final p = Offset(c.dx + at * math.cos(a), c.dy + at * math.sin(a));
+      final north = i == 0;
+      canvas.drawCircle(
+        p.translate(0, 1.5 * u),
+        badge,
         Paint()
           ..color = const Color(0x66000000)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(1)),
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 2 * u),
       );
-      canvas.drawPath(
-        star,
+      canvas.drawCircle(
+        p,
+        badge,
         Paint()
-          ..shader = const RadialGradient(
-            center: Alignment(-0.3, -0.35),
-            radius: 0.9,
-            colors: [Color(0xFFFFF6D8), Color(0xFFEBC96C), Color(0xFFC79B2E)],
-            stops: [0, 0.5, 1],
-          ).createShader(Rect.fromCircle(center: center, radius: s)),
+          ..shader = RadialGradient(
+            center: const Alignment(-.3, -.35),
+            colors: north
+                ? [Color.lerp(theme.north, Colors.white, .25)!, theme.north]
+                : [m.light, m.mid],
+          ).createShader(Rect.fromCircle(center: p, radius: badge)),
       );
+      canvas.drawCircle(
+        p,
+        badge,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (north ? 1.8 : 1.2) * u
+          ..color = north ? m.mid : m.dark.withValues(alpha: .7),
+      );
+      // Keep the letter upright relative to the dial's north.
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(a + math.pi / 2);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: letters[i],
+          style: TextStyle(
+            color: north ? Colors.white : m.dark,
+            fontSize: (north ? 14.5 : 13) * u,
+            fontWeight: FontWeight.w900,
+            fontFamily: 'serif',
+            height: 1,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
+      canvas.restore();
     }
-
-    // Inner gold bezel.
-    canvas.drawCircle(c, r(118), Paint()..shader = goldShader(r(118)));
-
-    // Cream dial face (slightly domed).
-    canvas.drawCircle(
-      c,
-      r(110),
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.16, -0.36),
-          radius: 1.0,
-          colors: [
-            Color(0xFFFFFFFC),
-            Color(0xFFFBF7EF),
-            Color(0xFFEDE3CC),
-            Color(0xFFD8C9A6),
-          ],
-          stops: [0, 0.58, 0.86, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: r(110))),
-    );
-
-    // Concave inset shadow near the rim.
-    canvas.drawCircle(
-      c,
-      r(106),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r(8)
-        ..color = const Color(0x669C8A5E)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(4)),
-    );
-
-    // Faint guilloche rings.
-    final guilloche = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = r(1)
-      ..color = const Color(0x29C79B2E);
-    canvas.drawCircle(c, r(96), guilloche);
-    canvas.drawCircle(c, r(60), guilloche);
-
-    // Fixed north/top marker — downward-pointing triangle on the outer gold rim
-    // at 12 o'clock. Drawn last so it sits on top of all other chrome layers.
-    final markerTip = Offset(c.dx, c.dy - r(133));
-    final markerLeft = Offset(c.dx - r(9), c.dy - r(148));
-    final markerRight = Offset(c.dx + r(9), c.dy - r(148));
-    final markerPath = Path()
-      ..moveTo(markerTip.dx, markerTip.dy)
-      ..lineTo(markerLeft.dx, markerLeft.dy)
-      ..lineTo(markerRight.dx, markerRight.dy)
-      ..close();
-    // Drop shadow.
-    canvas.drawPath(
-      markerPath.shift(Offset(0, r(2))),
-      Paint()
-        ..color = const Color(0x66000000)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(3)),
-    );
-    // Bright gold fill.
-    canvas.drawPath(
-      markerPath,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFF6D8), Color(0xFFD4AF37)],
-        ).createShader(Rect.fromPoints(markerLeft, markerTip) ),
-    );
-    // Dark gold outline.
-    canvas.drawPath(
-      markerPath,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r(1.5)
-        ..color = const Color(0xFF6B4E0C),
-    );
   }
 
   @override
-  bool shouldRepaint(CompassChromePainter oldDelegate) => false;
+  bool shouldRepaint(CardinalBadgesPainter oldDelegate) =>
+      oldDelegate.theme != theme;
 }
 
-/// Rotating dial card: the raised 8-pointed Khatam star and cardinal letters.
-class KhatamRosePainter extends CustomPainter {
-  const KhatamRosePainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final c = Offset(w / 2, w / 2);
-    final u = w / 320;
-    double r(double v) => v * u;
-
-    final star = _starPath(c, r(92), r(40), 8, -math.pi / 2);
-
-    // Drop shadow to raise the star off the face.
-    canvas.drawPath(
-      star.shift(Offset(0, r(4))),
-      Paint()
-        ..color = const Color(0x59000000)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(5)),
-    );
-
-    // Beveled emerald body (light top-left → dark bottom-right).
-    canvas.drawPath(
-      star,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF1AA085), Color(0xFF0F6B5A), Color(0xFF063F2E)],
-          stops: [0, 0.48, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: r(92))),
-    );
-
-    // Shade the lower-right arms for extra volume.
-    final shade = Paint()..color = const Color(0x59062A20);
-    canvas.drawPath(
-      _starArm(c, r(92), r(40), 8, -math.pi / 2, 2),
-      shade,
-    );
-    canvas.drawPath(
-      _starArm(c, r(92), r(40), 8, -math.pi / 2, 3),
-      shade,
-    );
-
-    // Gold beveled edge.
-    canvas.drawPath(
-      star,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r(3)
-        ..strokeJoin = StrokeJoin.round
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFF6D8), Color(0xFFD4AF37), Color(0xFF8A6410)],
-          stops: [0, 0.5, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: r(92))),
-    );
-
-    // Highlight the north arm in emerald-green.
-    canvas.drawPath(
-      _starArm(c, r(92), r(40), 8, -math.pi / 2, 0),
-      Paint()..color = AppColors.successGreen,
-    );
-
-    // Cardinal letters — positioned with breathing room outside the star tips
-    // on the cream dial face so they are always legible against a light background.
-    _drawLabel(canvas, c.translate(0, -r(103)), 'N', r(16), const Color(0xFF5A3A08));
-    _drawLabel(canvas, c.translate(r(103), 0), 'E', r(14), const Color(0xFF7A5A0C));
-    _drawLabel(canvas, c.translate(0, r(103)), 'S', r(14), const Color(0xFF7A5A0C));
-    _drawLabel(canvas, c.translate(-r(103), 0), 'W', r(14), const Color(0xFF7A5A0C));
-  }
-
-  /// A single triangular arm (outer point + its two neighbouring inner
-  /// vertices) of the star at [index].
-  Path _starArm(
-    Offset c,
-    double outer,
-    double inner,
-    int points,
-    double rot,
-    int index,
-  ) {
-    final aOuter = rot + (index * 2) * math.pi / points;
-    final aPrev = rot + (index * 2 - 1) * math.pi / points;
-    final aNext = rot + (index * 2 + 1) * math.pi / points;
-    return Path()
-      ..moveTo(c.dx + inner * math.cos(aPrev), c.dy + inner * math.sin(aPrev))
-      ..lineTo(c.dx + outer * math.cos(aOuter), c.dy + outer * math.sin(aOuter))
-      ..lineTo(c.dx + inner * math.cos(aNext), c.dy + inner * math.sin(aNext))
-      ..close();
-  }
-
-  @override
-  bool shouldRepaint(KhatamRosePainter oldDelegate) => false;
-}
-
-/// Rotating gold needle pointing toward the Qibla (green when aligned).
+/// Rotating metal needle pointing toward the Qibla (green when aligned).
 class QiblaNeedlePainter extends CustomPainter {
-  const QiblaNeedlePainter({required this.isAligned});
+  const QiblaNeedlePainter({
+    required this.isAligned,
+    this.theme = CompassTheme.emerald,
+  });
 
   final bool isAligned;
+  final CompassTheme theme;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -472,7 +235,7 @@ class QiblaNeedlePainter extends CustomPainter {
     double r(double v) => v * u;
 
     final tip = c.translate(0, -r(90));
-    final halfW = r(11);
+    final halfW = r(10);
     final left = Path()
       ..moveTo(c.dx, c.dy)
       ..lineTo(c.dx - halfW, c.dy)
@@ -484,11 +247,12 @@ class QiblaNeedlePainter extends CustomPainter {
       ..lineTo(tip.dx, tip.dy)
       ..close();
     final tail = Path()
-      ..moveTo(c.dx, c.dy)
-      ..lineTo(c.dx - r(6), c.dy + r(20))
-      ..lineTo(c.dx + r(6), c.dy + r(20))
+      ..moveTo(c.dx - halfW, c.dy)
+      ..lineTo(c.dx, c.dy + r(30))
+      ..lineTo(c.dx + halfW, c.dy)
       ..close();
 
+    final m = theme.metal;
     final Color lightA;
     final Color lightB;
     final Color darkA;
@@ -499,42 +263,39 @@ class QiblaNeedlePainter extends CustomPainter {
       darkA = const Color(0xFF059669);
       darkB = const Color(0xFF064E3B);
     } else {
-      lightA = const Color(0xFFFFF6D8);
-      lightB = const Color(0xFFE4C063);
-      darkA = const Color(0xFFB8860B);
-      darkB = const Color(0xFF6B4E0C);
+      lightA = m.light;
+      lightB = m.mid;
+      darkA = Color.lerp(m.mid, m.dark, .45)!;
+      darkB = m.dark;
     }
 
-    // Soft shadow under the needle.
-    canvas.drawPath(
-      left.shift(Offset(r(1.5), r(4))),
-      Paint()
-        ..color = const Color(0x4D000000)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(4)),
-    );
-    canvas.drawPath(
-      right.shift(Offset(r(1.5), r(4))),
-      Paint()
-        ..color = const Color(0x4D000000)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(4)),
-    );
+    final shadow = Paint()
+      ..color = const Color(0x66000000)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(4));
+    for (final part in [left, right, tail]) {
+      canvas.drawPath(part.shift(Offset(r(1.5), r(4))), shadow);
+    }
 
-    final rect = Rect.fromPoints(tip, c.translate(0, r(20)));
+    final rect = Rect.fromPoints(tip, c.translate(0, r(30)));
     canvas.drawPath(
       left,
       Paint()
-        ..shader = LinearGradient(
-          colors: [lightA, lightB],
-        ).createShader(rect),
+        ..shader = LinearGradient(colors: [lightA, lightB]).createShader(rect),
     );
     canvas.drawPath(
       right,
       Paint()
+        ..shader = LinearGradient(colors: [darkA, darkB]).createShader(rect),
+    );
+    canvas.drawPath(
+      tail,
+      Paint()
         ..shader = LinearGradient(
-          colors: [darkA, darkB],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [Color.lerp(m.dark, Colors.black, .2)!, m.dark],
         ).createShader(rect),
     );
-    canvas.drawPath(tail, Paint()..color = darkA);
 
     // Bright central spine.
     canvas.drawLine(
@@ -542,80 +303,117 @@ class QiblaNeedlePainter extends CustomPainter {
       tip,
       Paint()
         ..strokeWidth = r(1)
-        ..color = const Color(0xB3FFF6D8),
+        ..color = Colors.white.withValues(alpha: .6),
     );
   }
 
   @override
   bool shouldRepaint(QiblaNeedlePainter oldDelegate) =>
-      oldDelegate.isAligned != isAligned;
+      oldDelegate.isAligned != isAligned || oldDelegate.theme != theme;
 }
 
-/// Top overlay: glossy glass sheen and the domed centre hub.
+/// Top overlay: glossy glass sheen over the dial and the domed centre hub.
 class CompassGlassPainter extends CustomPainter {
-  const CompassGlassPainter();
+  const CompassGlassPainter({this.theme = CompassTheme.emerald});
+
+  final CompassTheme theme;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final m = theme.metal;
     final w = size.width;
     final c = Offset(w / 2, w / 2);
     final u = w / 320;
     double r(double v) => v * u;
+    final dialR = w / 2 * theme.dialScale;
 
     // Glass sheen over the upper face.
     canvas.save();
-    canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: r(110))));
+    canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: dialR)));
     canvas.drawRect(
       Offset.zero & size,
       Paint()
-        ..shader = RadialGradient(
-          colors: const [Color(0x59FFFFFF), Color(0x00FFFFFF)],
-        ).createShader(
-          Rect.fromCircle(center: c.translate(0, -r(64)), radius: r(120)),
-        ),
+        ..shader =
+            RadialGradient(
+              colors: [
+                Colors.white.withValues(alpha: theme.darkDial ? .12 : .22),
+                const Color(0x00FFFFFF),
+              ],
+            ).createShader(
+              Rect.fromCircle(
+                center: c.translate(-dialR * .25, -dialR * .55),
+                radius: dialR * 1.05,
+              ),
+            ),
     );
     canvas.restore();
+
+    // Fixed marker at 12 o'clock: where the phone points.
+    final tipY = c.dy - dialR + r(9);
+    final marker = Path()
+      ..moveTo(c.dx, tipY)
+      ..lineTo(c.dx - r(8), tipY - r(14))
+      ..lineTo(c.dx + r(8), tipY - r(14))
+      ..close();
+    canvas.drawPath(
+      marker.shift(Offset(0, r(2))),
+      Paint()
+        ..color = const Color(0x77000000)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(2.5)),
+    );
+    canvas.drawPath(
+      marker,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [m.light, m.mid],
+        ).createShader(marker.getBounds()),
+    );
+    canvas.drawPath(
+      marker,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r(1.2)
+        ..color = m.dark,
+    );
 
     // Domed centre hub (rivet).
     canvas.drawCircle(
       c.translate(0, r(2)),
-      r(17),
+      r(15),
       Paint()
-        ..color = const Color(0x55000000)
+        ..color = const Color(0x66000000)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, r(3)),
     );
     canvas.drawCircle(
       c,
-      r(17),
+      r(15),
       Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.3, -0.3),
+        ..shader = RadialGradient(
+          center: const Alignment(-0.3, -0.3),
           radius: 0.9,
-          colors: [
-            Color(0xFFFFF6D8),
-            Color(0xFFEBC96C),
-            Color(0xFFC79B2E),
-            Color(0xFF7A5810),
-          ],
-          stops: [0, 0.45, 0.78, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: r(17))),
+          colors: [m.light, m.mid, Color.lerp(m.mid, m.dark, .4)!, m.dark],
+          stops: const [0, 0.45, 0.78, 1],
+        ).createShader(Rect.fromCircle(center: c, radius: r(15))),
     );
     canvas.drawCircle(
       c,
-      r(17),
+      r(15),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = r(1)
-        ..color = const Color(0xFF5F4708),
+        ..color = m.dark,
     );
-    canvas.drawCircle(c, r(7), Paint()..color = const Color(0xFF064E3B));
+    canvas.drawCircle(c, r(6), Paint()..color = theme.hubCore);
     canvas.drawCircle(
-      c.translate(-r(5), -r(5)),
-      r(3),
-      Paint()..color = const Color(0xB3FFF6D8),
+      c.translate(-r(4.5), -r(4.5)),
+      r(2.6),
+      Paint()..color = Colors.white.withValues(alpha: .75),
     );
   }
 
   @override
-  bool shouldRepaint(CompassGlassPainter oldDelegate) => false;
+  bool shouldRepaint(CompassGlassPainter oldDelegate) =>
+      oldDelegate.theme != theme;
 }

@@ -31,7 +31,10 @@ class _ProgressCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(999),
               child: LinearProgressIndicator(
-                value: provider.progress,
+                // Today's count against the goal, as the labels above say;
+                // the current round is already shown large below, and a
+                // reset must not empty this bar while "Today" stays.
+                value: (provider.stats.today / provider.goal).clamp(0.0, 1.0),
                 minHeight: 7,
                 backgroundColor: _tasbihAccent(context).withValues(alpha: .1),
                 valueColor: AlwaysStoppedAnimation(_tasbihAccent(context)),

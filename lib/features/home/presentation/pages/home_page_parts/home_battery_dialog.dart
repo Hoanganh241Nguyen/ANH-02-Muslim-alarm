@@ -5,6 +5,7 @@ extension _HomeBatteryDialog on _HomePageState {
     final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
+      barrierColor: Colors.black.withValues(alpha: .6),
       builder: (context) {
         final palette = _BatteryDialogPalette.of(context);
         return Dialog(
@@ -63,8 +64,8 @@ extension _HomeBatteryDialog on _HomePageState {
                         textAlign: TextAlign.center,
                         style: AppTypography.body(
                           context,
-                          color: palette.text.withValues(alpha: 0.68),
-                          size: 12,
+                          color: palette.text.withValues(alpha: 0.88),
+                          size: 13,
                           weight: FontWeight.w500,
                         ),
                       ),
@@ -307,8 +308,8 @@ extension _HomeBatteryDialog on _HomePageState {
                   subtitle,
                   style: AppTypography.caption(
                     context,
-                    color: palette.text.withValues(alpha: 0.58),
-                    size: 11,
+                    color: palette.text.withValues(alpha: 0.82),
+                    size: 12,
                     weight: FontWeight.w500,
                   ),
                 ),

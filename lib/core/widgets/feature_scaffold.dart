@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_icons.dart';
 import 'base_app_bar.dart';
+import 'app_bar_scroll_hide.dart';
 
 /// Page frame shared by the secondary feature screens (tracker style).
 class FeatureScaffold extends StatelessWidget {
@@ -24,24 +25,29 @@ class FeatureScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = AppColors.isDark(context);
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
-      appBar: AppBaseAppBar(
-        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-        leading: IconButton(
-          icon: Icon(
-            AppIcons.arrowBackIosNew,
-            color: AppColors.adaptiveText(context),
-            size: 20,
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
+        // Content scrolls under the frosted bar; bodies start below it with
+        // AppBaseAppBar.contentInset.
+        extendBodyBehindAppBar: true,
+        appBar: AppBaseAppBar(
+          backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
+          leading: IconButton(
+            icon: Icon(
+              AppIcons.arrowBackIosNew,
+              color: AppColors.adaptiveText(context),
+              size: 20,
+            ),
+            onPressed: () => Navigator.pop(context),
           ),
-          onPressed: () => Navigator.pop(context),
+          title: title,
+          subtitle: subtitle,
+          actions: actions,
         ),
-        title: title,
-        subtitle: subtitle,
-        actions: actions,
+        body: body,
+        bottomNavigationBar: bottom,
       ),
-      body: body,
-      bottomNavigationBar: bottom,
     );
   }
 }

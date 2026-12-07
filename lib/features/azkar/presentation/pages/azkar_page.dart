@@ -9,8 +9,10 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/feature_scaffold.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
+import '../../data/azkar_progress_store.dart';
 import '../../data/azkar_repository.dart';
 import 'azkar_reader_page.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 /// Categories of remembrance; the morning and evening ones come first.
 class AzkarPage extends StatefulWidget {
@@ -53,7 +55,12 @@ class _AzkarPageState extends State<AzkarPage> {
           final featured = categories.take(2).toList();
           final rest = categories.skip(2).toList();
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              AppBaseAppBar.bodyInset(context) + 16,
+              20,
+              28,
+            ),
             children: [
               Row(
                 children: [
@@ -127,36 +134,59 @@ class _FeaturedTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final progress = AzkarProgressStore.instance..ensureLoaded();
     return FeatureCard(
       onTap: onTap,
       highlight: true,
       child: SizedBox(
         height: 104,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FeatureIcon(category.icon, color: AppColors.softGold),
-            const Spacer(),
-            Text(
-              category.title(l10n),
-              style: AppTypography.body(
-                context,
-                size: 15,
-                weight: FontWeight.w900,
-              ),
-            ),
-            Text(
-              l10n.azkarCount(category.items.length),
-              style: AppTypography.caption(context),
-            ),
-          ],
+        child: ListenableBuilder(
+          listenable: progress,
+          builder: (context, _) {
+            final done = progress.isDone(category.key);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    FeatureIcon(category.icon, color: AppColors.softGold),
+                    const Spacer(),
+                    if (done)
+                      Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.adaptiveAccent(context),
+                        size: 22,
+                      ),
+                  ],
+                ),
+                const Spacer(),
+                Text(
+                  category.title(l10n),
+                  style: AppTypography.body(
+                    context,
+                    size: 15,
+                    weight: FontWeight.w900,
+                  ),
+                ),
+                Text(
+                  done
+                      ? l10n.azkarDoneToday
+                      : l10n.azkarCount(category.items.length),
+                  style: AppTypography.caption(
+                    context,
+                    color: done ? AppColors.adaptiveAccent(context) : null,
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 }
 
-/// Switch for the 7:00 / 17:00 azkar reminders, mirrored in Settings.
+/// Switch for the azkar reminders (after Fajr and Asr), mirrored in Settings.
 class _ReminderCard extends StatelessWidget {
   const _ReminderCard();
 
@@ -191,7 +221,7 @@ class _ReminderCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      l10n.azkarReminderSettingSubtitle,
+                      l10n.azkarReminderAfterPrayers(l10n.fajr, l10n.asr),
                       style: AppTypography.caption(context),
                     ),
                   ],

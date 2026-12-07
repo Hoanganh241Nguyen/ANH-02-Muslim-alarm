@@ -17,6 +17,7 @@ import '../home/domain/entities/prayer_time.dart';
 import '../home/presentation/providers/prayer_time_provider.dart';
 import '../onboarding/presentation/pages/onboarding_gate.dart';
 import 'ramadan_service.dart';
+import '../../core/widgets/base_app_bar.dart';
 
 class RamadanPage extends StatefulWidget {
   const RamadanPage({super.key});
@@ -65,7 +66,12 @@ class _RamadanPageState extends State<RamadanPage> {
       title: l10n.ramadanTitle,
       subtitle: l10n.ramadanSubtitle,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          AppBaseAppBar.contentInset(context) + 16,
+          20,
+          28,
+        ),
         children: [
           _StatusCard(status: status),
           const SizedBox(height: 14),
@@ -120,7 +126,7 @@ class _StatusCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [AppColors.emerald, AppColors.darkBackground],
@@ -129,11 +135,7 @@ class _StatusCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.nights_stay_rounded,
-            color: AppColors.softGold,
-            size: 40,
-          ),
+          Icon(Icons.nights_stay_rounded, color: AppColors.softGold, size: 40),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

@@ -4,7 +4,9 @@ import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:adhan/adhan.dart';
 
-class QiblaProvider extends ChangeNotifier {
+/// Compass and location for the Qibla screen. The sensors only run while the
+/// Qibla tab is on screen and the app is in the foreground.
+class QiblaProvider extends ChangeNotifier with WidgetsBindingObserver {
   double? _direction;
   double? get direction => _direction;
 
@@ -26,16 +28,51 @@ class QiblaProvider extends ChangeNotifier {
   String get errorMessage => _errorMessage;
 
   QiblaProvider() {
+    WidgetsBinding.instance.addObserver(this);
     init();
   }
+
+  bool _tabVisible = false;
+  bool _appVisible = true;
+  bool get _shouldListen => _isPermissionGranted && _tabVisible && _appVisible;
 
   Future<void> init() async {
     await _checkPermissions();
     if (_isPermissionGranted) {
-      _startListening();
+      _syncListening();
       // Initial location fetch
       await _updateLocation();
     }
+  }
+
+  /// Called by the main screen when the Qibla tab is shown or hidden.
+  void setTabVisible(bool visible) {
+    if (_tabVisible == visible) return;
+    _tabVisible = visible;
+    _syncListening();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final visible = state == AppLifecycleState.resumed;
+    if (_appVisible == visible) return;
+    _appVisible = visible;
+    _syncListening();
+  }
+
+  void _syncListening() {
+    if (_shouldListen) {
+      if (_compassSubscription == null) _startListening();
+    } else {
+      _stopListening();
+    }
+  }
+
+  void _stopListening() {
+    _compassSubscription?.cancel();
+    _compassSubscription = null;
+    _positionSubscription?.cancel();
+    _positionSubscription = null;
   }
 
   Future<void> _checkPermissions() async {
@@ -71,10 +108,11 @@ class QiblaProvider extends ChangeNotifier {
   }
 
   void _startListening() {
+    _stopListening();
     _compassSubscription = FlutterCompass.events?.listen((event) {
       double? heading = event.heading;
       if (heading == null) return;
-      
+
       if (_direction == null) {
         _direction = heading;
       } else {
@@ -89,21 +127,22 @@ class QiblaProvider extends ChangeNotifier {
 
     // Qibla direction only needs city-level accuracy; high accuracy makes
     // Google prompt for "Location Accuracy" again on every request.
-    _positionSubscription = Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.low,
-        distanceFilter: 100,
-      ),
-    ).listen(
-      (Position position) {
-        _currentPosition = position;
-        _calculateQiblaData(position);
-      },
-      onError: (Object e) {
-        _errorMessage = 'Failed to get location: $e';
-        notifyListeners();
-      },
-    );
+    _positionSubscription =
+        Geolocator.getPositionStream(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+            distanceFilter: 100,
+          ),
+        ).listen(
+          (Position position) {
+            _currentPosition = position;
+            _calculateQiblaData(position);
+          },
+          onError: (Object e) {
+            _errorMessage = 'Failed to get location: $e';
+            notifyListeners();
+          },
+        );
   }
 
   Future<void> _updateLocation() async {
@@ -125,20 +164,22 @@ class QiblaProvider extends ChangeNotifier {
     final coordinates = Coordinates(position.latitude, position.longitude);
     _qiblaDirection = Qibla(coordinates).direction;
 
-    _distanceToMecca = Geolocator.distanceBetween(
-      position.latitude,
-      position.longitude,
-      21.422487, // Precision Kaaba Latitude
-      39.826206, // Precision Kaaba Longitude
-    ) / 1000;
+    _distanceToMecca =
+        Geolocator.distanceBetween(
+          position.latitude,
+          position.longitude,
+          21.422487, // Precision Kaaba Latitude
+          39.826206, // Precision Kaaba Longitude
+        ) /
+        1000;
 
     notifyListeners();
   }
 
   @override
   void dispose() {
-    _compassSubscription?.cancel();
-    _positionSubscription?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    _stopListening();
     super.dispose();
   }
 }

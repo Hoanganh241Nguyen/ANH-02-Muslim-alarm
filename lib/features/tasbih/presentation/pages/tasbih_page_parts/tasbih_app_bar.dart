@@ -11,11 +11,15 @@ class _TasbihAppBar extends StatelessWidget {
     final accent = _tasbihAccent(context);
     return AppTopBar(
       title: AppLocalizations.of(context).tasbih,
-      leadingIcon: AppIcons.fingerprint,
       titleColor: accent,
-      iconColor: accent,
       padding: EdgeInsets.zero,
       actions: [
+        AppTopBarIcon(
+          icon: Icons.blur_circular_rounded,
+          color: _tasbihInk(context),
+          tooltip: AppLocalizations.of(context).skinChooseBeads,
+          onTap: () => SkinPage.open(context, initialTab: 1),
+        ),
         AppTopBarIcon(
           icon: AppIcons.add,
           color: _tasbihInk(context),

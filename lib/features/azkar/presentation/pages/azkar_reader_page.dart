@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'dart:async';
+
+import '../../../../core/ads/ad_policy.dart';
+import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/feature_scaffold.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../../core/services/islamic_reminders_service.dart';
+import '../../data/azkar_progress_store.dart';
 import '../../data/azkar_repository.dart';
+import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/services/reward_points_service.dart';
 
 /// Reads one category: tap a card to count it down; a finished card moves
-/// the list on to the next one.
+/// the list on to the next one. Today's counts are kept, so the reader picks
+/// up where it was left.
 class AzkarReaderPage extends StatefulWidget {
   const AzkarReaderPage({super.key, required this.category});
 
@@ -25,22 +34,49 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
 
   List<Zikr> get _items => widget.category.items;
 
+  final _progress = AzkarProgressStore.instance;
+
   @override
   void initState() {
     super.initState();
     _keys = [for (final _ in _items) GlobalKey()];
-    _reset();
+    _remaining = [for (final z in _items) z.count];
+    _progress.ensureLoaded().then((_) {
+      final saved = _progress.remaining(widget.category.key, _items.length);
+      if (saved != null && mounted) setState(() => _remaining = saved);
+    });
+  }
+
+  // Finished the whole category during this visit: leaving it is then a
+  // natural break for the in-app interstitial.
+  bool _finishedThisVisit = false;
+
+  @override
+  void dispose() {
+    if (_finishedThisVisit) {
+      unawaited(AdsService.instance.onNaturalBreak(InterBreak.azkarDone));
+    }
+    super.dispose();
   }
 
   void _reset() {
     _remaining = [for (final z in _items) z.count];
+    _save();
   }
+
+  void _save() => _progress.save(widget.category.key, _remaining);
 
   int get _doneCount => _remaining.where((r) => r == 0).length;
 
   void _tap(int index) {
     if (_remaining[index] == 0) return;
     setState(() => _remaining[index]--);
+    _save();
+    // One dhikr left: load the interstitial now, so it is ready when the
+    // finished category is closed (and is not loaded for unfinished ones).
+    if (_items.length - _doneCount <= 1) {
+      AdsService.instance.warmInterstitial(InterTrigger.azkarDone);
+    }
     if (_remaining[index] > 0) {
       HapticFeedback.selectionClick();
       return;
@@ -51,6 +87,10 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
         'azkar',
         'finish_${widget.category.key}',
       );
+      // Already read today: no need for today's reminder.
+      IslamicRemindersService.instance.skipAzkarToday(widget.category.key);
+      RewardPointsService.instance.complete(DailyTask.azkar);
+      _finishedThisVisit = true;
       return;
     }
     final next = _remaining.indexWhere((r) => r > 0, index);
@@ -86,6 +126,7 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
       ],
       body: Column(
         children: [
+          SizedBox(height: AppBaseAppBar.contentInset(context)),
           LinearProgressIndicator(
             value: _items.isEmpty ? 0 : _doneCount / _items.length,
             minHeight: 3,

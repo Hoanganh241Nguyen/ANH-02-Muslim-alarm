@@ -29,6 +29,43 @@ class MainActivity : AudioServiceActivity() {
     // gone. Dart can run and render well before that on a cold start.
     private var flutterUiDisplayed = false
 
+    // Whether the app came back to the front from a notification or alarm
+    // tap (not from the launcher or recents). The intent arrives before
+    // onResume, so Dart can ask at once instead of waiting for the plugin's
+    // tap callback; reset when the app goes to the background.
+    private var resumedFromNotification = false
+
+    // Whether the app itself opened another screen (system settings, the
+    // share sheet, Play billing, a browser, a full screen ad...) since Dart
+    // last asked. Returning from one of those is part of using the app, so
+    // no app open ad shows then; a return the user makes on their own
+    // (launcher, recents) always may. Plugins start these through this
+    // activity, and Activity.startActivity ends up in startActivityForResult.
+    private var launchedOwnActivity = false
+
+    // launchedOwnActivity as it was when the app went to the background.
+    private var stoppedForOwnActivity = false
+
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        launchedOwnActivity = true
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
+    override fun startIntentSenderForResult(
+        intent: android.content.IntentSender,
+        requestCode: Int,
+        fillInIntent: Intent?,
+        flagsMask: Int,
+        flagsValues: Int,
+        extraFlags: Int,
+        options: Bundle?,
+    ) {
+        launchedOwnActivity = true
+        super.startIntentSenderForResult(
+            intent, requestCode, fillInIntent, flagsMask, flagsValues, extraFlags, options,
+        )
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         captureAlarmPayload(intent)
@@ -42,6 +79,7 @@ class MainActivity : AudioServiceActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         captureAlarmPayload(intent)
+        resumedFromNotification = isNotificationIntent(intent)
         // Only forward an alarm carried by THIS intent: re-dispatching an old payload on
         // every launcher tap reopened the alarm screen (and its athan) after it was stopped.
         intent.getStringExtra(PrayerAlarmReceiver.EXTRA_PAYLOAD)
@@ -60,6 +98,11 @@ class MainActivity : AudioServiceActivity() {
             flutterEngine,
             "native_temple_small",
             NativeAdTemplateFactory(this, R.layout.layout_native_template_small)
+        )
+        GoogleMobileAdsPlugin.registerNativeAdFactory(
+            flutterEngine,
+            "native_language",
+            NativeAdTemplateFactory(this, R.layout.layout_native_template_language)
         )
         GoogleMobileAdsPlugin.registerNativeAdFactory(
             flutterEngine,
@@ -103,6 +146,13 @@ class MainActivity : AudioServiceActivity() {
         splashChannel?.setMethodCallHandler { call, result ->
             when (call.method) {
                 "isUiDisplayed" -> result.success(flutterUiDisplayed)
+                // Read by AppAds on resume (no app open ad then, R3).
+                "resumedFromNotification" -> result.success(resumedFromNotification)
+                // Read (and cleared) by AppAds on resume.
+                "returnedFromOwnActivity" -> {
+                    result.success(stoppedForOwnActivity)
+                    stoppedForOwnActivity = false
+                }
                 else -> result.notImplemented()
             }
         }
@@ -164,8 +214,32 @@ class MainActivity : AudioServiceActivity() {
         alarmBridge = null
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_temple_high")
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_temple_small")
+        GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_language")
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_fullscreen")
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        resumedFromNotification = false
+        stoppedForOwnActivity = launchedOwnActivity
+        launchedOwnActivity = false
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // A screen that did not send the app to the background (a dialog
+        // like activity) must not mark the next real return.
+        launchedOwnActivity = false
+    }
+
+    // flutter_local_notifications opens the app with SELECT_NOTIFICATION (or
+    // a *_NOTIFICATION_ACTION for buttons); the prayer alarm adds its payload.
+    private fun isNotificationIntent(intent: Intent?): Boolean {
+        if (intent == null) return false
+        val action = intent.action ?: ""
+        return action.contains("NOTIFICATION") ||
+            !intent.getStringExtra(PrayerAlarmReceiver.EXTRA_PAYLOAD).isNullOrBlank()
     }
 
     private fun captureAlarmPayload(intent: Intent?) {

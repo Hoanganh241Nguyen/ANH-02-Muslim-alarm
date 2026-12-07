@@ -9,12 +9,15 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_settings_button.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
+import '../../../skins/presentation/pages/skin_page.dart';
 import '../providers/tasbih_provider.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
 
 part 'tasbih_page_parts/custom_goal_config.dart';
 part 'tasbih_page_parts/custom_dhikr_sheet.dart';
@@ -32,7 +35,7 @@ part 'tasbih_page_parts/curved_string_painter.dart';
 part 'tasbih_page_parts/tasbih_bead.dart';
 part 'tasbih_page_parts/card_decoration.dart';
 
-const _emerald = AppColors.emerald;
+Color get _emerald => AppColors.emerald;
 const _gold = AppColors.classicGold;
 const _ink = AppColors.ink;
 

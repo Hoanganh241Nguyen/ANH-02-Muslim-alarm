@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../../core/services/reward_points_service.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/theme/skin_controller.dart';
 import '../../../../language/generated/app_localizations.dart';
 
 enum TasbihMode {
@@ -185,6 +187,42 @@ enum TasbihBeadShape {
   final Color highlightColor;
   String get imageAsset => 'assets/images/icon/beads/bead_lv$level.webp';
 
+  /// 0 = free from the start; other values mark a locked bead (they used
+  /// to be the dhikr goal), null = the top Premium bead.
+  int? get requiredDhikr => switch (level) {
+    <= 3 => 0,
+    4 => 500,
+    5 => 1000,
+    6 => 2000,
+    7 => 3300,
+    8 => 5000,
+    9 => 10000,
+    _ => null,
+  };
+
+  bool get premiumOnly => requiredDhikr == null;
+
+  /// Points that open this bead for good (RewardPointsService); null for
+  /// the free beads and the Premium-only top bead.
+  int? get pointsCost =>
+      requiredDhikr == null || requiredDhikr == 0 ? null : 40 * level - 40;
+
+  /// Key of this bead's rewarded-ad trial in SkinController.
+  String get trialKey => 'bead_$level';
+
+  String localizedName(AppLocalizations l10n) => switch (this) {
+    TasbihBeadShape.wood => l10n.beadWood,
+    TasbihBeadShape.greenJade => l10n.beadJade,
+    TasbihBeadShape.blackOnyx => l10n.beadOnyx,
+    TasbihBeadShape.lapisLazuli => l10n.beadLapis,
+    TasbihBeadShape.redCarnelian => l10n.beadCarnelian,
+    TasbihBeadShape.pearl => l10n.beadPearl,
+    TasbihBeadShape.amethyst => l10n.beadAmethyst,
+    TasbihBeadShape.turquoise => l10n.beadTurquoise,
+    TasbihBeadShape.tigersEye => l10n.beadTigersEye,
+    TasbihBeadShape.goldenEngraved => l10n.beadGolden,
+  };
+
   static TasbihBeadShape fromSavedName(String? name) {
     return TasbihBeadShape.values.firstWhere(
       (shape) => shape.name == name,
@@ -211,13 +249,21 @@ class TasbihProvider extends ChangeNotifier {
   Timer? _saveDebounce;
 
   TasbihBeadShape _beadShape = TasbihBeadShape.wood;
-  TasbihBeadShape get beadShape => _beadShape;
+
+  /// The chosen bead, or wood once its ad trial has ended.
+  TasbihBeadShape get beadShape =>
+      isBeadUnlocked(_beadShape) ? _beadShape : TasbihBeadShape.wood;
   final Set<int> _unlockedBeadLevels = {1, 2, 3};
   Set<int> get unlockedBeadLevels => Set.unmodifiable(_unlockedBeadLevels);
 
-  bool isBeadUnlocked(TasbihBeadShape shape) {
-    return _unlockedBeadLevels.contains(shape.level);
-  }
+  bool isBeadUnlocked(TasbihBeadShape shape) =>
+      isBeadOwned(shape) || SkinController.instance.hasTrial(shape.trialKey);
+
+  /// Open for good (free levels 1-3, saved unlocks, or Premium), not just
+  /// on a rewarded-ad trial. Dhikr counts no longer unlock beads.
+  bool isBeadOwned(TasbihBeadShape shape) =>
+      _unlockedBeadLevels.contains(shape.level) ||
+      SkinController.instance.isPremium;
 
   void setBeadShape(TasbihBeadShape shape) {
     if (!isBeadUnlocked(shape)) return;
@@ -225,7 +271,15 @@ class TasbihProvider extends ChangeNotifier {
     _saveAndNotify();
   }
 
+  /// Unlocks [shape] alone for SkinController.trialDuration (rewarded ad) and selects it.
   void unlockBeadShape(TasbihBeadShape shape) {
+    SkinController.instance.startTrial(shape.trialKey);
+    _beadShape = shape;
+    _saveAndNotify();
+  }
+
+  /// Opens [shape] for good (bought with points) and selects it.
+  void ownBeadForever(TasbihBeadShape shape) {
     _unlockedBeadLevels.add(shape.level);
     _beadShape = shape;
     _saveAndNotify();
@@ -511,6 +565,9 @@ class TasbihProvider extends ChangeNotifier {
     _count++;
     _persistCurrentDhikrCount();
     _stats = _stats.increment();
+    if (_stats.today >= 100) {
+      RewardPointsService.instance.complete(DailyTask.tasbih);
+    }
     unawaited(_playSound());
     _saveAndNotify();
   }
@@ -606,7 +663,6 @@ class TasbihProvider extends ChangeNotifier {
           ..addAll({1, 2, 3})
           ..addAll(unlockedBeads);
       }
-      _unlockedBeadLevels.add(_beadShape.level);
       final savedCustomGoal = (json['customGoal'] as num?)?.toInt() ?? 500;
       _customRounds = (json['customRounds'] as num?)?.toInt() ?? 1;
       _customCountPerRound =

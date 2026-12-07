@@ -35,7 +35,9 @@ class GamificationPage extends StatelessWidget {
                         _buildQuestItem(
                           context,
                           AppLocalizations.of(context).quranRecitation,
-                          AppLocalizations.of(context).listenToOrReadAnyAyahToday,
+                          AppLocalizations.of(
+                            context,
+                          ).listenToOrReadAnyAyahToday,
                           '10',
                           true,
                         ),
@@ -69,8 +71,10 @@ class GamificationPage extends StatelessWidget {
     return SliverAppBar(
       expandedHeight: 120,
       backgroundColor: Colors.transparent,
-      floating: false,
-      pinned: true,
+      // Scrolls away with the content and comes back on any scroll up.
+      floating: true,
+      snap: true,
+      pinned: false,
       elevation: 0,
       flexibleSpace: FlexibleSpaceBar(
         titlePadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -273,9 +277,7 @@ class GamificationPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
-              isDone
-                  ? AppIcons.checkCircle
-                  : AppIcons.radioButtonOff,
+              isDone ? AppIcons.checkCircle : AppIcons.radioButtonOff,
               color: isDone ? AppColors.emerald : secondaryTextColor,
             ),
           ),

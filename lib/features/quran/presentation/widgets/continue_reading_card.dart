@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/theme/skin_controller.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../domain/entities/surah.dart';
@@ -50,28 +51,31 @@ class ContinueReadingCard extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: Image.asset(
-                    'assets/images/img_quran_widget.webp',
+                    SkinController.current.quranCardAsset,
                     fit: BoxFit.cover,
                     alignment: Alignment.centerRight,
                     cacheWidth: 900,
                     filterQuality: FilterQuality.medium,
                   ),
                 ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          AppColors.quranDeepGreen.withValues(alpha: .18),
-                          AppColors.quranLightGreen.withValues(alpha: .08),
-                          AppColors.quranDarkGreen.withValues(alpha: .28),
-                        ],
+                // Green wash for the original art only; skin art is
+                // already toned.
+                if (SkinController.current.isDefault)
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppColors.quranDeepGreen.withValues(alpha: .18),
+                            AppColors.quranLightGreen.withValues(alpha: .08),
+                            AppColors.quranDarkGreen.withValues(alpha: .28),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
                 Positioned(
                   top: 0,
                   right: 30,
@@ -206,7 +210,11 @@ class ContinueReadingCard extends StatelessWidget {
                       vertical: 7,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.quranMutedGreen.withValues(alpha: .54),
+                      color:
+                          (SkinController.current.isDefault
+                                  ? AppColors.quranMutedGreen
+                                  : AppColors.emerald)
+                              .withValues(alpha: .54),
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
                         color: Colors.white.withValues(alpha: .08),

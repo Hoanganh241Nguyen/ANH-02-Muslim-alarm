@@ -9,6 +9,8 @@ class _DhikrSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = provider.dhikrContentFor(context, provider.currentDhikr);
+    // The arrows sit at fixed left/right spots, so keep their chevrons from
+    // flipping in RTL (left must point left).
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -20,33 +22,39 @@ class _DhikrSelector extends StatelessWidget {
         Positioned(
           left: 12,
           top: 12,
-          child: _DhikrArrowButton(
-            icon: AppIcons.chevronLeft,
-            tooltip: AppLocalizations.of(context).previousDhikr,
-            onTap: () {
-              AnalyticsService().trackButtonTap(
-                'tasbih',
-                'dhikr_previous',
-                params: {'from': provider.currentDhikr},
-              );
-              provider.selectPreviousDhikr();
-            },
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: _DhikrArrowButton(
+              icon: AppIcons.chevronLeft,
+              tooltip: AppLocalizations.of(context).previousDhikr,
+              onTap: () {
+                AnalyticsService().trackButtonTap(
+                  'tasbih',
+                  'dhikr_previous',
+                  params: {'from': provider.currentDhikr},
+                );
+                provider.selectPreviousDhikr();
+              },
+            ),
           ),
         ),
         Positioned(
           right: 12,
           top: 12,
-          child: _DhikrArrowButton(
-            icon: AppIcons.chevronRight,
-            tooltip: AppLocalizations.of(context).nextDhikr,
-            onTap: () {
-              AnalyticsService().trackButtonTap(
-                'tasbih',
-                'dhikr_next',
-                params: {'from': provider.currentDhikr},
-              );
-              provider.selectNextDhikr();
-            },
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: _DhikrArrowButton(
+              icon: AppIcons.chevronRight,
+              tooltip: AppLocalizations.of(context).nextDhikr,
+              onTap: () {
+                AnalyticsService().trackButtonTap(
+                  'tasbih',
+                  'dhikr_next',
+                  params: {'from': provider.currentDhikr},
+                );
+                provider.selectNextDhikr();
+              },
+            ),
           ),
         ),
       ],
@@ -205,7 +213,10 @@ class _DhikrInfoCard extends StatelessWidget {
               ),
             ],
           ),
+          // Same order in RTL: the check stays on the right, under the
+          // "next" arrow, instead of the Arabic text running under it.
           child: Row(
+            textDirection: TextDirection.ltr,
             children: [
               Expanded(
                 child: Column(
@@ -246,7 +257,7 @@ class _DhikrInfoCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.caption(
                         context,
-                        color: _tasbihInk(context).withValues(alpha: .58),
+                        color: _tasbihInk(context).withValues(alpha: .8),
                         size: compact ? 10 : 11,
                         weight: FontWeight.w500,
                       ),
@@ -256,9 +267,7 @@ class _DhikrInfoCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Icon(
-                selected
-                    ? AppIcons.checkCircle
-                    : AppIcons.chevronRight,
+                selected ? AppIcons.checkCircle : AppIcons.chevronRight,
                 color: selected
                     ? _tasbihAccent(context)
                     : _tasbihInk(

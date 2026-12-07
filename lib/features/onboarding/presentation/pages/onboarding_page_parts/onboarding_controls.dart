@@ -244,13 +244,56 @@ class _Dots extends StatelessWidget {
 }
 
 class _PrimaryButton extends StatelessWidget {
-  const _PrimaryButton({required this.label, required this.onPressed});
+  const _PrimaryButton({
+    required this.label,
+    required this.onPressed,
+    this.done = false,
+  });
 
   final String label;
   final VoidCallback? onPressed;
 
+  /// A finished step (e.g. notifications already on): a gold outline with a
+  /// check instead of the greyed-out disabled look.
+  final bool done;
+
   @override
   Widget build(BuildContext context) {
+    if (done) {
+      return Container(
+        width: double.infinity,
+        height: 52,
+        decoration: BoxDecoration(
+          color: AppColors.softGold.withValues(alpha: .12),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.softGold, width: 1.4),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.check_circle_rounded,
+              color: AppColors.softGold,
+              size: 20,
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.body(
+                  context,
+                  color: AppColors.softGold,
+                  size: 14,
+                  weight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return SizedBox(
       width: double.infinity,
       height: 52,

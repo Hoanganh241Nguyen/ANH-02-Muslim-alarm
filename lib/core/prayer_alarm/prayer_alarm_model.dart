@@ -59,8 +59,7 @@ class PrayerAlarmModel {
     return PrayerAlarmModel(
       id: (json['id'] as num?)?.toInt() ?? 9900,
       prayerName: prayerName,
-      prayerNameLocalized:
-          json['prayerNameLocalized'] as String? ?? prayerName,
+      prayerNameLocalized: json['prayerNameLocalized'] as String? ?? prayerName,
       scheduledTime: DateTime.fromMillisecondsSinceEpoch(
         (json['scheduledTime'] as num?)?.toInt() ??
             DateTime.now().millisecondsSinceEpoch,

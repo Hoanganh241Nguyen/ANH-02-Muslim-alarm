@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../features/quran/domain/entities/ayah.dart';
 import '../../features/quran/domain/entities/surah.dart';
 import '../l10n/localizations_lookup.dart';
+import '../../features/quran/data/quran_translation_service.dart';
 import 'home_widget_service.dart';
 
 /// Feeds the "Ayah of the day" home screen widget: short, well-known verses,
@@ -64,8 +65,10 @@ class VerseWidgetService {
       final names = {for (final s in surahs) s.number: s.englishName};
       final language = appLanguageCode();
       final l10n = localizationsFor(language);
-      // The bundled translation is English only.
-      final showTranslation = language.startsWith('en');
+      // English is bundled; other languages come from QuranEnc when it has
+      // one (fetched once, then cached). Otherwise no translation line.
+      final english = language.startsWith('en');
+      final translations = QuranTranslationService.instance;
       final today = DateTime.now();
       final entries = <Map<String, Object>>[];
       for (var i = 0; i < days; i++) {
@@ -80,7 +83,9 @@ class VerseWidgetService {
             date.day,
           ).millisecondsSinceEpoch,
           'arabic': ayah.text,
-          'translation': showTranslation ? ayah.translation : '',
+          'translation': english
+              ? ayah.translation
+              : (await translations.surah(language, surah))?[number] ?? '',
           'ref': '${names[surah] ?? 'Surah $surah'} $surah:$number',
         });
       }

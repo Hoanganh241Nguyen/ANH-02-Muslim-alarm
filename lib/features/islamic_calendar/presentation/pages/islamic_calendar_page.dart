@@ -11,6 +11,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../domain/islamic_events.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
 
 class IslamicCalendarPage extends StatefulWidget {
   const IslamicCalendarPage({super.key});
@@ -57,44 +58,52 @@ class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
     final isDark = AppColors.isDark(context);
     final textColor = AppColors.adaptiveText(context);
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
-      appBar: AppBaseAppBar(
-        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-        leading: IconButton(
-          icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-          onPressed: () => Navigator.pop(context),
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
+        extendBodyBehindAppBar: true,
+        appBar: AppBaseAppBar(
+          backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
+          leading: IconButton(
+            icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
+            onPressed: () => Navigator.pop(context),
+          ),
+          title: l10n.islamicCalendar,
+          subtitle: l10n.hijriCalendarSubtitle,
         ),
-        title: l10n.islamicCalendar,
-        subtitle: l10n.hijriCalendarSubtitle,
-      ),
-      bottomNavigationBar: const SafeArea(
-        top: false,
-        child: BaseBannerAd(type: ScreenAds.calendar),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-        children: [
-          _TodayCard(today: _today, hijri: _todayHijri),
-          const SizedBox(height: 16),
-          _MonthGrid(
-            year: _year,
-            month: _month,
-            today: _today,
-            onPrevious: () => _changeMonth(-1),
-            onNext: () => _changeMonth(1),
+        bottomNavigationBar: const SafeArea(
+          top: false,
+          child: BaseBannerAd(type: ScreenAds.calendar),
+        ),
+        body: ListView(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            AppBaseAppBar.contentInset(context) + 16,
+            20,
+            24,
           ),
-          const SizedBox(height: 22),
-          Text(
-            l10n.upcomingIslamicEvents,
-            style: AppTypography.sectionTitle(context),
-          ),
-          const SizedBox(height: 10),
-          for (final upcoming in upcomingIslamicEvents(_today))
-            _EventTile(upcoming: upcoming, today: _today),
-          const SizedBox(height: 12),
-          Text(l10n.hijriDateNote, style: AppTypography.caption(context)),
-        ],
+          children: [
+            _TodayCard(today: _today, hijri: _todayHijri),
+            const SizedBox(height: 16),
+            _MonthGrid(
+              year: _year,
+              month: _month,
+              today: _today,
+              onPrevious: () => _changeMonth(-1),
+              onNext: () => _changeMonth(1),
+            ),
+            const SizedBox(height: 22),
+            Text(
+              l10n.upcomingIslamicEvents,
+              style: AppTypography.sectionTitle(context),
+            ),
+            const SizedBox(height: 10),
+            for (final upcoming in upcomingIslamicEvents(_today))
+              _EventTile(upcoming: upcoming, today: _today),
+            const SizedBox(height: 12),
+            Text(l10n.hijriDateNote, style: AppTypography.caption(context)),
+          ],
+        ),
       ),
     );
   }
@@ -126,7 +135,7 @@ class _TodayCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [AppColors.emerald, AppColors.deepEmerald],

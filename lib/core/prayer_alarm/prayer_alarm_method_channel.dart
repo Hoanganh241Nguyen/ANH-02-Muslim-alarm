@@ -47,6 +47,15 @@ class PrayerAlarmMethodChannel {
     });
   }
 
+  /// Stops the athan, closes the alarm screen and opens the app.
+  Future<void> openApp(int id, {DateTime? scheduledTime}) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    await _channel.invokeMethod<bool>('openApp', {
+      'id': id,
+      'scheduledTime': scheduledTime?.millisecondsSinceEpoch ?? 0,
+    });
+  }
+
   Future<void> closeAlarmActivity() async {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     await _channel.invokeMethod<bool>('closeAlarmActivity');
@@ -74,6 +83,17 @@ class PrayerAlarmMethodChannel {
   Future<void> openFullScreenIntentSettings() async {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     await _channel.invokeMethod<bool>('openFullScreenIntentSettings');
+  }
+
+  /// "Display over other apps": lets the alarm screen open over the app in use.
+  Future<bool> checkOverlayPermission() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return true;
+    return await _channel.invokeMethod<bool>('checkOverlayPermission') ?? false;
+  }
+
+  Future<void> openOverlaySettings() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    await _channel.invokeMethod<bool>('openOverlaySettings');
   }
 
   Future<String?> getInitialAlarmPayload() async {

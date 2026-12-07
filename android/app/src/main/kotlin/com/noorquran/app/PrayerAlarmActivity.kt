@@ -22,6 +22,8 @@ class PrayerAlarmActivity : FlutterActivity() {
         showOverLockScreen()
         super.onCreate(savedInstanceState)
         current = WeakReference(this)
+        // Opened over another app: the helper overlay window has done its job.
+        AlarmOverlayLauncher.release(this)
         if (!openAlarm(intent)) return
         Log.d(TAG, "Flutter prayer alarm activity opened")
     }
@@ -41,7 +43,11 @@ class PrayerAlarmActivity : FlutterActivity() {
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
-        super.configureFlutterEngine(flutterEngine)
+        // Not super: that registers every plugin, audio_service included, whose
+        // service would start the whole app headless (splash sound behind the
+        // athan, and a black screen when "Open app" attaches MainActivity to
+        // that engine). See AlarmPluginRegistrant.
+        AlarmPluginRegistrant.register(flutterEngine)
         alarmBridge = PrayerAlarmBridge(this, flutterEngine)
     }
 
@@ -116,6 +122,21 @@ class PrayerAlarmActivity : FlutterActivity() {
 
     fun markDismissedByFlutter() {
         dismissedByFlutter = true
+    }
+
+    /**
+     * Home / recents pressed while the athan rings: the user is leaving the alarm screen,
+     * so stop it like "Tắt" instead of leaving it ringing in the background. Not called
+     * when the screen just turns off.
+     */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (ringing && !dismissedByFlutter) {
+            Log.d(TAG, "Alarm screen left with Home/recents: stopping athan id=$currentAlarmId")
+            dismissedByFlutter = true
+            ringing = false
+            PrayerAlarmReceiver.dismiss(this, currentAlarmId, currentAlarmTime)
+        }
     }
 
     override fun onDestroy() {

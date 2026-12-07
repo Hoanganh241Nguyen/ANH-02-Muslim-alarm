@@ -204,7 +204,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                               ),
                               if (selected) ...[
                                 const SizedBox(width: 8),
-                                const Icon(
+                                Icon(
                                   AppIcons.checkCircle,
                                   color: AppColors.emerald,
                                   size: 20,

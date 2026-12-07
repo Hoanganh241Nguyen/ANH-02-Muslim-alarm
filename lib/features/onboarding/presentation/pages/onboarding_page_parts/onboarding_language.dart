@@ -75,11 +75,7 @@ class _LanguageSearchField extends StatelessWidget {
               color: AppColors.softGold.withValues(alpha: .16),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
-              AppIcons.search,
-              color: AppColors.softGold,
-              size: 20,
-            ),
+            child: Icon(AppIcons.search, color: AppColors.softGold, size: 20),
           ),
           suffixIcon: query.isEmpty
               ? null

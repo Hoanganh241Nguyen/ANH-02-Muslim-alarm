@@ -159,89 +159,91 @@ class _TasbihPageState extends State<TasbihPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SafeArea(
-        child: Consumer<TasbihProvider>(
-          builder: (context, provider, child) {
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                final compact = constraints.maxHeight < 680;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                      child: _TasbihAppBar(
-                        onAddDhikr: () {
-                          AnalyticsService().trackButtonTap(
-                            'tasbih',
-                            'custom_dhikr_open',
-                            params: {'source': 'app_bar'},
-                          );
-                          _showCustomDhikrSheet(provider);
-                        },
-                        onReset: () => _confirmReset(provider),
-                      ),
-                    ),
-                    SizedBox(height: compact ? 12 : 16),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        padding: EdgeInsets.fromLTRB(
-                          20,
-                          0,
-                          20,
-                          compact ? 82 : 96,
-                        ),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight:
-                                constraints.maxHeight - (compact ? 180 : 198),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _DhikrSelector(
-                                provider: provider,
-                                onAddCustom: () {
-                                  AnalyticsService().trackButtonTap(
-                                    'tasbih',
-                                    'custom_dhikr_open',
-                                    params: {'source': 'dropdown'},
-                                  );
-                                  _showCustomDhikrSheet(provider);
-                                },
-                              ),
-                              SizedBox(height: compact ? 12 : 16),
-                              _ModeSelector(
-                                provider: provider,
-                                onModeSelected: (mode) =>
-                                    _confirmModeChange(provider, mode),
-                              ),
-                              SizedBox(height: compact ? 14 : 20),
-                              _ProgressCard(provider: provider),
-                              SizedBox(height: compact ? 12 : 18),
-                              _TapStage(
-                                provider: provider,
-                                compact: compact,
-                                beadScale: _beadScale,
-                                glow: _glow,
-                                strandSlide: _strandSlide,
-                                movementDirection: _movementDirection,
-                                onCount: (direction) =>
-                                    _count(provider, direction: direction),
-                              ),
-                            ],
-                          ),
+    return AppBarScrollHide(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Consumer<TasbihProvider>(
+            builder: (context, provider, child) {
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  final compact = constraints.maxHeight < 680;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                        child: _TasbihAppBar(
+                          onAddDhikr: () {
+                            AnalyticsService().trackButtonTap(
+                              'tasbih',
+                              'custom_dhikr_open',
+                              params: {'source': 'app_bar'},
+                            );
+                            _showCustomDhikrSheet(provider);
+                          },
+                          onReset: () => _confirmReset(provider),
                         ),
                       ),
-                    ),
-                  ],
-                );
-              },
-            );
-          },
+                      SizedBox(height: compact ? 12 : 16),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          padding: EdgeInsets.fromLTRB(
+                            20,
+                            0,
+                            20,
+                            compact ? 82 : 96,
+                          ),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight:
+                                  constraints.maxHeight - (compact ? 180 : 198),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _DhikrSelector(
+                                  provider: provider,
+                                  onAddCustom: () {
+                                    AnalyticsService().trackButtonTap(
+                                      'tasbih',
+                                      'custom_dhikr_open',
+                                      params: {'source': 'dropdown'},
+                                    );
+                                    _showCustomDhikrSheet(provider);
+                                  },
+                                ),
+                                SizedBox(height: compact ? 12 : 16),
+                                _ModeSelector(
+                                  provider: provider,
+                                  onModeSelected: (mode) =>
+                                      _confirmModeChange(provider, mode),
+                                ),
+                                SizedBox(height: compact ? 14 : 20),
+                                _ProgressCard(provider: provider),
+                                SizedBox(height: compact ? 12 : 18),
+                                _TapStage(
+                                  provider: provider,
+                                  compact: compact,
+                                  beadScale: _beadScale,
+                                  glow: _glow,
+                                  strandSlide: _strandSlide,
+                                  movementDirection: _movementDirection,
+                                  onCount: (direction) =>
+                                      _count(provider, direction: direction),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -312,49 +314,54 @@ class _TasbihPageState extends State<TasbihPage>
 
   Future<void> _showCustomGoalPopup(TasbihProvider provider) async {
     final result = await showGeneralDialog<_CustomGoalConfig>(
-        context: context,
-        barrierDismissible: true,
-        barrierLabel: 'Close custom goal',
-        barrierColor: Colors.black.withValues(alpha: .16),
-        transitionDuration: const Duration(milliseconds: 220),
-        pageBuilder: (context, animation, secondaryAnimation) {
-          final media = MediaQuery.of(context);
-          final width = math.min(media.size.width - 32, 340.0);
-          return SafeArea(
-            child: Material(
-              color: Colors.transparent,
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: 16,
-                    bottom: media.viewInsets.bottom + 108,
-                    width: width,
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Close custom goal',
+      barrierColor: Colors.black.withValues(alpha: .45),
+      transitionDuration: const Duration(milliseconds: 220),
+      pageBuilder: (context, animation, secondaryAnimation) {
+        final media = MediaQuery.of(context);
+        final width = math.min(media.size.width - 32, 340.0);
+        return SafeArea(
+          child: Material(
+            color: Colors.transparent,
+            child: Stack(
+              children: [
+                Positioned(
+                  right: 16,
+                  bottom: media.viewInsets.bottom + 108,
+                  width: width,
+                  // The card is always white, so it keeps the light
+                  // theme's text and field colors in dark mode too.
+                  child: Theme(
+                    data: AppTheme.light,
                     child: _CustomGoalPopupCard(
                       initialRounds: provider.customRounds,
                       initialCountPerRound: provider.customCountPerRound,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          );
-        },
-        transitionBuilder: (context, animation, secondaryAnimation, child) {
-          final curved = CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOutBack,
-            reverseCurve: Curves.easeInCubic,
-          );
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: .92, end: 1).animate(curved),
-              alignment: Alignment.bottomRight,
-              child: child,
-            ),
-          );
-        },
-      );
+          ),
+        );
+      },
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: .92, end: 1).animate(curved),
+            alignment: Alignment.bottomRight,
+            child: child,
+          ),
+        );
+      },
+    );
     if (result == null || !mounted) return;
     AnalyticsService().trackButtonTap(
       'tasbih',

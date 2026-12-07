@@ -6,6 +6,8 @@ import 'package:just_audio/just_audio.dart';
 import 'package:audio_service/audio_service.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
 import '../../data/datasources/quran_local_data_source.dart';
+import '../../data/quran_audio_downloads.dart';
+import '../../data/reciters.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/entities/ayah.dart';
 import '../../domain/hifz.dart';
@@ -65,6 +67,9 @@ class QuranProvider extends ChangeNotifier {
   List<Surah> get surahs => _filteredSurahs.isEmpty && _searchQuery.isEmpty
       ? _surahs
       : _filteredSurahs;
+
+  /// Every surah, whatever the search.
+  List<Surah> get surahsAll => _surahs;
 
   String _searchQuery = "";
   String get searchQuery => _searchQuery;
@@ -264,7 +269,7 @@ class QuranProvider extends ChangeNotifier {
     id: _audioUriForAyah(ayah).toString(),
     album: _currentSurah?.englishName ?? 'Quran',
     title: ayah.text,
-    artist: 'Mishary Rashid Alafasy',
+    artist: QuranAudioDownloads.instance.reciterName,
   );
 
   Future<void> _setSurahPlaylist() =>
@@ -329,10 +334,61 @@ class QuranProvider extends ChangeNotifier {
     }
   }
 
-  Uri _audioUriForAyah(Ayah ayah) {
-    return Uri.parse(
-      'https://f004.backblazeb2.com/file/m27-al-quran/audio/${ayah.globalNumber}.mp3',
+  /// Switches the reciter and reloads the playlist where it was: the same
+  /// ayah, playing again if it was playing.
+  Future<void> setReciter(Reciter reciter) async {
+    final downloads = QuranAudioDownloads.instance;
+    if (reciter.id == downloads.reciter.id) return;
+    final wasPlaying = audioHandler.player.playing;
+    final index = audioHandler.player.currentIndex ?? 0;
+    await downloads.setReciter(reciter);
+    if (_isDisposed || _ayahs.isEmpty) return;
+    if (_hifz != null && _hifzMap != null) {
+      await audioHandler.setPlaylist([
+        for (final i in _hifzMap!) _mediaItemFor(_ayahs[i]),
+      ]);
+    } else {
+      await _setSurahPlaylist();
+    }
+    if (wasPlaying) {
+      await audioHandler.playAtIndex(index);
+      await audioHandler.setSpeed(_playbackSpeed);
+    }
+    notifyListeners();
+  }
+
+  /// The saved file when the ayah was downloaded, else the stream URL.
+  Uri _audioUriForAyah(Ayah ayah) =>
+      QuranAudioDownloads.instance.uriFor(ayah.globalNumber);
+
+  /// Global ayah numbers of [surahNumber], for downloading its audio.
+  List<int> globalAyahsOf(int surahNumber) => [
+    for (final ayah in _ayahsBySurah[surahNumber] ?? const <Ayah>[])
+      ayah.globalNumber,
+  ];
+
+  /// Surah number to its global ayah numbers, for "download all".
+  Map<int, List<int>> get globalAyahsBySurah => {
+    for (final entry in _ayahsBySurah.entries)
+      entry.key: [for (final ayah in entry.value) ayah.globalNumber],
+  };
+
+  /// Downloads the audio of [surahNumber]. When it is the surah open now
+  /// and nothing plays, its playlist switches to the saved files so it
+  /// plays offline right away.
+  Future<bool> downloadSurahAudio(int surahNumber) async {
+    final ok = await QuranAudioDownloads.instance.downloadSurah(
+      surahNumber,
+      globalAyahsOf(surahNumber),
     );
+    if (ok &&
+        !_isDisposed &&
+        _currentSurah?.number == surahNumber &&
+        _hifz == null &&
+        !audioHandler.player.playing) {
+      await _setSurahPlaylist();
+    }
+    return ok;
   }
 
   void _buildQuranIndexes() {

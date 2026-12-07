@@ -9,6 +9,7 @@ import '../../../../core/location/prayer_calculation.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_schedule_policy.dart';
 import '../../../../core/services/home_widget_service.dart';
 import '../../../../core/services/in_app_prayer_scheduler.dart';
+import '../../../../core/services/islamic_reminders_service.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
@@ -111,6 +112,55 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     String minutes = twoDigits(_timeRemaining.inMinutes.remainder(60));
     String seconds = twoDigits(_timeRemaining.inSeconds.remainder(60));
     return "$hours:$minutes:$seconds";
+  }
+
+  /// Fills the Home prayer card before Home is shown: called at launch
+  /// (behind the splash), it computes today's times from the saved fix, or
+  /// estimates them from the time zone, without reading the GPS or asking
+  /// for permission. [fetchPrayerTimes] then refines them from a fresh fix.
+  Future<void> preload() async {
+    // A real fetch that started (or finished) meanwhile always wins.
+    bool superseded() =>
+        _prayerTimes.isNotEmpty || _isLoading || _hasLoadedOnce;
+    if (superseded()) return;
+    try {
+      await _loadSoundStatuses();
+      final timeZone = await DeviceLocationInfo.timeZoneId();
+      final saved = await _loadSavedLocation();
+      if (superseded()) return;
+      if (saved != null &&
+          (saved.timeZone == null ||
+              timeZone == null ||
+              saved.timeZone == timeZone)) {
+        _locationSource = LocationSource.saved;
+        _countryCode =
+            saved.countryCode ??
+            DeviceLocationInfo.countryFromTimeZone(timeZone);
+        _setPrayerTimesForCoordinates(
+          Coordinates(saved.latitude, saved.longitude),
+        );
+        _currentAddress =
+            saved.address ??
+            DeviceLocationInfo.nearestCityName(
+              saved.latitude,
+              saved.longitude,
+            ) ??
+            '';
+        notifyListeners();
+        return;
+      }
+      final estimate = DeviceLocationInfo.estimateFromTimeZone(timeZone);
+      if (estimate == null) return;
+      _locationSource = LocationSource.estimated;
+      _countryCode = estimate.countryCode;
+      _setPrayerTimesForCoordinates(
+        Coordinates(estimate.latitude, estimate.longitude),
+      );
+      _currentAddress = estimate.cityName;
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Could not preload prayer times: $e');
+    }
   }
 
   /// Loads the location and computes prayer times. With [askPermission]
@@ -353,6 +403,13 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     _updateCurrentAndNextPrayer();
     if (_scheduleAlarms) {
       InAppPrayerScheduler.instance.schedule(_prayerTimes);
+      // Azkar reminders follow Fajr and Asr at this place.
+      unawaited(
+        IslamicRemindersService.instance.syncAzkarFor(
+          coordinates,
+          _countryCode,
+        ),
+      );
     }
     _scheduleMultiDayNotifications(); // Lập lịch cho nhiều ngày
     _startTimer();

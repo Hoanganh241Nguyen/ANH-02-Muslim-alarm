@@ -29,7 +29,10 @@ class PrayerAlarmService {
     String? body,
   }) async {
     if (!enabled ||
-        !PrayerAlarmSchedulePolicy.isSchedulable(scheduledTime, DateTime.now())) {
+        !PrayerAlarmSchedulePolicy.isSchedulable(
+          scheduledTime,
+          DateTime.now(),
+        )) {
       return;
     }
     final alarm = PrayerAlarmModel(
@@ -87,6 +90,9 @@ class PrayerAlarmService {
 
   Future<void> closeAlarmActivity() => _methodChannel.closeAlarmActivity();
 
+  Future<void> openApp(int id, {DateTime? scheduledTime}) =>
+      _methodChannel.openApp(id, scheduledTime: scheduledTime);
+
   Future<bool> checkExactAlarmPermission() {
     return _methodChannel.checkExactAlarmPermission();
   }
@@ -101,5 +107,14 @@ class PrayerAlarmService {
 
   Future<void> openFullScreenIntentSettings() {
     return _methodChannel.openFullScreenIntentSettings();
+  }
+
+  Future<bool> checkOverlayPermission() {
+    return _methodChannel.checkOverlayPermission();
+  }
+
+  /// Opens the "Display over other apps" setting unless it is already on.
+  Future<void> openOverlaySettings() {
+    return _methodChannel.openOverlaySettings();
   }
 }

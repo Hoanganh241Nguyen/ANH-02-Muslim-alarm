@@ -72,7 +72,7 @@ class _TapStage extends StatelessWidget {
                 beadScale: beadScale,
                 glow: glow,
                 strandSlide: strandSlide,
-                shape: TasbihBeadShape.wood,
+                shape: provider.beadShape,
                 // movementDirection: movementDirection,
               ),
             ),

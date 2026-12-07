@@ -2,6 +2,8 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../data/quran_audio_downloads.dart';
+
 class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
   final AudioPlayer _player = AudioPlayer();
   final AudioPlayer _preloadPlayer = AudioPlayer();
@@ -80,7 +82,7 @@ class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
       id: uri.toString(),
       album: extras?['surahName'] ?? 'Quran',
       title: extras?['ayahText'] ?? 'Ayah',
-      artist: 'Mishary Rashid Alafasy',
+      artist: QuranAudioDownloads.instance.reciterName,
     );
     this.mediaItem.add(mediaItem);
     await _player.setAudioSource(AudioSource.uri(uri, tag: mediaItem));

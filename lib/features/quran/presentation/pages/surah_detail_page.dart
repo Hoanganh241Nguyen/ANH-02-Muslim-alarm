@@ -6,18 +6,36 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/ads/ad_policy.dart';
+import '../../../../core/ads/ad_shimmer.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ads_service.dart';
+import '../../../../core/services/remote_config_service.dart';
+import '../../../../injection_container.dart';
 import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/skin_controller.dart';
+import '../../../../core/widgets/title_frame.dart';
+import '../../../skins/presentation/pages/skin_page.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../../core/l10n/localizations_lookup.dart';
+import '../../data/quran_translation_service.dart';
+import '../../data/word_timings.dart';
+import '../widgets/recited_ayah_text.dart';
 import '../provider/quran_provider.dart';
+import '../widgets/hifz_guide.dart';
+import '../widgets/reciter_picker_sheet.dart';
 import '../widgets/hifz_sheet.dart';
 import '../../domain/hifz.dart';
 import '../../domain/entities/ayah.dart';
 import '../../domain/entities/surah.dart';
+import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../../data/quran_audio_downloads.dart';
+import 'quran_downloads_page.dart';
+import '../../../../core/services/reward_points_service.dart';
 
 class SurahDetailPage extends StatefulWidget {
   final Surah surah;
@@ -32,8 +50,28 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   static const int _maxInlineNativeAds = 3;
 
   final Map<int, GlobalKey> _itemKeys = {};
+  final GlobalKey _hifzKey = GlobalKey();
   Ayah? _lastScrolledAyah;
   late final QuranProvider _quranProvider;
+
+  // Ayah translations in the app language (QuranEnc); null keeps the
+  // bundled English.
+  Map<int, String>? _translations;
+  String? _translationCredit;
+
+  Future<void> _loadTranslation() async {
+    final language = appLanguageCode();
+    final service = QuranTranslationService.instance;
+    if (QuranTranslationService.keyFor(language) == null) return;
+    _translations = service.cachedSurah(language, widget.surah.number);
+    // Show the text as soon as it is here; the credit line follows.
+    final translations = await service.surah(language, widget.surah.number);
+    if (!mounted || translations == null) return;
+    setState(() => _translations = translations);
+    final credit = await service.attribution(language);
+    if (!mounted) return;
+    setState(() => _translationCredit = credit);
+  }
 
   // Memorisation: hide the Arabic text, revealing an ayah on tap.
   bool _hideText = false;
@@ -57,7 +95,11 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => HifzSheet(ayahCount: ayahs.length, initialIndex: initial),
+      builder: (_) => HifzSheet(
+        ayahCount: ayahs.length,
+        initialIndex: initial,
+        current: provider.hifz,
+      ),
     );
     if (settings == null || !mounted) return;
     AnalyticsService().trackButtonTap('surah_detail', 'hifz_start');
@@ -111,6 +153,17 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
     );
   }
 
+  // When the surah was opened: leaving after a real read is a natural
+  // break for the in-app interstitial (a quick peek is not).
+  final DateTime _openedAt = DateTime.now();
+
+  // Loads the interstitial shortly before the read counts as a real one,
+  // so it is ready on leaving, and not at all for a quick peek.
+  Timer? _warmTimer;
+
+  /// Two minutes reading counts as today's Quran task (points).
+  Timer? _readTaskTimer;
+
   @override
   void initState() {
     super.initState();
@@ -124,11 +177,36 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
       },
     );
     Future.microtask(() => _quranProvider.loadSurahDetail(widget.surah));
+    final warmAfter = sl<RemoteConfigService>().interSurahMinReadSeconds - 15;
+    _warmTimer = Timer(
+      Duration(seconds: math.max(0, warmAfter)),
+      () => AdsService.instance.warmInterstitial(InterTrigger.surahExit),
+    );
+    _readTaskTimer = Timer(
+      const Duration(minutes: 2),
+      () => RewardPointsService.instance.complete(DailyTask.quran),
+    );
+    _loadTranslation();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) HifzGuide.maybeShow(context, _hifzKey);
+    });
+    if (!WordTimings.isLoaded) {
+      WordTimings.ensureLoaded().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
   }
 
   @override
   void dispose() {
+    HifzGuide.dismiss();
+    _warmTimer?.cancel();
+    _readTaskTimer?.cancel();
     unawaited(_quranProvider.stopAudio());
+    final readSeconds = DateTime.now().difference(_openedAt).inSeconds;
+    if (readSeconds >= sl<RemoteConfigService>().interSurahMinReadSeconds) {
+      unawaited(AdsService.instance.onNaturalBreak(InterBreak.surahExit));
+    }
     super.dispose();
   }
 
@@ -147,6 +225,9 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
 
     if (index != -1) {
       _lastScrolledAyah = currentAyah;
+      // The first ayah is already in view under the surah banner: scrolling
+      // to it would push the banner out.
+      if (index == 0) return;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final key = _itemKeys[index];
         if (key?.currentContext != null) {
@@ -173,294 +254,344 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
             provider.hasActiveAudioSession && provider.currentAyah != null;
         _scrollToCurrentAyah(provider.currentAyah, ayahs);
 
-        return Scaffold(
-          backgroundColor: isDark ? AppColors.darkBackground : AppColors.ivory,
-          appBar: AppBaseAppBar(
-            backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-            leading: IconButton(
-              icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-              onPressed: () {
-                AnalyticsService().trackButtonTap(
-                  'surah_detail',
-                  'back',
-                  params: {'surah_number': widget.surah.number},
-                );
-                Navigator.pop(context);
-              },
-            ),
-            title: widget.surah.englishName,
-            subtitle: [
-              widget.surah.englishTranslate,
-              if (widget.surah.onJuz != null)
-                AppLocalizations.of(context).juzNumber(widget.surah.onJuz!),
-              if (widget.surah.firstPage != null)
-                AppLocalizations.of(
-                  context,
-                ).pageNumber(widget.surah.firstPage!),
-            ].join(' • '),
-            actions: [
-              IconButton(
-                tooltip: AppLocalizations.of(context).hifzTitle,
-                icon: Icon(Icons.psychology_rounded, color: textColor),
-                onPressed: () => _openHifz(provider),
-              ),
-              IconButton(
-                icon: Icon(AppIcons.search, color: textColor),
-                onPressed: () {
+        return AppBarScrollHide(
+          child: Scaffold(
+            backgroundColor: isDark
+                ? AppColors.darkBackground
+                : AppColors.ivory,
+            extendBodyBehindAppBar: true,
+            appBar: AppBaseAppBar(
+              backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
+              leadingWidth: 60,
+              leading: _HeaderButton(
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                child: Icon(
+                  AppIcons.arrowBackIosNew,
+                  color: textColor,
+                  size: 18,
+                ),
+                onTap: () {
                   AnalyticsService().trackButtonTap(
                     'surah_detail',
-                    'search',
+                    'back',
                     params: {'surah_number': widget.surah.number},
                   );
+                  Navigator.pop(context);
                 },
               ),
-            ],
-          ),
-          body: provider.isLoading
-              ? const Center(
-                  child: CircularProgressIndicator(color: AppColors.emerald),
-                )
-              : Stack(
-                  children: [
-                    ListView.builder(
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        20,
-                        20,
-                        showAudioPlayer ? 152 : 20,
-                      ),
-                      itemCount:
-                          ayahs.length + 1 + _nativeAdCount(ayahs.length),
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return _buildBismillah();
-                        }
-                        final contentIndex = index - 1;
-                        if (_isNativeAdSlot(contentIndex, ayahs.length)) {
-                          return _buildInlineNativeAd(isDark);
-                        }
-
-                        final ayahIndex = _ayahIndexForContentIndex(
-                          contentIndex,
-                          ayahs.length,
-                        );
-                        final ayah = ayahs[ayahIndex];
-                        final isPlaying =
-                            provider.currentAyah?.number == ayah.number &&
-                            provider.currentAyah?.surahNumber ==
-                                ayah.surahNumber;
-
-                        _itemKeys[ayahIndex] ??= GlobalKey();
-
-                        return Container(
-                          key: _itemKeys[ayahIndex],
-                          margin: const EdgeInsets.only(bottom: 24),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 10,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.adaptiveAccent(
-                                    context,
-                                  ).withValues(alpha: isDark ? .16 : .12),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: AppColors.adaptiveBorder(
-                                      context,
-                                      alpha: .14,
-                                    ),
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: 28,
-                                      height: 28,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.adaptiveAccent(
-                                          context,
-                                        ),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          '${ayah.number}',
-                                          style: TextStyle(
-                                            color: isDark
-                                                ? AppColors.darkBackground
-                                                : Colors.white,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Flexible(
-                                      child: Text(
-                                        [
-                                          AppLocalizations.of(
-                                            context,
-                                          ).juzNumber(ayah.juz),
-                                          if (ayah.page != null)
-                                            AppLocalizations.of(
-                                              context,
-                                            ).pageNumber(ayah.page!),
-                                        ].join(' • '),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: mutedColor.withValues(
-                                            alpha: 0.82,
-                                          ),
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                    const Spacer(),
-                                    IconButton(
-                                      icon: Icon(
-                                        provider.isBookmarked(ayah)
-                                            ? AppIcons.bookmark
-                                            : AppIcons.bookmarkBorder,
-                                        color: AppColors.emerald,
-                                        size: 20,
-                                      ),
-                                      onPressed: () {
-                                        AnalyticsService().trackButtonTap(
-                                          'surah_detail',
-                                          provider.isBookmarked(ayah)
-                                              ? 'ayah_bookmark_remove'
-                                              : 'ayah_bookmark_add',
-                                          params: {
-                                            'surah_number': widget.surah.number,
-                                            'ayah': ayah.number,
-                                          },
-                                        );
-                                        provider.toggleBookmark(ayah);
-                                      },
-                                    ),
-                                    IconButton(
-                                      icon: Icon(
-                                        isPlaying && provider.isPlaying
-                                            ? AppIcons.pauseCircleFilled
-                                            : AppIcons.playCircleFill,
-                                        color: AppColors.emerald,
-                                        size: 24,
-                                      ),
-                                      onPressed: () {
-                                        AnalyticsService().trackButtonTap(
-                                          'surah_detail',
-                                          isPlaying && provider.isPlaying
-                                              ? 'ayah_audio_pause'
-                                              : 'ayah_audio_play',
-                                          params: {
-                                            'surah_number': widget.surah.number,
-                                            'ayah': ayah.number,
-                                          },
-                                        );
-                                        provider.saveLastRead(
-                                          widget.surah,
-                                          ayah.number,
-                                        );
-                                        if (isPlaying) {
-                                          provider.togglePlay();
-                                        } else {
-                                          provider.playAyah(ayah);
-                                        }
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 20),
-                              GestureDetector(
-                                onTap: _hideText
-                                    ? () => setState(() {
-                                        if (!_revealed.remove(ayahIndex)) {
-                                          _revealed.add(ayahIndex);
-                                        }
-                                      })
-                                    : null,
-                                child: ImageFiltered(
-                                  enabled:
-                                      _hideText &&
-                                      !_revealed.contains(ayahIndex),
-                                  imageFilter: ImageFilter.blur(
-                                    sigmaX: 9,
-                                    sigmaY: 9,
-                                  ),
+              title: widget.surah.englishName,
+              subtitle: [
+                widget.surah.englishTranslate,
+                if (widget.surah.onJuz != null)
+                  AppLocalizations.of(context).juzNumber(widget.surah.onJuz!),
+                if (widget.surah.firstPage != null)
+                  AppLocalizations.of(
+                    context,
+                  ).pageNumber(widget.surah.firstPage!),
+              ].join(' • '),
+              actions: [
+                _HeaderButton(
+                  key: _hifzKey,
+                  tooltip: AppLocalizations.of(context).hifzTitle,
+                  onTap: () => _openHifz(provider),
+                  child: HifzIcon(
+                    color: textColor,
+                    badgeColor: AppColors.adaptiveAccent(context),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                _SurahDownloadButton(
+                  surahNumber: widget.surah.number,
+                  color: textColor,
+                ),
+                const SizedBox(width: 12),
+              ],
+            ),
+            body: provider.isLoading
+                ? Center(
+                    child: CircularProgressIndicator(color: AppColors.emerald),
+                  )
+                : Stack(
+                    children: [
+                      ListView.builder(
+                        padding: EdgeInsets.fromLTRB(
+                          20,
+                          AppBaseAppBar.contentInset(context) + 20,
+                          20,
+                          showAudioPlayer ? 152 : 20,
+                        ),
+                        itemCount:
+                            ayahs.length + 1 + _nativeAdCount(ayahs.length),
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            final credit = _translationCredit;
+                            if (credit == null) {
+                              return Column(
+                                children: [
+                                  _buildSurahBanner(),
+                                  _buildBismillah(),
+                                ],
+                              );
+                            }
+                            return Column(
+                              children: [
+                                _buildSurahBanner(),
+                                _buildBismillah(),
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 16),
                                   child: Text(
-                                    ayah.text,
-                                    textAlign: TextAlign.right,
-                                    style: AppTypography.arabic(
-                                      color: textColor,
-                                      size: 28,
-                                      height: 2.2,
+                                    credit,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: mutedColor,
                                     ),
-                                  ),
-                                ),
-                              ),
-                              if (ayah.transliteration.isNotEmpty &&
-                                  !(_hideText &&
-                                      !_revealed.contains(ayahIndex))) ...[
-                                const SizedBox(height: 14),
-                                Text(
-                                  ayah.transliteration,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    color: textColor,
-                                    fontWeight: FontWeight.w700,
-                                    height: 1.45,
                                   ),
                                 ),
                               ],
-                              const SizedBox(height: 16),
-                              Text(
-                                ayah.translation,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: mutedColor,
-                                  height: 1.5,
+                            );
+                          }
+                          final contentIndex = index - 1;
+                          if (_isNativeAdSlot(contentIndex, ayahs.length)) {
+                            return _buildInlineNativeAd(isDark);
+                          }
+
+                          final ayahIndex = _ayahIndexForContentIndex(
+                            contentIndex,
+                            ayahs.length,
+                          );
+                          final ayah = ayahs[ayahIndex];
+                          final isPlaying =
+                              provider.currentAyah?.number == ayah.number &&
+                              provider.currentAyah?.surahNumber ==
+                                  ayah.surahNumber;
+
+                          _itemKeys[ayahIndex] ??= GlobalKey();
+
+                          return Container(
+                            key: _itemKeys[ayahIndex],
+                            margin: const EdgeInsets.only(bottom: 24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.adaptiveAccent(
+                                      context,
+                                    ).withValues(alpha: isDark ? .16 : .12),
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: AppColors.adaptiveBorder(
+                                        context,
+                                        alpha: .14,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 28,
+                                        height: 28,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.adaptiveAccent(
+                                            context,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            '${ayah.number}',
+                                            style: TextStyle(
+                                              color: isDark
+                                                  ? AppColors.darkBackground
+                                                  : Colors.white,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Flexible(
+                                        child: Text(
+                                          [
+                                            AppLocalizations.of(
+                                              context,
+                                            ).juzNumber(ayah.juz),
+                                            if (ayah.page != null)
+                                              AppLocalizations.of(
+                                                context,
+                                              ).pageNumber(ayah.page!),
+                                          ].join(' • '),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: mutedColor.withValues(
+                                              alpha: 0.82,
+                                            ),
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      IconButton(
+                                        icon: Icon(
+                                          provider.isBookmarked(ayah)
+                                              ? AppIcons.bookmark
+                                              : AppIcons.bookmarkBorder,
+                                          color: AppColors.emerald,
+                                          size: 20,
+                                        ),
+                                        onPressed: () {
+                                          AnalyticsService().trackButtonTap(
+                                            'surah_detail',
+                                            provider.isBookmarked(ayah)
+                                                ? 'ayah_bookmark_remove'
+                                                : 'ayah_bookmark_add',
+                                            params: {
+                                              'surah_number':
+                                                  widget.surah.number,
+                                              'ayah': ayah.number,
+                                            },
+                                          );
+                                          provider.toggleBookmark(ayah);
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: Icon(
+                                          isPlaying && provider.isPlaying
+                                              ? AppIcons.pauseCircleFilled
+                                              : AppIcons.playCircleFill,
+                                          color: AppColors.emerald,
+                                          size: 24,
+                                        ),
+                                        onPressed: () {
+                                          AnalyticsService().trackButtonTap(
+                                            'surah_detail',
+                                            isPlaying && provider.isPlaying
+                                                ? 'ayah_audio_pause'
+                                                : 'ayah_audio_play',
+                                            params: {
+                                              'surah_number':
+                                                  widget.surah.number,
+                                              'ayah': ayah.number,
+                                            },
+                                          );
+                                          provider.saveLastRead(
+                                            widget.surah,
+                                            ayah.number,
+                                          );
+                                          if (isPlaying) {
+                                            provider.togglePlay();
+                                          } else {
+                                            provider.playAyah(ayah);
+                                          }
+                                        },
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 16),
-                              Divider(
-                                color: isDark
-                                    ? AppColors.softGold.withValues(alpha: .16)
-                                    : Colors.black12,
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    if (provider.hifz != null)
-                      Positioned(
-                        left: 16,
-                        right: 16,
-                        top: 8,
-                        child: _hifzBanner(provider),
+                                const SizedBox(height: 20),
+                                GestureDetector(
+                                  onTap: _hideText
+                                      ? () => setState(() {
+                                          if (!_revealed.remove(ayahIndex)) {
+                                            _revealed.add(ayahIndex);
+                                          }
+                                        })
+                                      : null,
+                                  child: ImageFiltered(
+                                    enabled:
+                                        _hideText &&
+                                        !_revealed.contains(ayahIndex),
+                                    imageFilter: ImageFilter.blur(
+                                      sigmaX: 9,
+                                      sigmaY: 9,
+                                    ),
+                                    child: RecitedAyahText(
+                                      text: ayah.text,
+                                      surah: ayah.surahNumber,
+                                      ayah: ayah.number,
+                                      player:
+                                          isPlaying &&
+                                              provider.hasActiveAudioSession
+                                          ? provider.audioHandler.player
+                                          : null,
+                                      highlightColor: AppColors.adaptiveAccent(
+                                        context,
+                                      ),
+                                      style: AppTypography.arabic(
+                                        color: textColor,
+                                        size: 28,
+                                        height: 2.2,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                if (ayah.transliteration.isNotEmpty &&
+                                    !(_hideText &&
+                                        !_revealed.contains(ayahIndex))) ...[
+                                  const SizedBox(height: 14),
+                                  Text(
+                                    ayah.transliteration,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: textColor,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(height: 16),
+                                Text(
+                                  _translations?[ayah.number] ??
+                                      ayah.translation,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: mutedColor,
+                                    height: 1.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                Divider(
+                                  color: isDark
+                                      ? AppColors.softGold.withValues(
+                                          alpha: .16,
+                                        )
+                                      : Colors.black12,
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
-                    if (showAudioPlayer)
-                      Positioned(
-                        left: 16,
-                        right: 16,
-                        bottom: 12,
-                        child: _buildAudioPlayer(
-                          provider,
-                          isDark,
-                          textColor,
-                          mutedColor,
+                      if (provider.hifz != null)
+                        Positioned(
+                          left: 16,
+                          right: 16,
+                          top: 8,
+                          child: _hifzBanner(provider),
                         ),
-                      ),
-                  ],
-                ),
+                      if (showAudioPlayer)
+                        Positioned(
+                          left: 16,
+                          right: 16,
+                          bottom: 12,
+                          child: _buildAudioPlayer(
+                            provider,
+                            isDark,
+                            textColor,
+                            mutedColor,
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
         );
       },
     );
@@ -614,6 +745,13 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  // Reciter on the left, the controls stay centred.
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: _ReciterChip(color: accent),
+                    ),
+                  ),
                   _buildPlayerIconButton(
                     icon: AppIcons.skipPrevious,
                     tooltip: AppLocalizations.of(context).previousAyah,
@@ -677,6 +815,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                           }
                         : null,
                   ),
+                  const Expanded(child: SizedBox()),
                 ],
               ),
             ],
@@ -707,6 +846,78 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
     final minutes = totalSeconds ~/ 60;
     final seconds = totalSeconds % 60;
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  /// The surah's name in an ornamental frame at the head of the text, as
+  /// in a printed Mushaf. The frame style is picked on the skins page (free);
+  /// tapping the banner opens it.
+  Widget _buildSurahBanner() {
+    final l10n = AppLocalizations.of(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final muted = AppColors.adaptiveSecondaryText(context);
+    final surah = widget.surah;
+    final type = switch (surah.revelationType.toLowerCase()) {
+      'meccan' => l10n.meccan,
+      'medinan' => l10n.medinan,
+      _ => surah.revelationType,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 22),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => SkinPage.open(context, initialTab: 2),
+        child: ListenableBuilder(
+          listenable: SkinController.instance,
+          builder: (context, _) => Column(
+            children: [
+              TitleFrame(
+                style: SkinController.instance.titleFrame,
+                color: accent,
+                fill: accent.withValues(alpha: .07),
+                // Arabic marks rise above and dip below the line: keep them
+                // clear of the frame's rules.
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 10,
+                  ),
+                  child: Text(
+                    surah.name,
+                    textDirection: TextDirection.rtl,
+                    style: AppTypography.arabic(
+                      color: AppColors.adaptiveText(context),
+                      size: 28,
+                      height: 1.6,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                '${surah.englishName} · ${surah.englishTranslate}',
+                textAlign: TextAlign.center,
+                style: AppTypography.body(
+                  context,
+                  size: 14,
+                  weight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                '${type.toUpperCase()} • ${l10n.surahAyahCount(surah.numberOfAyahs)}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: muted,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: .8,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildBismillah() {
@@ -752,12 +963,12 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   Widget _buildInlineNativeAd(bool isDark) {
     return BaseNativeAd(
       type: ScreenAds.quranDetailList,
-      height: 116,
+      // Tall enough for the small template's two text lines and full CTA.
+      height: 132,
       margin: const EdgeInsets.only(bottom: 24),
       decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.darkSurface.withValues(alpha: .88)
-            : Colors.white.withValues(alpha: .96),
+        // Same grey as the template, so the shimmer and the ad match.
+        color: kAdBackground,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: AppColors.adaptiveBorder(context, alpha: .12),
@@ -771,5 +982,144 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
         ],
       ),
     );
+  }
+}
+
+/// Saves this surah's audio for offline listening; shows progress, then a
+/// done mark (tap it to open the downloads page).
+class _SurahDownloadButton extends StatelessWidget {
+  const _SurahDownloadButton({required this.surahNumber, required this.color});
+
+  final int surahNumber;
+  final Color color;
+
+  Future<void> _download(BuildContext context) async {
+    if (!await ensureAudioDownloadAllowed(context)) return;
+    if (!context.mounted) return;
+    AnalyticsService().trackEvent(
+      'offline_audio_download',
+      params: {'surah': surahNumber, 'from': 'surah_detail'},
+    );
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).offlineDownloadFailed;
+    final ok = await context.read<QuranProvider>().downloadSurahAudio(
+      surahNumber,
+    );
+    if (!ok && !QuranAudioDownloads.instance.takeCancelled(surahNumber)) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final downloads = QuranAudioDownloads.instance;
+    final l10n = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: downloads,
+      builder: (context, _) {
+        final progress = downloads.progressOf(surahNumber);
+        if (progress != null) {
+          return _HeaderButton(
+            tooltip: MaterialLocalizations.of(context).cancelButtonLabel,
+            onTap: () => downloads.cancel(surahNumber),
+            child: SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                value: progress == 0 ? null : progress,
+                strokeWidth: 2.5,
+                color: color,
+              ),
+            ),
+          );
+        }
+        if (downloads.isDownloaded(surahNumber)) {
+          return _HeaderButton(
+            tooltip: l10n.offlineAvailable,
+            onTap: () => QuranDownloadsPage.open(context),
+            child: Icon(
+              AppIcons.offlinePin,
+              color: AppColors.adaptiveAccent(context),
+              size: 20,
+            ),
+          );
+        }
+        return _HeaderButton(
+          tooltip: l10n.offlineDownloadAudio,
+          onTap: () => _download(context),
+          child: Icon(AppIcons.download, color: color, size: 20),
+        );
+      },
+    );
+  }
+}
+
+/// The current reciter in the player; opens the reciter picker.
+class _ReciterChip extends StatelessWidget {
+  const _ReciterChip({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final downloads = QuranAudioDownloads.instance;
+    return ListenableBuilder(
+      listenable: downloads,
+      builder: (context, _) {
+        final name = downloads.reciter.shortName;
+        return TextButton.icon(
+          style: TextButton.styleFrom(
+            foregroundColor: color,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            visualDensity: VisualDensity.compact,
+          ),
+          onPressed: () => ReciterPickerSheet.show(context),
+          icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+          label: Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Round button of the reader's header: a soft disc with a hairline gold
+/// edge, the same for back, memorise and download.
+class _HeaderButton extends StatelessWidget {
+  const _HeaderButton({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.tooltip,
+  });
+
+  final Widget child;
+  final VoidCallback onTap;
+  final String? tooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = AppColors.isDark(context);
+    final accent = AppColors.adaptiveAccent(context);
+    final button = Center(
+      child: Material(
+        color: isDark
+            ? Colors.white.withValues(alpha: .06)
+            : accent.withValues(alpha: .07),
+        shape: CircleBorder(
+          side: BorderSide(color: accent.withValues(alpha: isDark ? .28 : .22)),
+        ),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(width: 40, height: 40, child: Center(child: child)),
+        ),
+      ),
+    );
+    return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
   }
 }

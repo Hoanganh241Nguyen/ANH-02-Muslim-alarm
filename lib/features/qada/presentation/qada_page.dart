@@ -10,6 +10,7 @@ import '../../home/domain/entities/prayer_time.dart';
 import '../../prayer_tracker/presentation/widgets/prayer_check_button.dart'
     show prayerLabel;
 import '../data/qada_store.dart';
+import '../../../core/widgets/base_app_bar.dart';
 
 class QadaPage extends StatefulWidget {
   const QadaPage({super.key});
@@ -85,7 +86,12 @@ class _QadaPageState extends State<QadaPage> {
       body: ListenableBuilder(
         listenable: _store,
         builder: (context, _) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            AppBaseAppBar.bodyInset(context) + 16,
+            20,
+            28 + MediaQuery.paddingOf(context).bottom,
+          ),
           children: [
             FeatureCard(
               highlight: true,

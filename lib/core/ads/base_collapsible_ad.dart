@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../constants/app_icons.dart';
 
+import 'ad_shimmer.dart';
 import 'ad_unit_ids.dart';
+import 'ads_service.dart';
 import 'base_banner_ad.dart';
 import 'base_native_ad.dart';
 
@@ -77,7 +79,9 @@ class _BaseCollapsibleAdState extends State<BaseCollapsibleAd> {
 
   @override
   Widget build(BuildContext context) {
-    if (_nativeUnavailable) return const SizedBox.shrink();
+    if (_nativeUnavailable || !AdsService.instance.enabled) {
+      return const SizedBox.shrink();
+    }
 
     if (!_showNative) {
       return BaseBannerAd(
@@ -94,7 +98,7 @@ class _BaseCollapsibleAdState extends State<BaseCollapsibleAd> {
             child: BaseNativeAd(
               type: widget.type,
               height: widget.nativeHeight,
-              decoration: const BoxDecoration(color: Colors.white),
+              decoration: const BoxDecoration(color: kAdBackground),
               onUnavailable: () {
                 if (!mounted) return;
                 setState(() => _nativeUnavailable = true);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/ads/ad_shimmer.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/constants/app_colors.dart';
@@ -158,10 +159,12 @@ class _SurahListNativeAd extends StatelessWidget {
     final isDark = AppColors.isDark(context);
     return BaseNativeAd(
       type: ScreenAds.quranList,
-      height: 94,
+      // Tall enough for the small template's two text lines and full CTA.
+      height: 132,
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: AppColors.adaptiveCard(context, lightAlpha: 0.8),
+        // Same grey as the template, so the shimmer and the ad match.
+        color: kAdBackground,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(

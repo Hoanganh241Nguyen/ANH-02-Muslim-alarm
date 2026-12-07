@@ -8,6 +8,7 @@ import '../../core/services/analytics_service.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/feature_scaffold.dart';
 import '../../language/generated/app_localizations.dart';
+import '../../core/widgets/base_app_bar.dart';
 
 /// Arabic text and translations for the guide's recitations, from the
 /// Hisn al-Muslim data set (Muslim Data, Apache 2.0).
@@ -106,6 +107,7 @@ class _PrayerGuidePageState extends State<PrayerGuidePage> {
             final recitations = snapshot.data ?? const {};
             return Column(
               children: [
+                SizedBox(height: AppBaseAppBar.bodyInset(context)),
                 TabBar(
                   labelColor: accent,
                   indicatorColor: accent,
@@ -154,7 +156,12 @@ class _StepList extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final accent = AppColors.adaptiveAccent(context);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        16,
+        20,
+        28 + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         Text(l10n.guideNote, style: AppTypography.caption(context, size: 12)),
         const SizedBox(height: 14),

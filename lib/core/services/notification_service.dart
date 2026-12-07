@@ -251,6 +251,25 @@ class NotificationService {
     );
   }
 
+  /// Whether the app may post notifications.
+  Future<bool> areNotificationsEnabled() async {
+    final androidPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (androidPlugin != null) {
+      return await androidPlugin.areNotificationsEnabled() ?? false;
+    }
+    final iosPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    if (iosPlugin != null) {
+      return (await iosPlugin.checkPermissions())?.isEnabled ?? false;
+    }
+    return false;
+  }
+
   Future<void> requestPermissions({bool includeAlarmSettings = false}) async {
     AnalyticsService().trackEvent(
       'notification_permission_request',
@@ -285,6 +304,16 @@ class NotificationService {
           await _nativeAlarmChannel.invokeMethod<bool>(
             'openFullScreenIntentSettings',
           );
+        }
+
+        // Without it the alarm screen only opens on a locked or idle screen.
+        final canDrawOverlays =
+            await _nativeAlarmChannel.invokeMethod<bool>(
+              'checkOverlayPermission',
+            ) ??
+            true;
+        if (!canDrawOverlays) {
+          await _nativeAlarmChannel.invokeMethod<bool>('openOverlaySettings');
         }
       }
     }

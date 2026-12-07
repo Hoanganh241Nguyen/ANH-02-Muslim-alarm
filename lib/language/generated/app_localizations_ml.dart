@@ -417,6 +417,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get enableNotifications => 'അറിയിപ്പുകൾ ഓണാക്കുക';
 
   @override
+  String get notificationsEnabled => 'അറിയിപ്പുകൾ ഓണാണ്';
+
+  @override
   String get enableReminders => 'ഓർമ്മപ്പെടുത്തലുകൾ ഓണാക്കുക';
 
   @override
@@ -1024,7 +1027,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get wood => 'മരം';
 
   @override
-  String get left => 'left';
+  String get left => 'ബാക്കി';
 
   @override
   String get stayInspiredOnYourHomeScreen =>
@@ -1097,6 +1100,9 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get exploreMore => 'പര്യവേക്ഷണം';
+
+  @override
+  String get dailyToolkit => 'ദൈനംദിന ഇസ്ലാമിക ഉപകരണങ്ങൾ';
 
   @override
   String get namesOfAllah => 'അല്ലാഹുവിന്റെ 99 നാമങ്ങൾ';
@@ -1254,6 +1260,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String prayerNotYetTime(String prayer) {
     return '$prayer ഇതുവരെ ആരംഭിച്ചിട്ടില്ല';
   }
+
+  @override
+  String get tapTimelineToMark =>
+      'അടയാളപ്പെടുത്താൻ നമസ്കാര സമയത്തിൽ ടാപ്പ് ചെയ്യുക';
 
   @override
   String prayedHasanat(String prayer) {
@@ -1956,4 +1966,624 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get prayerDoneDoubled => 'ഇരട്ടിയായി!';
+
+  @override
+  String get alarmStop => 'നിർത്തുക';
+
+  @override
+  String get alarmSwipeHint => 'നിർത്താൻ മുകളിലേക്കോ താഴേക്കോ സ്വൈപ്പ് ചെയ്യുക';
+
+  @override
+  String get alarmOpenApp => 'ആപ്പ് തുറക്കുക';
+
+  @override
+  String get splashAdsNotice => 'ഈ പ്രവർത്തനത്തിൽ പരസ്യങ്ങൾ അടങ്ങിയിരിക്കാം';
+
+  @override
+  String azkarReminderAfterPrayers(String fajr, String asr) {
+    return '$fajrന് ശേഷവും $asrന് ശേഷവും';
+  }
+
+  @override
+  String get azkarDoneToday => 'ഇന്ന് പൂർത്തിയായി';
+
+  @override
+  String get skinsTitle => 'സ്കിന്നുകൾ';
+
+  @override
+  String get skinsSettingsSubtitle => 'ആപ്പ് സ്കിന്നുകളും തസ്ബീഹ് മണികളും';
+
+  @override
+  String get skinsTabApp => 'ആപ്പ് സ്കിൻ';
+
+  @override
+  String get skinsTabBeads => 'തസ്ബീഹ് മണികൾ';
+
+  @override
+  String get skinEmerald => 'മരതകം';
+
+  @override
+  String get skinEmeraldDesc => 'ആഴമുള്ള മരതകവും മൃദുവായ സ്വർണവും';
+
+  @override
+  String get skinDesert => 'മരുഭൂമിയിലെ സന്ധ്യ';
+
+  @override
+  String get skinDesertDesc => 'ഇളം മണൽ, ആമ്പർ വെളിച്ചം, മണൽക്കുന്നുകൾ';
+
+  @override
+  String get skinMedina => 'മദീനയിലെ രാത്രി';
+
+  @override
+  String get skinMedinaDesc =>
+      'അർധരാത്രിയിലെ ഇൻഡിഗോ, ചന്ദ്രക്കലയും നക്ഷത്രങ്ങളും';
+
+  @override
+  String get skinAndalus => 'അൻഡലൂസ് മാണിക്യം';
+
+  @override
+  String get skinAndalusDesc =>
+      'കുതിരലാടം കമാനങ്ങൾക്ക് കീഴിൽ ബർഗണ്ടിയും റോസ് ഗോൾഡും';
+
+  @override
+  String get skinIsfahan => 'ഇസ്ഫഹാൻ ടൈലുകൾ';
+
+  @override
+  String get skinIsfahanDesc => 'എട്ടുകോണ് നക്ഷത്രങ്ങളുള്ള ടർക്കോയ്സ് ടൈൽപ്പണി';
+
+  @override
+  String get skinAmethyst => 'അമെതിസ്റ്റ്';
+
+  @override
+  String get skinAmethystDesc => 'പരസ്പരം കോർത്ത വൃത്തങ്ങളുള്ള വയലറ്റ് രാത്രി';
+
+  @override
+  String get skinOnyxGold => 'ഓനിക്സും സ്വർണവും';
+
+  @override
+  String get skinOnyxGoldDesc =>
+      'കരിങ്കറുപ്പ്, തനിത്തങ്കത്തിന്റെ ജാലകവും ഫ്രെയിമും';
+
+  @override
+  String get skinRamadan => 'റമദാൻ രാത്രി';
+
+  @override
+  String get skinRamadanDesc =>
+      'രാജകീയ നീല, സ്വർണ വിളക്കുകൾ, താഴികക്കുടങ്ങളും ചന്ദ്രക്കലയും';
+
+  @override
+  String get beadWood => 'ഊദ് മരം';
+
+  @override
+  String get beadJade => 'പച്ച ജേഡ്';
+
+  @override
+  String get beadOnyx => 'കറുത്ത ഓനിക്സ്';
+
+  @override
+  String get beadLapis => 'ലാപിസ് ലസൂലി';
+
+  @override
+  String get beadCarnelian => 'ചുവന്ന കാർണേലിയൻ';
+
+  @override
+  String get beadPearl => 'മുത്ത്';
+
+  @override
+  String get beadAmethyst => 'അമെതിസ്റ്റ്';
+
+  @override
+  String get beadTurquoise => 'ടർക്കോയ്സ്';
+
+  @override
+  String get beadTigersEye => 'ടൈഗേഴ്സ് ഐ';
+
+  @override
+  String get beadGolden => 'സ്വർണ ഫിലിഗ്രി';
+
+  @override
+  String get skinInUse => 'ഉപയോഗത്തിലുണ്ട്';
+
+  @override
+  String get skinApply => 'പ്രയോഗിക്കുക';
+
+  @override
+  String get skinFree => 'സൗജന്യം';
+
+  @override
+  String get skinLocked => 'ലോക്ക് ചെയ്തു';
+
+  @override
+  String skinUnlockHasanat(String count) {
+    return '$count Hasanat നേടുക';
+  }
+
+  @override
+  String beadUnlockDhikr(String count) {
+    return '$count ദിക്ർ നേടുക';
+  }
+
+  @override
+  String get skinWatchAd => 'പരസ്യം കാണുക: 3 ദിവസം പരീക്ഷിക്കുക';
+
+  @override
+  String get skinPremiumOnly => 'Premium മാത്രം';
+
+  @override
+  String get skinGetPremium =>
+      'Premium ഉപയോഗിച്ച് എന്നെന്നേക്കുമായി അൺലോക്ക് ചെയ്യുക';
+
+  @override
+  String get skinAdNotReady =>
+      'പരസ്യം ഇതുവരെ തയ്യാറായിട്ടില്ല. ദയവായി അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String skinUnlockedToast(String name) {
+    return '$name അൺലോക്ക് ചെയ്തു!';
+  }
+
+  @override
+  String skinYourHasanat(String count) {
+    return 'നിങ്ങളുടെ Hasanat: $count';
+  }
+
+  @override
+  String beadYourDhikr(String count) {
+    return 'നിങ്ങളുടെ ദിക്ർ: $count';
+  }
+
+  @override
+  String get skinChooseBeads => 'മണികൾ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String skinTrialLeft(String time) {
+    return 'ട്രയൽ · $time ബാക്കി';
+  }
+
+  @override
+  String skinTrialToast(String name) {
+    return '$name 3 ദിവസത്തേക്ക് അൺലോക്ക് ചെയ്തു';
+  }
+
+  @override
+  String get skinRamadanFreeHint => 'എല്ലാ റമദാനിലും സൗജന്യം';
+
+  @override
+  String get skinsTabFrames => 'ഫ്രെയിമുകൾ';
+
+  @override
+  String get frameHint =>
+      'സൂറത്തിന്റെ തലക്കെട്ടിന് ചുറ്റുമുള്ള ഫ്രെയിം. എല്ലാം സൗജന്യം.';
+
+  @override
+  String get skinsTabCompass => 'Compass';
+
+  @override
+  String get compassFollowTheme => 'Match theme';
+
+  @override
+  String get compassHint => 'Premium compasses with live effects';
+
+  @override
+  String get compassChange => 'Change compass';
+
+  @override
+  String get compassCrystalEmerald => 'Crystal Emerald';
+
+  @override
+  String get compassBrassFiligree => 'Brass Filigree';
+
+  @override
+  String get compassMalachite => 'Golden Malachite';
+
+  @override
+  String get compassIvoryEbony => 'Ivory & Ebony';
+
+  @override
+  String get compassStainedGlass => 'Stained Glass';
+
+  @override
+  String get compassAstrolabe => 'Astrolabe';
+
+  @override
+  String get frameNone => 'ഫ്രെയിം വേണ്ട';
+
+  @override
+  String get frameCartouche => 'കാർട്ടൂഷ്';
+
+  @override
+  String get frameClassic => 'ക്ലാസിക് സ്വർണം';
+
+  @override
+  String get frameMihrab => 'മിഹ്റാബ് കമാനം';
+
+  @override
+  String get frameOttoman => 'ഓട്ടോമൻ';
+
+  @override
+  String get frameStar => 'നക്ഷത്ര അറ്റങ്ങൾ';
+
+  @override
+  String get frameVine => 'വള്ളിച്ചുരുൾ';
+
+  @override
+  String get frameBeads => 'മുത്ത് അതിർ';
+
+  @override
+  String get frameRoyal => 'രാജകിരീടം';
+
+  @override
+  String get notificationPermissionNeeded =>
+      'ഈ ഓർമ്മപ്പെടുത്തൽ ലഭിക്കാൻ ക്രമീകരണങ്ങളിൽ അറിയിപ്പുകൾ അനുവദിക്കുക.';
+
+  @override
+  String skinLaunchTrialBanner(String time) {
+    return 'പുതിയ തീമുകളും മുത്തുകളും: 7 ദിവസം എല്ലാം സൗജന്യമായി പരീക്ഷിക്കൂ. $time ബാക്കി';
+  }
+
+  @override
+  String get newBadge => 'പുതിയത്';
+
+  @override
+  String get iapSuccessTitle => 'വാങ്ങൽ പൂർത്തിയായി';
+
+  @override
+  String iapSuccessBody(String product) {
+    return '$product ഇപ്പോൾ നിങ്ങളുടേതാണ്. ആപ്പിനെ പിന്തുണച്ചതിന് നന്ദി!';
+  }
+
+  @override
+  String get iapRestoredTitle => 'വാങ്ങൽ പുനഃസ്ഥാപിച്ചു';
+
+  @override
+  String iapRestoredBody(String product) {
+    return '$product ഈ ഉപകരണത്തിൽ വീണ്ടും സജീവമാണ്.';
+  }
+
+  @override
+  String get iapFailedTitle => 'വാങ്ങൽ നടന്നില്ല';
+
+  @override
+  String get iapFailedBody =>
+      'നിങ്ങളിൽ നിന്ന് പണം ഈടാക്കിയിട്ടില്ല. കണക്ഷനും പേയ്‌മെന്റ് രീതിയും പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get iapUnlockSkins =>
+      'എല്ലാ തീമുകളും തസ്ബീഹ് മുത്തുകളും അൺലോക്ക് ചെയ്തു';
+
+  @override
+  String get iapChooseTheme => 'ഒരു തീം തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get hifzGuide =>
+      'മനഃപാഠമാക്കാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക: ആയത്തുകൾ ആവർത്തിക്കുക, സ്വയം പരിശോധിക്കാൻ എഴുത്ത് മറയ്ക്കുക';
+
+  @override
+  String get gotIt => 'മനസ്സിലായി';
+
+  @override
+  String skinWatchAdDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Watch an ad: try it for $days days',
+      one: 'Watch an ad: try it for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinWatchAdHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Watch an ad: try it for $hours hours',
+      one: 'Watch an ad: try it for 1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinTrialToastDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$name unlocked for $days days',
+      one: '$name unlocked for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinTrialToastHours(String name, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$name unlocked for $hours hours',
+      one: '$name unlocked for 1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skinUnlockButton => 'Unlock';
+
+  @override
+  String get offlineDownloads => 'Offline downloads';
+
+  @override
+  String get offlineDownloadsSubtitle =>
+      'Read and listen to the Quran without internet';
+
+  @override
+  String get offlineTranslationTitle => 'Quran translation';
+
+  @override
+  String offlineTranslationSaved(int saved) {
+    return '$saved of 114 surahs saved';
+  }
+
+  @override
+  String get offlineTranslationBuiltIn =>
+      'The Arabic text and English translation are built in and always work offline.';
+
+  @override
+  String get offlineDownloadAll => 'Download all';
+
+  @override
+  String get offlineAudioTitle => 'Recitation audio';
+
+  @override
+  String offlineAudioUsed(String reciter, String size) {
+    return '$reciter · $size on this device';
+  }
+
+  @override
+  String offlineAudioFreeLimit(int count) {
+    return 'Free: keep up to $count surahs offline. Premium: unlimited, and download the whole Quran in one tap.';
+  }
+
+  @override
+  String get offlineAudioDownloadQuran => 'Download the whole Quran';
+
+  @override
+  String get offlineDownloadFailed =>
+      'Download stopped. Check your connection and try again.';
+
+  @override
+  String get offlineRemoveDownload => 'Remove download';
+
+  @override
+  String get offlineLimitTitle => 'Free download limit reached';
+
+  @override
+  String offlineLimitBody(int count) {
+    return 'You can keep $count surahs offline for free. Remove one, or go Premium for unlimited offline audio.';
+  }
+
+  @override
+  String get offlineGoPremium => 'Go Premium';
+
+  @override
+  String get offlineDownloadAudio => 'Download audio';
+
+  @override
+  String get offlineAvailable => 'Available offline';
+
+  @override
+  String get premiumYearlyTitle => 'Premium · Yearly';
+
+  @override
+  String get premiumYearlyDesc =>
+      'No ads, all themes, unlimited offline Quran audio';
+
+  @override
+  String get premiumLifetimeTitle => 'Premium · Lifetime';
+
+  @override
+  String get premiumLifetimeDesc => 'Everything in Premium, pay once';
+
+  @override
+  String get paywallBenefitOfflineAudio => 'Listen to the whole Quran offline';
+
+  @override
+  String get paywallSubscriptionNote =>
+      'Renews every year. Cancel anytime in Google Play.';
+
+  @override
+  String get premiumMonthlyTitle => 'Premium · Monthly';
+
+  @override
+  String get premiumMonthlyDesc => 'Everything in Premium, billed monthly';
+
+  @override
+  String paywallFreeTrialDays(int days) {
+    return '$days-day free trial';
+  }
+
+  @override
+  String paywallStartTrial(int days) {
+    return 'Start $days-day free trial';
+  }
+
+  @override
+  String paywallTrialNote(int days, String price) {
+    return 'Free for $days days, then $price/year. Cancel anytime in Google Play.';
+  }
+
+  @override
+  String paywallTrialNoteMonthly(int days, String price) {
+    return 'Free for $days days, then $price/month. Cancel anytime in Google Play.';
+  }
+
+  @override
+  String get paywallMonthlyNote =>
+      'Renews every month. Cancel anytime in Google Play.';
+
+  @override
+  String get skinPrayerTime => 'Prayer Times';
+
+  @override
+  String get skinPrayerTimeDesc =>
+      'Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha';
+
+  @override
+  String get skinPrayerTimeBadge => 'Auto';
+
+  @override
+  String pointsBalance(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get pointsTasksTitle => 'Today\'s tasks';
+
+  @override
+  String get pointsTasksSubtitle =>
+      'Earn points to unlock skins and beads forever';
+
+  @override
+  String get pointsTaskPrayers => 'Mark all 5 prayers';
+
+  @override
+  String get pointsTaskQuran => 'Read the Quran for 2 minutes';
+
+  @override
+  String get pointsTaskTasbih => 'Tasbih 100 times';
+
+  @override
+  String get pointsTaskAzkar => 'Finish one azkar';
+
+  @override
+  String pointsTaskWatchAd(int done, int total) {
+    return 'Watch a short ad ($done/$total)';
+  }
+
+  @override
+  String pointsRedeem(int points) {
+    return 'Use $points points · unlock forever';
+  }
+
+  @override
+  String pointsNeedMore(int points) {
+    return '$points more points needed';
+  }
+
+  @override
+  String pointsUnlockedToast(String name) {
+    return '$name unlocked forever';
+  }
+
+  @override
+  String pointsEarnedToast(int points) {
+    return '+$points points';
+  }
+
+  @override
+  String get pointsTasksButton => 'Tasks';
+
+  @override
+  String get reciterTitle => 'Reciter';
+
+  @override
+  String get reciterSubtitle =>
+      'Every reciter is free to listen to. Tap play to hear a sample.';
+
+  @override
+  String get reciterStyleMurattal => 'Murattal';
+
+  @override
+  String get reciterStyleMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterStyleMuallim => 'Muallim (teaching)';
+
+  @override
+  String get reciterWordHighlight => 'Word-by-word highlight';
+
+  @override
+  String reciterDownloaded(int count) {
+    return '$count surahs downloaded';
+  }
+
+  @override
+  String get reciterPreview => 'Preview';
+
+  @override
+  String get reciterChange => 'Change';
+
+  @override
+  String reciterChanged(String name) {
+    return 'Now reciting: $name';
+  }
+
+  @override
+  String get galleryTitle => 'Islamic Gallery';
+
+  @override
+  String get galleryTabAll => 'All';
+
+  @override
+  String get galleryRamadan => 'Ramadan';
+
+  @override
+  String get galleryJumma => 'Jumma';
+
+  @override
+  String get galleryHajj => 'Hajj';
+
+  @override
+  String get galleryEidAdha => 'Eid Al Adha';
+
+  @override
+  String get galleryEidFitr => 'Eid Al Fitr';
+
+  @override
+  String get galleryLoadError =>
+      'Couldn\'t load cards. Check your connection and try again.';
+
+  @override
+  String get galleryEmpty => 'No cards here yet.';
+
+  @override
+  String get galleryDownload => 'Download';
+
+  @override
+  String get galleryShare => 'Share';
+
+  @override
+  String galleryDownloading(int percent) {
+    return 'Downloading $percent%';
+  }
+
+  @override
+  String get galleryPreparing => 'Preparing…';
+
+  @override
+  String get gallerySaved => 'Saved to Photos';
+
+  @override
+  String get gallerySaveFailed => 'Couldn\'t save the image. Try again.';
+
+  @override
+  String get galleryShareFailed => 'Couldn\'t share the image. Try again.';
+
+  @override
+  String get galleryPermissionTitle => 'Allow photo access';
+
+  @override
+  String galleryPermissionBody(String app) {
+    return 'To save cards, allow $app to add photos in Settings.';
+  }
+
+  @override
+  String get galleryOpenSettings => 'Open Settings';
+
+  @override
+  String galleryShareText(String app) {
+    return 'Sent from $app';
+  }
+
+  @override
+  String get galleryQuotes => 'Quotes';
 }

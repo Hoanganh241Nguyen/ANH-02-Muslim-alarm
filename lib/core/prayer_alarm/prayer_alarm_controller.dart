@@ -31,6 +31,14 @@ class PrayerAlarmController extends ChangeNotifier {
     await _service.closeAlarmActivity();
   }
 
+  /// Stops the athan and opens the app.
+  Future<void> openApp() async {
+    if (_isClosing) return;
+    _isClosing = true;
+    notifyListeners();
+    await _service.openApp(_alarm.id, scheduledTime: _alarm.scheduledTime);
+  }
+
   Future<void> snooze() async {
     if (_isClosing) return;
     _isClosing = true;

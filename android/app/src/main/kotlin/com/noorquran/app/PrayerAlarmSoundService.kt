@@ -103,6 +103,17 @@ class PrayerAlarmSoundService : Service() {
         super.onDestroy()
     }
 
+    /** App swiped away from recents while ringing: stop the athan with it. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        val alarm = playingAlarm
+        if (alarm != null) {
+            Log.d(TAG, "Task removed while ringing: stopping athan id=${alarm.id}")
+            PrayerAlarmReceiver.dismiss(this, alarm.id, alarm.scheduledTime)
+        }
+        stopSelf()
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     private fun startAudio(alarm: PrayerAlarmData) {

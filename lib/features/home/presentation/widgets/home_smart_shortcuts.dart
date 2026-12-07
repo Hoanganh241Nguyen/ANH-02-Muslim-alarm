@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../../../../core/ads/ads_service.dart';
+import '../../../../core/widgets/feature_banner_scope.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -39,14 +43,26 @@ class HomeSmartShortcuts extends StatelessWidget {
     final categories = await AzkarRepository.instance.load();
     final category = categories.where((c) => c.key == key).firstOrNull;
     if (category == null || !context.mounted) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => AzkarReaderPage(category: category)),
+    // Have an interstitial ready by the time the page is closed.
+    AdsService.instance.warmInterstitial(InterTrigger.toolExit);
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            FeatureBannerScope(child: AzkarReaderPage(category: category)),
+      ),
     );
+    unawaited(AdsService.instance.onToolExit());
   }
 
-  void _push(BuildContext context, String id, Widget page) {
+  /// Interstitials only show when a page is closed, never when it opens.
+  Future<void> _push(BuildContext context, String id, Widget page) async {
     AnalyticsService().trackButtonTap('home', id);
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    // Have an interstitial ready by the time the page is closed.
+    AdsService.instance.warmInterstitial(InterTrigger.toolExit);
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => FeatureBannerScope(child: page)));
+    unawaited(AdsService.instance.onToolExit());
   }
 
   @override
@@ -128,8 +144,15 @@ class _Shortcut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = AppColors.adaptiveAccent(context);
+    final isDark = AppColors.isDark(context);
     return Material(
-      color: accent.withValues(alpha: AppColors.isDark(context) ? .14 : .1),
+      // Near-opaque card so the text stays readable over busy skin art.
+      color: isDark
+          ? Color.alphaBlend(
+              accent.withValues(alpha: .12),
+              AppColors.darkCard.withValues(alpha: .92),
+            )
+          : accent.withValues(alpha: .1),
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),

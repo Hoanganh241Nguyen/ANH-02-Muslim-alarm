@@ -59,9 +59,39 @@ class PrayerAlarmBridge(
                     PrayerAlarmReceiver.dismiss(activity, id, scheduledTime)
                     result.success(true)
                 }
+                "openApp" -> {
+                    val id = call.argument<Int>("id") ?: PrayerAlarmReceiver.DEFAULT_ID
+                    val scheduledTime = call.argument<Number>("scheduledTime")?.toLong() ?: 0L
+                    // Reply first: finishing the alarm screen while its engine is still
+                    // handling this call (and while the app's engine starts) hung the app.
+                    result.success(true)
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        val alarmScreen = activity as? PrayerAlarmActivity
+                        if (alarmScreen != null) {
+                            // Open the app while the alarm screen is still visible, so the
+                            // start is not blocked as a background launch.
+                            alarmScreen.markDismissedByFlutter()
+                            try {
+                                activity.startActivity(
+                                    android.content.Intent(activity, MainActivity::class.java)
+                                        .addFlags(
+                                            android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                                                android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                                        ),
+                                )
+                            } catch (_: Exception) {
+                            }
+                        }
+                        PrayerAlarmReceiver.dismiss(activity, id, scheduledTime)
+                    }
+                }
                 "closeAlarmActivity" -> {
-                    (activity as? PrayerAlarmActivity)?.markDismissedByFlutter()
-                    activity.finishAndRemoveTask()
+                    // From the in-app prayer screen (MainActivity) Flutter just pops the
+                    // route; finishing here would close the whole app.
+                    (activity as? PrayerAlarmActivity)?.let {
+                        it.markDismissedByFlutter()
+                        it.finishAndRemoveTask()
+                    }
                     result.success(true)
                 }
                 "getInitialAlarmPayload" -> {
@@ -79,6 +109,13 @@ class PrayerAlarmBridge(
                 }
                 "openFullScreenIntentSettings" -> {
                     openFullScreenIntentSettings()
+                    result.success(true)
+                }
+                "checkOverlayPermission" -> {
+                    result.success(AlarmOverlayLauncher.canDrawOverlays(activity))
+                }
+                "openOverlaySettings" -> {
+                    openOverlaySettings()
                     result.success(true)
                 }
                 else -> result.notImplemented()
@@ -121,6 +158,21 @@ class PrayerAlarmBridge(
             Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT").apply {
                 data = Uri.parse("package:${activity.packageName}")
             },
+        )
+    }
+
+    /** "Display over other apps", so the alarm screen can open over the app in use. */
+    private fun openOverlaySettings() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+            AlarmOverlayLauncher.canDrawOverlays(activity)
+        ) {
+            return
+        }
+        activity.startActivity(
+            Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:${activity.packageName}"),
+            ),
         )
     }
 

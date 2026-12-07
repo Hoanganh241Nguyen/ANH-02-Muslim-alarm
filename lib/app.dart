@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'core/ads/ad_policy.dart';
 import 'core/prayer_alarm/prayer_alarm_model.dart';
 import 'core/prayer_alarm/prayer_alarm_screen.dart';
 import 'core/services/daily_goal_reminder_service.dart';
@@ -12,6 +13,8 @@ import 'core/services/in_app_prayer_scheduler.dart';
 import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/presentation/pages/prayer_alarm_page.dart';
+import 'core/prayer_alarm/alarm_launch_gate.dart';
+import 'core/navigation/app_route_observer.dart';
 import 'features/onboarding/presentation/pages/onboarding_gate.dart';
 import 'features/splash/presentation/pages/splash_page.dart';
 import 'language/generated/app_localizations.dart';
@@ -42,15 +45,29 @@ class PrayerAlarmApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _themeModeFromBox(box),
-          onGenerateRoute: (settings) {
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (context) =>
-                  PrayerAlarmScreen(alarm: _alarmFromRoute(context, settings)),
-            );
-          },
+          // Only the alarm route itself. Flutter would otherwise also build
+          // "/" under it: a second alarm screen (id 9900) that starts its own
+          // athan and is still ringing after the real one is closed.
+          onGenerateInitialRoutes: (name) => [
+            _alarmRoute(RouteSettings(name: name)),
+          ],
+          onGenerateRoute: _alarmRoute,
         );
       },
+    );
+  }
+
+  Route<void> _alarmRoute(RouteSettings settings) {
+    if (!(settings.name ?? '').startsWith('/prayer-alarm')) {
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => const Scaffold(backgroundColor: Colors.black),
+      );
+    }
+    return MaterialPageRoute(
+      settings: settings,
+      builder: (context) =>
+          PrayerAlarmScreen(alarm: _alarmFromRoute(context, settings)),
     );
   }
 
@@ -155,8 +172,36 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  String? _lastAlarmPayload;
+  DateTime? _lastAlarmAt;
+
   void _navigateToAlarm(String payload) {
-    final alarm = _alarmFromPayload(_navigatorKey.currentContext!, payload);
+    // Opened from a prayer notification or alarm: no app open or
+    // interstitial ad in this session (docs/ads_plan.md R3).
+    AdPolicy.instance.markOpenedFromNotification();
+    // A cold start delivers the same alarm through more than one path (the
+    // native launch intent and the plugin's launch details): open it once.
+    final now = DateTime.now();
+    if (payload == _lastAlarmPayload &&
+        _lastAlarmAt != null &&
+        now.difference(_lastAlarmAt!) < const Duration(seconds: 5)) {
+      return;
+    }
+    _lastAlarmPayload = payload;
+    _lastAlarmAt = now;
+    AlarmLaunchGate.instance.runAfterSplash(() => _pushAlarm(payload));
+  }
+
+  void _pushAlarm(String payload) {
+    final navigatorContext = _navigatorKey.currentContext;
+    if (navigatorContext == null) {
+      Future.delayed(
+        const Duration(milliseconds: 100),
+        () => _pushAlarm(payload),
+      );
+      return;
+    }
+    final alarm = _alarmFromPayload(navigatorContext, payload);
     _navigatorKey.currentState?.push(
       MaterialPageRoute(
         settings: const RouteSettings(
@@ -252,6 +297,7 @@ class _MyAppState extends State<MyApp> {
   }) {
     return MaterialApp(
       navigatorKey: _navigatorKey,
+      navigatorObservers: [appRouteObserver],
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

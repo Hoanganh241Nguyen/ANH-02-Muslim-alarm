@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
@@ -73,7 +75,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
 
   // A rewarded ad can double the hasanat. While it is offered the popup
   // stays open so the user has time to choose.
-  late final bool _canDouble = AdsService.instance.isRewardedReady;
+  bool _canDouble = false;
   bool _doubled = false;
   bool _watching = false;
 
@@ -82,13 +84,38 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
   @override
   void initState() {
     super.initState();
-    if (_canDouble) {
-      AnalyticsService().trackEvent('prayer_x2_offered');
-    } else {
-      _timer = Timer(_autoClose, _close);
-      // Have one ready for next time.
-      unawaited(AdsService.instance.loadRewarded());
+    final ads = AdsService.instance;
+    if (ads.rewardedPrayerX2Enabled &&
+        ads.isRewardedReady(RewardedPlacement.prayerX2)) {
+      _offerDouble();
+      return;
     }
+    _timer = Timer(_autoClose, _close);
+    // Loaded now, while the popup is up, and offered as soon as it is ready
+    // (an ad loaded "for next time" usually expired unseen before the next
+    // prayer, which lowered the show rate).
+    if (ads.rewardedPrayerX2Enabled && AdPolicy.instance.canShowRewarded()) {
+      unawaited(
+        ads
+            .ensureRewarded(
+              RewardedPlacement.prayerX2,
+              timeout: _autoClose - const Duration(milliseconds: 600),
+            )
+            .then((ready) {
+              if (ready && mounted && !_closing) {
+                _timer?.cancel();
+                setState(_offerDouble);
+              }
+            }),
+      );
+    }
+  }
+
+  bool _closing = false;
+
+  void _offerDouble() {
+    _canDouble = true;
+    AnalyticsService().trackEvent('prayer_x2_offered');
   }
 
   Future<void> _watchAd() async {
@@ -97,18 +124,33 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
     setState(() => _watching = true);
     AnalyticsService().trackEvent('prayer_x2_tapped');
     final gamification = context.read<GamificationProvider>();
+    // The SDK may report the reward before or after the ad closes: grant
+    // it when it arrives, even after the close (the close-time check alone
+    // missed late rewards).
     var rewarded = false;
+    var closed = false;
+    var granted = false;
+    Future<void> grant() async {
+      if (granted || !rewarded) return;
+      granted = true;
+      AnalyticsService().trackEvent('prayer_x2_rewarded');
+      await gamification.addHasanat(widget.hasanat);
+      HapticFeedback.mediumImpact();
+      if (mounted && closed) setState(() => _doubled = true);
+    }
+
     final shown = await AdsService.instance.showRewarded(
-      onRewarded: (_) => rewarded = true,
+      RewardedPlacement.prayerX2,
+      onRewarded: (_) {
+        rewarded = true;
+        unawaited(grant());
+      },
       onClosed: () async {
+        closed = true;
         if (!mounted) return;
-        if (rewarded) {
-          AnalyticsService().trackEvent('prayer_x2_rewarded');
-          await gamification.addHasanat(widget.hasanat);
-          HapticFeedback.mediumImpact();
-        }
+        await grant();
         setState(() {
-          _doubled = rewarded;
+          _doubled = granted;
           _watching = false;
         });
         _timer = Timer(_autoClose, _close);
@@ -121,6 +163,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
   }
 
   void _close() {
+    _closing = true;
     if (mounted && Navigator.of(context).canPop()) Navigator.of(context).pop();
   }
 
@@ -138,7 +181,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
     final count = store.prayedCount(widget.day);
     final allFive = count == PrayerType.values.length;
     final streak = store.currentStreak(widget.day);
-    const gold = AppColors.softGold;
+    final gold = AppColors.softGold;
 
     return Center(
       child: Material(
@@ -149,7 +192,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
           padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(32),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [AppColors.emerald, AppColors.darkBackground],
@@ -190,7 +233,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
                 l10n.prayerDoneAccept,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: .72),
+                  color: Colors.white.withValues(alpha: .9),
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -201,8 +244,8 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
               Text(
                 l10n.prayerDoneToday(count),
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: .8),
-                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: .92),
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -239,7 +282,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.check_circle_rounded,
                                 color: gold,
                                 size: 20,
@@ -247,7 +290,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
                               const SizedBox(width: 6),
                               Text(
                                 l10n.prayerDoneDoubled,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: gold,
                                   fontWeight: FontWeight.w900,
                                 ),
@@ -265,7 +308,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
                           ),
                           onPressed: _watching ? null : _watchAd,
                           icon: _watching
-                              ? const SizedBox(
+                              ? SizedBox(
                                   width: 18,
                                   height: 18,
                                   child: CircularProgressIndicator(
@@ -308,7 +351,7 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = AppColors.softGold;
+    final gold = AppColors.softGold;
     return SizedBox(
       width: 120,
       height: 120,
@@ -342,11 +385,7 @@ class _Badge extends StatelessWidget {
                     ),
                     child: Opacity(
                       opacity: (1 - ring).clamp(0, 1),
-                      child: const Icon(
-                        Icons.star_rounded,
-                        color: gold,
-                        size: 12,
-                      ),
+                      child: Icon(Icons.star_rounded, color: gold, size: 12),
                     ),
                   ),
               Transform.scale(
@@ -368,7 +407,7 @@ class _Badge extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.check_rounded,
                     color: AppColors.darkBackground,
                     size: 44,
@@ -393,7 +432,7 @@ class _TodayDots extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final store = PrayerTrackerStore.instance;
-    const gold = AppColors.softGold;
+    final gold = AppColors.softGold;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -420,9 +459,9 @@ class _TodayDots extends StatelessWidget {
                   prayerLabel(l10n, p),
                   style: TextStyle(
                     color: Colors.white.withValues(
-                      alpha: p == current ? .95 : .55,
+                      alpha: p == current ? 1 : .78,
                     ),
-                    fontSize: 9,
+                    fontSize: 10,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -442,7 +481,7 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = AppColors.softGold;
+    final gold = AppColors.softGold;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
@@ -457,7 +496,7 @@ class _Pill extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               color: gold,
               fontSize: 12,
               fontWeight: FontWeight.w800,

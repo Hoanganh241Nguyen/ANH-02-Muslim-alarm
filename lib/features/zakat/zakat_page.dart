@@ -9,6 +9,7 @@ import '../../core/theme/app_typography.dart';
 import '../../core/widgets/feature_scaffold.dart';
 import '../../language/generated/app_localizations.dart';
 import 'zakat_calculator.dart';
+import '../../core/widgets/base_app_bar.dart';
 
 /// Zakat calculator. Amounts are in the user's own currency; entries are
 /// kept on the device so prices need not be typed again.
@@ -96,7 +97,12 @@ class _ZakatPageState extends State<ZakatPage> {
       title: l10n.zakatTitle,
       subtitle: l10n.zakatSubtitle,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          AppBaseAppBar.contentInset(context) + 16,
+          20,
+          28,
+        ),
         children: [
           _ResultCard(result: result),
           const SizedBox(height: 18),
@@ -197,7 +203,6 @@ class _ZakatPageState extends State<ZakatPage> {
       ),
     );
   }
-
 }
 
 class _ResultCard extends StatelessWidget {

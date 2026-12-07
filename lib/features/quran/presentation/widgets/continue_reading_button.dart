@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/theme/skin_controller.dart';
 import '../../../../language/generated/app_localizations.dart';
 
 class ContinueReadingButton extends StatelessWidget {
@@ -32,7 +33,9 @@ class ContinueReadingButton extends StatelessWidget {
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.quranBg,
-            foregroundColor: AppColors.quranPrimary,
+            foregroundColor: SkinController.current.isDefault
+                ? AppColors.quranPrimary
+                : AppColors.emerald,
             elevation: 0,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             shape: RoundedRectangleBorder(

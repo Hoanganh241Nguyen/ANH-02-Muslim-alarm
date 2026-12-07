@@ -35,10 +35,8 @@ class QuranHeader extends StatelessWidget {
     if (!isSearching) {
       return AppTopBar(
         title: AppLocalizations.of(context).quran,
-        leadingIcon: AppIcons.menuBook,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         titleColor: textColor,
-        iconColor: accent,
         actions: [
           AppTopBarIcon(
             icon: AppIcons.search,

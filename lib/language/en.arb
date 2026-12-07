@@ -533,6 +533,10 @@
     "description": "Extracted visible text from lib/features/home/presentation/pages/home_page.dart."
   },
   "enableNotifications": "Enable Notifications",
+  "notificationsEnabled": "Notifications enabled",
+  "@notificationsEnabled": {
+    "description": "Onboarding button label once notification permission is granted."
+  },
   "@enableNotifications": {
     "description": "Extracted visible text from lib/features/onboarding/presentation/pages/onboarding_page.dart."
   },
@@ -1377,6 +1381,10 @@
     "description": "Home label when the location is guessed from the time zone because location permission is not granted."
   },
   "exploreMore": "Explore",
+  "dailyToolkit": "Daily Islamic Toolkit",
+  "@dailyToolkit": {
+    "description": "Home section title for the grid of everyday tools (Qibla, Quran, Tasbih...)."
+  },
   "namesOfAllah": "99 Names of Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Search names or meanings",
@@ -1498,6 +1506,10 @@
     }
   },
   "prayerNotYetTime": "{prayer} has not started yet",
+  "tapTimelineToMark": "Tap a prayer time above to mark it",
+  "@tapTimelineToMark": {
+    "description": "Home hint under today's prayer progress: tapping a prayer dot on the banner timeline marks it as prayed."
+  },
   "@prayerNotYetTime": {
     "placeholders": {
       "prayer": {
@@ -1932,5 +1944,403 @@
   },
   "prayerDoneContinue": "Continue",
   "prayerDoneDouble": "x2 · Watch an ad",
-  "prayerDoneDoubled": "Doubled!"
+  "prayerDoneDoubled": "Doubled!",
+  "alarmStop": "STOP",
+  "alarmSwipeHint": "Swipe up or down to stop",
+  "alarmOpenApp": "Open app",
+  "splashAdsNotice": "This action may contain ads",
+  "azkarReminderAfterPrayers": "After {fajr} and after {asr}",
+  "@azkarReminderAfterPrayers": {
+    "placeholders": {
+      "fajr": {
+        "type": "String"
+      },
+      "asr": {
+        "type": "String"
+      }
+    }
+  },
+  "azkarDoneToday": "Done today",
+  "skinsTitle": "Skins",
+  "skinsSettingsSubtitle": "App skins and tasbih beads",
+  "skinsTabApp": "App skin",
+  "skinsTabBeads": "Tasbih beads",
+  "skinEmerald": "Emerald",
+  "skinEmeraldDesc": "Deep emerald with soft gold",
+  "skinDesert": "Desert Dusk",
+  "skinDesertDesc": "Warm sand, amber light, dunes",
+  "skinMedina": "Medina Night",
+  "skinMedinaDesc": "Midnight indigo, crescent and stars",
+  "skinAndalus": "Andalus Ruby",
+  "skinAndalusDesc": "Burgundy and rose gold under horseshoe arches",
+  "skinIsfahan": "Isfahan Tiles",
+  "skinIsfahanDesc": "Turquoise tilework with eight-pointed stars",
+  "skinAmethyst": "Amethyst",
+  "skinAmethystDesc": "Violet night with interlaced circles",
+  "skinOnyxGold": "Onyx & Gold",
+  "skinOnyxGoldDesc": "Jet black, pure gold lattice and frame",
+  "skinRamadan": "Ramadan Night",
+  "skinRamadanDesc": "Royal blue, golden lanterns, domes and crescent",
+  "beadWood": "Agarwood",
+  "beadJade": "Green Jade",
+  "beadOnyx": "Black Onyx",
+  "beadLapis": "Lapis Lazuli",
+  "beadCarnelian": "Red Carnelian",
+  "beadPearl": "Pearl",
+  "beadAmethyst": "Amethyst",
+  "beadTurquoise": "Turquoise",
+  "beadTigersEye": "Tiger's Eye",
+  "beadGolden": "Golden Filigree",
+  "skinInUse": "In use",
+  "skinApply": "Apply",
+  "skinFree": "Free",
+  "skinLocked": "Locked",
+  "skinUnlockHasanat": "Reach {count} Hasanat",
+  "@skinUnlockHasanat": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "beadUnlockDhikr": "Reach {count} dhikr",
+  "@beadUnlockDhikr": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "skinWatchAd": "Watch an ad: try it for 3 days",
+  "skinPremiumOnly": "Premium only",
+  "skinGetPremium": "Unlock forever with Premium",
+  "skinAdNotReady": "The ad isn't ready yet. Please try again in a moment.",
+  "skinUnlockedToast": "{name} unlocked!",
+  "@skinUnlockedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "skinYourHasanat": "Your Hasanat: {count}",
+  "@skinYourHasanat": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "beadYourDhikr": "Your dhikr: {count}",
+  "@beadYourDhikr": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "skinChooseBeads": "Choose beads",
+  "skinTrialLeft": "Trial · {time} left",
+  "@skinTrialLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "skinTrialToast": "{name} unlocked for 3 days",
+  "@skinTrialToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "skinRamadanFreeHint": "Free every Ramadan",
+  "skinsTabFrames": "Frames",
+  "frameHint": "Frame around the surah title. All free.",
+  "skinsTabCompass": "Compass",
+  "compassFollowTheme": "Match theme",
+  "compassHint": "Premium compasses with live effects",
+  "compassChange": "Change compass",
+  "compassCrystalEmerald": "Crystal Emerald",
+  "compassBrassFiligree": "Brass Filigree",
+  "compassMalachite": "Golden Malachite",
+  "compassIvoryEbony": "Ivory & Ebony",
+  "compassStainedGlass": "Stained Glass",
+  "compassAstrolabe": "Astrolabe",
+  "frameNone": "No frame",
+  "frameCartouche": "Cartouche",
+  "frameClassic": "Classic gold",
+  "frameMihrab": "Mihrab arch",
+  "frameOttoman": "Ottoman",
+  "frameStar": "Star ends",
+  "frameVine": "Vine scroll",
+  "frameBeads": "Pearl border",
+  "frameRoyal": "Royal crown",
+  "notificationPermissionNeeded": "Allow notifications in Settings to get this reminder.",
+  "skinLaunchTrialBanner": "New themes & beads: try them all free for 7 days. {time} left",
+  "@skinLaunchTrialBanner": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newBadge": "NEW",
+  "iapSuccessTitle": "Purchase complete",
+  "iapSuccessBody": "{product} is now yours. Thank you for supporting the app!",
+  "@iapSuccessBody": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "iapRestoredTitle": "Purchase restored",
+  "iapRestoredBody": "{product} is active again on this device.",
+  "@iapRestoredBody": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "iapFailedTitle": "Purchase didn't go through",
+  "iapFailedBody": "You have not been charged. Check your connection and payment method, then try again.",
+  "iapUnlockSkins": "Every theme and tasbih bead unlocked",
+  "iapChooseTheme": "Choose a theme",
+  "hifzGuide": "Tap here to memorize: repeat ayahs and hide the text to test yourself",
+  "gotIt": "Got it",
+  "skinWatchAdDays": "{days, plural, =1{Watch an ad: try it for 1 day} other{Watch an ad: try it for {days} days}}",
+  "@skinWatchAdDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "skinWatchAdHours": "{hours, plural, =1{Watch an ad: try it for 1 hour} other{Watch an ad: try it for {hours} hours}}",
+  "@skinWatchAdHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "skinTrialToastDays": "{days, plural, =1{{name} unlocked for 1 day} other{{name} unlocked for {days} days}}",
+  "@skinTrialToastDays": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "skinTrialToastHours": "{hours, plural, =1{{name} unlocked for 1 hour} other{{name} unlocked for {hours} hours}}",
+  "@skinTrialToastHours": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "skinUnlockButton": "Unlock",
+  "offlineDownloads": "Offline downloads",
+  "offlineDownloadsSubtitle": "Read and listen to the Quran without internet",
+  "offlineTranslationTitle": "Quran translation",
+  "offlineTranslationSaved": "{saved} of 114 surahs saved",
+  "@offlineTranslationSaved": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineTranslationBuiltIn": "The Arabic text and English translation are built in and always work offline.",
+  "offlineDownloadAll": "Download all",
+  "offlineAudioTitle": "Recitation audio",
+  "offlineAudioUsed": "{reciter} · {size} on this device",
+  "@offlineAudioUsed": {
+    "placeholders": {
+      "reciter": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineAudioFreeLimit": "Free: keep up to {count} surahs offline. Premium: unlimited, and download the whole Quran in one tap.",
+  "@offlineAudioFreeLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineAudioDownloadQuran": "Download the whole Quran",
+  "offlineDownloadFailed": "Download stopped. Check your connection and try again.",
+  "offlineRemoveDownload": "Remove download",
+  "offlineLimitTitle": "Free download limit reached",
+  "offlineLimitBody": "You can keep {count} surahs offline for free. Remove one, or go Premium for unlimited offline audio.",
+  "@offlineLimitBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineGoPremium": "Go Premium",
+  "offlineDownloadAudio": "Download audio",
+  "offlineAvailable": "Available offline",
+  "premiumYearlyTitle": "Premium · Yearly",
+  "premiumYearlyDesc": "No ads, all themes, unlimited offline Quran audio",
+  "premiumLifetimeTitle": "Premium · Lifetime",
+  "premiumLifetimeDesc": "Everything in Premium, pay once",
+  "paywallBenefitOfflineAudio": "Listen to the whole Quran offline",
+  "paywallSubscriptionNote": "Renews every year. Cancel anytime in Google Play.",
+  "premiumMonthlyTitle": "Premium · Monthly",
+  "premiumMonthlyDesc": "Everything in Premium, billed monthly",
+  "paywallFreeTrialDays": "{days}-day free trial",
+  "@paywallFreeTrialDays": {"placeholders": {"days": {"type": "int"}}},
+  "paywallStartTrial": "Start {days}-day free trial",
+  "@paywallStartTrial": {"placeholders": {"days": {"type": "int"}}},
+  "paywallTrialNote": "Free for {days} days, then {price}/year. Cancel anytime in Google Play.",
+  "@paywallTrialNote": {"placeholders": {"days": {"type": "int"}, "price": {"type": "String"}}},
+  "paywallTrialNoteMonthly": "Free for {days} days, then {price}/month. Cancel anytime in Google Play.",
+  "@paywallTrialNoteMonthly": {"placeholders": {"days": {"type": "int"}, "price": {"type": "String"}}},
+  "paywallMonthlyNote": "Renews every month. Cancel anytime in Google Play.",
+  "skinPrayerTime": "Prayer Times",
+  "skinPrayerTimeDesc": "Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha",
+  "skinPrayerTimeBadge": "Auto",
+  "pointsBalance": "{points} pts",
+  "@pointsBalance": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsTasksTitle": "Today's tasks",
+  "pointsTasksSubtitle": "Earn points to unlock skins and beads forever",
+  "pointsTaskPrayers": "Mark all 5 prayers",
+  "pointsTaskQuran": "Read the Quran for 2 minutes",
+  "pointsTaskTasbih": "Tasbih 100 times",
+  "pointsTaskAzkar": "Finish one azkar",
+  "pointsTaskWatchAd": "Watch a short ad ({done}/{total})",
+  "@pointsTaskWatchAd": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsRedeem": "Use {points} points · unlock forever",
+  "@pointsRedeem": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsNeedMore": "{points} more points needed",
+  "@pointsNeedMore": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsUnlockedToast": "{name} unlocked forever",
+  "@pointsUnlockedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsEarnedToast": "+{points} points",
+  "@pointsEarnedToast": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsTasksButton": "Tasks",
+  "reciterTitle": "Reciter",
+  "reciterSubtitle": "Every reciter is free to listen to. Tap play to hear a sample.",
+  "reciterStyleMurattal": "Murattal",
+  "reciterStyleMujawwad": "Mujawwad",
+  "reciterStyleMuallim": "Muallim (teaching)",
+  "reciterWordHighlight": "Word-by-word highlight",
+  "reciterDownloaded": "{count} surahs downloaded",
+  "@reciterDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reciterPreview": "Preview",
+  "reciterChange": "Change",
+  "reciterChanged": "Now reciting: {name}",
+  "@reciterChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryTitle": "Islamic Gallery",
+  "galleryTabAll": "All",
+  "galleryRamadan": "Ramadan",
+  "galleryJumma": "Jumma",
+  "galleryHajj": "Hajj",
+  "galleryEidAdha": "Eid Al Adha",
+  "galleryEidFitr": "Eid Al Fitr",
+  "galleryLoadError": "Couldn't load cards. Check your connection and try again.",
+  "galleryEmpty": "No cards here yet.",
+  "galleryDownload": "Download",
+  "galleryShare": "Share",
+  "galleryDownloading": "Downloading {percent}%",
+  "@galleryDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryPreparing": "Preparing…",
+  "gallerySaved": "Saved to Photos",
+  "gallerySaveFailed": "Couldn't save the image. Try again.",
+  "galleryShareFailed": "Couldn't share the image. Try again.",
+  "galleryPermissionTitle": "Allow photo access",
+  "galleryPermissionBody": "To save cards, allow {app} to add photos in Settings.",
+  "@galleryPermissionBody": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryOpenSettings": "Open Settings",
+  "galleryShareText": "Sent from {app}",
+  "@galleryShareText": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryQuotes": "Quotes"
 }

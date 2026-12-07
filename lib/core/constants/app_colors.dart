@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../theme/skin_controller.dart';
+
 class AppColors {
-  static const Color emerald = Color(0xFF0F6B5A);
-  static const Color darkEmerald = Color(0xFF0B5146);
-  static const Color darkBackground = Color(0xFF031F1C);
-  static const Color darkSurface = Color(0xFF0B332E);
-  static const Color darkCard = Color(0xFF0F3F38);
+  // Skin-driven: these follow SkinController.current (the default skin keeps
+  // the original values).
+  static Color get emerald => SkinController.current.primary;
+  static Color get darkEmerald => SkinController.current.primaryDeep;
+  static Color get darkBackground => SkinController.current.background;
+  static Color get darkSurface => SkinController.current.surface;
+  static Color get darkCard => SkinController.current.card;
   static const Color background = Color(0xFFF8FAFC);
   static const Color ivory = Color(0xFFFCF9F2);
   static const Color cardBackground = Colors.white;
@@ -13,7 +17,7 @@ class AppColors {
   static const Color secondaryText = Color(0xFF64748B);
   static const Color accentEmerald = Color(0xFFE6F1EF);
   static const Color gold = Color(0xFFF59E0B);
-  static const Color softGold = Color(0xFFECC96B);
+  static Color get softGold => SkinController.current.accent;
   static const Color streakBg = Color(0xFFFEF3C7);
   static const Color ink = Color(0xFF183A34);
   static const Color classicGold = Color(0xFFD4AF37);
@@ -53,10 +57,16 @@ class AppColors {
   static const Color quranBg = Color(0xFFFFFBF1);
   static const Color quranDeepGreen = Color(0xFF063F35);
   static const Color quranLightGreen = Color(0xFF078061);
-  static const Color quranDarkGreen = Color(0xFF021F1B);
+  // Dark Quran/dialog tones follow the skin; the default skin keeps the
+  // original greens.
+  static Color get quranDarkGreen => SkinController.current.isDefault
+      ? const Color(0xFF021F1B)
+      : SkinController.current.background;
   static const Color quranMutedGreen = Color(0xFF066A55);
   static const Color quranPrimary = Color(0xFF066653);
-  static const Color quranDarkBg = Color(0xFF082F2A);
+  static Color get quranDarkBg => SkinController.current.isDefault
+      ? const Color(0xFF082F2A)
+      : SkinController.current.surface;
   static const Color mainDarkBg = Color(0xFF073B34);
 
   // Bead Colors - Wood
@@ -123,9 +133,9 @@ class AppColors {
   static const Color darkGrey2 = Color(0xFF374151);
   static const Color bronze = Color(0xFFB8860B);
 
-  static const Color darkText = Color(0xFFF6FBF8);
-  static const Color darkSecondaryText = Color(0xFFC9D9D3);
-  static const Color darkInk = Color(0xFFF5F2DC);
+  static Color get darkText => SkinController.current.text;
+  static Color get darkSecondaryText => SkinController.current.secondaryText;
+  static Color get darkInk => SkinController.current.ink;
 
   static bool isDark(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark;

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../home/domain/entities/prayer_time.dart';
+import '../../../core/services/reward_points_service.dart';
 
 /// Which of the five daily prayers the user has marked as prayed, per day.
 ///
@@ -134,6 +135,10 @@ class PrayerTrackerStore extends ChangeNotifier {
       await _box!.delete(key);
     } else {
       await _box!.put(key, mask);
+    }
+    // All five marked for today: today's prayers task (points).
+    if (mask == _allPrayed && key == dayKey(DateTime.now())) {
+      RewardPointsService.instance.complete(DailyTask.prayers);
     }
     notifyListeners();
     return mask & (1 << prayer.index) != 0;

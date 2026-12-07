@@ -416,6 +416,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get enableNotifications => 'Bật thông báo';
 
   @override
+  String get notificationsEnabled => 'Đã bật thông báo';
+
+  @override
   String get enableReminders => 'Bật nhắc nhở';
 
   @override
@@ -1092,6 +1095,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get exploreMore => 'Khám phá';
 
   @override
+  String get dailyToolkit => 'Công cụ Hồi giáo hằng ngày';
+
+  @override
   String get namesOfAllah => '99 Danh xưng của Allah';
 
   @override
@@ -1246,6 +1252,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String prayerNotYetTime(String prayer) {
     return 'Chưa đến giờ $prayer';
   }
+
+  @override
+  String get tapTimelineToMark =>
+      'Chạm vào giờ trên thẻ để đánh dấu đã cầu nguyện';
 
   @override
   String prayedHasanat(String prayer) {
@@ -1939,4 +1949,614 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get prayerDoneDoubled => 'Đã nhân đôi!';
+
+  @override
+  String get alarmStop => 'TẮT';
+
+  @override
+  String get alarmSwipeHint => 'Vuốt lên hoặc xuống để tắt';
+
+  @override
+  String get alarmOpenApp => 'Mở ứng dụng';
+
+  @override
+  String get splashAdsNotice => 'Hành động này có thể chứa quảng cáo';
+
+  @override
+  String azkarReminderAfterPrayers(String fajr, String asr) {
+    return 'Sau $fajr và sau $asr';
+  }
+
+  @override
+  String get azkarDoneToday => 'Đã đọc hôm nay';
+
+  @override
+  String get skinsTitle => 'Giao diện';
+
+  @override
+  String get skinsSettingsSubtitle => 'Skin app và chuỗi hạt Tasbih';
+
+  @override
+  String get skinsTabApp => 'Skin app';
+
+  @override
+  String get skinsTabBeads => 'Chuỗi hạt';
+
+  @override
+  String get skinEmerald => 'Ngọc Lục Bảo';
+
+  @override
+  String get skinEmeraldDesc => 'Xanh emerald đậm, vàng nhạt';
+
+  @override
+  String get skinDesert => 'Hoàng Hôn Sa Mạc';
+
+  @override
+  String get skinDesertDesc => 'Cát ấm, ánh hổ phách, đồi cát';
+
+  @override
+  String get skinMedina => 'Đêm Medina';
+
+  @override
+  String get skinMedinaDesc => 'Chàm nửa đêm, trăng lưỡi liềm và sao';
+
+  @override
+  String get skinAndalus => 'Hồng Ngọc Andalus';
+
+  @override
+  String get skinAndalusDesc => 'Đỏ rượu vang, vàng hồng, dãy vòm móng ngựa';
+
+  @override
+  String get skinIsfahan => 'Gạch Men Isfahan';
+
+  @override
+  String get skinIsfahanDesc => 'Ngọc lam như gạch men, sao 8 cánh';
+
+  @override
+  String get skinAmethyst => 'Thạch Anh Tím';
+
+  @override
+  String get skinAmethystDesc => 'Tím đêm, vòng tròn đan xen';
+
+  @override
+  String get skinOnyxGold => 'Hắc Kim';
+
+  @override
+  String get skinOnyxGoldDesc => 'Đen tuyền, lưới và viền vàng ròng';
+
+  @override
+  String get skinRamadan => 'Đêm Ramadan';
+
+  @override
+  String get skinRamadanDesc =>
+      'Xanh hoàng gia, đèn lồng vàng, mái vòm và trăng';
+
+  @override
+  String get beadWood => 'Gỗ trầm';
+
+  @override
+  String get beadJade => 'Ngọc bích';
+
+  @override
+  String get beadOnyx => 'Mã não đen';
+
+  @override
+  String get beadLapis => 'Lưu ly';
+
+  @override
+  String get beadCarnelian => 'Hồng mã não';
+
+  @override
+  String get beadPearl => 'Ngọc trai';
+
+  @override
+  String get beadAmethyst => 'Thạch anh tím';
+
+  @override
+  String get beadTurquoise => 'Ngọc lam';
+
+  @override
+  String get beadTigersEye => 'Mắt hổ';
+
+  @override
+  String get beadGolden => 'Vàng chạm trổ';
+
+  @override
+  String get skinInUse => 'Đang dùng';
+
+  @override
+  String get skinApply => 'Áp dụng';
+
+  @override
+  String get skinFree => 'Miễn phí';
+
+  @override
+  String get skinLocked => 'Đang khoá';
+
+  @override
+  String skinUnlockHasanat(String count) {
+    return 'Đạt $count Hasanat';
+  }
+
+  @override
+  String beadUnlockDhikr(String count) {
+    return 'Đạt $count lần dhikr';
+  }
+
+  @override
+  String get skinWatchAd => 'Xem quảng cáo: dùng thử 3 ngày';
+
+  @override
+  String get skinPremiumOnly => 'Chỉ có ở Premium';
+
+  @override
+  String get skinGetPremium => 'Mở vĩnh viễn bằng Premium';
+
+  @override
+  String get skinAdNotReady =>
+      'Quảng cáo chưa sẵn sàng, vui lòng thử lại sau giây lát.';
+
+  @override
+  String skinUnlockedToast(String name) {
+    return 'Đã mở khoá $name!';
+  }
+
+  @override
+  String skinYourHasanat(String count) {
+    return 'Hasanat của bạn: $count';
+  }
+
+  @override
+  String beadYourDhikr(String count) {
+    return 'Số dhikr của bạn: $count';
+  }
+
+  @override
+  String get skinChooseBeads => 'Chọn chuỗi hạt';
+
+  @override
+  String skinTrialLeft(String time) {
+    return 'Dùng thử · còn $time';
+  }
+
+  @override
+  String skinTrialToast(String name) {
+    return 'Đã mở $name trong 3 ngày';
+  }
+
+  @override
+  String get skinRamadanFreeHint => 'Miễn phí mỗi tháng Ramadan';
+
+  @override
+  String get skinsTabFrames => 'Khung';
+
+  @override
+  String get frameHint => 'Khung quanh tên chương. Miễn phí tất cả.';
+
+  @override
+  String get skinsTabCompass => 'La bàn';
+
+  @override
+  String get compassFollowTheme => 'Theo theme';
+
+  @override
+  String get compassHint => 'La bàn cao cấp có hiệu ứng động';
+
+  @override
+  String get compassChange => 'Đổi la bàn';
+
+  @override
+  String get compassCrystalEmerald => 'Pha lê ngọc lục bảo';
+
+  @override
+  String get compassBrassFiligree => 'Đồng chạm lộng';
+
+  @override
+  String get compassMalachite => 'Malachite viền vàng';
+
+  @override
+  String get compassIvoryEbony => 'Ngà và gỗ mun';
+
+  @override
+  String get compassStainedGlass => 'Kính màu';
+
+  @override
+  String get compassAstrolabe => 'Astrolabe';
+
+  @override
+  String get frameNone => 'Không khung';
+
+  @override
+  String get frameCartouche => 'Khung lục giác';
+
+  @override
+  String get frameClassic => 'Vàng cổ điển';
+
+  @override
+  String get frameMihrab => 'Vòm Mihrab';
+
+  @override
+  String get frameOttoman => 'Kiểu Ottoman';
+
+  @override
+  String get frameStar => 'Đầu ngôi sao';
+
+  @override
+  String get frameVine => 'Dây leo';
+
+  @override
+  String get frameBeads => 'Viền ngọc trai';
+
+  @override
+  String get frameRoyal => 'Vương miện';
+
+  @override
+  String get notificationPermissionNeeded =>
+      'Hãy cho phép thông báo trong Cài đặt để nhận nhắc nhở này.';
+
+  @override
+  String skinLaunchTrialBanner(String time) {
+    return 'Ra mắt giao diện & chuỗi hạt mới: dùng thử miễn phí tất cả trong 7 ngày. Còn $time';
+  }
+
+  @override
+  String get newBadge => 'MỚI';
+
+  @override
+  String get iapSuccessTitle => 'Mua thành công';
+
+  @override
+  String iapSuccessBody(String product) {
+    return '$product giờ là của bạn. Cảm ơn bạn đã ủng hộ ứng dụng!';
+  }
+
+  @override
+  String get iapRestoredTitle => 'Đã khôi phục giao dịch';
+
+  @override
+  String iapRestoredBody(String product) {
+    return '$product đã hoạt động lại trên thiết bị này.';
+  }
+
+  @override
+  String get iapFailedTitle => 'Giao dịch chưa thành công';
+
+  @override
+  String get iapFailedBody =>
+      'Bạn chưa bị trừ tiền. Hãy kiểm tra kết nối và phương thức thanh toán rồi thử lại.';
+
+  @override
+  String get iapUnlockSkins => 'Mở khóa mọi giao diện và hạt tasbih';
+
+  @override
+  String get iapChooseTheme => 'Chọn giao diện';
+
+  @override
+  String get hifzGuide =>
+      'Chạm vào đây để học thuộc: nghe lặp lại từng ayah và ẩn chữ để tự kiểm tra';
+
+  @override
+  String get gotIt => 'Đã hiểu';
+
+  @override
+  String skinWatchAdDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Xem quảng cáo: dùng thử $days ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinWatchAdHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Xem quảng cáo: dùng thử $hours giờ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinTrialToastDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Đã mở $name trong $days ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinTrialToastHours(String name, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Đã mở $name trong $hours giờ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skinUnlockButton => 'Mở khóa';
+
+  @override
+  String get offlineDownloads => 'Tải về dùng offline';
+
+  @override
+  String get offlineDownloadsSubtitle => 'Đọc và nghe Quran khi không có mạng';
+
+  @override
+  String get offlineTranslationTitle => 'Bản dịch Quran';
+
+  @override
+  String offlineTranslationSaved(int saved) {
+    return 'Đã lưu $saved/114 surah';
+  }
+
+  @override
+  String get offlineTranslationBuiltIn =>
+      'Chữ Ả Rập và bản dịch tiếng Anh có sẵn trong app, luôn dùng được offline.';
+
+  @override
+  String get offlineDownloadAll => 'Tải tất cả';
+
+  @override
+  String get offlineAudioTitle => 'Audio đọc Quran';
+
+  @override
+  String offlineAudioUsed(String reciter, String size) {
+    return '$reciter · $size trên máy';
+  }
+
+  @override
+  String offlineAudioFreeLimit(int count) {
+    return 'Miễn phí: lưu tối đa $count surah. Premium: không giới hạn, tải toàn bộ Quran một chạm.';
+  }
+
+  @override
+  String get offlineAudioDownloadQuran => 'Tải toàn bộ Quran';
+
+  @override
+  String get offlineDownloadFailed =>
+      'Đã dừng tải. Kiểm tra kết nối mạng rồi thử lại.';
+
+  @override
+  String get offlineRemoveDownload => 'Xoá bản tải';
+
+  @override
+  String get offlineLimitTitle => 'Đã hết lượt tải miễn phí';
+
+  @override
+  String offlineLimitBody(int count) {
+    return 'Bản miễn phí lưu được $count surah. Xoá bớt một surah, hoặc nâng cấp Premium để tải không giới hạn.';
+  }
+
+  @override
+  String get offlineGoPremium => 'Nâng cấp Premium';
+
+  @override
+  String get offlineDownloadAudio => 'Tải audio';
+
+  @override
+  String get offlineAvailable => 'Đã có offline';
+
+  @override
+  String get premiumYearlyTitle => 'Premium · Theo năm';
+
+  @override
+  String get premiumYearlyDesc =>
+      'Không quảng cáo, mọi giao diện, nghe Quran offline không giới hạn';
+
+  @override
+  String get premiumLifetimeTitle => 'Premium · Trọn đời';
+
+  @override
+  String get premiumLifetimeDesc => 'Toàn bộ Premium, trả một lần';
+
+  @override
+  String get paywallBenefitOfflineAudio =>
+      'Nghe toàn bộ Quran khi không có mạng';
+
+  @override
+  String get paywallSubscriptionNote =>
+      'Tự gia hạn mỗi năm. Huỷ bất cứ lúc nào trong Google Play.';
+
+  @override
+  String get premiumMonthlyTitle => 'Premium · Theo tháng';
+
+  @override
+  String get premiumMonthlyDesc => 'Toàn bộ Premium, trả theo tháng';
+
+  @override
+  String paywallFreeTrialDays(int days) {
+    return 'Dùng thử miễn phí $days ngày';
+  }
+
+  @override
+  String paywallStartTrial(int days) {
+    return 'Bắt đầu dùng thử $days ngày';
+  }
+
+  @override
+  String paywallTrialNote(int days, String price) {
+    return 'Miễn phí $days ngày, sau đó $price/năm. Huỷ bất cứ lúc nào trong Google Play.';
+  }
+
+  @override
+  String paywallTrialNoteMonthly(int days, String price) {
+    return 'Miễn phí $days ngày, sau đó $price/tháng. Huỷ bất cứ lúc nào trong Google Play.';
+  }
+
+  @override
+  String get paywallMonthlyNote =>
+      'Tự gia hạn mỗi tháng. Huỷ bất cứ lúc nào trong Google Play.';
+
+  @override
+  String get skinPrayerTime => 'Theo Giờ Cầu Nguyện';
+
+  @override
+  String get skinPrayerTimeDesc =>
+      'Tự đổi màu theo từng giờ: Fajr, Dhuhr, Asr, Maghrib, Isha';
+
+  @override
+  String get skinPrayerTimeBadge => 'Tự đổi';
+
+  @override
+  String pointsBalance(int points) {
+    return '$points điểm';
+  }
+
+  @override
+  String get pointsTasksTitle => 'Nhiệm vụ hôm nay';
+
+  @override
+  String get pointsTasksSubtitle =>
+      'Tích điểm để mở vĩnh viễn giao diện và hạt tasbih';
+
+  @override
+  String get pointsTaskPrayers => 'Đánh dấu đủ 5 lần cầu nguyện';
+
+  @override
+  String get pointsTaskQuran => 'Đọc Quran 2 phút';
+
+  @override
+  String get pointsTaskTasbih => 'Tasbih 100 lần';
+
+  @override
+  String get pointsTaskAzkar => 'Đọc xong một bài Azkar';
+
+  @override
+  String pointsTaskWatchAd(int done, int total) {
+    return 'Xem quảng cáo ngắn ($done/$total)';
+  }
+
+  @override
+  String pointsRedeem(int points) {
+    return 'Đổi $points điểm · mở vĩnh viễn';
+  }
+
+  @override
+  String pointsNeedMore(int points) {
+    return 'Cần thêm $points điểm';
+  }
+
+  @override
+  String pointsUnlockedToast(String name) {
+    return 'Đã mở vĩnh viễn $name';
+  }
+
+  @override
+  String pointsEarnedToast(int points) {
+    return '+$points điểm';
+  }
+
+  @override
+  String get pointsTasksButton => 'Nhiệm vụ';
+
+  @override
+  String get reciterTitle => 'Giọng đọc';
+
+  @override
+  String get reciterSubtitle =>
+      'Mọi giọng đọc đều nghe miễn phí. Bấm ▶ để nghe thử.';
+
+  @override
+  String get reciterStyleMurattal => 'Murattal';
+
+  @override
+  String get reciterStyleMujawwad => 'Mujawwad';
+
+  @override
+  String get reciterStyleMuallim => 'Muallim (dạy học)';
+
+  @override
+  String get reciterWordHighlight => 'Tô sáng từng chữ';
+
+  @override
+  String reciterDownloaded(int count) {
+    return 'Đã tải $count surah';
+  }
+
+  @override
+  String get reciterPreview => 'Nghe thử';
+
+  @override
+  String get reciterChange => 'Đổi giọng';
+
+  @override
+  String reciterChanged(String name) {
+    return 'Đã đổi giọng: $name';
+  }
+
+  @override
+  String get galleryTitle => 'Thiệp Hồi giáo';
+
+  @override
+  String get galleryTabAll => 'Tất cả';
+
+  @override
+  String get galleryRamadan => 'Ramadan';
+
+  @override
+  String get galleryJumma => 'Jumma';
+
+  @override
+  String get galleryHajj => 'Hajj';
+
+  @override
+  String get galleryEidAdha => 'Eid Al Adha';
+
+  @override
+  String get galleryEidFitr => 'Eid Al Fitr';
+
+  @override
+  String get galleryLoadError =>
+      'Không tải được thiệp. Kiểm tra kết nối mạng rồi thử lại.';
+
+  @override
+  String get galleryEmpty => 'Chưa có thiệp nào.';
+
+  @override
+  String get galleryDownload => 'Tải xuống';
+
+  @override
+  String get galleryShare => 'Chia sẻ';
+
+  @override
+  String galleryDownloading(int percent) {
+    return 'Đang tải $percent%';
+  }
+
+  @override
+  String get galleryPreparing => 'Đang chuẩn bị…';
+
+  @override
+  String get gallerySaved => 'Đã lưu vào thư viện ảnh';
+
+  @override
+  String get gallerySaveFailed => 'Không lưu được ảnh. Hãy thử lại.';
+
+  @override
+  String get galleryShareFailed => 'Không chia sẻ được ảnh. Hãy thử lại.';
+
+  @override
+  String get galleryPermissionTitle => 'Cho phép truy cập ảnh';
+
+  @override
+  String galleryPermissionBody(String app) {
+    return 'Để lưu thiệp, hãy cho phép $app thêm ảnh trong Cài đặt.';
+  }
+
+  @override
+  String get galleryOpenSettings => 'Mở Cài đặt';
+
+  @override
+  String galleryShareText(String app) {
+    return 'Gửi từ $app';
+  }
+
+  @override
+  String get galleryQuotes => 'Trích dẫn';
 }
