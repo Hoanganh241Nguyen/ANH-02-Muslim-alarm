@@ -1701,6 +1701,46 @@ class AppLocalizationsKa extends AppLocalizations {
   String get azkarCatIftar => 'მარხვის გახსნა';
 
   @override
+  String get azkarCatQForgiveness => 'Forgiveness';
+
+  @override
+  String get azkarCatQRepentance => 'Repentance';
+
+  @override
+  String get azkarCatQMercy => 'Mercy';
+
+  @override
+  String get azkarCatQReverence => 'Steadfast faith';
+
+  @override
+  String get azkarCatQFamily => 'Spouse & children';
+
+  @override
+  String get azkarCatQParents => 'Parents';
+
+  @override
+  String get azkarCatQPatience => 'Patience & hardship';
+
+  @override
+  String get azkarCatQJustice => 'Justice & protection';
+
+  @override
+  String get azkarCatQRizq => 'Provision (rizq)';
+
+  @override
+  String get azkarCatQKnowledge => 'Knowledge';
+
+  @override
+  String get azkarCatQDaily => 'Everyday duas';
+
+  @override
+  String get azkarQuranDuas => 'Duas from the Quran';
+
+  @override
+  String get azkarQuranDuasNote =>
+      'Supplications of the prophets and believers, word for word from the Quran.';
+
+  @override
   String get verseOfTheDay => 'დღის Ayah';
 
   @override
@@ -2457,7 +2497,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get reciterSubtitle =>
-      'Every reciter is free to listen to. Tap play to hear a sample.';
+      'Tap play to hear any reciter. Alafasy is free; the others open with a short ad or Premium.';
 
   @override
   String get reciterStyleMurattal => 'Murattal';
@@ -2486,6 +2526,37 @@ class AppLocalizationsKa extends AppLocalizations {
   String reciterChanged(String name) {
     return 'Now reciting: $name';
   }
+
+  @override
+  String reciterLockedTitle(String name) {
+    return 'Recite with $name';
+  }
+
+  @override
+  String reciterLockedBody(int hours) {
+    return 'Previews are free. Watch a short ad to recite with this reciter for $hours hours, or get Premium for every reciter.';
+  }
+
+  @override
+  String reciterWatchAd(int hours) {
+    return 'Watch an ad · $hours hours';
+  }
+
+  @override
+  String get reciterUnlockAll => 'Every reciter with Premium';
+
+  @override
+  String reciterHoursLeft(int hours) {
+    return '$hours h left';
+  }
+
+  @override
+  String reciterExpired(String name, String free) {
+    return 'Your time with $name has ended. Now reciting: $free';
+  }
+
+  @override
+  String get paywallBenefitReciters => 'Every Quran reciter, no ads to unlock';
 
   @override
   String get galleryTitle => 'Islamic Gallery';
@@ -2556,4 +2627,222 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get galleryQuotes => 'Quotes';
+
+  @override
+  String get shareImageTitle => 'Share as image';
+
+  @override
+  String get shareImageShare => 'Share';
+
+  @override
+  String get shareImageTranslation => 'Translation';
+
+  @override
+  String get shareImageTransliteration => 'Transliteration';
+
+  @override
+  String get shareAsImage => 'Share as image';
+
+  @override
+  String get ayahSearchHint => 'Search verses: words, Arabic or 2:255';
+
+  @override
+  String get ayahSearchTip =>
+      'Search Arabic (harakat optional), transliteration or translation';
+
+  @override
+  String ayahSearchCount(int count) {
+    return '$count verses';
+  }
+
+  @override
+  String get ayahSearchEmpty =>
+      'No verse matches. Try fewer words or another spelling.';
+
+  @override
+  String get ayahSearchAll => 'All';
+
+  @override
+  String get ayahSearchOpen => 'Search inside verses';
+
+  @override
+  String ayahSearchFor(String query) {
+    return 'Search \"$query\" in verses';
+  }
+
+  @override
+  String get locationPickerTitle => 'Location';
+
+  @override
+  String get locationUseDevice => 'Use my current location';
+
+  @override
+  String get locationDeviceNow => 'Prayer times follow your device location';
+
+  @override
+  String locationManualNow(String place) {
+    return 'Now: $place';
+  }
+
+  @override
+  String get locationManual => 'Location (set manually)';
+
+  @override
+  String get locationSearchHint => 'Search a country or city';
+
+  @override
+  String get locationSearchCityHint => 'Search a city';
+
+  @override
+  String get locationCities => 'Cities';
+
+  @override
+  String get locationCountries => 'Countries';
+
+  @override
+  String get locationNoMatch => 'No match';
+
+  @override
+  String prePrayerTitle(String prayer, int minutes) {
+    return '$prayer in $minutes min';
+  }
+
+  @override
+  String get prePrayerBody =>
+      'Time to get ready: make wudu and prepare for prayer.';
+
+  @override
+  String get prePrayerSetting => 'Reminder before prayer';
+
+  @override
+  String get prePrayerOff => 'Off: no notification before prayer times';
+
+  @override
+  String prePrayerOn(int minutes) {
+    return '$minutes min before each prayer';
+  }
+
+  @override
+  String prePrayerMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get adhanBackgroundTitle => 'Adhan screen background';
+
+  @override
+  String get adhanBackgroundSubtitle =>
+      'Pick the picture behind the full-screen adhan';
+
+  @override
+  String get adhanPreview => 'Preview';
+
+  @override
+  String get adhanPreviewQuote =>
+      'Pause your work and give this time to Allah.';
+
+  @override
+  String get audioSettingsTitle => 'Playback settings';
+
+  @override
+  String get audioSeek => 'Seek';
+
+  @override
+  String get audioRestartAyah => 'Play this ayah from the start';
+
+  @override
+  String get audioSpeed => 'Speed';
+
+  @override
+  String get audioRepeat => 'Repeat';
+
+  @override
+  String get audioRepeatHifzNote =>
+      'Memorisation sets its own repeats while it runs.';
+
+  @override
+  String get audioLoopOff => 'Off';
+
+  @override
+  String get audioLoopAyah => 'This ayah';
+
+  @override
+  String audioLoopSurahTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more times',
+      one: '1 more time',
+    );
+    return 'Surah $_temp0';
+  }
+
+  @override
+  String get audioLoopInfinite => 'Forever';
+
+  @override
+  String audioLoopsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The surah plays $count more times',
+      one: 'The surah plays 1 more time',
+      zero: 'Last time through the surah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineTranslationAdSkipped =>
+      'Watch the whole ad to save the translation for offline reading.';
+
+  @override
+  String get alarmDisplayPromptTitle => 'Show the adhan on screen';
+
+  @override
+  String get alarmDisplayPromptBody =>
+      'So the adhan screen opens by itself at prayer time, even while you use another app or the phone is locked, allow two settings next: full-screen alarms and display over other apps.';
+
+  @override
+  String get alarmDisplayPromptAllow => 'Allow';
+
+  @override
+  String get alarmDisplayPromptLater => 'Later';
+
+  @override
+  String ramadanStartsOn(String date) {
+    return 'starts around $date';
+  }
+
+  @override
+  String get ramadanTimesVoluntary => 'Today\'s times, for a voluntary fast';
+
+  @override
+  String get ramadanSuhoorReminderLater =>
+      '45 min before Fajr, once Ramadan begins';
+
+  @override
+  String ramadanLogLocked(String date) {
+    return 'The fasting log opens when Ramadan begins (around $date).';
+  }
+
+  @override
+  String ramadanDayNotYet(int day) {
+    return 'Day $day of Ramadan has not come yet.';
+  }
+
+  @override
+  String ramadanLastYear(int year, int count, int total) {
+    return 'Ramadan $year AH: you fasted $count of $total days';
+  }
+
+  @override
+  String paywallPerMonth(String price) {
+    return '$price/month';
+  }
+
+  @override
+  String paywallSavePercent(int percent) {
+    return 'Save $percent%';
+  }
 }

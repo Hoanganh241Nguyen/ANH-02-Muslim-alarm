@@ -18,16 +18,38 @@ class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
       useLazyPreparation:
           true, // Chỉ chuẩn bị khi cần thiết để khởi động cực nhanh
     );
-    _player.playbackEventStream.map(_transformEvent).pipe(playbackState);
+    // listen + add, not pipe: pipe() makes playbackState refuse the add()
+    // calls in setSpeed / setRepeatMode ("Bad state: ... addStream").
+    _player.playbackEventStream.listen(
+      (event) => playbackState.add(_transformEvent(event)),
+      onError: (Object e, StackTrace st) =>
+          debugPrint('Playback event error: $e'),
+    );
 
     // Lắng nghe sự thay đổi index để cập nhật MediaItem hiện tại
     _player.currentIndexStream.listen((index) {
       if (index != null && index < _playlist.length) {
         final item = _playlist.children[index];
         if (item is UriAudioSource && item.tag is MediaItem) {
-          mediaItem.add(item.tag as MediaItem);
+          final tag = item.tag as MediaItem;
+          // The length may already be known (cached or preloaded item).
+          final duration = _player.duration;
+          mediaItem.add(
+            duration != null && _player.currentIndex == index
+                ? tag.copyWith(duration: duration)
+                : tag,
+          );
         }
       }
+    });
+
+    // The system media notification draws its progress bar only when the
+    // MediaItem carries a duration: add it once the ayah's length is known.
+    _player.durationStream.listen((duration) {
+      final current = mediaItem.value;
+      if (duration == null || current == null) return;
+      if (current.duration == duration) return;
+      mediaItem.add(current.copyWith(duration: duration));
     });
 
     _player.playerStateStream.listen((state) {
@@ -152,6 +174,7 @@ class QuranAudioHandler extends BaseAudioHandler with SeekHandler {
       bufferedPosition: _player.bufferedPosition,
       speed: _player.speed,
       repeatMode: _repeatMode,
+      queueIndex: event.currentIndex,
     );
   }
 

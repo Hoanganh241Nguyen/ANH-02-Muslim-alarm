@@ -1,0 +1,5 @@
+world_cities.json is derived from the World Cities Database (Basic) by
+SimpleMaps (https://simplemaps.com/data/world-cities), licensed under the
+Creative Commons Attribution 4.0 International License
+(https://creativecommons.org/licenses/by/4.0/). Fields were reduced to
+city, region, country code and coordinates.

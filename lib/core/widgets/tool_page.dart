@@ -18,17 +18,20 @@ class AppBackground extends StatelessWidget {
     final cacheWidth = (mediaQuery.size.width * mediaQuery.devicePixelRatio)
         .round();
     final isDark = AppColors.isDark(context);
-    if (isDark) {
-      return SkinBackdropView(
-        skin: SkinController.current,
-        cacheWidth: cacheWidth,
-      );
-    }
-    return Image.asset(
-      'assets/images/img_background.webp',
-      fit: BoxFit.cover,
-      cacheWidth: cacheWidth,
-      filterQuality: FilterQuality.low,
+    // Its own layer: scrolling content on top never repaints the (blurred)
+    // artwork, it is drawn once and reused every frame.
+    return RepaintBoundary(
+      child: isDark
+          ? SkinBackdropView(
+              skin: SkinController.current,
+              cacheWidth: cacheWidth,
+            )
+          : Image.asset(
+              'assets/images/img_background.webp',
+              fit: BoxFit.cover,
+              cacheWidth: cacheWidth,
+              filterQuality: FilterQuality.low,
+            ),
     );
   }
 }

@@ -13,11 +13,15 @@ class Zikr {
     required this.count,
     required this.source,
     this.translations = const {},
+    this.transliteration = '',
   });
 
   final String text;
   final int count;
   final String source;
+
+  /// Latin reading of [text] (the Quranic duas have one).
+  final String transliteration;
 
   /// Language code ("en", "fa", "ru") to translation.
   final Map<String, String> translations;
@@ -33,6 +37,7 @@ class Zikr {
     text: json['text'] as String,
     count: (json['count'] as num?)?.toInt().clamp(1, 1000) ?? 1,
     source: json['source'] as String? ?? '',
+    transliteration: json['translit'] as String? ?? '',
     translations: {
       for (final e in ((json['tr'] as Map?) ?? const {}).entries)
         e.key as String: e.value as String,
@@ -45,6 +50,11 @@ class AzkarCategory {
 
   final String key;
   final List<Zikr> items;
+
+  /// Duas from the Quran by theme (keys starting with "q"), listed in their
+  /// own section after Hisn al-Muslim.
+  bool get isQuranDua =>
+      key.length > 1 && key.startsWith('q') && key[1] == key[1].toUpperCase();
 
   String title(AppLocalizations l10n) {
     switch (key) {
@@ -78,6 +88,28 @@ class AzkarCategory {
         return l10n.azkarCatPraise;
       case 'iftar':
         return l10n.azkarCatIftar;
+      case 'qForgiveness':
+        return l10n.azkarCatQForgiveness;
+      case 'qRepentance':
+        return l10n.azkarCatQRepentance;
+      case 'qMercy':
+        return l10n.azkarCatQMercy;
+      case 'qReverence':
+        return l10n.azkarCatQReverence;
+      case 'qFamily':
+        return l10n.azkarCatQFamily;
+      case 'qParents':
+        return l10n.azkarCatQParents;
+      case 'qPatience':
+        return l10n.azkarCatQPatience;
+      case 'qJustice':
+        return l10n.azkarCatQJustice;
+      case 'qRizq':
+        return l10n.azkarCatQRizq;
+      case 'qKnowledge':
+        return l10n.azkarCatQKnowledge;
+      case 'qDaily':
+        return l10n.azkarCatQDaily;
     }
     return key;
   }
@@ -114,6 +146,28 @@ class AzkarCategory {
         return Icons.auto_awesome_rounded;
       case 'iftar':
         return Icons.restaurant_menu_rounded;
+      case 'qForgiveness':
+        return Icons.volunteer_activism_rounded;
+      case 'qRepentance':
+        return Icons.replay_rounded;
+      case 'qMercy':
+        return Icons.favorite_border_rounded;
+      case 'qReverence':
+        return Icons.light_mode_rounded;
+      case 'qFamily':
+        return Icons.family_restroom_rounded;
+      case 'qParents':
+        return Icons.elderly_rounded;
+      case 'qPatience':
+        return Icons.spa_rounded;
+      case 'qJustice':
+        return Icons.balance_rounded;
+      case 'qRizq':
+        return Icons.eco_rounded;
+      case 'qKnowledge':
+        return Icons.school_rounded;
+      case 'qDaily':
+        return Icons.today_rounded;
     }
     return Icons.menu_book_rounded;
   }

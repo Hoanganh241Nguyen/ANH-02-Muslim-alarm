@@ -1,6 +1,11 @@
 import 'dart:async';
 
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ads_service.dart';
+import '../../../../core/ads/base_banner_ad.dart';
+import '../../../../core/ads/inline_native_slots.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -102,6 +107,101 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
   int _usedBytes = 0;
   int _translationSaved = 0;
   bool _translationBusy = false;
+
+  /// Waiting for the rewarded ad that unlocks "download all".
+  bool _translationAdLoading = false;
+
+  /// "Download all" shows the video icon until the ad was watched.
+  bool _translationNeedsAd = false;
+
+  static const _prefsBox = 'offline_downloads';
+  String get _unlockKey => 'translation_unlocked_$_language';
+
+  /// The ad is asked once per language: resuming after a cancel or a lost
+  /// connection does not ask again.
+  Future<bool> _translationUnlocked() async {
+    if (!AdsService.instance.rewardedTranslationEnabled) return true;
+    try {
+      final box = await Hive.openBox(_prefsBox);
+      return box.get(_unlockKey) == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _markTranslationUnlocked() async {
+    try {
+      final box = await Hive.openBox(_prefsBox);
+      await box.put(_unlockKey, true);
+      if (mounted) setState(() => _translationNeedsAd = false);
+    } catch (e) {
+      debugPrint('Could not save translation unlock: $e');
+    }
+  }
+
+  /// "Download all" of the translation: one rewarded ad first (unless off,
+  /// Premium, or already watched for this language). If no ad can be
+  /// loaded at all, the download goes ahead rather than leaving the user
+  /// stuck.
+  Future<void> _onDownloadTranslationTap() async {
+    if (_translationBusy || _translationAdLoading) return;
+    if (await _translationUnlocked()) {
+      await _downloadTranslation();
+      return;
+    }
+    if (!mounted) return;
+    final ads = AdsService.instance;
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+    if (!ads.isRewardedReady(RewardedPlacement.translation)) {
+      setState(() => _translationAdLoading = true);
+      final loaded = await ads.ensureRewarded(RewardedPlacement.translation);
+      if (!mounted) return;
+      setState(() => _translationAdLoading = false);
+      if (!loaded) {
+        AnalyticsService().trackEvent('offline_translation_ad_unavailable');
+        await _downloadTranslation();
+        return;
+      }
+    }
+    var earned = false;
+    var closed = false;
+    var started = false;
+    Future<void> start() async {
+      if (started || !earned || !closed) return;
+      started = true;
+      AnalyticsService().trackEvent(
+        'offline_translation_ad_unlock',
+        params: {'language': _language},
+      );
+      await _markTranslationUnlocked();
+      if (mounted) await _downloadTranslation();
+    }
+
+    final shown = await ads.showRewarded(
+      RewardedPlacement.translation,
+      onRewarded: (_) {
+        earned = true;
+        unawaited(start());
+      },
+      onClosed: () {
+        closed = true;
+        unawaited(start());
+        // The reward can arrive just after the close: wait a moment before
+        // saying the ad was skipped.
+        Future.delayed(const Duration(seconds: 1), () {
+          if (!earned) {
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.offlineTranslationAdSkipped)),
+            );
+          }
+        });
+      },
+    );
+    if (!shown) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.skinAdNotReady)));
+    }
+  }
   bool _translationCancelled = false;
 
   @override
@@ -110,6 +210,9 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
     _audio.addListener(_onAudioChanged);
     PremiumService.instance.active.addListener(_onChanged);
     unawaited(_refreshSizes());
+    _translationUnlocked().then((unlocked) {
+      if (mounted) setState(() => _translationNeedsAd = !unlocked);
+    });
   }
 
   @override
@@ -206,9 +309,20 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
     final premium = PremiumService.instance.isPremium;
     final hasTranslation = QuranTranslationService.keyFor(_language) != null;
 
+    // 114 surahs: a native after the 1st, then every 12 (at most 4).
+    final adSlots = InlineNativeSlots(
+      itemCount: surahs.length,
+      interval: 12,
+      maxAds: 4,
+    );
+
     return FeatureScaffold(
       title: l10n.offlineDownloads,
       subtitle: l10n.offlineDownloadsSubtitle,
+      bottom: const SafeArea(
+        top: false,
+        child: BaseBannerAd(type: ScreenAds.offlineDownloads),
+      ),
       body: ListView.builder(
         padding: EdgeInsets.fromLTRB(
           20,
@@ -216,7 +330,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
           20,
           28 + MediaQuery.paddingOf(context).bottom,
         ),
-        itemCount: surahs.length + 1,
+        itemCount: adSlots.rowCount + 1,
         itemBuilder: (context, index) {
           if (index == 0) {
             return Column(
@@ -229,7 +343,13 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
               ],
             );
           }
-          final surah = surahs[index - 1];
+          if (adSlots.isAd(index - 1)) {
+            return const InlineNativeCard(
+              type: ScreenAds.offlineDownloads,
+              margin: EdgeInsets.only(bottom: 8),
+            );
+          }
+          final surah = surahs[adSlots.itemAt(index - 1)];
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: _SurahRow(
@@ -297,10 +417,19 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
                 onPressed: () => setState(() => _translationCancelled = true),
                 icon: const Icon(AppIcons.close),
               )
+            else if (_translationAdLoading)
+              const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 2.5),
+              )
             else
-              FilledButton.tonal(
-                onPressed: _downloadTranslation,
-                child: Text(l10n.offlineDownloadAll),
+              FilledButton.tonalIcon(
+                onPressed: _onDownloadTranslationTap,
+                icon: _translationNeedsAd
+                    ? const Icon(Icons.ondemand_video_rounded, size: 18)
+                    : const SizedBox.shrink(),
+                label: Text(l10n.offlineDownloadAll),
               ),
           ],
         ],

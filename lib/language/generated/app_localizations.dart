@@ -3280,6 +3280,84 @@ abstract class AppLocalizations {
   /// **'Breaking the fast'**
   String get azkarCatIftar;
 
+  /// No description provided for @azkarCatQForgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness'**
+  String get azkarCatQForgiveness;
+
+  /// No description provided for @azkarCatQRepentance.
+  ///
+  /// In en, this message translates to:
+  /// **'Repentance'**
+  String get azkarCatQRepentance;
+
+  /// No description provided for @azkarCatQMercy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercy'**
+  String get azkarCatQMercy;
+
+  /// No description provided for @azkarCatQReverence.
+  ///
+  /// In en, this message translates to:
+  /// **'Steadfast faith'**
+  String get azkarCatQReverence;
+
+  /// No description provided for @azkarCatQFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse & children'**
+  String get azkarCatQFamily;
+
+  /// No description provided for @azkarCatQParents.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get azkarCatQParents;
+
+  /// No description provided for @azkarCatQPatience.
+  ///
+  /// In en, this message translates to:
+  /// **'Patience & hardship'**
+  String get azkarCatQPatience;
+
+  /// No description provided for @azkarCatQJustice.
+  ///
+  /// In en, this message translates to:
+  /// **'Justice & protection'**
+  String get azkarCatQJustice;
+
+  /// No description provided for @azkarCatQRizq.
+  ///
+  /// In en, this message translates to:
+  /// **'Provision (rizq)'**
+  String get azkarCatQRizq;
+
+  /// No description provided for @azkarCatQKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge'**
+  String get azkarCatQKnowledge;
+
+  /// No description provided for @azkarCatQDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday duas'**
+  String get azkarCatQDaily;
+
+  /// No description provided for @azkarQuranDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas from the Quran'**
+  String get azkarQuranDuas;
+
+  /// No description provided for @azkarQuranDuasNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplications of the prophets and believers, word for word from the Quran.'**
+  String get azkarQuranDuasNote;
+
   /// No description provided for @verseOfTheDay.
   ///
   /// In en, this message translates to:
@@ -4543,7 +4621,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciterSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Every reciter is free to listen to. Tap play to hear a sample.'**
+  /// **'Tap play to hear any reciter. Alafasy is free; the others open with a short ad or Premium.'**
   String get reciterSubtitle;
 
   /// No description provided for @reciterStyleMurattal.
@@ -4593,6 +4671,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now reciting: {name}'**
   String reciterChanged(String name);
+
+  /// No description provided for @reciterLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite with {name}'**
+  String reciterLockedTitle(String name);
+
+  /// No description provided for @reciterLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Previews are free. Watch a short ad to recite with this reciter for {hours} hours, or get Premium for every reciter.'**
+  String reciterLockedBody(int hours);
+
+  /// No description provided for @reciterWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad · {hours} hours'**
+  String reciterWatchAd(int hours);
+
+  /// No description provided for @reciterUnlockAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reciter with Premium'**
+  String get reciterUnlockAll;
+
+  /// No description provided for @reciterHoursLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h left'**
+  String reciterHoursLeft(int hours);
+
+  /// No description provided for @reciterExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time with {name} has ended. Now reciting: {free}'**
+  String reciterExpired(String name, String free);
+
+  /// No description provided for @paywallBenefitReciters.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Quran reciter, no ads to unlock'**
+  String get paywallBenefitReciters;
 
   /// No description provided for @galleryTitle.
   ///
@@ -4719,6 +4839,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quotes'**
   String get galleryQuotes;
+
+  /// No description provided for @shareImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareImageTitle;
+
+  /// No description provided for @shareImageShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareImageShare;
+
+  /// No description provided for @shareImageTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get shareImageTranslation;
+
+  /// No description provided for @shareImageTransliteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Transliteration'**
+  String get shareImageTransliteration;
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareAsImage;
+
+  /// No description provided for @ayahSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search verses: words, Arabic or 2:255'**
+  String get ayahSearchHint;
+
+  /// No description provided for @ayahSearchTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Arabic (harakat optional), transliteration or translation'**
+  String get ayahSearchTip;
+
+  /// No description provided for @ayahSearchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verses'**
+  String ayahSearchCount(int count);
+
+  /// No description provided for @ayahSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No verse matches. Try fewer words or another spelling.'**
+  String get ayahSearchEmpty;
+
+  /// No description provided for @ayahSearchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ayahSearchAll;
+
+  /// No description provided for @ayahSearchOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Search inside verses'**
+  String get ayahSearchOpen;
+
+  /// No description provided for @ayahSearchFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Search \"{query}\" in verses'**
+  String ayahSearchFor(String query);
+
+  /// No description provided for @locationPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationPickerTitle;
+
+  /// No description provided for @locationUseDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get locationUseDevice;
+
+  /// No description provided for @locationDeviceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times follow your device location'**
+  String get locationDeviceNow;
+
+  /// No description provided for @locationManualNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {place}'**
+  String locationManualNow(String place);
+
+  /// No description provided for @locationManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (set manually)'**
+  String get locationManual;
+
+  /// No description provided for @locationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a country or city'**
+  String get locationSearchHint;
+
+  /// No description provided for @locationSearchCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city'**
+  String get locationSearchCityHint;
+
+  /// No description provided for @locationCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get locationCities;
+
+  /// No description provided for @locationCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries'**
+  String get locationCountries;
+
+  /// No description provided for @locationNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No match'**
+  String get locationNoMatch;
+
+  /// No description provided for @prePrayerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} in {minutes} min'**
+  String prePrayerTitle(String prayer, int minutes);
+
+  /// No description provided for @prePrayerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to get ready: make wudu and prepare for prayer.'**
+  String get prePrayerBody;
+
+  /// No description provided for @prePrayerSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder before prayer'**
+  String get prePrayerSetting;
+
+  /// No description provided for @prePrayerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: no notification before prayer times'**
+  String get prePrayerOff;
+
+  /// No description provided for @prePrayerOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min before each prayer'**
+  String prePrayerOn(int minutes);
+
+  /// No description provided for @prePrayerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String prePrayerMinutes(int minutes);
+
+  /// No description provided for @adhanBackgroundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan screen background'**
+  String get adhanBackgroundTitle;
+
+  /// No description provided for @adhanBackgroundSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the picture behind the full-screen adhan'**
+  String get adhanBackgroundSubtitle;
+
+  /// No description provided for @adhanPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get adhanPreview;
+
+  /// No description provided for @adhanPreviewQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause your work and give this time to Allah.'**
+  String get adhanPreviewQuote;
+
+  /// No description provided for @audioSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback settings'**
+  String get audioSettingsTitle;
+
+  /// No description provided for @audioSeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Seek'**
+  String get audioSeek;
+
+  /// No description provided for @audioRestartAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play this ayah from the start'**
+  String get audioRestartAyah;
+
+  /// No description provided for @audioSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get audioSpeed;
+
+  /// No description provided for @audioRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get audioRepeat;
+
+  /// No description provided for @audioRepeatHifzNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorisation sets its own repeats while it runs.'**
+  String get audioRepeatHifzNote;
+
+  /// No description provided for @audioLoopOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get audioLoopOff;
+
+  /// No description provided for @audioLoopAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'This ayah'**
+  String get audioLoopAyah;
+
+  /// No description provided for @audioLoopSurahTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {count, plural, =1{1 more time} other{{count} more times}}'**
+  String audioLoopSurahTimes(int count);
+
+  /// No description provided for @audioLoopInfinite.
+  ///
+  /// In en, this message translates to:
+  /// **'Forever'**
+  String get audioLoopInfinite;
+
+  /// No description provided for @audioLoopsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last time through the surah} =1{The surah plays 1 more time} other{The surah plays {count} more times}}'**
+  String audioLoopsLeft(int count);
+
+  /// No description provided for @offlineTranslationAdSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the whole ad to save the translation for offline reading.'**
+  String get offlineTranslationAdSkipped;
+
+  /// No description provided for @alarmDisplayPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the adhan on screen'**
+  String get alarmDisplayPromptTitle;
+
+  /// No description provided for @alarmDisplayPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'So the adhan screen opens by itself at prayer time, even while you use another app or the phone is locked, allow two settings next: full-screen alarms and display over other apps.'**
+  String get alarmDisplayPromptBody;
+
+  /// No description provided for @alarmDisplayPromptAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get alarmDisplayPromptAllow;
+
+  /// No description provided for @alarmDisplayPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get alarmDisplayPromptLater;
+
+  /// No description provided for @ramadanStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'starts around {date}'**
+  String ramadanStartsOn(String date);
+
+  /// No description provided for @ramadanTimesVoluntary.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s times, for a voluntary fast'**
+  String get ramadanTimesVoluntary;
+
+  /// No description provided for @ramadanSuhoorReminderLater.
+  ///
+  /// In en, this message translates to:
+  /// **'45 min before Fajr, once Ramadan begins'**
+  String get ramadanSuhoorReminderLater;
+
+  /// No description provided for @ramadanLogLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The fasting log opens when Ramadan begins (around {date}).'**
+  String ramadanLogLocked(String date);
+
+  /// No description provided for @ramadanDayNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of Ramadan has not come yet.'**
+  String ramadanDayNotYet(int day);
+
+  /// No description provided for @ramadanLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan {year} AH: you fasted {count} of {total} days'**
+  String ramadanLastYear(int year, int count, int total);
+
+  /// No description provided for @paywallPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month'**
+  String paywallPerMonth(String price);
+
+  /// No description provided for @paywallSavePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String paywallSavePercent(int percent);
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../../core/ads/ad_preloader.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/constants/app_colors.dart';
@@ -47,9 +48,50 @@ class _OnboardingPageState extends State<OnboardingPage> {
   TimeOfDay _reminderTime = const TimeOfDay(hour: 20, minute: 0);
   bool _notificationsEnabled = false;
 
+  // The setup step's native reloads once after each field the user fills
+  // in (name, daily goal, reminder time), each time with the next unit.
+  static const _setupAdTypes = [
+    ScreenAds.onboardingSetup,
+    ScreenAds.onboardingSetupClick1,
+    ScreenAds.onboardingSetupClick2,
+    ScreenAds.onboardingSetupClick3,
+  ];
+  int _setupInputs = 0;
+  final FocusNode _nameFocus = FocusNode();
+  String _committedName = '';
+  bool _setupClicksPreloaded = false;
+
+  ScreenAds get _setupAdType => _setupAdTypes[_setupInputs];
+
+  /// A setup field was changed: next native, and the one after it loading.
+  void _onSetupInput() {
+    if (_setupInputs >= _setupAdTypes.length - 1) return;
+    setState(() => _setupInputs++);
+    if (_setupInputs < _setupAdTypes.length - 1) {
+      unawaited(
+        AdPreloader.instance.preloadNative(_setupAdTypes[_setupInputs + 1]),
+      );
+    }
+  }
+
+  /// Before the setup step shows: its first "after input" native ready.
+  void _preloadSetupClicks() {
+    if (_setupClicksPreloaded) return;
+    _setupClicksPreloaded = true;
+    unawaited(AdPreloader.instance.preloadNative(_setupAdTypes[1]));
+  }
+
   @override
   void initState() {
     super.initState();
+    // The name counts as filled in when the field loses focus changed.
+    _nameFocus.addListener(() {
+      if (_nameFocus.hasFocus) return;
+      final name = _nameController.text.trim();
+      if (name == _committedName) return;
+      _committedName = name;
+      _onSetupInput();
+    });
     _language = _initialLanguageCode;
     AnalyticsService().trackScreenView('onboarding', source: 'after_splash');
     OnboardingFunnel.onboardingStart().then(
@@ -70,6 +112,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   void dispose() {
     _pageController.dispose();
     _nameController.dispose();
+    _nameFocus.dispose();
     _languageSearchController.dispose();
     super.dispose();
   }
@@ -148,8 +191,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
       context: context,
       initialTime: _reminderTime,
     );
-    if (result != null && mounted) {
+    if (result != null && mounted && result != _reminderTime) {
       setState(() => _reminderTime = result);
+      _onSetupInput();
     }
   }
 
@@ -306,6 +350,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     controller: _pageController,
                     onPageChanged: (value) {
                       setState(() => _index = value);
+                      if (value >= 2) _preloadSetupClicks();
                       OnboardingFunnel.stepView(value);
                     },
                     children: [
@@ -313,7 +358,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       // Kept alive so going back and on does not request
                       // their natives again.
                       _KeepAlivePage(child: _featuresPage()),
-                      _permissionPage(),
+                      _KeepAlivePage(child: _permissionPage()),
                       _KeepAlivePage(child: _setupPage()),
                     ],
                   ),

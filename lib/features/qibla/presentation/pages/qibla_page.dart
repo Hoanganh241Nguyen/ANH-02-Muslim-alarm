@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_settings_button.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../providers/qibla_provider.dart';
 import '../widgets/compass_effects.dart';
+import '../widgets/tilt_glare.dart';
 import '../../../skins/presentation/pages/skin_page.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
 

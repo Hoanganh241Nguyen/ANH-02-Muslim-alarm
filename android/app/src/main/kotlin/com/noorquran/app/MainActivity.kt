@@ -101,6 +101,11 @@ class MainActivity : AudioServiceActivity() {
         )
         GoogleMobileAdsPlugin.registerNativeAdFactory(
             flutterEngine,
+            "native_row",
+            NativeAdTemplateFactory(this, R.layout.layout_native_template_row)
+        )
+        GoogleMobileAdsPlugin.registerNativeAdFactory(
+            flutterEngine,
             "native_language",
             NativeAdTemplateFactory(this, R.layout.layout_native_template_language)
         )
@@ -214,6 +219,7 @@ class MainActivity : AudioServiceActivity() {
         alarmBridge = null
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_temple_high")
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_temple_small")
+        GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_row")
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_language")
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "native_fullscreen")
         super.cleanUpFlutterEngine(flutterEngine)

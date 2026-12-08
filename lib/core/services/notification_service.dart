@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -270,6 +272,11 @@ class NotificationService {
     return false;
   }
 
+  /// Asks for the notification permission, then (with
+  /// [includeAlarmSettings]) for exact alarms, one screen at a time: each
+  /// system screen opens only after the user came back from the previous
+  /// one. Showing the adhan over other apps / full screen is asked
+  /// separately, with an explanation ([requestAlarmDisplayPermissions]).
   Future<void> requestPermissions({bool includeAlarmSettings = false}) async {
     AnalyticsService().trackEvent(
       'notification_permission_request',
@@ -281,40 +288,12 @@ class NotificationService {
         >();
     if (androidPlugin != null) {
       await androidPlugin.requestNotificationsPermission();
-      if (includeAlarmSettings) {
-        await androidPlugin.requestExactAlarmsPermission();
-        await androidPlugin.requestFullScreenIntentPermission();
-        final canScheduleExactAlarm =
-            await _nativeAlarmChannel.invokeMethod<bool>(
-              'checkExactAlarmPermission',
-            ) ??
-            true;
-        if (!canScheduleExactAlarm) {
-          await _nativeAlarmChannel.invokeMethod<bool>(
+      if (includeAlarmSettings && !await canScheduleExactAlarms()) {
+        await openSettingsAndWait(
+          () => _nativeAlarmChannel.invokeMethod<bool>(
             'requestExactAlarmPermission',
-          );
-        }
-
-        final canUseFullScreenIntent =
-            await _nativeAlarmChannel.invokeMethod<bool>(
-              'checkFullScreenIntentPermission',
-            ) ??
-            true;
-        if (!canUseFullScreenIntent) {
-          await _nativeAlarmChannel.invokeMethod<bool>(
-            'openFullScreenIntentSettings',
-          );
-        }
-
-        // Without it the alarm screen only opens on a locked or idle screen.
-        final canDrawOverlays =
-            await _nativeAlarmChannel.invokeMethod<bool>(
-              'checkOverlayPermission',
-            ) ??
-            true;
-        if (!canDrawOverlays) {
-          await _nativeAlarmChannel.invokeMethod<bool>('openOverlaySettings');
-        }
+          ),
+        );
       }
     }
 
@@ -324,6 +303,93 @@ class NotificationService {
         >();
     if (iosPlugin != null) {
       await iosPlugin.requestPermissions(alert: true, badge: true, sound: true);
+    }
+  }
+
+  Future<bool> canScheduleExactAlarms() async {
+    try {
+      return await _nativeAlarmChannel.invokeMethod<bool>(
+            'checkExactAlarmPermission',
+          ) ??
+          true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<bool> canUseFullScreenIntent() async {
+    try {
+      return await _nativeAlarmChannel.invokeMethod<bool>(
+            'checkFullScreenIntentPermission',
+          ) ??
+          true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<bool> canDrawOverlays() async {
+    try {
+      return await _nativeAlarmChannel.invokeMethod<bool>(
+            'checkOverlayPermission',
+          ) ??
+          true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// Whether the adhan screen still cannot show full screen on a locked
+  /// phone or over other apps.
+  Future<bool> needsAlarmDisplayPermissions() async =>
+      !await canUseFullScreenIntent() || !await canDrawOverlays();
+
+  /// Full-screen alarm, then "display over other apps", one at a time.
+  Future<void> requestAlarmDisplayPermissions() async {
+    AnalyticsService().trackEvent('alarm_display_permission_request');
+    if (!await canUseFullScreenIntent()) {
+      await openSettingsAndWait(
+        () => _nativeAlarmChannel.invokeMethod<bool>(
+          'openFullScreenIntentSettings',
+        ),
+      );
+    }
+    if (!await canDrawOverlays()) {
+      await openSettingsAndWait(
+        () => _nativeAlarmChannel.invokeMethod<bool>('openOverlaySettings'),
+      );
+    }
+  }
+
+  /// Runs [open] (which starts a system screen) and completes once the user
+  /// is back in the app, so the next screen never stacks on this one. If no
+  /// screen opened, it does not wait.
+  static Future<void> openSettingsAndWait(
+    Future<Object?> Function() open, {
+    Duration timeout = const Duration(minutes: 3),
+  }) async {
+    final back = Completer<void>();
+    var left = false;
+    final listener = AppLifecycleListener(
+      onHide: () => left = true,
+      onPause: () => left = true,
+      onResume: () {
+        if (left && !back.isCompleted) back.complete();
+      },
+    );
+    try {
+      await open();
+      for (var i = 0; i < 15 && !left; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      if (!left) return;
+      await back.future.timeout(timeout, onTimeout: () {});
+      // Let the app settle before anything else asks.
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    } catch (e) {
+      debugPrint('Could not open settings: $e');
+    } finally {
+      listener.dispose();
     }
   }
 

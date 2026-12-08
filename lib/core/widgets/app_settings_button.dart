@@ -10,6 +10,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../constants/app_colors.dart';
 import '../theme/app_typography.dart';
+import '../prayer_alarm/adhan_background_page.dart';
 import '../prayer_alarm/prayer_alarm_service.dart';
 import '../services/analytics_service.dart';
 import '../services/battery_service.dart';
@@ -247,6 +248,22 @@ class AppSettingsSheet extends StatelessWidget {
                                   ).prayerRemindersFullScreenAlarm,
                                   onTap: () =>
                                       _showNotificationAlarmSheet(context),
+                                ),
+                                _SettingsTile(
+                                  icon: Icons.wallpaper_rounded,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).adhanBackgroundTitle,
+                                  subtitle: AppLocalizations.of(
+                                    context,
+                                  ).adhanBackgroundSubtitle,
+                                  onTap: () {
+                                    AnalyticsService().trackButtonTap(
+                                      'main_settings',
+                                      'adhan_background',
+                                    );
+                                    AdhanBackgroundPage.open(context);
+                                  },
                                 ),
                                 const _DailyReminderTile(),
                                 const _IslamicReminderTiles(),
@@ -592,10 +609,15 @@ class AppSettingsSheet extends StatelessWidget {
                       'full_screen_alarm_settings',
                     );
                     if (sheetContext.mounted) Navigator.pop(sheetContext);
-                    final alarmService = PrayerAlarmService();
-                    await alarmService.requestExactAlarmPermission();
-                    await alarmService.openFullScreenIntentSettings();
-                    await alarmService.openOverlaySettings();
+                    // One system screen at a time, each after the user is
+                    // back from the previous one.
+                    final notifications = NotificationService();
+                    if (!await notifications.canScheduleExactAlarms()) {
+                      await NotificationService.openSettingsAndWait(
+                        PrayerAlarmService().requestExactAlarmPermission,
+                      );
+                    }
+                    await notifications.requestAlarmDisplayPermissions();
                   },
                 ),
               ],
@@ -854,6 +876,7 @@ class _IslamicReminderTiles extends StatelessWidget {
       valueListenable: Hive.box(OnboardingGate.boxName).listenable(
         keys: [
           for (final r in IslamicReminder.values) r.key,
+          IslamicRemindersService.prePrayerKey,
           HomeWidgetService.countdownKey,
         ],
       ),
@@ -872,8 +895,61 @@ class _IslamicReminderTiles extends StatelessWidget {
           Future<bool> askPermission(bool on) async =>
               !on || await _ensureNotificationPermission(context);
 
+          final preMinutes = allowed
+              ? IslamicRemindersService.prePrayerMinutesIn(box)
+              : 0;
+          Future<void> pickPreMinutes() async {
+            final picked = await showModalBottomSheet<int>(
+              context: context,
+              showDragHandle: true,
+              builder: (sheetContext) => SafeArea(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final m in IslamicRemindersService.prePrayerOptions)
+                      ListTile(
+                        title: Text(l10n.prePrayerMinutes(m)),
+                        trailing: m == preMinutes
+                            ? const Icon(Icons.check_rounded)
+                            : null,
+                        onTap: () => Navigator.pop(sheetContext, m),
+                      ),
+                  ],
+                ),
+              ),
+            );
+            if (picked == null || !context.mounted) return;
+            if (!await askPermission(true)) return;
+            AnalyticsService().trackButtonTap(
+              'main_settings',
+              'pre_prayer_reminder_set',
+              params: {'minutes': picked},
+            );
+            await IslamicRemindersService.instance.setPrePrayerMinutes(picked);
+          }
+
           return Column(
             children: [
+              _SettingsSwitchTile(
+                icon: Icons.notifications_active_outlined,
+                title: l10n.prePrayerSetting,
+                subtitle: preMinutes > 0
+                    ? l10n.prePrayerOn(preMinutes)
+                    : l10n.prePrayerOff,
+                value: preMinutes > 0,
+                onTap: pickPreMinutes,
+                onChanged: (on) async {
+                  if (on) {
+                    await pickPreMinutes();
+                    return;
+                  }
+                  AnalyticsService().trackButtonTap(
+                    'main_settings',
+                    'pre_prayer_reminder_off',
+                  );
+                  await IslamicRemindersService.instance.setPrePrayerMinutes(0);
+                },
+              ),
               _SettingsSwitchTile(
                 icon: Icons.mosque_rounded,
                 title: l10n.fridayReminderSetting,

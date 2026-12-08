@@ -14,6 +14,7 @@ import 'package:audio_service/audio_service.dart';
 import 'app.dart';
 import 'core/ads/ad_policy.dart';
 import 'core/ads/ads_service.dart';
+import 'core/services/premium_service.dart';
 import 'core/ads/app_ads.dart';
 import 'features/home/presentation/providers/prayer_time_provider.dart';
 import 'features/qibla/presentation/providers/qibla_provider.dart';
@@ -31,6 +32,7 @@ import 'injection_container.dart' as di;
 import 'core/services/iap_service.dart';
 import 'core/services/reward_points_service.dart';
 import 'features/quran/data/quran_audio_downloads.dart';
+import 'features/quran/data/reciter_access.dart';
 
 late QuranAudioHandler _audioHandler;
 
@@ -62,21 +64,24 @@ void main() async {
   SkinController.compassSkinsEnabled = di
       .sl<RemoteConfigService>()
       .compassSkinsOn;
-  // How long one rewarded ad unlocks a skin or bead (Remote Config).
   SkinController.trialDuration = Duration(
     hours: di.sl<RemoteConfigService>().rewardedSkinTrialHours,
   );
   await AdPolicy.instance.init();
-  // Buyers (Remove ads, Premium) must not get an ad before the store answers.
   await IAPService().applySavedPurchases();
-  // Listens for purchases from the start and re-checks the subscription.
   unawaited(IAPService().initialize());
   await QuranAudioDownloads.instance.init();
+  final reciterAccess = ReciterAccess.instance
+    ..isPremium = (() => PremiumService.instance.isPremium)
+    ..gatingOn = (() => AdsService.instance.rewardedReciterEnabled)
+    ..freeIds = (() => di.sl<RemoteConfigService>().reciterFreeIds)
+    ..unlockDuration = Duration(
+      hours: di.sl<RemoteConfigService>().rewardedReciterHours,
+    );
+  await reciterAccess.init(currentId: QuranAudioDownloads.instance.reciter.id);
   await RewardPointsService.instance.load();
   await AnalyticsService().init();
   await AnalyticsService().trackEvent('app_open');
-  // The ads SDK can take seconds to start; nothing before the first frame
-  // needs it, so let it finish in the background.
   unawaited(AdsService.instance.initialize());
 
   _audioHandler = await AudioService.init(
@@ -89,11 +94,8 @@ void main() async {
   );
 
   final prayerProvider = PrayerTimeProvider();
-  // Home's prayer card is ready by the time the splash ends.
   unawaited(prayerProvider.preload());
   AdPolicy.instance.prayerTimes = () => prayerProvider.prayerTimes;
-  // The prayer-time skin follows today's prayers; re-check its period only
-  // when the times themselves change (the provider also ticks a countdown).
   SkinController.prayerTimes = () => prayerProvider.prayerTimes;
   Object? lastPrayerTimes;
   prayerProvider.addListener(() {

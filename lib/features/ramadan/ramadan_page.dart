@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:hijri/hijri_calendar.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -27,22 +29,11 @@ class RamadanPage extends StatefulWidget {
 }
 
 class _RamadanPageState extends State<RamadanPage> {
-  Timer? _ticker;
-
   @override
   void initState() {
     super.initState();
     AnalyticsService().trackScreenView('ramadan', source: 'home');
     RamadanService.instance.ensureLoaded();
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
-    });
-  }
-
-  @override
-  void dispose() {
-    _ticker?.cancel();
-    super.dispose();
   }
 
   Future<void> _openIftarDua() async {
@@ -75,12 +66,16 @@ class _RamadanPageState extends State<RamadanPage> {
         children: [
           _StatusCard(status: status),
           const SizedBox(height: 14),
-          _TimesCard(
-            fajr: times[PrayerType.fajr],
-            maghrib: times[PrayerType.maghrib],
+          // Only the countdown rebuilds every second, not the whole page.
+          _EverySecond(
+            builder: (_) => _TimesCard(
+              fajr: times[PrayerType.fajr],
+              maghrib: times[PrayerType.maghrib],
+              inRamadan: status.inRamadan,
+            ),
           ),
           const SizedBox(height: 14),
-          const _SuhoorReminderCard(),
+          _SuhoorReminderCard(inRamadan: status.inRamadan),
           const SizedBox(height: 10),
           FeatureCard(
             padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
@@ -112,6 +107,38 @@ class _RamadanPageState extends State<RamadanPage> {
       ),
     );
   }
+}
+
+/// Rebuilds [builder] once a second (the suhoor / iftar countdown).
+class _EverySecond extends StatefulWidget {
+  const _EverySecond({required this.builder});
+
+  final WidgetBuilder builder;
+
+  @override
+  State<_EverySecond> createState() => _EverySecondState();
+}
+
+class _EverySecondState extends State<_EverySecond> {
+  late final Timer _timer = Timer.periodic(
+    const Duration(seconds: 1),
+    (_) => setState(() {}),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _timer;
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context);
 }
 
 class _StatusCard extends StatelessWidget {
@@ -153,7 +180,9 @@ class _StatusCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Ramadan ${status.hijriYear} AH',
+                  status.inRamadan
+                      ? 'Ramadan ${status.hijriYear} AH'
+                      : 'Ramadan ${status.hijriYear} AH · ${l10n.ramadanStartsOn(DateFormat.yMMMd(l10n.localeName).format(status.start))}',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: .7),
                     fontSize: 12,
@@ -170,10 +199,18 @@ class _StatusCard extends StatelessWidget {
 }
 
 class _TimesCard extends StatelessWidget {
-  const _TimesCard({required this.fajr, required this.maghrib});
+  const _TimesCard({
+    required this.fajr,
+    required this.maghrib,
+    required this.inRamadan,
+  });
 
   final DateTime? fajr;
   final DateTime? maghrib;
+
+  /// Outside Ramadan the countdown is left out: the times are a reference
+  /// for voluntary fasts.
+  final bool inRamadan;
 
   @override
   Widget build(BuildContext context) {
@@ -219,12 +256,23 @@ class _TimesCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Column(
         children: [
-          Text(label, style: AppTypography.caption(context, size: 12)),
-          const SizedBox(height: 4),
-          Text(
-            countdown,
-            style: AppTypography.screenTitle(context, size: 34, color: accent),
-          ),
+          if (inRamadan) ...[
+            Text(label, style: AppTypography.caption(context, size: 12)),
+            const SizedBox(height: 4),
+            Text(
+              countdown,
+              style: AppTypography.screenTitle(
+                context,
+                size: 34,
+                color: accent,
+              ),
+            ),
+          ] else
+            Text(
+              l10n.ramadanTimesVoluntary,
+              textAlign: TextAlign.center,
+              style: AppTypography.caption(context, size: 12),
+            ),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -239,7 +287,9 @@ class _TimesCard extends StatelessWidget {
 }
 
 class _SuhoorReminderCard extends StatelessWidget {
-  const _SuhoorReminderCard();
+  const _SuhoorReminderCard({required this.inRamadan});
+
+  final bool inRamadan;
 
   @override
   Widget build(BuildContext context) {
@@ -267,7 +317,9 @@ class _SuhoorReminderCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    l10n.ramadanSuhoorReminderSubtitle,
+                    inRamadan
+                        ? l10n.ramadanSuhoorReminderSubtitle
+                        : l10n.ramadanSuhoorReminderLater,
                     style: AppTypography.caption(context),
                   ),
                 ],
@@ -337,6 +389,9 @@ class _FastLog extends StatelessWidget {
             FeatureCard(
               padding: const EdgeInsets.all(12),
               child: GridView.count(
+                // Without it the grid adds the app bar inset on top (the
+                // page draws under the bar) and leaves a big empty band.
+                padding: EdgeInsets.zero,
                 crossAxisCount: 7,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -350,16 +405,87 @@ class _FastLog extends StatelessWidget {
                       enabled: status.inRamadan && d <= status.day,
                       accent: accent,
                       onAccent: onAccent,
-                      onTap: () => service.toggleFast(year, d),
+                      onTap: () {
+                        AnalyticsService().trackButtonTap(
+                          'ramadan',
+                          service.isFasted(year, d)
+                              ? 'fast_unmark'
+                              : 'fast_mark',
+                        );
+                        service.toggleFast(year, d);
+                      },
+                      onLockedTap: () => _explainLocked(context, d),
                     ),
                 ],
               ),
             ),
             const SizedBox(height: 8),
-            Text(l10n.ramadanFastHint, style: AppTypography.caption(context)),
+            Text(
+              status.inRamadan
+                  ? l10n.ramadanFastHint
+                  : l10n.ramadanLogLocked(_startText(context)),
+              style: AppTypography.caption(context),
+            ),
+            if (!status.inRamadan) _LastRamadanSummary(year: year - 1),
           ],
         );
       },
+    );
+  }
+}
+
+extension on _FastLog {
+  String _startText(BuildContext context) => DateFormat.yMMMd(
+    AppLocalizations.of(context).localeName,
+  ).format(status.start);
+
+  /// A day that cannot be marked yet says why instead of doing nothing.
+  void _explainLocked(BuildContext context, int day) {
+    final l10n = AppLocalizations.of(context);
+    HapticFeedback.selectionClick();
+    final text = status.inRamadan
+        ? l10n.ramadanDayNotYet(day)
+        : l10n.ramadanLogLocked(_startText(context));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+}
+
+/// Outside Ramadan: how last Ramadan went, when anything was logged.
+class _LastRamadanSummary extends StatelessWidget {
+  const _LastRamadanSummary({required this.year});
+
+  final int year;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final service = RamadanService.instance;
+    final length = HijriCalendar().getDaysInMonth(year, 9);
+    final count = service.fastedCount(year, length);
+    if (count == 0) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: FeatureCard(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        child: Row(
+          children: [
+            const FeatureIcon(Icons.history_rounded),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                l10n.ramadanLastYear(year, count, length),
+                style: AppTypography.body(
+                  context,
+                  size: 13.5,
+                  weight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -372,7 +498,10 @@ class _DayCell extends StatelessWidget {
     required this.accent,
     required this.onAccent,
     required this.onTap,
+    required this.onLockedTap,
   });
+
+  final VoidCallback onLockedTap;
 
   final int day;
   final bool fasted;
@@ -385,7 +514,7 @@ class _DayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(10),
-      onTap: enabled ? onTap : null,
+      onTap: enabled ? onTap : onLockedTap,
       child: Container(
         alignment: Alignment.center,
         decoration: BoxDecoration(

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../../../core/ads/home_native_overlay.dart';
+import 'location_picker_page.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/prayer_screen_ads.dart';
 
@@ -43,18 +43,8 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     AnalyticsService().trackScreenView('home_page_widget', source: 'page_init');
-    _checkBatteryOptimization();
-  }
-
-  Future<void> _checkBatteryOptimization() async {
-    final shouldShow = await BatteryService.shouldShowPrompt();
-    await Future<void>.delayed(const Duration(milliseconds: 350));
-    // Not over the Home native ad: wait until it is closed or gone.
-    if (shouldShow && !await HomeNativeOverlay.waitUntilDone()) return;
-    if (shouldShow && mounted && ModalRoute.of(context)?.isCurrent == true) {
-      unawaited(BatteryService.snoozePrompt());
-      _showBatteryOptimizationDialog();
-    }
+    // Startup prompts (location, battery...) run one at a time from
+    // MainPage's startup queue.
   }
 
   @override

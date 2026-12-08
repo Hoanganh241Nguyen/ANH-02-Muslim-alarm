@@ -7,13 +7,22 @@ import 'package:intl/intl.dart';
 import '../constants/app_colors.dart';
 import '../services/analytics_service.dart';
 import '../../language/generated/app_localizations.dart';
+import 'adhan_background.dart';
 import 'prayer_alarm_controller.dart';
 import 'prayer_alarm_model.dart';
 
 class PrayerAlarmScreen extends StatefulWidget {
-  const PrayerAlarmScreen({super.key, required this.alarm});
+  const PrayerAlarmScreen({
+    super.key,
+    required this.alarm,
+    this.preview = false,
+  });
 
   final PrayerAlarmModel alarm;
+
+  /// Shown from Settings to try a background: silent, and every button just
+  /// closes it.
+  final bool preview;
 
   @override
   State<PrayerAlarmScreen> createState() => _PrayerAlarmScreenState();
@@ -36,6 +45,7 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
     _pulse = Tween<double>(begin: .95, end: 1.08).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
+    if (widget.preview) return;
     AnalyticsService().trackScreenView(
       'prayer_alarm',
       source: 'native_alarm',
@@ -82,6 +92,7 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
   }
 
   Future<void> _dismiss() async {
+    if (widget.preview) return _leave();
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
       'dismiss',
@@ -101,6 +112,7 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
   }
 
   Future<void> _openApp() async {
+    if (widget.preview) return _leave();
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
       'open_app',
@@ -111,6 +123,7 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
   }
 
   Future<void> _snooze() async {
+    if (widget.preview) return _leave();
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
       'snooze',
@@ -148,10 +161,7 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    'assets/images/img_background_noti.webp',
-                    fit: BoxFit.cover,
-                  ),
+                  Image.asset(AdhanBackground.current(), fit: BoxFit.cover),
                   const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(

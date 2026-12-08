@@ -18,6 +18,10 @@ enum AdShimmerLayout {
   /// layout_native_template_language.xml: like small, on a dark card.
   language,
 
+  /// layout_native_template_row.xml: icon, "Ad" + headline over one body
+  /// line, the call to action at the end.
+  row,
+
   /// layout_native_template_fullscreen.xml: media, then the info panel.
   fullscreen,
 
@@ -224,6 +228,33 @@ class _AdSkeleton extends StatelessWidget {
                   ],
                 ),
               ),
+            ],
+          ),
+        );
+      case AdShimmerLayout.row:
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              const _Block(width: 44, height: 44, radius: 8),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _titleRow(headline: 14),
+                    const SizedBox(height: 6),
+                    const FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      widthFactor: .8,
+                      child: _Block(height: 11, radius: 4),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              const _Block(width: 72, height: 34, radius: 10),
             ],
           ),
         );

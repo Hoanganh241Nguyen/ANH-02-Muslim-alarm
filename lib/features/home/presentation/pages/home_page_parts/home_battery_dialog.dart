@@ -1,9 +1,11 @@
 part of '../home_page.dart';
 
-extension _HomeBatteryDialog on _HomePageState {
-  void _showBatteryOptimizationDialog() {
+/// Asks to turn off battery optimisation so adhan alarms ring on time.
+/// Shown from MainPage's startup queue; completes when it is closed.
+Future<void> showBatteryOptimizationDialog(BuildContext context) {
+  {
     final l10n = AppLocalizations.of(context);
-    showDialog(
+    return showDialog<void>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: .6),
       builder: (context) {
@@ -95,6 +97,7 @@ extension _HomeBatteryDialog on _HomePageState {
                         child: Column(
                           children: [
                             _buildInstructionItem(
+                              context,
                               step: '1',
                               icon: SvgPicture.asset(
                                 'assets/images/icon/ic_battery.svg',
@@ -107,6 +110,7 @@ extension _HomeBatteryDialog on _HomePageState {
                             ),
                             const SizedBox(height: 10),
                             _buildInstructionItem(
+                              context,
                               step: '2',
                               icon: Icon(
                                 AppIcons.sync,
@@ -233,93 +237,94 @@ extension _HomeBatteryDialog on _HomePageState {
       },
     );
   }
+}
 
-  Widget _buildInstructionItem({
-    required String step,
-    required Widget icon,
-    required String title,
-    required String subtitle,
-  }) {
-    final palette = _BatteryDialogPalette.of(context);
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: palette.itemFill,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: palette.accent.withValues(alpha: 0.08)),
-      ),
-      child: Row(
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                width: 48,
-                height: 48,
+Widget _buildInstructionItem(
+  BuildContext context, {
+  required String step,
+  required Widget icon,
+  required String title,
+  required String subtitle,
+}) {
+  final palette = _BatteryDialogPalette.of(context);
+  return Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: palette.itemFill,
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: palette.accent.withValues(alpha: 0.08)),
+    ),
+    child: Row(
+      children: [
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: palette.accent.withValues(
+                  alpha: palette.isDark ? 0.12 : 0.08,
+                ),
+                shape: BoxShape.circle,
+              ),
+              child: Center(child: icon),
+            ),
+            Positioned(
+              right: -2,
+              top: -2,
+              child: Container(
+                width: 18,
+                height: 18,
                 decoration: BoxDecoration(
-                  color: palette.accent.withValues(
-                    alpha: palette.isDark ? 0.12 : 0.08,
-                  ),
+                  color: palette.accent,
                   shape: BoxShape.circle,
                 ),
-                child: Center(child: icon),
-              ),
-              Positioned(
-                right: -2,
-                top: -2,
-                child: Container(
-                  width: 18,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: palette.accent,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Text(
-                      step,
-                      style: AppTypography.caption(
-                        context,
-                        color: palette.onAccent,
-                        size: 10,
-                        weight: FontWeight.w900,
-                      ),
+                child: Center(
+                  child: Text(
+                    step,
+                    style: AppTypography.caption(
+                      context,
+                      color: palette.onAccent,
+                      size: 10,
+                      weight: FontWeight.w900,
                     ),
                   ),
                 ),
               ),
+            ),
+          ],
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: AppTypography.body(
+                  context,
+                  color: palette.text,
+                  size: 13,
+                  weight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                subtitle,
+                style: AppTypography.caption(
+                  context,
+                  color: palette.text.withValues(alpha: 0.82),
+                  size: 12,
+                  weight: FontWeight.w500,
+                ),
+              ),
             ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppTypography.body(
-                    context,
-                    color: palette.text,
-                    size: 13,
-                    weight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  subtitle,
-                  style: AppTypography.caption(
-                    context,
-                    color: palette.text.withValues(alpha: 0.82),
-                    size: 12,
-                    weight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
 
 /// Battery dialog colors: the original ivory look in light mode, the night

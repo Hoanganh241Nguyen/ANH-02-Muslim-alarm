@@ -640,7 +640,8 @@ class _BookmarkItem extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => SurahDetailPage(surah: surah),
+                builder: (context) =>
+                    SurahDetailPage(surah: surah, initialAyah: ayah.number),
               ),
             );
           },

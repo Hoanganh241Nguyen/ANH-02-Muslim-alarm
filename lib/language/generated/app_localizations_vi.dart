@@ -1706,6 +1706,46 @@ class AppLocalizationsVi extends AppLocalizations {
   String get azkarCatIftar => 'Khi xả chay';
 
   @override
+  String get azkarCatQForgiveness => 'Xin tha thứ';
+
+  @override
+  String get azkarCatQRepentance => 'Sám hối';
+
+  @override
+  String get azkarCatQMercy => 'Lòng thương xót';
+
+  @override
+  String get azkarCatQReverence => 'Đức tin vững vàng';
+
+  @override
+  String get azkarCatQFamily => 'Vợ chồng & con cái';
+
+  @override
+  String get azkarCatQParents => 'Cha mẹ';
+
+  @override
+  String get azkarCatQPatience => 'Kiên nhẫn & hoạn nạn';
+
+  @override
+  String get azkarCatQJustice => 'Công lý & che chở';
+
+  @override
+  String get azkarCatQRizq => 'Thiên lộc (rizq)';
+
+  @override
+  String get azkarCatQKnowledge => 'Kiến thức';
+
+  @override
+  String get azkarCatQDaily => 'Dua hằng ngày';
+
+  @override
+  String get azkarQuranDuas => 'Dua trong Quran';
+
+  @override
+  String get azkarQuranDuasNote =>
+      'Lời cầu nguyện của các nhà tiên tri và người có đức tin, trích nguyên văn từ Quran.';
+
+  @override
   String get verseOfTheDay => 'Ayah của ngày';
 
   @override
@@ -2460,7 +2500,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reciterSubtitle =>
-      'Mọi giọng đọc đều nghe miễn phí. Bấm ▶ để nghe thử.';
+      'Bấm ▶ để nghe thử mọi giọng. Alafasy miễn phí; giọng khác mở bằng một quảng cáo ngắn hoặc Premium.';
 
   @override
   String get reciterStyleMurattal => 'Murattal';
@@ -2489,6 +2529,38 @@ class AppLocalizationsVi extends AppLocalizations {
   String reciterChanged(String name) {
     return 'Đã đổi giọng: $name';
   }
+
+  @override
+  String reciterLockedTitle(String name) {
+    return 'Đọc bằng giọng $name';
+  }
+
+  @override
+  String reciterLockedBody(int hours) {
+    return 'Nghe thử miễn phí. Xem một quảng cáo ngắn để dùng giọng này trong $hours giờ, hoặc mở mọi giọng với Premium.';
+  }
+
+  @override
+  String reciterWatchAd(int hours) {
+    return 'Xem quảng cáo · $hours giờ';
+  }
+
+  @override
+  String get reciterUnlockAll => 'Mở mọi giọng với Premium';
+
+  @override
+  String reciterHoursLeft(int hours) {
+    return 'còn $hours giờ';
+  }
+
+  @override
+  String reciterExpired(String name, String free) {
+    return 'Đã hết thời gian dùng giọng $name. Đang đọc bằng: $free';
+  }
+
+  @override
+  String get paywallBenefitReciters =>
+      'Mọi giọng đọc Quran, không cần xem quảng cáo';
 
   @override
   String get galleryTitle => 'Thiệp Hồi giáo';
@@ -2559,4 +2631,215 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get galleryQuotes => 'Trích dẫn';
+
+  @override
+  String get shareImageTitle => 'Chia sẻ dạng ảnh';
+
+  @override
+  String get shareImageShare => 'Chia sẻ';
+
+  @override
+  String get shareImageTranslation => 'Bản dịch';
+
+  @override
+  String get shareImageTransliteration => 'Phiên âm';
+
+  @override
+  String get shareAsImage => 'Chia sẻ dạng ảnh';
+
+  @override
+  String get ayahSearchHint => 'Tìm câu kinh: từ khóa, chữ Ả Rập hoặc 2:255';
+
+  @override
+  String get ayahSearchTip =>
+      'Tìm theo chữ Ả Rập (không cần dấu), phiên âm hoặc bản dịch';
+
+  @override
+  String ayahSearchCount(int count) {
+    return '$count câu';
+  }
+
+  @override
+  String get ayahSearchEmpty =>
+      'Không có câu nào khớp. Thử ít từ hơn hoặc cách viết khác.';
+
+  @override
+  String get ayahSearchAll => 'Tất cả';
+
+  @override
+  String get ayahSearchOpen => 'Tìm trong các câu kinh';
+
+  @override
+  String ayahSearchFor(String query) {
+    return 'Tìm \"$query\" trong các câu kinh';
+  }
+
+  @override
+  String get locationPickerTitle => 'Vị trí';
+
+  @override
+  String get locationUseDevice => 'Dùng vị trí hiện tại của tôi';
+
+  @override
+  String get locationDeviceNow => 'Giờ cầu nguyện theo vị trí thiết bị';
+
+  @override
+  String locationManualNow(String place) {
+    return 'Đang dùng: $place';
+  }
+
+  @override
+  String get locationManual => 'Vị trí (chọn thủ công)';
+
+  @override
+  String get locationSearchHint => 'Tìm quốc gia hoặc thành phố';
+
+  @override
+  String get locationSearchCityHint => 'Tìm thành phố';
+
+  @override
+  String get locationCities => 'Thành phố';
+
+  @override
+  String get locationCountries => 'Quốc gia';
+
+  @override
+  String get locationNoMatch => 'Không tìm thấy';
+
+  @override
+  String prePrayerTitle(String prayer, int minutes) {
+    return '$prayer sau $minutes phút nữa';
+  }
+
+  @override
+  String get prePrayerBody =>
+      'Chuẩn bị nhé: lấy nước wudu và sẵn sàng cho giờ cầu nguyện.';
+
+  @override
+  String get prePrayerSetting => 'Nhắc trước giờ cầu nguyện';
+
+  @override
+  String get prePrayerOff => 'Tắt: không nhắc trước giờ cầu nguyện';
+
+  @override
+  String prePrayerOn(int minutes) {
+    return 'Nhắc trước mỗi giờ cầu nguyện $minutes phút';
+  }
+
+  @override
+  String prePrayerMinutes(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String get adhanBackgroundTitle => 'Hình nền màn hình Adhan';
+
+  @override
+  String get adhanBackgroundSubtitle =>
+      'Chọn ảnh nền cho màn hình báo Adhan toàn màn hình';
+
+  @override
+  String get adhanPreview => 'Xem trước';
+
+  @override
+  String get adhanPreviewQuote =>
+      'Hãy tạm dừng công việc và dành thời gian cho Allah.';
+
+  @override
+  String get audioSettingsTitle => 'Cài đặt phát';
+
+  @override
+  String get audioSeek => 'Tua';
+
+  @override
+  String get audioRestartAyah => 'Phát lại ayah này từ đầu';
+
+  @override
+  String get audioSpeed => 'Tốc độ';
+
+  @override
+  String get audioRepeat => 'Lặp lại';
+
+  @override
+  String get audioRepeatHifzNote =>
+      'Khi đang học thuộc, số lần lặp theo cài đặt học thuộc.';
+
+  @override
+  String get audioLoopOff => 'Tắt';
+
+  @override
+  String get audioLoopAyah => 'Ayah này';
+
+  @override
+  String audioLoopSurahTimes(int count) {
+    return 'Surah thêm $count lần';
+  }
+
+  @override
+  String get audioLoopInfinite => 'Lặp mãi';
+
+  @override
+  String audioLoopsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Surah sẽ phát thêm $count lần',
+      zero: 'Lượt cuối của surah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineTranslationAdSkipped =>
+      'Xem hết quảng cáo để tải bản dịch về đọc offline.';
+
+  @override
+  String get alarmDisplayPromptTitle => 'Hiện màn Adhan khi đến giờ';
+
+  @override
+  String get alarmDisplayPromptBody =>
+      'Để màn Adhan tự mở khi đến giờ cầu nguyện, kể cả lúc bạn đang dùng ứng dụng khác hay đang khoá máy, hãy cho phép 2 cài đặt tiếp theo: báo thức toàn màn hình và hiển thị trên ứng dụng khác.';
+
+  @override
+  String get alarmDisplayPromptAllow => 'Cho phép';
+
+  @override
+  String get alarmDisplayPromptLater => 'Để sau';
+
+  @override
+  String ramadanStartsOn(String date) {
+    return 'bắt đầu khoảng $date';
+  }
+
+  @override
+  String get ramadanTimesVoluntary => 'Giờ hôm nay, nếu bạn nhịn ăn Sunnah';
+
+  @override
+  String get ramadanSuhoorReminderLater =>
+      'Trước Fajr 45 phút, khi Ramadan bắt đầu';
+
+  @override
+  String ramadanLogLocked(String date) {
+    return 'Nhật ký nhịn ăn sẽ mở khi Ramadan bắt đầu (khoảng $date).';
+  }
+
+  @override
+  String ramadanDayNotYet(int day) {
+    return 'Chưa đến ngày $day của Ramadan.';
+  }
+
+  @override
+  String ramadanLastYear(int year, int count, int total) {
+    return 'Ramadan $year AH: bạn đã nhịn $count/$total ngày';
+  }
+
+  @override
+  String paywallPerMonth(String price) {
+    return '$price/tháng';
+  }
+
+  @override
+  String paywallSavePercent(int percent) {
+    return 'Tiết kiệm $percent%';
+  }
 }

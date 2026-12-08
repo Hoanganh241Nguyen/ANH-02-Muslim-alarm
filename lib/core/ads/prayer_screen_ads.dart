@@ -20,6 +20,9 @@ import 'home_native_overlay.dart' show HomeNativeStatus;
 /// Like Home, the ads reload each time the user comes back to the screen
 /// from another page, and after the user collapses the native it stays away
 /// for [minGapAfterClose] (the banner shows meanwhile, then a fresh native).
+/// For a type with [ScreenAds.nativeOncePerVisit] (Qibla) the native loads
+/// once on opening and never again during the visit; only the banner
+/// reloads on returning.
 ///
 /// Wraps the page's own Scaffold; the page keeps its content clear of the
 /// native through the bottom MediaQuery padding (SafeArea / scroll padding).
@@ -54,6 +57,12 @@ class _PrayerScreenAdsState extends State<PrayerScreenAds> with RouteAware {
   /// Bumped on each return to this screen: the native and banner are rebuilt
   /// with it as their key, so both load a fresh ad.
   int _round = 0;
+
+  /// The banner's own round: with nativeOncePerVisit only it is bumped on
+  /// return, so the banner reloads and the native stays as it is.
+  int _bannerRound = 0;
+
+  bool get _once => widget.nativeType.nativeOncePerVisit;
   Timer? _timeout;
   Timer? _gapTimer;
   PageRoute<dynamic>? _route;
@@ -98,7 +107,7 @@ class _PrayerScreenAdsState extends State<PrayerScreenAds> with RouteAware {
   /// Leaving for another page: have the next native loading already.
   @override
   void didPushNext() {
-    if (_nativeOn) {
+    if (_nativeOn && !_once) {
       unawaited(AdPreloader.instance.preloadNative(widget.nativeType));
     }
   }
@@ -107,7 +116,12 @@ class _PrayerScreenAdsState extends State<PrayerScreenAds> with RouteAware {
   @override
   void didPopNext() {
     if (!mounted) return;
+    if (_once) {
+      setState(() => _bannerRound++);
+      return;
+    }
     setState(() {
+      _bannerRound++;
       _round++;
       _startRound();
     });
@@ -125,7 +139,8 @@ class _PrayerScreenAdsState extends State<PrayerScreenAds> with RouteAware {
     final left = _gapLeft();
     if (left > Duration.zero) {
       _status = HomeNativeStatus.done;
-      _gapTimer = Timer(left, _showAfterGap);
+      // Once per visit: no fresh native later in this visit.
+      if (!_once) _gapTimer = Timer(left, _showAfterGap);
       return;
     }
     _status = HomeNativeStatus.pending;
@@ -193,7 +208,7 @@ class _PrayerScreenAdsState extends State<PrayerScreenAds> with RouteAware {
         top: false,
         child: _status == HomeNativeStatus.done
             ? BaseBannerAd(
-                key: ValueKey('banner-$_round'),
+                key: ValueKey('banner-$_round-$_bannerRound'),
                 type: widget.bannerType,
               )
             : const SizedBox.shrink(),

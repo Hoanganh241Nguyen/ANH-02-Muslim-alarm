@@ -1,4 +1,6 @@
 import 'dart:async';
+import '../widgets/audio_settings_sheet.dart';
+import '../../../share_card/presentation/pages/verse_share_page.dart';
 import 'dart:math' as math;
 
 import 'dart:ui' show ImageFilter;
@@ -39,7 +41,11 @@ import '../../../../core/services/reward_points_service.dart';
 
 class SurahDetailPage extends StatefulWidget {
   final Surah surah;
-  const SurahDetailPage({super.key, required this.surah});
+
+  /// Ayah number to scroll to and briefly highlight once loaded (search
+  /// results, bookmarks).
+  final int? initialAyah;
+  const SurahDetailPage({super.key, required this.surah, this.initialAyah});
 
   @override
   State<SurahDetailPage> createState() => _SurahDetailPageState();
@@ -52,6 +58,9 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   final Map<int, GlobalKey> _itemKeys = {};
   final GlobalKey _hifzKey = GlobalKey();
   Ayah? _lastScrolledAyah;
+  final ScrollController _listController = ScrollController();
+  int? _highlightAyah;
+  Timer? _highlightTimer;
   late final QuranProvider _quranProvider;
 
   // Ayah translations in the app language (QuranEnc); null keeps the
@@ -176,7 +185,27 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
         'surah_name': widget.surah.englishName,
       },
     );
-    Future.microtask(() => _quranProvider.loadSurahDetail(widget.surah));
+    Future.microtask(() async {
+      await _quranProvider.loadSurahDetail(widget.surah);
+      final target = widget.initialAyah;
+      if (target != null && target > 1 && mounted) {
+        _lastScrolledAyah = _quranProvider.currentAyah;
+        _jumpToAyah(target);
+      }
+      // The ad unlock of the reciter in use ran out: say why it changed.
+      final expired = _quranProvider.takeExpiredReciter();
+      if (expired == null || !mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).reciterExpired(
+              expired.name,
+              QuranAudioDownloads.instance.reciter.name,
+            ),
+          ),
+        ),
+      );
+    });
     final warmAfter = sl<RemoteConfigService>().interSurahMinReadSeconds - 15;
     _warmTimer = Timer(
       Duration(seconds: math.max(0, warmAfter)),
@@ -200,6 +229,8 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   @override
   void dispose() {
     HifzGuide.dismiss();
+    _highlightTimer?.cancel();
+    _listController.dispose();
     _warmTimer?.cancel();
     _readTaskTimer?.cancel();
     unawaited(_quranProvider.stopAudio());
@@ -208,6 +239,44 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
       unawaited(AdsService.instance.onNaturalBreak(InterBreak.surahExit));
     }
     super.dispose();
+  }
+
+  /// Brings ayah [number] into view. The list is lazy, so items far below
+  /// have no context yet: step through the list a screen at a time until the
+  /// item is built, then settle on it.
+  void _jumpToAyah(int number, [int attempt = 0]) {
+    final ayahs = _quranProvider.ayahs;
+    final index = ayahs.indexWhere((a) => a.number == number);
+    if (index <= 0 || attempt > 120) return;
+    if (attempt == 0) {
+      setState(() => _highlightAyah = number);
+      _highlightTimer?.cancel();
+      _highlightTimer = Timer(const Duration(milliseconds: 2600), () {
+        if (mounted) setState(() => _highlightAyah = null);
+      });
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_listController.hasClients) return;
+      final ctx = _itemKeys[index]?.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeOutCubic,
+          alignment: 0.15,
+        );
+        return;
+      }
+      var maxBuilt = -1;
+      _itemKeys.forEach((i, key) {
+        if (key.currentContext != null && i > maxBuilt) maxBuilt = i;
+      });
+      final pos = _listController.position;
+      final step = pos.viewportDimension * 0.9;
+      final next = maxBuilt < index ? pos.pixels + step : pos.pixels - step;
+      _listController.jumpTo(next.clamp(0.0, pos.maxScrollExtent));
+      _jumpToAyah(number, attempt + 1);
+    });
   }
 
   void _scrollToCurrentAyah(Ayah? currentAyah, List<Ayah> ayahs) {
@@ -314,6 +383,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                 : Stack(
                     children: [
                       ListView.builder(
+                        controller: _listController,
                         padding: EdgeInsets.fromLTRB(
                           20,
                           AppBaseAppBar.contentInset(context) + 20,
@@ -368,9 +438,16 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
 
                           _itemKeys[ayahIndex] ??= GlobalKey();
 
-                          return Container(
+                          return AnimatedContainer(
                             key: _itemKeys[ayahIndex],
+                            duration: const Duration(milliseconds: 400),
                             margin: const EdgeInsets.only(bottom: 24),
+                            decoration: BoxDecoration(
+                              color: _highlightAyah == ayah.number
+                                  ? AppColors.emerald.withValues(alpha: .12)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -461,6 +538,28 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                                           );
                                           provider.toggleBookmark(ayah);
                                         },
+                                      ),
+                                      IconButton(
+                                        tooltip: AppLocalizations.of(
+                                          context,
+                                        ).shareAsImage,
+                                        icon: Icon(
+                                          Icons.ios_share_rounded,
+                                          color: AppColors.emerald,
+                                          size: 20,
+                                        ),
+                                        onPressed: () => VerseSharePage.open(
+                                          context,
+                                          VerseShareContent(
+                                            arabic: ayah.text,
+                                            transliteration:
+                                                ayah.transliteration,
+                                            translation:
+                                                ayah.translation,
+                                            reference:
+                                                '${widget.surah.englishName} ${widget.surah.number}:${ayah.number}',
+                                          ),
+                                        ),
                                       ),
                                       IconButton(
                                         icon: Icon(
@@ -815,7 +914,25 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                           }
                         : null,
                   ),
-                  const Expanded(child: SizedBox()),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: _AudioSettingsButton(
+                        color: accent,
+                        active:
+                            provider.playbackSpeed != 1.0 ||
+                            provider.loop != QuranLoop.off,
+                        label: provider.playbackSpeed != 1.0
+                            ? AudioSettingsSheet.speedLabel(
+                                provider.playbackSpeed,
+                              )
+                            : null,
+                        icon: provider.loop == QuranLoop.off
+                            ? Icons.tune_rounded
+                            : AudioSettingsSheet.loopIcon(provider.loop),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -1054,35 +1171,103 @@ class _SurahDownloadButton extends StatelessWidget {
   }
 }
 
-/// The current reciter in the player; opens the reciter picker.
-class _ReciterChip extends StatelessWidget {
+/// The current reciter in the player; opens the reciter picker. Pulses a
+/// few times when the surah opens, so the reciter choice is easy to spot.
+class _ReciterChip extends StatefulWidget {
   const _ReciterChip({required this.color});
 
   final Color color;
 
   @override
+  State<_ReciterChip> createState() => _ReciterChipState();
+}
+
+class _ReciterChipState extends State<_ReciterChip>
+    with SingleTickerProviderStateMixin {
+  static const _pulses = 4;
+
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 550),
+  );
+  int _halfCycles = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulse.addStatusListener((status) {
+      if (status != AnimationStatus.completed &&
+          status != AnimationStatus.dismissed) {
+        return;
+      }
+      if (++_halfCycles >= _pulses * 2) return;
+      status == AnimationStatus.completed ? _pulse.reverse() : _pulse.forward();
+    });
+    // After the page transition, so the pulse is seen.
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (mounted) _pulse.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  void _open() {
+    _halfCycles = _pulses * 2;
+    _pulse.reverse();
+    ReciterPickerSheet.show(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final downloads = QuranAudioDownloads.instance;
-    return ListenableBuilder(
-      listenable: downloads,
-      builder: (context, _) {
-        final name = downloads.reciter.shortName;
-        return TextButton.icon(
-          style: TextButton.styleFrom(
-            foregroundColor: color,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            visualDensity: VisualDensity.compact,
-          ),
-          onPressed: () => ReciterPickerSheet.show(context),
-          icon: const Icon(Icons.record_voice_over_rounded, size: 18),
-          label: Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+    final color = widget.color;
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, child) {
+        final t = Curves.easeInOut.transform(_pulse.value);
+        return Transform.scale(
+          scale: 1 + .08 * t,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: .22 * t),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: color.withValues(alpha: .7 * t)),
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: .35 * t),
+                  blurRadius: 12 * t,
+                ),
+              ],
+            ),
+            child: child,
           ),
         );
       },
+      child: ListenableBuilder(
+        listenable: downloads,
+        builder: (context, _) {
+          final name = downloads.reciter.shortName;
+          return TextButton.icon(
+            style: TextButton.styleFrom(
+              foregroundColor: color,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: _open,
+            icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+            label: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -1121,5 +1306,53 @@ class _HeaderButton extends StatelessWidget {
       ),
     );
     return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
+  }
+}
+
+/// Opens the audio settings sheet; tinted with the speed shown when
+/// speed or repeat differ from the defaults.
+class _AudioSettingsButton extends StatelessWidget {
+  const _AudioSettingsButton({
+    required this.color,
+    required this.active,
+    required this.icon,
+    this.label,
+  });
+
+  final Color color;
+  final bool active;
+  final IconData icon;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: color.withValues(alpha: active ? .18 : .08),
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => AudioSettingsSheet.show(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 18, color: color),
+              if (label != null) ...[
+                const SizedBox(width: 4),
+                Text(
+                  label!,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

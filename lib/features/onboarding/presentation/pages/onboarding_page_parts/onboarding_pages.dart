@@ -181,26 +181,49 @@ extension _OnboardingPages on _OnboardingPageState {
     final l10n = _onboardingL10n;
     return _OnboardingContent(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _BellHalo(gold: _gold),
-          const SizedBox(height: 28),
-          _TitleBlock(
-            title: l10n.enableReminders,
-            subtitle: l10n.allowNotificationsToReceivePrayerTimesAndDaily,
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _BellHalo(gold: _gold),
+                    const SizedBox(height: 28),
+                    _TitleBlock(
+                      title: l10n.enableReminders,
+                      subtitle:
+                          l10n.allowNotificationsToReceivePrayerTimesAndDaily,
+                    ),
+                    const SizedBox(height: 22),
+                    _PermissionPoint(
+                      text: l10n.dailyQuranReminder,
+                      gold: _gold,
+                    ),
+                    _PermissionPoint(
+                      text: l10n.prayerTimeNotifications,
+                      gold: _gold,
+                    ),
+                    _PermissionPoint(
+                      text: l10n.specialOccasionsAndMore,
+                      gold: _gold,
+                    ),
+                    const SizedBox(height: 22),
+                    _PrimaryButton(
+                      label: _notificationsEnabled
+                          ? l10n.notificationsEnabled
+                          : l10n.enableNotifications,
+                      onPressed: _notificationsEnabled
+                          ? null
+                          : _enableNotifications,
+                      done: _notificationsEnabled,
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const SizedBox(height: 22),
-          _PermissionPoint(text: l10n.dailyQuranReminder, gold: _gold),
-          _PermissionPoint(text: l10n.prayerTimeNotifications, gold: _gold),
-          _PermissionPoint(text: l10n.specialOccasionsAndMore, gold: _gold),
-          const SizedBox(height: 22),
-          _PrimaryButton(
-            label: _notificationsEnabled
-                ? l10n.notificationsEnabled
-                : l10n.enableNotifications,
-            onPressed: _notificationsEnabled ? null : _enableNotifications,
-            done: _notificationsEnabled,
-          ),
+          _onboardingNativeAd(ScreenAds.onboardingPermission),
+          const SizedBox(height: 4),
         ],
       ),
     );
@@ -230,6 +253,9 @@ extension _OnboardingPages on _OnboardingPageState {
                   _TextFieldShell(
                     child: TextField(
                       controller: _nameController,
+                      focusNode: _nameFocus,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _nameFocus.unfocus(),
                       style: AppTypography.body(context, color: Colors.white),
                       decoration: InputDecoration(
                         hintText: l10n.enterYourName,
@@ -242,7 +268,11 @@ extension _OnboardingPages on _OnboardingPageState {
                   _GoalDropdown(
                     value: _dailyGoal,
                     options: _dailyGoalOptions(l10n),
-                    onChanged: (value) => _rebuild(() => _dailyGoal = value),
+                    onChanged: (value) {
+                      if (value == _dailyGoal) return;
+                      _rebuild(() => _dailyGoal = value);
+                      _onSetupInput();
+                    },
                   ),
                   const SizedBox(height: 14),
                   _InputLabel(l10n.remindMeAt),
@@ -274,7 +304,7 @@ extension _OnboardingPages on _OnboardingPageState {
           ),
           Offstage(
             offstage: typing,
-            child: _onboardingNativeAd(ScreenAds.onboardingSetup),
+            child: _onboardingNativeAd(_setupAdType),
           ),
           const SizedBox(height: 4),
         ],
@@ -287,6 +317,8 @@ extension _OnboardingPages on _OnboardingPageState {
   /// nothing.
   Widget _onboardingNativeAd(ScreenAds type) {
     return BaseNativeAd(
+      // A new type (setup step after an input) is a new ad request.
+      key: ValueKey(type.name),
       type: type,
       height: 114,
       margin: const EdgeInsets.only(top: 12),

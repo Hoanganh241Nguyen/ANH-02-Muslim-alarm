@@ -5,6 +5,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:adhan/adhan.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../core/location/device_location_info.dart';
+import '../../../../core/l10n/localizations_lookup.dart';
 import '../../../../core/location/prayer_calculation.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_schedule_policy.dart';
 import '../../../../core/services/home_widget_service.dart';
@@ -33,13 +34,21 @@ enum LocationSource {
 
   /// Guessed from the device time zone, without location permission.
   estimated,
+
+  /// A city the user picked by hand; GPS is not read while it is set.
+  manual,
 }
 
 class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   PrayerTimeProvider({@visibleForTesting bool scheduleAlarms = true})
     : _scheduleAlarms = scheduleAlarms {
     WidgetsBinding.instance.addObserver(this);
+    IslamicRemindersService.instance.prePrayerChanged.addListener(
+      _onPrePrayerChanged,
+    );
   }
+
+  void _onPrePrayerChanged() => unawaited(_scheduleMultiDayNotifications());
 
   // Off in tests, where the notification and alarm plugins are absent.
   final bool _scheduleAlarms;
@@ -101,6 +110,52 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   LocationSource get locationSource => _locationSource;
 
+  bool get isManualLocation => _locationSource == LocationSource.manual;
+
+  /// Uses [latitude]/[longitude] for prayer times, alarms and Qibla instead
+  /// of the device location, until [useDeviceLocation] is called.
+  Future<void> setManualLocation({
+    required double latitude,
+    required double longitude,
+    required String name,
+    String? countryCode,
+  }) async {
+    final location = _SavedLocation(
+      latitude: latitude,
+      longitude: longitude,
+      address: name,
+      countryCode: countryCode,
+      manual: true,
+    );
+    await _saveLocation(location);
+    _applyManual(location);
+    _hasLoadedOnce = true;
+    _lastFetchAt = DateTime.now();
+    notifyListeners();
+  }
+
+  /// Back to the device location (asks for permission if needed).
+  Future<void> useDeviceLocation() async {
+    try {
+      final box = await Hive.openBox(_locationBoxName);
+      await box.put('manual', false);
+    } catch (e) {
+      debugPrint('Could not clear manual location: $e');
+    }
+    if (_locationSource == LocationSource.manual) {
+      _locationSource = LocationSource.saved;
+    }
+    await fetchPrayerTimes();
+  }
+
+  void _applyManual(_SavedLocation saved) {
+    _locationIssue = LocationIssue.none;
+    _locationSource = LocationSource.manual;
+    _countryCode = saved.countryCode;
+    _setPrayerTimesForCoordinates(Coordinates(saved.latitude, saved.longitude));
+    _currentAddress = saved.address ?? '';
+  }
+
   /// Set when the last attempt to read the device location failed. Prayer
   /// times may still come from a saved or estimated location in that case.
   LocationIssue get locationIssue => _locationIssue;
@@ -128,6 +183,11 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       final timeZone = await DeviceLocationInfo.timeZoneId();
       final saved = await _loadSavedLocation();
       if (superseded()) return;
+      if (saved != null && saved.manual) {
+        _applyManual(saved);
+        notifyListeners();
+        return;
+      }
       if (saved != null &&
           (saved.timeZone == null ||
               timeZone == null ||
@@ -175,6 +235,11 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     try {
       await _loadSoundStatuses();
       timeZone = await DeviceLocationInfo.timeZoneId();
+      final saved = await _loadSavedLocation();
+      if (saved != null && saved.manual) {
+        _applyManual(saved);
+        return;
+      }
       // Waiting for a fresh fix can take up to the 15 s time limit (indoors,
       // no network location). Show the times for the last saved fix meanwhile
       // instead of a spinner on every launch.
@@ -195,6 +260,31 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       _hasLoadedOnce = true;
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+  /// Shows the system location dialog the first time only, once Home is
+  /// free (the startup queue calls it after the Home ad). Later launches
+  /// never prompt by themselves: Home offers "Retry" instead. True when the
+  /// dialog was shown.
+  Future<bool> askLocationIfNeeded() async {
+    try {
+      if (_locationSource == LocationSource.manual) return false;
+      if (!await Geolocator.isLocationServiceEnabled()) return false;
+      if (await Geolocator.checkPermission() != LocationPermission.denied) {
+        return false;
+      }
+      final box = await Hive.openBox(_locationBoxName);
+      if (box.get('permission_asked') == true) return false;
+      await box.put('permission_asked', true);
+      for (var i = 0; i < 100 && _isLoading; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      await fetchPrayerTimes();
+      return true;
+    } catch (e) {
+      debugPrint('Location prompt failed: $e');
+      return false;
     }
   }
 
@@ -219,6 +309,8 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _useDevicePosition(Position position, String? timeZone) async {
+    // The user picked a city while the fix was being read.
+    if (_locationSource == LocationSource.manual) return;
     _locationIssue = LocationIssue.none;
     _locationSource = LocationSource.device;
     final saved = await _loadSavedLocation();
@@ -290,6 +382,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   /// Times for a hardcoded city would be wrong for most users, and alarms
   /// would ring at the wrong times.
   Future<void> _useFallbackLocation(String? timeZone) async {
+    if (_locationSource == LocationSource.manual) return;
     if (_locationSource == LocationSource.device &&
         _coordinates != null &&
         (timeZone == null || timeZone == _timeZoneAtFetch)) {
@@ -362,6 +455,10 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     final stale =
         lastFetch == null || now.difference(lastFetch) > _refreshAfter;
 
+    if (_locationSource == LocationSource.manual) {
+      if (dayChanged) await fetchPrayerTimes(askPermission: false);
+      return;
+    }
     if (timeZoneChanged || dayChanged || stale) {
       await fetchPrayerTimes(askPermission: false);
       return;
@@ -516,6 +613,16 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     // await notificationService.cancelAllNotifications();
 
     final params = prayerParametersFor(coordinates, _countryCode);
+    final reminders = IslamicRemindersService.instance;
+    var preMinutes = 0;
+    AppLocalizations? l10n;
+    try {
+      final box = await Hive.openBox(OnboardingGate.boxName);
+      preMinutes = IslamicRemindersService.prePrayerMinutesIn(box);
+      if (preMinutes > 0) l10n = localizationsFor(box.get('language') as String?);
+    } catch (e) {
+      debugPrint('Could not read pre-prayer reminder setting: $e');
+    }
 
     // Lập lịch cho 7 ngày tới để đảm bảo ngay cả khi kill app lâu ngày vẫn có báo thức
     for (int i = 0; i < 7; i++) {
@@ -530,6 +637,28 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       for (var prayer in dailyPrayers) {
         // Unique ID cho mỗi ngày
         final id = prayer.type.index + (i * 10);
+        final preId = IslamicRemindersService.prePrayerIdFor(
+          i,
+          prayer.type.index,
+        );
+        final preAt = prayer.time.subtract(Duration(minutes: preMinutes));
+        try {
+          await notificationService.cancelNotification(preId);
+          if (l10n != null &&
+              prayer.soundStatus != SoundStatus.silent &&
+              preAt.isAfter(DateTime.now())) {
+            final name = _localizedPrayerName(l10n, prayer.type);
+            await notificationService.scheduleOnce(
+              id: preId,
+              title: l10n.prePrayerTitle(name, preMinutes),
+              body: l10n.prePrayerBody,
+              at: preAt,
+              details: reminders.detailsFor(l10n),
+            );
+          }
+        } catch (e) {
+          debugPrint('Pre-prayer reminder failed: $e');
+        }
         if (prayer.soundStatus == SoundStatus.silent) {
           // Turned off: drop any alarm scheduled earlier for this prayer.
           await notificationService.cancelPrayerAlarm(id);
@@ -551,6 +680,15 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
   }
+
+  static String _localizedPrayerName(AppLocalizations l10n, PrayerType type) =>
+      switch (type) {
+        PrayerType.fajr => l10n.fajr,
+        PrayerType.dhuhr => l10n.dhuhr,
+        PrayerType.asr => l10n.asr,
+        PrayerType.maghrib => l10n.maghrib,
+        PrayerType.isha => l10n.isha,
+      };
 
   void _startTimer() {
     _timer?.cancel();
@@ -688,6 +826,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
         address: text('address'),
         countryCode: text('country'),
         timeZone: text('timeZone'),
+        manual: box.get('manual') == true,
       );
     } catch (e) {
       debugPrint('Could not read saved location: $e');
@@ -704,6 +843,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
         'address': location.address,
         'country': location.countryCode,
         'timeZone': location.timeZone,
+        'manual': location.manual,
         'savedAt': DateTime.now().millisecondsSinceEpoch,
       });
     } catch (e) {
@@ -834,6 +974,9 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    IslamicRemindersService.instance.prePrayerChanged.removeListener(
+      _onPrePrayerChanged,
+    );
     _timer?.cancel();
     countdown.dispose();
     if (_scheduleAlarms) InAppPrayerScheduler.instance.cancelAll();
@@ -848,8 +991,10 @@ class _SavedLocation {
     this.address,
     this.countryCode,
     this.timeZone,
+    this.manual = false,
   });
 
+  final bool manual;
   final double latitude;
   final double longitude;
   final String? address;

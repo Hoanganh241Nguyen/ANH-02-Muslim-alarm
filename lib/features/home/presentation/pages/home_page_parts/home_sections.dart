@@ -138,19 +138,46 @@ extension _HomeSections on _HomePageState {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    prayerProvider.locationSource == LocationSource.estimated
-                        ? l10n.estimatedLocation
-                        : l10n.location,
+                    switch (prayerProvider.locationSource) {
+                      LocationSource.estimated => l10n.estimatedLocation,
+                      LocationSource.manual => l10n.locationManual,
+                      _ => l10n.location,
+                    },
                     style: TextStyle(fontSize: 10, color: mutedColor),
                   ),
-                  Text(
-                    _locationLabel(prayerProvider, l10n),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: textColor,
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      AnalyticsService().trackButtonTap(
+                        'home',
+                        'location_change',
+                      );
+                      LocationPickerPage.open(context);
+                    },
+                    child: Text.rich(
+                      TextSpan(
+                        text: _locationLabel(prayerProvider, l10n),
+                        children: [
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 2),
+                              child: Icon(
+                                Icons.edit_location_alt_outlined,
+                                size: 13,
+                                color: AppColors.emerald,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: textColor,
+                      ),
                     ),
                   ),
                   if (_showLocationAction(prayerProvider))

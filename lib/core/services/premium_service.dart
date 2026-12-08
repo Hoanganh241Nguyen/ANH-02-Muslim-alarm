@@ -4,8 +4,9 @@ import 'package:hive_flutter/hive_flutter.dart';
 /// Quran Pro Premium: one purchase that opens every paid feature (no ads,
 /// all skins, downloading the whole Quran audio, unlimited offline surahs).
 ///
-/// Sold as a yearly subscription ([yearlyId]) or a one-time lifetime
-/// purchase ([lifetimeId]); the older `full_bundle` counts as lifetime.
+/// Sold as one Play subscription, [subscriptionId], with two base plans,
+/// [monthlyId] and [yearlyId] (yearly has the `free-trial-3d` offer). The
+/// older `premium_lifetime` and `full_bundle` purchases count as lifetime.
 /// The state is saved in the IAP box so it holds offline and before the
 /// store answers. IAPService re-checks the subscription with Google Play on
 /// each launch and turns it off once it has lapsed.
@@ -13,23 +14,24 @@ class PremiumService {
   PremiumService._();
   static final PremiumService instance = PremiumService._();
 
-  /// The Premium subscriptions sold in Play (yearly has a 3-day trial).
+  /// The Play subscription product (Play Console: premium_yearly).
+  static const String subscriptionId = 'premium_yearly';
+
+  /// Its base plans: the paywall's two choices.
   static const String monthlyId = 'monthly';
   static const String yearlyId = 'yearly';
-
-  /// No longer sold; still honoured so earlier buyers keep Premium.
-  static const String legacyYearlyId = 'premium_yearly';
   static const String lifetimeId = 'premium_lifetime';
   static const String _bundleId = 'full_bundle';
 
   /// Ids to query from the store.
-  static const Set<String> productIds = {yearlyId, monthlyId};
+  static const Set<String> productIds = {subscriptionId};
 
-  /// Subscriptions that grant Premium while Play says they are active.
+  /// Grant Premium while Play says they are active: purchases carry
+  /// [subscriptionId]; the paywall refers to plans by base plan id.
   static const Set<String> subscriptionIds = {
+    subscriptionId,
     monthlyId,
     yearlyId,
-    legacyYearlyId,
   };
 
   static bool isSubscription(String id) => subscriptionIds.contains(id);

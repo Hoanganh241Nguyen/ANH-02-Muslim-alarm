@@ -49,6 +49,17 @@ class AdsService {
       enabled && rewardedEnabled && sl<RemoteConfigService>().rewardedSkinOn;
 
   /// "Watch an ad" for x2 hasanat (`rewarded_prayer_x2_on_off`).
+  /// Locked reciters can be opened with a rewarded ad. Off (or ads off for
+  /// this user): every reciter is free (ReciterAccess).
+  bool get rewardedReciterEnabled =>
+      enabled && rewardedEnabled && sl<RemoteConfigService>().rewardedReciterOn;
+
+  /// "Download all" of the offline translation asks for a rewarded ad first.
+  bool get rewardedTranslationEnabled =>
+      enabled &&
+      rewardedEnabled &&
+      sl<RemoteConfigService>().rewardedTranslationOn;
+
   bool get rewardedPrayerX2Enabled =>
       enabled &&
       rewardedEnabled &&
@@ -111,8 +122,13 @@ class AdsService {
     // started the SDK natively, and without mediation an ad may be requested
     // before initialization completes.
     unawaited(AdPreloader.instance.preloadStartupAds());
-    await MobileAds.instance.initialize();
+    final status = await MobileAds.instance.initialize();
     _initialized = true;
+    if (kDebugMode) {
+      // Mediation adapters (Meta bidding): each should report ready.
+      status.adapterStatuses.forEach((name, s) =>
+          debugPrint('[Ads] Adapter $name: ${s.state.name} ${s.description}'));
+    }
     // The one full screen ad loaded at launch: a quick return (home, then
     // recents) would otherwise come back before the load started at pause
     // finishes. Skipped while AdPolicy will not allow one this session.

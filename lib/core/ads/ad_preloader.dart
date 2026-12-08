@@ -90,6 +90,9 @@ class AdPreloader {
     ScreenAds.quranList,
     ScreenAds.quranDetailList,
     ScreenAds.namesAllah,
+    ScreenAds.azkarList,
+    ScreenAds.azkarReader,
+    ScreenAds.offlineDownloads,
   };
 
   /// Screens the user goes to from Home, by the screen_view names their
@@ -109,6 +112,7 @@ class AdPreloader {
     (ScreenAds.quranList, true): ['quran_page'],
     (ScreenAds.tool, false): ['quran_page'],
     (ScreenAds.namesAllah, true): ['names_of_allah'],
+    (ScreenAds.azkarList, true): ['azkar'],
     (ScreenAds.calendar, false): ['islamic_calendar'],
     // Azkar, Ramadan, Khatm, Zakat share the feature banner.
     (ScreenAds.feature, false): ['azkar', 'ramadan', 'khatm', 'zakat'],
@@ -316,6 +320,7 @@ class AdPreloader {
       unawaited(preloadNative(ScreenAds.language1));
       unawaited(preloadNative(ScreenAds.language2));
       unawaited(preloadNative(ScreenAds.onboardingFeatures));
+      unawaited(preloadNative(ScreenAds.onboardingPermission));
       unawaited(preloadNative(ScreenAds.onboardingSetup));
     }
   }

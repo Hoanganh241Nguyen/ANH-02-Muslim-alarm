@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -55,11 +57,15 @@ class HifzIcon extends StatelessWidget {
 
 /// One-time tip pointing at the Hifz button the first time someone opens
 /// a surah.
+///
+/// Shown as a see-through route on top of the surah page as soon as the
+/// page's open transition ends: back closes the tip (not the page under
+/// it), and it is never shown once the page is leaving.
 class HifzGuide {
   HifzGuide._();
 
   static const _seenKey = 'hifz_guide_seen';
-  static OverlayEntry? _entry;
+  static Route<void>? _route;
 
   static bool get _seen {
     if (!Hive.isBoxOpen(OnboardingGate.boxName)) return true;
@@ -74,33 +80,65 @@ class HifzGuide {
 
   /// Shows the tip under [anchor] unless it was seen before.
   static Future<void> maybeShow(BuildContext context, GlobalKey anchor) async {
-    if (_seen || _entry != null) return;
-    // Let the page settle (route transition, first layout).
-    await Future<void>.delayed(const Duration(milliseconds: 700));
-    if (!context.mounted || _seen || _entry != null) return;
+    if (_seen || _route != null) return;
+    final page = ModalRoute.of(context);
+    // Wait only for the page's own open transition, not a fixed delay.
+    final animation = page?.animation;
+    if (animation != null && animation.status != AnimationStatus.completed) {
+      final done = Completer<void>();
+      void listener(AnimationStatus status) {
+        if (status == AnimationStatus.completed ||
+            status == AnimationStatus.dismissed ||
+            status == AnimationStatus.reverse) {
+          animation.removeStatusListener(listener);
+          if (!done.isCompleted) done.complete();
+        }
+      }
+
+      animation.addStatusListener(listener);
+      await done.future;
+    }
+    // Leaving already (back pressed early) or something else on top.
+    if (!context.mounted || _seen || _route != null) return;
+    if (page != null && (!page.isCurrent || !page.isActive)) return;
+    if (animation != null && animation.status != AnimationStatus.completed) {
+      return;
+    }
     final box = anchor.currentContext?.findRenderObject() as RenderBox?;
-    final overlay = Overlay.maybeOf(context);
-    if (box == null || !box.attached || overlay == null) return;
+    if (box == null || !box.attached) return;
     final rect = box.localToGlobal(Offset.zero) & box.size;
     _markSeen();
-    late final OverlayEntry entry;
-    entry = OverlayEntry(
-      builder: (_) => _HifzGuideOverlay(
+    final navigator = Navigator.of(context);
+    final route = PageRouteBuilder<void>(
+      opaque: false,
+      barrierColor: null,
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      pageBuilder: (routeContext, _, _) => _HifzGuideOverlay(
         target: rect,
         onClose: () {
-          entry.remove();
-          _entry = null;
+          if (_route != null && _route!.isActive) {
+            Navigator.of(routeContext).removeRoute(_route!);
+          }
+          _route = null;
         },
       ),
     );
-    _entry = entry;
-    overlay.insert(entry);
+    _route = route;
+    unawaited(
+      navigator.push(route).whenComplete(() {
+        if (identical(_route, route)) _route = null;
+      }),
+    );
   }
 
   /// Removes the tip, e.g. when the page closes.
   static void dismiss() {
-    _entry?.remove();
-    _entry = null;
+    final route = _route;
+    _route = null;
+    if (route != null && route.isActive) {
+      route.navigator?.removeRoute(route);
+    }
   }
 }
 

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/inline_native_slots.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -32,6 +34,10 @@ class _AzkarPageState extends State<AzkarPage> {
     _categories = AzkarRepository.instance.load();
   }
 
+  /// A native after the 1st category, then after every this many more
+  /// (at most 3).
+  static const _adEvery = 7;
+
   void _open(AzkarCategory category) {
     AnalyticsService().trackButtonTap('azkar', 'open_${category.key}');
     Navigator.of(context).push(
@@ -53,7 +59,8 @@ class _AzkarPageState extends State<AzkarPage> {
             return const Center(child: CircularProgressIndicator());
           }
           final featured = categories.take(2).toList();
-          final rest = categories.skip(2).toList();
+          final rest = categories.skip(2).where((c) => !c.isQuranDua).toList();
+          final quranDuas = categories.where((c) => c.isQuranDua).toList();
           return ListView(
             padding: EdgeInsets.fromLTRB(
               20,
@@ -75,7 +82,31 @@ class _AzkarPageState extends State<AzkarPage> {
               const SizedBox(height: 12),
               const _ReminderCard(),
               const SizedBox(height: 18),
-              for (final c in rest) ...[
+              for (final (i, c) in [...rest, ...quranDuas].indexed) ...[
+                if (i >= 1 &&
+                    (i - 1) % _adEvery == 0 &&
+                    (i - 1) ~/ _adEvery < 3)
+                  const InlineNativeCard(
+                    type: ScreenAds.azkarList,
+                    margin: EdgeInsets.only(bottom: 10),
+                  ),
+                if (quranDuas.isNotEmpty && c == quranDuas.first) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.azkarQuranDuas,
+                    style: AppTypography.body(
+                      context,
+                      size: 16,
+                      weight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.azkarQuranDuasNote,
+                    style: AppTypography.caption(context),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 FeatureCard(
                   padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
                   onTap: () => _open(c),

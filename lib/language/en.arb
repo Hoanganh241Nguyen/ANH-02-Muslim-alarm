@@ -1813,6 +1813,19 @@
   "ramadanNeedLocation": "Prayer times are needed for suhoor and iftar.",
   "ramadanDuaIftar": "Dua at iftar",
   "azkarCatIftar": "Breaking the fast",
+  "azkarCatQForgiveness": "Forgiveness",
+  "azkarCatQRepentance": "Repentance",
+  "azkarCatQMercy": "Mercy",
+  "azkarCatQReverence": "Steadfast faith",
+  "azkarCatQFamily": "Spouse & children",
+  "azkarCatQParents": "Parents",
+  "azkarCatQPatience": "Patience & hardship",
+  "azkarCatQJustice": "Justice & protection",
+  "azkarCatQRizq": "Provision (rizq)",
+  "azkarCatQKnowledge": "Knowledge",
+  "azkarCatQDaily": "Everyday duas",
+  "azkarQuranDuas": "Duas from the Quran",
+  "azkarQuranDuasNote": "Supplications of the prophets and believers, word for word from the Quran.",
   "verseOfTheDay": "Ayah of the day",
   "shortcutsNow": "For now",
   "shortcutKhatmToday": "Today's Quran reading",
@@ -2208,13 +2221,43 @@
   "premiumMonthlyTitle": "Premium · Monthly",
   "premiumMonthlyDesc": "Everything in Premium, billed monthly",
   "paywallFreeTrialDays": "{days}-day free trial",
-  "@paywallFreeTrialDays": {"placeholders": {"days": {"type": "int"}}},
+  "@paywallFreeTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "paywallStartTrial": "Start {days}-day free trial",
-  "@paywallStartTrial": {"placeholders": {"days": {"type": "int"}}},
+  "@paywallStartTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "paywallTrialNote": "Free for {days} days, then {price}/year. Cancel anytime in Google Play.",
-  "@paywallTrialNote": {"placeholders": {"days": {"type": "int"}, "price": {"type": "String"}}},
+  "@paywallTrialNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "paywallTrialNoteMonthly": "Free for {days} days, then {price}/month. Cancel anytime in Google Play.",
-  "@paywallTrialNoteMonthly": {"placeholders": {"days": {"type": "int"}, "price": {"type": "String"}}},
+  "@paywallTrialNoteMonthly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "paywallMonthlyNote": "Renews every month. Cancel anytime in Google Play.",
   "skinPrayerTime": "Prayer Times",
   "skinPrayerTimeDesc": "Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha",
@@ -2278,7 +2321,7 @@
   },
   "pointsTasksButton": "Tasks",
   "reciterTitle": "Reciter",
-  "reciterSubtitle": "Every reciter is free to listen to. Tap play to hear a sample.",
+  "reciterSubtitle": "Tap play to hear any reciter. Alafasy is free; the others open with a short ad or Premium.",
   "reciterStyleMurattal": "Murattal",
   "reciterStyleMujawwad": "Mujawwad",
   "reciterStyleMuallim": "Muallim (teaching)",
@@ -2301,6 +2344,51 @@
       }
     }
   },
+  "reciterLockedTitle": "Recite with {name}",
+  "@reciterLockedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reciterLockedBody": "Previews are free. Watch a short ad to recite with this reciter for {hours} hours, or get Premium for every reciter.",
+  "@reciterLockedBody": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "reciterWatchAd": "Watch an ad · {hours} hours",
+  "@reciterWatchAd": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "reciterUnlockAll": "Every reciter with Premium",
+  "reciterHoursLeft": "{hours} h left",
+  "@reciterHoursLeft": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "reciterExpired": "Your time with {name} has ended. Now reciting: {free}",
+  "@reciterExpired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBenefitReciters": "Every Quran reciter, no ads to unlock",
   "galleryTitle": "Islamic Gallery",
   "galleryTabAll": "All",
   "galleryRamadan": "Ramadan",
@@ -2342,5 +2430,168 @@
       }
     }
   },
-  "galleryQuotes": "Quotes"
+  "galleryQuotes": "Quotes",
+  "shareImageTitle": "Share as image",
+  "shareImageShare": "Share",
+  "shareImageTranslation": "Translation",
+  "shareImageTransliteration": "Transliteration",
+  "shareAsImage": "Share as image",
+  "ayahSearchHint": "Search verses: words, Arabic or 2:255",
+  "ayahSearchTip": "Search Arabic (harakat optional), transliteration or translation",
+  "ayahSearchCount": "{count} verses",
+  "@ayahSearchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahSearchEmpty": "No verse matches. Try fewer words or another spelling.",
+  "ayahSearchAll": "All",
+  "ayahSearchOpen": "Search inside verses",
+  "ayahSearchFor": "Search \"{query}\" in verses",
+  "@ayahSearchFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "locationPickerTitle": "Location",
+  "locationUseDevice": "Use my current location",
+  "locationDeviceNow": "Prayer times follow your device location",
+  "locationManualNow": "Now: {place}",
+  "@locationManualNow": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "locationManual": "Location (set manually)",
+  "locationSearchHint": "Search a country or city",
+  "locationSearchCityHint": "Search a city",
+  "locationCities": "Cities",
+  "locationCountries": "Countries",
+  "locationNoMatch": "No match",
+  "prePrayerTitle": "{prayer} in {minutes} min",
+  "@prePrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "prePrayerBody": "Time to get ready: make wudu and prepare for prayer.",
+  "prePrayerSetting": "Reminder before prayer",
+  "prePrayerOff": "Off: no notification before prayer times",
+  "prePrayerOn": "{minutes} min before each prayer",
+  "@prePrayerOn": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "prePrayerMinutes": "{minutes} minutes",
+  "@prePrayerMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "adhanBackgroundTitle": "Adhan screen background",
+  "adhanBackgroundSubtitle": "Pick the picture behind the full-screen adhan",
+  "adhanPreview": "Preview",
+  "adhanPreviewQuote": "Pause your work and give this time to Allah.",
+  "audioSettingsTitle": "Playback settings",
+  "audioSeek": "Seek",
+  "audioRestartAyah": "Play this ayah from the start",
+  "audioSpeed": "Speed",
+  "audioRepeat": "Repeat",
+  "audioRepeatHifzNote": "Memorisation sets its own repeats while it runs.",
+  "audioLoopOff": "Off",
+  "audioLoopAyah": "This ayah",
+  "audioLoopSurahTimes": "Surah {count, plural, =1{1 more time} other{{count} more times}}",
+  "@audioLoopSurahTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "audioLoopInfinite": "Forever",
+  "audioLoopsLeft": "{count, plural, =0{Last time through the surah} =1{The surah plays 1 more time} other{The surah plays {count} more times}}",
+  "@audioLoopsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineTranslationAdSkipped": "Watch the whole ad to save the translation for offline reading.",
+  "alarmDisplayPromptTitle": "Show the adhan on screen",
+  "alarmDisplayPromptBody": "So the adhan screen opens by itself at prayer time, even while you use another app or the phone is locked, allow two settings next: full-screen alarms and display over other apps.",
+  "alarmDisplayPromptAllow": "Allow",
+  "alarmDisplayPromptLater": "Later",
+  "ramadanStartsOn": "starts around {date}",
+  "@ramadanStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanTimesVoluntary": "Today's times, for a voluntary fast",
+  "ramadanSuhoorReminderLater": "45 min before Fajr, once Ramadan begins",
+  "ramadanLogLocked": "The fasting log opens when Ramadan begins (around {date}).",
+  "@ramadanLogLocked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanDayNotYet": "Day {day} of Ramadan has not come yet.",
+  "@ramadanDayNotYet": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanLastYear": "Ramadan {year} AH: you fasted {count} of {total} days",
+  "@ramadanLastYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPerMonth": "{price}/month",
+  "paywallSavePercent": "Save {percent}%",
+  "@paywallPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@paywallSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

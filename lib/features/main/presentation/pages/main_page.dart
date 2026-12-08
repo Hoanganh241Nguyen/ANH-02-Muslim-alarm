@@ -13,6 +13,8 @@ import '../../../../core/ads/base_banner_ad.dart';
 import '../../../../core/ads/home_native_overlay.dart';
 import '../../../../core/widgets/tool_page.dart';
 import '../../../../core/services/holy_message_service.dart';
+import '../../../../core/services/battery_service.dart';
+import '../../../../core/prayer_alarm/alarm_display_prompt.dart';
 import '../../../../injection_container.dart' as di;
 import '../../../../core/services/onboarding_funnel.dart';
 import '../../../../core/services/remote_config_service.dart';
@@ -68,7 +70,9 @@ class _MainPageState extends State<MainPage> with RouteAware {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final prayerTimes = context.read<PrayerTimeProvider>();
-      prayerTimes.fetchPrayerTimes();
+      // No dialog yet: times come from a saved/estimated place (or a fix
+      // when already allowed). The startup queue asks for location later.
+      prayerTimes.fetchPrayerTimes(askPermission: false);
       if (_paywallUp) unawaited(_showLaunchPaywall());
       unawaited(_showStartupPrompt(prayerTimes));
     });
@@ -213,23 +217,39 @@ class _MainPageState extends State<MainPage> with RouteAware {
     }
   }
 
-  /// One prompt per launch: the home widget suggestion when it is due (once
-  /// the user can see their prayer times), else the daily message.
+  /// The startup queue: one prompt per launch, never two at once, and only
+  /// once the Home ad is closed or gone. In order: the location dialog
+  /// (first time), then, except in the session right after onboarding,
+  /// battery optimisation, showing the adhan over other apps, the home
+  /// widget suggestion, the daily message.
   Future<void> _showStartupPrompt(PrayerTimeProvider prayerTimes) async {
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
-    // Not over the Home native ad: wait until it is closed or gone.
     if (!await HomeNativeOverlay.waitUntilDone() || !mounted) return;
+    bool free() => mounted && ModalRoute.of(context)?.isCurrent == true;
+
+    if (await prayerTimes.askLocationIfNeeded()) return;
+    // Onboarding just asked for notifications and alarms: leave the user
+    // alone with Home for the rest of this first session.
+    if (widget.fromOnboarding || !free()) return;
+
+    if (await BatteryService.shouldShowPrompt()) {
+      if (!mounted || !free()) return;
+      unawaited(BatteryService.snoozePrompt());
+      await showBatteryOptimizationDialog(context);
+      return;
+    }
+    if (await AlarmDisplayPrompt.shouldShow()) {
+      if (!mounted || !free()) return;
+      await AlarmDisplayPrompt.show(context);
+      return;
+    }
     if (await WidgetPrompt.shouldShow() &&
         await _prayerTimesShown(prayerTimes)) {
       // Let the user take in the times before asking.
       await Future<void>.delayed(const Duration(seconds: 2));
       final next = prayerTimes.nextPrayer;
-      if (!mounted ||
-          next == null ||
-          ModalRoute.of(context)?.isCurrent != true) {
-        return;
-      }
+      if (!mounted || !free() || next == null) return;
       await WidgetPrompt.show(
         context,
         prayers: prayerTimes.prayerTimes,
@@ -238,7 +258,7 @@ class _MainPageState extends State<MainPage> with RouteAware {
       );
       return;
     }
-    if (!mounted) return;
+    if (!mounted || !free()) return;
     await HolyMessageService.instance.showDailyMessageIfNeeded(context);
   }
 

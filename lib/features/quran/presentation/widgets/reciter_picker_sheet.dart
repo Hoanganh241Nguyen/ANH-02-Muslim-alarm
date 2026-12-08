@@ -4,17 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/premium_service.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../data/quran_audio_downloads.dart';
+import '../../data/reciter_access.dart';
+import '../../data/reciter_preview_cache.dart';
 import '../../data/reciters.dart';
+import '../../../shop/presentation/pages/shop_page.dart';
 import '../provider/quran_provider.dart';
 
-/// Pick the Quran reciter. Every reciter is free to listen to; each row can
-/// play a short sample first.
+/// Pick the Quran reciter. Every row can play a short sample for free; the
+/// free reciters (Alafasy) recite for everyone, the others after a rewarded
+/// ad (for a while) or with Premium (ReciterAccess).
 class ReciterPickerSheet extends StatefulWidget {
   const ReciterPickerSheet({super.key});
 
@@ -47,6 +54,11 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
   @override
   void initState() {
     super.initState();
+    // Samples on disk play at once; fetch the missing ones now, while the
+    // user reads the list.
+    unawaited(
+      ReciterPreviewCache.instance.prefetch(Reciters.all, _previewAyah),
+    );
     _sub = _preview.playerStateStream.listen((state) {
       if (state.processingState == ProcessingState.completed && mounted) {
         setState(() => _previewing = null);
@@ -76,10 +88,16 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
       _previewLoading = true;
     });
     try {
-      await _preview.setUrl(reciter.remoteUrl(_previewAyah));
+      final saved = await ReciterPreviewCache.instance.fileFor(reciter);
+      if (saved != null) {
+        await _preview.setFilePath(saved.path);
+      } else {
+        await _preview.setUrl(reciter.remoteUrl(_previewAyah));
+      }
       if (!mounted || _previewing != reciter.id) return;
       setState(() => _previewLoading = false);
-      await _preview.play();
+      // Not awaited: play() completes only when playback ends.
+      unawaited(_preview.play());
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -94,8 +112,18 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
     }
   }
 
+  bool _adLoading = false;
+
   Future<void> _select(Reciter reciter) async {
     AnalyticsService().trackButtonTap('reciter', 'select_${reciter.id}');
+    if (ReciterAccess.instance.isLocked(reciter)) {
+      await _offerUnlock(reciter);
+      return;
+    }
+    await _apply(reciter);
+  }
+
+  Future<void> _apply(Reciter reciter) async {
     await _preview.stop();
     if (!mounted) return;
     final provider = context.read<QuranProvider>();
@@ -106,6 +134,129 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
     messenger.showSnackBar(
       SnackBar(content: Text(l10n.reciterChanged(reciter.name))),
     );
+  }
+
+  /// A locked reciter was picked: a rewarded ad opens it for a while,
+  /// Premium opens every reciter.
+  Future<void> _offerUnlock(Reciter reciter) async {
+    final ads = AdsService.instance;
+    final adOn = ads.rewardedReciterEnabled;
+    // Loads while the user reads the choice; usually ready on tap.
+    if (adOn) unawaited(ads.loadRewarded(RewardedPlacement.reciter));
+    AnalyticsService().trackButtonTap('reciter', 'locked_${reciter.id}');
+    final hours = ReciterAccess.instance.unlockDuration.inHours;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) {
+        final l10n = AppLocalizations.of(context);
+        final accent = AppColors.adaptiveAccent(context);
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Icon(AppIcons.lock, color: accent, size: 30),
+                const SizedBox(height: 10),
+                Text(
+                  l10n.reciterLockedTitle(reciter.name),
+                  textAlign: TextAlign.center,
+                  style: AppTypography.body(
+                    context,
+                    size: 18,
+                    weight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.reciterLockedBody(hours),
+                  textAlign: TextAlign.center,
+                  style: AppTypography.body(
+                    context,
+                    size: 13,
+                    color: AppColors.adaptiveSecondaryText(context),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                if (adOn) ...[
+                  FilledButton.icon(
+                    onPressed: () => Navigator.pop(context, 'ad'),
+                    icon: const Icon(Icons.play_circle_outline_rounded),
+                    label: Text(l10n.reciterWatchAd(hours)),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.pop(context, 'premium'),
+                  icon: const Icon(Icons.workspace_premium_rounded),
+                  label: Text(l10n.reciterUnlockAll),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (!mounted) return;
+    if (choice == 'premium') {
+      AnalyticsService().trackButtonTap('reciter', 'premium_${reciter.id}');
+      await _preview.stop();
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) =>
+              const ShopPage(initialProductId: PremiumService.yearlyId),
+        ),
+      );
+      if (!mounted) return;
+      setState(() {}); // Premium bought: the locks go.
+      if (ReciterAccess.instance.isUnlocked(reciter)) {
+        await _apply(reciter);
+      }
+    } else if (choice == 'ad') {
+      await _watchAd(reciter);
+    }
+  }
+
+  Future<void> _watchAd(Reciter reciter) async {
+    final ads = AdsService.instance;
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+    await _preview.stop();
+    if (!ads.isRewardedReady(RewardedPlacement.reciter)) {
+      setState(() => _adLoading = true);
+      await ads.ensureRewarded(RewardedPlacement.reciter);
+      if (!mounted) return;
+      setState(() => _adLoading = false);
+    }
+    // The reward may come before or after the close: grant once both did.
+    var earned = false;
+    var closed = false;
+    var granted = false;
+    Future<void> grant() async {
+      if (granted || !earned || !closed) return;
+      granted = true;
+      AnalyticsService().trackButtonTap('reciter', 'ad_unlock_${reciter.id}');
+      await ReciterAccess.instance.unlock(reciter);
+      if (mounted) await _apply(reciter);
+    }
+
+    final shown = await ads.showRewarded(
+      RewardedPlacement.reciter,
+      onRewarded: (_) {
+        earned = true;
+        unawaited(grant());
+      },
+      onClosed: () {
+        closed = true;
+        unawaited(grant());
+      },
+    );
+    if (!shown) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.skinAdNotReady)));
+    }
   }
 
   @override
@@ -141,24 +292,32 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
                 style: AppTypography.body(context, size: 13, color: muted),
               ),
             ),
+            if (_adLoading) const LinearProgressIndicator(minHeight: 2),
             Flexible(
-              child: ListView.builder(
-                shrinkWrap: true,
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                itemCount: Reciters.all.length,
-                itemBuilder: (context, i) {
-                  final reciter = Reciters.all[i];
-                  return _ReciterRow(
-                    reciter: reciter,
-                    selected: reciter.id == current,
-                    downloaded: downloads.downloadedCountOf(reciter.id),
-                    previewing: _previewing == reciter.id,
-                    previewLoading:
-                        _previewing == reciter.id && _previewLoading,
-                    onPreview: () => _togglePreview(reciter),
-                    onTap: () => _select(reciter),
-                  );
-                },
+              child: ListenableBuilder(
+                listenable: ReciterAccess.instance,
+                builder: (context, _) => ListView.builder(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  itemCount: Reciters.all.length,
+                  itemBuilder: (context, i) {
+                    final reciter = Reciters.all[i];
+                    return _ReciterRow(
+                      reciter: reciter,
+                      selected: reciter.id == current,
+                      downloaded: downloads.downloadedCountOf(reciter.id),
+                      previewing: _previewing == reciter.id,
+                      previewLoading:
+                          _previewing == reciter.id && _previewLoading,
+                      onPreview: () => _togglePreview(reciter),
+                      onTap: () => _select(reciter),
+                      locked: ReciterAccess.instance.isLocked(reciter),
+                      unlockedUntil: ReciterAccess.instance.unlockedUntil(
+                        reciter,
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ],
@@ -184,7 +343,15 @@ class _ReciterRow extends StatelessWidget {
     required this.previewLoading,
     required this.onPreview,
     required this.onTap,
+    required this.locked,
+    required this.unlockedUntil,
   });
+
+  /// Needs an ad or Premium to recite with (the preview stays free).
+  final bool locked;
+
+  /// End of its ad unlock, shown as the time left.
+  final DateTime? unlockedUntil;
 
   final Reciter reciter;
   final bool selected;
@@ -209,6 +376,10 @@ class _ReciterRow extends StatelessWidget {
       _styleLabel(l10n, reciter.style),
       if (reciter.wordTimings) l10n.reciterWordHighlight,
       if (downloaded > 0) l10n.reciterDownloaded(downloaded),
+      if (unlockedUntil != null)
+        l10n.reciterHoursLeft(
+          (unlockedUntil!.difference(DateTime.now()).inMinutes / 60).ceil(),
+        ),
     ].join(' · ');
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -281,7 +452,11 @@ class _ReciterRow extends StatelessWidget {
                 ),
                 SizedBox(
                   width: 28,
-                  child: selected ? Icon(AppIcons.check, color: accent) : null,
+                  child: selected
+                      ? Icon(AppIcons.check, color: accent)
+                      : locked
+                      ? Icon(AppIcons.lock, color: muted, size: 18)
+                      : null,
                 ),
               ],
             ),

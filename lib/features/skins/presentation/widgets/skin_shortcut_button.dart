@@ -7,9 +7,9 @@ import '../../../../core/theme/skin_controller.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../pages/skin_page.dart';
 
-/// Theme button for the Home app bar. Until the user has opened the skins
-/// page once, it pulses with rings and wears a "NEW" tag so the new themes
-/// get noticed.
+/// Theme button for the Home app bar. Always lit (gold fill, border and a
+/// soft glow) so the themes stay easy to find; until the user has opened the
+/// skins page once it also pulses with rings and wears a "NEW" tag.
 class SkinShortcutButton extends StatefulWidget {
   const SkinShortcutButton({super.key});
 
@@ -89,14 +89,30 @@ class _SkinShortcutButtonState extends State<SkinShortcutButton>
                       ),
                     ),
                   ),
+                // Steady glow behind the button, there whether new or not.
+                IgnorePointer(
+                  child: Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: accent.withValues(alpha: .45),
+                          blurRadius: 14,
+                          spreadRadius: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 Material(
-                  color: highlight
-                      ? accent.withValues(alpha: .22)
-                      : AppColors.adaptiveCard(context, lightAlpha: .72),
+                  color: Color.alphaBlend(
+                    accent.withValues(alpha: .22),
+                    AppColors.adaptiveCard(context, lightAlpha: .72),
+                  ),
                   shape: CircleBorder(
-                    side: highlight
-                        ? BorderSide(color: accent.withValues(alpha: .7))
-                        : BorderSide.none,
+                    side: BorderSide(color: accent.withValues(alpha: .7)),
                   ),
                   child: InkWell(
                     customBorder: const CircleBorder(),

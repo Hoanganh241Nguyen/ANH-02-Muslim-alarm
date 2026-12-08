@@ -18,7 +18,11 @@ class RamadanStatus {
     required this.day,
     required this.length,
     required this.daysUntil,
+    required this.start,
   });
+
+  /// First day of this (or the coming) Ramadan, Gregorian.
+  final DateTime start;
 
   final int hijriYear;
   final bool inRamadan;
@@ -53,6 +57,7 @@ class RamadanService extends ChangeNotifier {
         day: hijri.hDay,
         length: hijri.getDaysInMonth(hijri.hYear, 9),
         daysUntil: 0,
+        start: date.subtract(Duration(days: hijri.hDay - 1)),
       );
     }
     final year = hijri.hMonth < 9 ? hijri.hYear : hijri.hYear + 1;
@@ -67,6 +72,7 @@ class RamadanService extends ChangeNotifier {
         start.month,
         start.day,
       ).difference(date).inDays,
+      start: DateTime(start.year, start.month, start.day),
     );
   }
 

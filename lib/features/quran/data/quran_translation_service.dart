@@ -130,6 +130,26 @@ class QuranTranslationService {
     return true;
   }
 
+  /// Loads every surah of [languageCode] already saved on the device into
+  /// memory, without fetching any (for search over the whole Quran).
+  Future<void> warmSaved(String languageCode) async {
+    final key = keyFor(languageCode);
+    if (key == null) return;
+    try {
+      final dir = await _dir(key);
+      for (var number = 1; number <= 114; number++) {
+        if (_memory['$key/$number'] != null) continue;
+        final file = File('${dir.path}/$number.json');
+        if (!file.existsSync()) continue;
+        _memory['$key/$number'] = _parse(
+          jsonDecode(await file.readAsString()),
+        );
+      }
+    } catch (e) {
+      debugPrint('Quran translation $key warm-up failed: $e');
+    }
+  }
+
   /// Cached translation for [surah] if it is already on hand (no fetch).
   Map<int, String>? cachedSurah(String languageCode, int surah) {
     final key = keyFor(languageCode);

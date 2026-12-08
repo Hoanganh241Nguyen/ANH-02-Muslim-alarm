@@ -96,26 +96,44 @@ class _SkinPageState extends State<SkinPage> {
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: accent.withValues(alpha: .2)),
                       ),
-                      child: TabBar(
-                        dividerColor: Colors.transparent,
-                        labelPadding: const EdgeInsets.symmetric(horizontal: 6),
-                        indicatorSize: TabBarIndicatorSize.tab,
-                        indicator: BoxDecoration(
-                          color: accent,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        labelColor: AppColors.darkBackground,
-                        unselectedLabelColor: AppColors.darkSecondaryText,
-                        labelStyle: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14,
-                        ),
-                        tabs: [
-                          _FitTab(l10n.skinsTabApp),
-                          _FitTab(l10n.skinsTabBeads),
-                          _FitTab(l10n.skinsTabFrames),
-                          if (compasses) _FitTab(l10n.skinsTabCompass),
-                        ],
+                      // One font size for every tab: the size at which the
+                      // longest label fits its share, so no tab looks smaller.
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          final labels = [
+                            l10n.skinsTabApp,
+                            l10n.skinsTabBeads,
+                            l10n.skinsTabFrames,
+                            if (compasses) l10n.skinsTabCompass,
+                          ];
+                          final fontSize = _sharedTabFontSize(
+                            context,
+                            labels,
+                            box.maxWidth / labels.length - 12 - 8,
+                          );
+                          return TabBar(
+                            dividerColor: Colors.transparent,
+                            labelPadding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                            ),
+                            indicatorSize: TabBarIndicatorSize.tab,
+                            indicator: BoxDecoration(
+                              color: accent,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            labelColor: AppColors.darkBackground,
+                            unselectedLabelColor: AppColors.darkSecondaryText,
+                            labelStyle: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: fontSize,
+                            ),
+                            unselectedLabelStyle: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: fontSize,
+                            ),
+                            tabs: [for (final l in labels) _FitTab(l)],
+                          );
+                        },
                       ),
                     ),
                     Expanded(
@@ -137,6 +155,33 @@ class _SkinPageState extends State<SkinPage> {
       ),
     );
   }
+}
+
+/// Largest size up to 14 at which every label in [labels] fits [maxWidth]
+/// (bold), so all tabs share it.
+double _sharedTabFontSize(
+  BuildContext context,
+  List<String> labels,
+  double maxWidth,
+) {
+  const base = 14.0;
+  final scaler = MediaQuery.textScalerOf(context);
+  var widest = 0.0;
+  for (final label in labels) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: base),
+      ),
+      maxLines: 1,
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+    )..layout();
+    if (painter.width > widest) widest = painter.width;
+    painter.dispose();
+  }
+  if (widest <= maxWidth || maxWidth <= 0) return base;
+  return (base * maxWidth / widest).clamp(9.0, base);
 }
 
 /// Tab label that shrinks to fit instead of being cut off (long words in
@@ -681,13 +726,14 @@ class _BeadCard extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Opacity(
-                      opacity: unlocked ? 1 : .45,
-                      child: Image.asset(
-                        shape.imageAsset,
-                        fit: BoxFit.contain,
-                        filterQuality: FilterQuality.medium,
-                      ),
+                    // Decoded at tile size, and faded by the image itself
+                    // (an Opacity layer per tile is costly while scrolling).
+                    Image.asset(
+                      shape.imageAsset,
+                      fit: BoxFit.contain,
+                      cacheWidth: 240,
+                      opacity: AlwaysStoppedAnimation(unlocked ? 1 : .45),
+                      filterQuality: FilterQuality.medium,
                     ),
                     if (!unlocked)
                       Icon(

@@ -187,7 +187,9 @@ class FrostedSurface extends StatelessWidget {
     required this.color,
     this.borderRadius = BorderRadius.zero,
     this.border,
-    this.sigma = 18,
+    // The blur is redone every frame while content scrolls under the bar:
+    // a smaller radius costs much less and, under the tint, looks the same.
+    this.sigma = 10,
   });
 
   final Widget child;
@@ -275,7 +277,7 @@ class AppBaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       keepLayout: true,
       fadeChild: false,
       child: FrostedSurface(
-        color: background.withValues(alpha: .74),
+        color: background.withValues(alpha: .84),
         border: Border(
           bottom: BorderSide(
             color: AppColors.adaptiveBorder(context, alpha: .12),

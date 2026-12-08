@@ -149,8 +149,15 @@ class RemoteConfigService {
     'points_ad_task_per_day': 3,
     'native_language_1_on_off': false,
     'native_language_2_on_off': false,
-    'native_onboarding_features_on_off': false,
-    'native_onboarding_setup_on_off': false,
+    'native_follow_on_off': true,
+    'native_azkar_list_on_off': true,
+    'native_azkar_reader_on_off': true,
+    'native_offline_on_off': true,
+    'banner_offline_on_off': true,
+    'native_onboarding_features_on_off': true,
+    'native_onboarding_permission_on_off': true,
+    'native_onboarding_setup_on_off': true,
+    'native_onboarding_3_click_on_off': true,
     'native_99_names_on_off': false,
     'native_quran_detail_list_on_off': false,
     'native_tasbih_on_off': false,
@@ -219,6 +226,14 @@ class RemoteConfigService {
     'rewarded_skin_on_off': true,
     'rewarded_prayer_x2_on_off': true,
     'rewarded_skin_trial_hours': 24,
+    // Reciters: free ones for all, the others via a rewarded ad (for
+    // rewarded_reciter_hours) or Premium. Off: every reciter is free.
+    'rewarded_reciter_on_off': true,
+    'rewarded_reciter_hours': 24,
+    // Saving the whole translation for offline use asks for one rewarded ad
+    // (once per language). Off, or no ad available: it downloads directly.
+    'rewarded_translation_on_off': true,
+    'reciter_free_ids': 'alafasy',
     'rewarded_max_per_day': 10,
     'iap_offer_after_fullscreen_ads': 5,
     'iap_offer_cooldown_days': 3,
@@ -278,6 +293,21 @@ class RemoteConfigService {
       _int('native_fullscreen_close_delay_ms');
   bool get rewardedSkinOn => _adSwitch('rewarded_skin_on_off');
   bool get rewardedPrayerX2On => _adSwitch('rewarded_prayer_x2_on_off');
+  bool get rewardedReciterOn => _adSwitch('rewarded_reciter_on_off');
+  int get rewardedReciterHours => _int('rewarded_reciter_hours');
+  bool get rewardedTranslationOn => _adSwitch('rewarded_translation_on_off');
+
+  /// Comma separated reciter ids free for everyone (`reciter_free_ids`).
+  Set<String> get reciterFreeIds {
+    final ids = _remoteConfig
+        .getString('reciter_free_ids')
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    return ids.isEmpty ? const {'alafasy'} : ids;
+  }
+
   int get rewardedSkinTrialHours => _int('rewarded_skin_trial_hours');
   int get rewardedMaxPerDay => _int('rewarded_max_per_day');
   int get iapOfferAfterFullscreenAds => _int('iap_offer_after_fullscreen_ads');
@@ -285,7 +315,7 @@ class RemoteConfigService {
 
   bool get paywallHomeOn => _bool('paywall_home_on_off');
 
-  bool get compassSkinsOn => kDebugMode || _bool('compass_skins_on_off');
+  bool get compassSkinsOn => _bool('compass_skins_on_off');
 
   bool isNativeAdEnabled(ScreenAds type) => _adSwitch(type.nativeConfigKey);
 

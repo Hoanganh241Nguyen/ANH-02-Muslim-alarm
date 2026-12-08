@@ -145,6 +145,9 @@ extension _QiblaCompass on _QiblaPageState {
             size: const Size(_dim, _dim),
             painter: CompassGlassPainter(theme: theme),
           ),
+
+          // Light on the glass and rim that follows the phone's tilt.
+          TiltGlare(size: _dim, glassScale: theme.dialScale),
         ],
       ),
     );

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/ads/ad_shimmer.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/ads/prayer_screen_ads.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
@@ -101,6 +103,21 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
                 ),
                 const SizedBox(height: 12),
                 const _PeriodModeCard(),
+                // One-row native, a little taller than the card above.
+                // Collapses to nothing when off or unavailable.
+                BaseNativeAd(
+                  type: ScreenAds.follow,
+                  height: 76,
+                  margin: const EdgeInsets.only(top: 10),
+                  decoration: BoxDecoration(
+                    // Same grey as the template, so shimmer and ad match.
+                    color: kAdBackground,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.adaptiveBorder(context, alpha: .12),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 10),
                 FeatureCard(
                   padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),

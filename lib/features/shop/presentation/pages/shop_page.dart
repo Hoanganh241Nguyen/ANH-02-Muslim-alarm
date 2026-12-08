@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/iap_service.dart';
@@ -77,6 +78,8 @@ class _ShopPageState extends State<ShopPage> {
     if (id == 'remove_ads') (AppIcons.menuBook, l10n.paywallBenefitFocus),
     if (_isSkinProduct(id) || PremiumService.grantsPremium(id))
       (AppIcons.palette, l10n.iapUnlockSkins),
+    if (PremiumService.grantsPremium(id))
+      (Icons.record_voice_over_rounded, l10n.paywallBenefitReciters),
     if (!PremiumService.isSubscription(id))
       (AppIcons.localFireDepartment, l10n.paywallBenefitLifetime),
   ];
@@ -184,6 +187,8 @@ class _ShopPageState extends State<ShopPage> {
       icon: AppIcons.star,
       isBestValue: true,
       trialDays: _iapService.freeTrialDays(PremiumService.yearlyId),
+      perMonth: _yearlyPerMonth(),
+      savePercent: _yearlySavePercent(),
     ),
     _Plan(
       id: PremiumService.monthlyId,
@@ -259,7 +264,7 @@ class _ShopPageState extends State<ShopPage> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
                   child: Row(
                     children: [
                       IconButton(
@@ -283,29 +288,25 @@ class _ShopPageState extends State<ShopPage> {
                     ],
                   ),
                 ),
-                // Icon and title stay put; only the content below scrolls.
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-                  child: _Hero(
-                    title: l10n.paywallTitle,
-                    subtitle: l10n.paywallSubtitle,
-                  ),
-                ),
+                // Everything fits one screen: the gaps between hero, benefits
+                // and plans shrink to fit, and only on very short screens (or
+                // with huge text) does the content scroll.
                 Expanded(
-                  child: _isLoading
-                      ? Center(child: CircularProgressIndicator(color: accent))
-                      : ShaderMask(
-                          // Content fades out under the fixed header.
-                          blendMode: BlendMode.dstIn,
-                          shaderCallback: (rect) => const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Colors.transparent, Colors.black],
-                            stops: [0, .04],
-                          ).createShader(rect),
-                          child: ListView(
-                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                  child: LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: IntrinsicHeight(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              _Hero(
+                                title: l10n.paywallTitle,
+                                subtitle: l10n.paywallSubtitle,
+                              ),
+                              const Spacer(),
+                              const SizedBox(height: 12),
                               _BenefitsCard(
                                 items: [
                                   (
@@ -313,6 +314,10 @@ class _ShopPageState extends State<ShopPage> {
                                     l10n.paywallBenefitOfflineAudio,
                                   ),
                                   (AppIcons.block, l10n.paywallBenefitNoAds),
+                                  (
+                                    Icons.record_voice_over_rounded,
+                                    l10n.paywallBenefitReciters,
+                                  ),
                                   (AppIcons.menuBook, l10n.paywallBenefitFocus),
                                   (AppIcons.palette, l10n.iapUnlockSkins),
                                   (
@@ -321,41 +326,45 @@ class _ShopPageState extends State<ShopPage> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 22),
-                              if (plans.length > 1) ...[
-                                Text(
-                                  l10n.paywallChoosePlan,
-                                  style: TextStyle(
-                                    color: text,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w800,
+                              const Spacer(),
+                              const SizedBox(height: 14),
+                              if (_isLoading)
+                                Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      color: accent,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 10),
-                              ],
-                              for (final plan in plans) ...[
-                                _PlanTile(
-                                  plan: plan,
-                                  selected: plan.id == selected.id,
-                                  bestValueLabel: l10n.bestValue,
-                                  lifetimeLabel: l10n.paywallLifetime,
-                                  showSelector: plans.length > 1,
-                                  onTap: () =>
-                                      setState(() => _selectedId = plan.id),
-                                ),
-                                const SizedBox(height: 10),
-                              ],
+                                )
+                              else
+                                for (final plan in plans) ...[
+                                  _PlanTile(
+                                    plan: plan,
+                                    selected: plan.id == selected.id,
+                                    bestValueLabel: l10n.bestValue,
+                                    lifetimeLabel: l10n.paywallLifetime,
+                                    showSelector: plans.length > 1,
+                                    onTap: () =>
+                                        setState(() => _selectedId = plan.id),
+                                  ),
+                                  const SizedBox(height: 12),
+                                ],
+                              const SizedBox(height: 8),
                             ],
                           ),
                         ),
+                      ),
+                    ),
+                  ),
                 ),
                 // Solid footer so the CTA never sits on the background art.
                 Container(
                   padding: EdgeInsets.fromLTRB(
                     20,
-                    14,
+                    12,
                     20,
-                    14 + mediaQuery.padding.bottom,
+                    10 + mediaQuery.padding.bottom,
                   ),
                   decoration: BoxDecoration(
                     color: sheetColor.withValues(alpha: .96),
@@ -393,7 +402,7 @@ class _ShopPageState extends State<ShopPage> {
                               : l10n.paywallContinue(selected.price),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Text(
                         switch (selected.id) {
                           _ when selected.trialDays != null =>
@@ -412,7 +421,7 @@ class _ShopPageState extends State<ShopPage> {
                           _ => l10n.paywallOneTimeNote,
                         },
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: muted, fontSize: 12),
+                        style: TextStyle(color: muted, fontSize: 11.5),
                       ),
                     ],
                   ),
@@ -428,6 +437,31 @@ class _ShopPageState extends State<ShopPage> {
   void _restore() {
     AnalyticsService().trackButtonTap('shop', 'restore_purchases');
     _iapService.restorePurchases();
+  }
+
+  /// The yearly price divided by 12, in Play's currency; null until Play
+  /// has answered (a made-up figure would mislead).
+  String? _yearlyPerMonth() {
+    final yearly = _iapService.product(PremiumService.yearlyId);
+    if (yearly == null || yearly.rawPrice <= 0) return null;
+    final perMonth = yearly.rawPrice / 12;
+    return NumberFormat.currency(
+      symbol: yearly.currencySymbol,
+      decimalDigits: perMonth >= 100 ? 0 : 2,
+    ).format(perMonth);
+  }
+
+  /// Saving of yearly over 12 months of monthly, when both prices are
+  /// known in the same currency and the saving is real.
+  int? _yearlySavePercent() {
+    final yearly = _iapService.product(PremiumService.yearlyId);
+    final monthly = _iapService.product(PremiumService.monthlyId);
+    if (yearly == null || monthly == null) return null;
+    if (yearly.currencyCode != monthly.currencyCode) return null;
+    final full = monthly.rawPrice * 12;
+    if (full <= 0) return null;
+    final pct = ((1 - yearly.rawPrice / full) * 100).floor();
+    return pct >= 5 ? pct : null;
   }
 
   /// [id]'s regular price from Play (for a subscription, what renews),
@@ -457,6 +491,8 @@ class _Plan {
     required this.icon,
     this.isBestValue = false,
     this.trialDays,
+    this.perMonth,
+    this.savePercent,
   });
 
   final String id;
@@ -468,6 +504,12 @@ class _Plan {
   final int? trialDays;
   final IconData icon;
   final bool isBestValue;
+
+  /// Yearly price spread over 12 months, formatted, once Play has prices.
+  final String? perMonth;
+
+  /// How much cheaper the yearly plan is than 12 monthly payments.
+  final int? savePercent;
 }
 
 class _Hero extends StatelessWidget {
@@ -483,9 +525,9 @@ class _Hero extends StatelessWidget {
     return Column(
       children: [
         Container(
-          width: 96,
-          height: 96,
-          padding: const EdgeInsets.all(20),
+          width: 52,
+          height: 52,
+          padding: const EdgeInsets.all(11),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.softGold.withValues(alpha: .1),
@@ -493,23 +535,23 @@ class _Hero extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: AppColors.softGold.withValues(alpha: .22),
-                blurRadius: 36,
+                blurRadius: 28,
               ),
             ],
           ),
           child: SvgPicture.asset('assets/images/icon/nav/ic_premium.svg'),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         Text(
           title,
           textAlign: TextAlign.center,
-          style: AppTypography.displayIslamic(color: text, size: 30),
+          style: AppTypography.displayIslamic(color: text, size: 24),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: TextStyle(color: muted, fontSize: 14, height: 1.35),
+          style: TextStyle(color: muted, fontSize: 13, height: 1.3),
         ),
       ],
     );
@@ -535,157 +577,224 @@ class _PlanTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final isDark = AppColors.isDark(context);
     final text = AppColors.adaptiveText(context);
     final muted = AppColors.adaptiveSecondaryText(context);
     final accent = AppColors.adaptiveAccent(context);
     final onAccent = isDark ? AppColors.darkBackground : Colors.white;
+    final card = AppColors.adaptiveCard(context, lightAlpha: .95);
+    final radius = BorderRadius.circular(20);
+    final badge = [
+      if (plan.isBestValue) bestValueLabel,
+      if (plan.savePercent != null) l10n.paywallSavePercent(plan.savePercent!),
+    ].join(' · ');
 
     return Semantics(
       selected: selected,
       button: true,
-      child: Material(
-        color: AppColors.adaptiveCard(context, lightAlpha: .92),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(
-            color: selected
-                ? accent
-                : AppColors.adaptiveBorder(context, alpha: .12),
-            width: selected ? 2 : 1,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  16,
-                  plan.isBestValue ? 22 : 16,
-                  16,
-                  16,
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: accent.withValues(alpha: isDark ? .16 : .1),
-                        shape: BoxShape.circle,
+      child: AnimatedScale(
+        scale: selected || !showSelector ? 1 : .97,
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          // Leave room above for the badge that sits on the border.
+          margin: EdgeInsets.only(top: badge.isEmpty ? 0 : 10),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            // Selected: tinted with the accent and glowing, so the plan the
+            // button buys stands out from the rest of the page.
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: selected
+                  ? [
+                      Color.alphaBlend(
+                        accent.withValues(alpha: isDark ? .28 : .2),
+                        card,
                       ),
-                      child: Icon(plan.icon, color: accent, size: 22),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            plan.title,
-                            style: TextStyle(
-                              color: text,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            plan.description,
-                            style: TextStyle(
-                              color: muted.withValues(alpha: .9),
-                              fontSize: 13,
-                              height: 1.3,
-                            ),
-                          ),
-                          if (plan.trialDays != null) ...[
-                            const SizedBox(height: 6),
-                            Text(
-                              AppLocalizations.of(
-                                context,
-                              ).paywallFreeTrialDays(plan.trialDays!),
-                              style: TextStyle(
-                                color: accent,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ],
-                        ],
+                      Color.alphaBlend(
+                        accent.withValues(alpha: isDark ? .1 : .06),
+                        card,
                       ),
+                    ]
+                  : [card, card],
+            ),
+            border: Border.all(
+              color: selected
+                  ? accent
+                  : AppColors.adaptiveBorder(context, alpha: .16),
+              width: selected ? 2 : 1,
+            ),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: accent.withValues(alpha: isDark ? .35 : .28),
+                      blurRadius: 20,
+                      offset: const Offset(0, 6),
                     ),
-                    const SizedBox(width: 10),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          plan.price,
-                          style: TextStyle(
-                            color: accent,
-                            fontSize: showSelector ? 15 : 20,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                        if (!showSelector) ...[
-                          const SizedBox(height: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: .16),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              lifetimeLabel,
-                              style: TextStyle(
-                                color: accent,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ],
-                        if (showSelector) const SizedBox(height: 8),
-                        if (showSelector)
-                          Icon(
-                            selected
-                                ? AppIcons.checkCircle
-                                : AppIcons.radioButtonOff,
-                            color: selected
-                                ? accent
-                                : muted.withValues(alpha: .5),
-                            size: 22,
-                          ),
-                      ],
+                  ]
+                : [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: isDark ? .2 : .05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
                     ),
                   ],
+          ),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  onTap: onTap,
+                  borderRadius: radius,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      14,
+                      badge.isEmpty ? 14 : 18,
+                      14,
+                      14,
+                    ),
+                    child: Row(
+                      children: [
+                        if (showSelector) ...[
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            width: 24,
+                            height: 24,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: selected ? accent : Colors.transparent,
+                              border: Border.all(
+                                color: selected
+                                    ? accent
+                                    : muted.withValues(alpha: .5),
+                                width: 2,
+                              ),
+                            ),
+                            child: selected
+                                ? Icon(
+                                    Icons.check_rounded,
+                                    size: 16,
+                                    color: onAccent,
+                                  )
+                                : null,
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                plan.title,
+                                style: TextStyle(
+                                  color: text,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              // The trial when Play offers one (what matters
+                              // most), else the plan's description.
+                              Text(
+                                plan.trialDays != null
+                                    ? l10n.paywallFreeTrialDays(plan.trialDays!)
+                                    : plan.description,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: plan.trialDays != null
+                                    ? TextStyle(
+                                        color: accent,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w800,
+                                      )
+                                    : TextStyle(
+                                        color: muted.withValues(alpha: .9),
+                                        fontSize: 12.5,
+                                        height: 1.3,
+                                      ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              plan.price,
+                              style: TextStyle(
+                                color: selected || !showSelector
+                                    ? accent
+                                    : text,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900,
+                                height: 1.1,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            if (plan.perMonth != null)
+                              Text(
+                                l10n.paywallPerMonth(plan.perMonth!),
+                                style: TextStyle(
+                                  color: muted,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              )
+                            else if (!showSelector)
+                              Text(
+                                lifetimeLabel,
+                                style: TextStyle(
+                                  color: accent,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              if (plan.isBestValue)
+              if (badge.isNotEmpty)
                 Positioned(
-                  top: 0,
-                  left: 16,
+                  top: -11,
+                  left: 14,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
-                      vertical: 3,
+                      vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: accent,
-                      borderRadius: const BorderRadius.vertical(
-                        bottom: Radius.circular(10),
+                      gradient: LinearGradient(
+                        colors: [
+                          accent,
+                          Color.lerp(accent, AppColors.gold, .45)!,
+                        ],
                       ),
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: accent.withValues(alpha: .35),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: Text(
-                      bestValueLabel,
+                      badge,
                       style: TextStyle(
                         color: onAccent,
-                        fontSize: 10,
+                        fontSize: 10.5,
                         fontWeight: FontWeight.w900,
+                        letterSpacing: .3,
                       ),
                     ),
                   ),
@@ -709,41 +818,41 @@ class _BenefitsCard extends StatelessWidget {
     final text = AppColors.adaptiveText(context);
     final accent = AppColors.adaptiveAccent(context);
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
       decoration: BoxDecoration(
         color: AppColors.adaptiveCard(context, lightAlpha: .86),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.softGold.withValues(alpha: .16)),
       ),
       child: Column(
         children: [
           for (final (icon, label) in items)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: [
                   Container(
-                    width: 36,
-                    height: 36,
+                    width: 28,
+                    height: 28,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: accent.withValues(alpha: isDark ? .16 : .1),
                     ),
-                    child: Icon(icon, color: accent, size: 18),
+                    child: Icon(icon, color: accent, size: 15),
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       label,
                       style: TextStyle(
                         color: text,
-                        fontSize: 14,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        height: 1.3,
+                        height: 1.25,
                       ),
                     ),
                   ),
-                  Icon(AppIcons.checkCircle, color: accent, size: 20),
+                  Icon(AppIcons.checkCircle, color: accent, size: 17),
                 ],
               ),
             ),

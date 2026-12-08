@@ -8,6 +8,8 @@ import 'ads_service.dart';
 enum NativeAdFactoryId {
   high('native_temple_high'),
   small('native_temple_small'),
+  // One row, about 76dp: inline among compact cards (prayer tracker).
+  row('native_row'),
   // Dark, transparent variant for the onboarding language screen.
   language('native_language'),
   fullscreen('native_fullscreen');
@@ -31,11 +33,23 @@ enum ScreenAds {
   calendar,
   nativeFullscreen,
 
+  /// Prayer tracker: inline under the period mode card (native_follow).
+  follow,
+
   /// Onboarding: under the features list (step 2).
   onboardingFeatures,
 
+  /// Onboarding: under the notification permission step (step 3).
+  onboardingPermission,
+
   /// Onboarding: under the personal setup form (step 4).
   onboardingSetup,
+
+  /// Onboarding step 4 again, reloaded after the 1st / 2nd / 3rd field the
+  /// user fills in (native_onboarding_3_click_1..3).
+  onboardingSetupClick1,
+  onboardingSetupClick2,
+  onboardingSetupClick3,
 
   /// Qada (missed prayers) page, Home ad layout (PrayerScreenAds).
   qada,
@@ -49,6 +63,15 @@ enum ScreenAds {
   /// Bottom banner of the occasional features (Azkar, Ramadan, Khatm,
   /// Zakat, Guide, Qada).
   feature,
+
+  /// Inline among the Duas & Azkar categories.
+  azkarList,
+
+  /// Inline among the duas of a long category (Morning, Evening...).
+  azkarReader,
+
+  /// Offline downloads page: natives among the surahs, banner at the bottom.
+  offlineDownloads,
 }
 
 /// Where a rewarded ad is offered; each has its own AdMob unit.
@@ -58,6 +81,12 @@ enum RewardedPlacement {
 
   /// 24 h skin / bead trial (`rewarded_skin`).
   skin,
+
+  /// 24 h use of a locked reciter (`rewarded_reciter`).
+  reciter,
+
+  /// Saving the whole app-language translation for offline reading.
+  translation,
 }
 
 /// Production units (AdMob app "Quran Pro: Al Quran Majeed", publisher
@@ -93,6 +122,12 @@ class AdUnitIds {
     return switch (placement) {
       RewardedPlacement.prayerX2 => 'ca-app-pub-7446948853711764/1958490940',
       RewardedPlacement.skin =>
+        'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
+      // TODO(admob): own unit (rewarded_reciter); shares rewarded_skin.
+      RewardedPlacement.reciter =>
+        'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
+      // No unit of its own: shares rewarded_skin, with its own on/off key.
+      RewardedPlacement.translation =>
         'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
     };
   }
@@ -149,12 +184,20 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.quranList:
       case ScreenAds.calendar:
       case ScreenAds.nativeFullscreen:
+      case ScreenAds.follow:
       case ScreenAds.onboardingFeatures:
+      case ScreenAds.onboardingPermission:
       case ScreenAds.onboardingSetup:
+      case ScreenAds.onboardingSetupClick1:
+      case ScreenAds.onboardingSetupClick2:
+      case ScreenAds.onboardingSetupClick3:
       case ScreenAds.qada:
       case ScreenAds.prayerGuide:
       case ScreenAds.tool:
       case ScreenAds.feature:
+      case ScreenAds.azkarList:
+      case ScreenAds.azkarReader:
+      case ScreenAds.offlineDownloads:
         return '';
     }
   }
@@ -181,14 +224,28 @@ extension ScreenAdsExtension on ScreenAds {
         return 'native_quran_list_on_off';
       case ScreenAds.nativeFullscreen:
         return 'native_fullscreen_on_off';
+      case ScreenAds.follow:
+        return 'native_follow_on_off';
       case ScreenAds.onboardingFeatures:
         return 'native_onboarding_features_on_off';
+      case ScreenAds.onboardingPermission:
+        return 'native_onboarding_permission_on_off';
       case ScreenAds.onboardingSetup:
         return 'native_onboarding_setup_on_off';
+      case ScreenAds.onboardingSetupClick1:
+      case ScreenAds.onboardingSetupClick2:
+      case ScreenAds.onboardingSetupClick3:
+        return 'native_onboarding_3_click_on_off';
       case ScreenAds.qada:
         return 'native_qada_on_off';
       case ScreenAds.prayerGuide:
         return 'native_prayer_guide_on_off';
+      case ScreenAds.azkarList:
+        return 'native_azkar_list_on_off';
+      case ScreenAds.azkarReader:
+        return 'native_azkar_reader_on_off';
+      case ScreenAds.offlineDownloads:
+        return 'native_offline_on_off';
       case ScreenAds.splash:
       case ScreenAds.calendar:
       case ScreenAds.tool:
@@ -215,6 +272,8 @@ extension ScreenAdsExtension on ScreenAds {
         return 'banner_tool_on_off';
       case ScreenAds.feature:
         return 'banner_feature_on_off';
+      case ScreenAds.offlineDownloads:
+        return 'banner_offline_on_off';
       case ScreenAds.qada:
         return 'banner_qada_on_off';
       case ScreenAds.prayerGuide:
@@ -225,8 +284,15 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.quranDetailList:
       case ScreenAds.quranList:
       case ScreenAds.nativeFullscreen:
+      case ScreenAds.follow:
       case ScreenAds.onboardingFeatures:
+      case ScreenAds.onboardingPermission:
       case ScreenAds.onboardingSetup:
+      case ScreenAds.onboardingSetupClick1:
+      case ScreenAds.onboardingSetupClick2:
+      case ScreenAds.onboardingSetupClick3:
+      case ScreenAds.azkarList:
+      case ScreenAds.azkarReader:
         return '';
     }
   }
@@ -241,7 +307,10 @@ extension ScreenAdsExtension on ScreenAds {
         return AdUnitIds._banner(
           release: 'ca-app-pub-7446948853711764/8381650250',
         ); // banner_calendar
+      // The offline downloads page is a Quran tool: it shares the tool
+      // banner, with its own on/off key.
       case ScreenAds.tool:
+      case ScreenAds.offlineDownloads:
         return AdUnitIds._banner(
           release: 'ca-app-pub-7446948853711764/4602187345',
         ); // banner_tool
@@ -270,8 +339,15 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.quranDetailList:
       case ScreenAds.quranList:
       case ScreenAds.nativeFullscreen:
+      case ScreenAds.follow:
       case ScreenAds.onboardingFeatures:
+      case ScreenAds.onboardingPermission:
       case ScreenAds.onboardingSetup:
+      case ScreenAds.onboardingSetupClick1:
+      case ScreenAds.onboardingSetupClick2:
+      case ScreenAds.onboardingSetupClick3:
+      case ScreenAds.azkarList:
+      case ScreenAds.azkarReader:
         return '';
     }
   }
@@ -286,17 +362,34 @@ extension ScreenAdsExtension on ScreenAds {
         return AdUnitIds._native(
           release: 'ca-app-pub-7446948853711764/6089307644',
         ); // native_language_2
-      // TODO(admob): own units (native_onboarding_features / _setup) once
-      // they exist; until then they share the language units, each with
-      // its own on/off key.
+      case ScreenAds.follow:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/7765491015',
+        ); // native_follow
       case ScreenAds.onboardingFeatures:
         return AdUnitIds._native(
-          release: 'ca-app-pub-7446948853711764/8349860666',
-        ); // native_language_1
+          release: 'ca-app-pub-7446948853711764/4237309545',
+        ); // native_onboarding_1
+      case ScreenAds.onboardingPermission:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/8559697938',
+        ); // native_onboarding_2
       case ScreenAds.onboardingSetup:
         return AdUnitIds._native(
-          release: 'ca-app-pub-7446948853711764/6089307644',
-        ); // native_language_2
+          release: 'ca-app-pub-7446948853711764/1994289585',
+        ); // native_onboarding_3
+      case ScreenAds.onboardingSetupClick1:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/5607065687',
+        ); // native_onboarding_3_click_1
+      case ScreenAds.onboardingSetupClick2:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/7606930106',
+        ); // native_onboarding_3_click_2
+      case ScreenAds.onboardingSetupClick3:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/9016535490',
+        ); // native_onboarding_3_click_3
       case ScreenAds.namesAllah:
         return AdUnitIds._native(
           release: 'ca-app-pub-7446948853711764/5723697320',
@@ -309,6 +402,17 @@ extension ScreenAdsExtension on ScreenAds {
         return AdUnitIds._native(
           release: 'ca-app-pub-7446948853711764/3463144308',
         ); // native_quran_list
+      // Azkar shares the Quran list / detail units on purpose (no units of
+      // its own); each keeps its own on/off key.
+      case ScreenAds.azkarList:
+      case ScreenAds.offlineDownloads:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/3463144308',
+        ); // native_quran_list
+      case ScreenAds.azkarReader:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/1846810300',
+        ); // native_quran_detail
       case ScreenAds.nativeFullscreen:
         return AdUnitIds.nativeFullscreen;
       case ScreenAds.home:
@@ -351,17 +455,31 @@ extension ScreenAdsExtension on ScreenAds {
     _ => false,
   };
 
+  /// PrayerScreenAds: the native loads once per visit (on opening the
+  /// screen) and is never reloaded there; only the banner reloads on
+  /// returning to the screen.
+  bool get nativeOncePerVisit => this == ScreenAds.qiblaCollap;
+
   NativeAdFactoryId get nativeFactory {
     switch (this) {
       case ScreenAds.nativeFullscreen:
         return NativeAdFactoryId.fullscreen;
       case ScreenAds.quranDetailList:
       case ScreenAds.quranList:
+      case ScreenAds.azkarList:
+      case ScreenAds.azkarReader:
+      case ScreenAds.offlineDownloads:
         return NativeAdFactoryId.small;
+      case ScreenAds.follow:
+        return NativeAdFactoryId.row;
       case ScreenAds.language1:
       case ScreenAds.language2:
       case ScreenAds.onboardingFeatures:
+      case ScreenAds.onboardingPermission:
       case ScreenAds.onboardingSetup:
+      case ScreenAds.onboardingSetupClick1:
+      case ScreenAds.onboardingSetupClick2:
+      case ScreenAds.onboardingSetupClick3:
         return NativeAdFactoryId.language;
       default:
         return NativeAdFactoryId.high;

@@ -241,6 +241,7 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
               layout: switch (widget.type.nativeFactory) {
                 NativeAdFactoryId.high => AdShimmerLayout.high,
                 NativeAdFactoryId.small => AdShimmerLayout.small,
+                NativeAdFactoryId.row => AdShimmerLayout.row,
                 NativeAdFactoryId.language => AdShimmerLayout.language,
                 NativeAdFactoryId.fullscreen => AdShimmerLayout.fullscreen,
               },

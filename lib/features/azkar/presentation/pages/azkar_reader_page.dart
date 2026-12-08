@@ -5,6 +5,8 @@ import 'dart:async';
 
 import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ads_service.dart';
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/inline_native_slots.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -13,6 +15,7 @@ import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/services/islamic_reminders_service.dart';
 import '../../data/azkar_progress_store.dart';
 import '../../data/azkar_repository.dart';
+import '../../../share_card/presentation/pages/verse_share_page.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../core/services/reward_points_service.dart';
 
@@ -106,6 +109,11 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
     }
   }
 
+  /// Long categories (Morning, Evening...) get a native after the 1st dua,
+  /// then every 5; short ones none.
+  InlineNativeSlots get _adSlots =>
+      InlineNativeSlots(itemCount: _items.length, interval: 5, first: 1);
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -124,20 +132,41 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
           onPressed: () => setState(_reset),
         ),
       ],
+      // The list starts under the bar and scrolls beneath it, so nothing is
+      // left behind when the bar folds away on scroll.
       body: Column(
         children: [
-          SizedBox(height: AppBaseAppBar.contentInset(context)),
-          LinearProgressIndicator(
-            value: _items.isEmpty ? 0 : _doneCount / _items.length,
-            minHeight: 3,
-            color: accent,
-            backgroundColor: accent.withValues(alpha: .12),
-          ),
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
-              itemCount: _items.length + 1,
-              itemBuilder: (context, i) {
+              padding: EdgeInsets.fromLTRB(
+                16,
+                AppBaseAppBar.contentInset(context),
+                16,
+                28,
+              ),
+              itemCount: _adSlots.rowCount + 2,
+              itemBuilder: (context, listRow) {
+                if (listRow == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(2),
+                      child: LinearProgressIndicator(
+                        value: _items.isEmpty ? 0 : _doneCount / _items.length,
+                        minHeight: 3,
+                        color: accent,
+                        backgroundColor: accent.withValues(alpha: .12),
+                      ),
+                    ),
+                  );
+                }
+                final row = listRow - 1;
+                if (row < _adSlots.rowCount && _adSlots.isAd(row)) {
+                  return const InlineNativeCard(type: ScreenAds.azkarReader);
+                }
+                final i = row == _adSlots.rowCount
+                    ? _items.length
+                    : _adSlots.itemAt(row);
                 if (i == _items.length) {
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
@@ -207,6 +236,18 @@ class _ZikrCard extends StatelessWidget {
                 height: 1.9,
               ),
             ),
+            if (zikr.transliteration.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                zikr.transliteration,
+                style: AppTypography.body(
+                  context,
+                  size: 13,
+                  weight: FontWeight.w600,
+                  color: AppColors.adaptiveAccent(context),
+                ).copyWith(fontStyle: FontStyle.italic),
+              ),
+            ],
             if (zikr.translationFor(l10n.localeName).isNotEmpty) ...[
               const SizedBox(height: 10),
               Text(
@@ -226,6 +267,24 @@ class _ZikrCard extends StatelessWidget {
                   child: Text(
                     zikr.source.isEmpty ? '' : l10n.azkarSource(zikr.source),
                     style: AppTypography.caption(context),
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: l10n.shareAsImage,
+                  icon: Icon(
+                    Icons.ios_share_rounded,
+                    size: 20,
+                    color: AppColors.adaptiveAccent(context),
+                  ),
+                  onPressed: () => VerseSharePage.open(
+                    context,
+                    VerseShareContent(
+                      arabic: zikr.text,
+                      transliteration: zikr.transliteration,
+                      translation: zikr.translationFor(l10n.localeName),
+                      reference: zikr.source,
+                    ),
                   ),
                 ),
                 if (zikr.count > 1 && !done)

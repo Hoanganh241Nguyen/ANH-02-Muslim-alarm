@@ -207,28 +207,36 @@ class IAPService {
     return offers[index];
   }
 
-  /// [id]'s regular plan: for a subscription Play returns one entry per
-  /// base plan and per offer, and this is the base plan (its price is the
-  /// one that renews).
-  ProductDetails? product(String id) {
-    final matches = _products.where((p) => p.id == id).toList();
-    for (final p in matches) {
-      if (p is GooglePlayProductDetails && _offerOf(p)?.offerId != null) {
+  /// Play entries of the Premium subscription on base plan [plan]
+  /// (monthly / yearly): Play returns one entry per base plan and one per
+  /// offer the user is eligible for.
+  Iterable<(GooglePlayProductDetails, SubscriptionOfferDetailsWrapper)>
+  _planEntries(String plan) sync* {
+    for (final p in _products) {
+      if (p.id != PremiumService.subscriptionId ||
+          p is! GooglePlayProductDetails) {
         continue;
       }
-      return p;
+      final offer = _offerOf(p);
+      if (offer != null && offer.basePlanId == plan) yield (p, offer);
     }
-    return matches.firstOrNull;
   }
 
-  /// The free trial offer of subscription [id] (free-trial-3d on yearly),
+  /// Base plan [plan] itself (no offer): its price is the one that renews.
+  /// Any other id is looked up as a one-time product.
+  ProductDetails? product(String plan) {
+    for (final (p, offer) in _planEntries(plan)) {
+      if (offer.offerId == null) return p;
+    }
+    return _products.where((p) => p.id == plan).firstOrNull;
+  }
+
+  /// The free trial offer of base plan [plan] (free-trial-3d on yearly),
   /// if Play offers it to this user: Play only returns an offer to users
   /// it is eligible for, so someone who already had the trial gets none.
-  ProductDetails? freeTrial(String id) {
-    for (final p in _products) {
-      if (p.id != id || p is! GooglePlayProductDetails) continue;
-      final offer = _offerOf(p);
-      if (offer == null || offer.offerId == null) continue;
+  ProductDetails? freeTrial(String plan) {
+    for (final (p, offer) in _planEntries(plan)) {
+      if (offer.offerId == null) continue;
       if (offer.pricingPhases.firstOrNull?.priceAmountMicros == 0) return p;
     }
     return null;

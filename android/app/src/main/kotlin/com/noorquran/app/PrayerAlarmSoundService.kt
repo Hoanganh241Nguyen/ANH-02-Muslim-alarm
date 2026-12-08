@@ -1,5 +1,6 @@
 package com.noorquran.app
 
+import android.app.Notification
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -17,6 +18,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.util.Log
+import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import java.io.File
 
@@ -43,13 +45,13 @@ class PrayerAlarmSoundService : Service() {
             return START_NOT_STICKY
         }
 
-        if (intent?.action == ACTION_STOP) {
+        if (intent.action == ACTION_STOP) {
             stopSelf()
             return START_NOT_STICKY
         }
 
+        // startForeground() first, before any other work (see startAlarmForeground).
         val alarm = PrayerAlarmData.fromIntent(intent)
-        PrayerAlarmReceiver.createChannel(this)
         if (!startAlarmForeground(alarm)) {
             stopSelf(startId)
             return START_NOT_STICKY
@@ -77,16 +79,41 @@ class PrayerAlarmSoundService : Service() {
     /**
      * Android 10+ cần khai báo rõ loại foreground service; Android 12+ có thể từ chối
      * khởi động FGS khi app ở nền (ForegroundServiceStartNotAllowedException), còn
-     * Android 14+ ném SecurityException nếu thiếu quyền theo loại. Bắt lỗi để không crash
-     * trên các phiên bản này mà vẫn giữ notification full-screen làm phương án dự phòng.
+     * Android 14+ ném SecurityException nếu thiếu quyền theo loại.
+     *
+     * Đã gọi startForegroundService() thì service BẮT BUỘC phải gọi startForeground():
+     * bắt lỗi rồi stopSelf() vẫn crash (ForegroundServiceDidNotStartInTimeException).
+     * Vì vậy nếu notification đầy đủ lỗi thì thử lại bằng notification tối giản, rồi
+     * mới bỏ cuộc (notification full-screen vẫn là phương án dự phòng).
      */
-    private fun startAlarmForeground(alarm: PrayerAlarmData): Boolean =
+    private fun startAlarmForeground(alarm: PrayerAlarmData): Boolean {
         try {
-            val notification = PrayerAlarmReceiver.buildAlarmNotification(this, alarm)
+            PrayerAlarmReceiver.createChannel(this)
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not create alarm channel", e)
+        }
+        val full = try {
+            PrayerAlarmReceiver.buildAlarmNotification(this, alarm)
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not build alarm notification", e)
+            null
+        }
+        if (full != null && tryStartForeground(alarm.id, full)) return true
+        val minimal = NotificationCompat.Builder(this, PrayerAlarmReceiver.CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setContentTitle(alarm.prayerNameLocalized.ifEmpty { alarm.prayerName })
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .build()
+        return tryStartForeground(alarm.id, minimal)
+    }
+
+    private fun tryStartForeground(id: Int, notification: Notification): Boolean =
+        try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(alarm.id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+                startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
             } else {
-                startForeground(alarm.id, notification)
+                startForeground(id, notification)
             }
             true
         } catch (e: Exception) {

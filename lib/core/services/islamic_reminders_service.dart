@@ -90,6 +90,35 @@ class IslamicRemindersService {
   // saved to Hive, so turning reminders on later still needs this.
   (Coordinates, String?)? _lastPlace;
 
+  /// Minutes before each prayer to post a "get ready" notification; 0 is
+  /// off. Kept in the onboarding box under [prePrayerKey].
+  static const prePrayerKey = 'pre_prayer_minutes';
+  static const prePrayerOptions = [5, 10, 15, 20, 30];
+
+  /// Pre-prayer reminder id for day [day] (0..6) and prayer [prayerIndex]:
+  /// 8300-8364, clear of the other ids (prayers 0-64, snoozes 5000+,
+  /// Quran 8000, Friday/azkar 8100-8127, suhoor 8200-8206, fallback 9900).
+  static int prePrayerIdFor(int day, int prayerIndex) =>
+      8300 + day * 10 + prayerIndex;
+
+  static int prePrayerMinutesIn(Box box) {
+    final v = box.get(prePrayerKey);
+    return v is int && v > 0 ? v : 0;
+  }
+
+  /// Bumped when the pre-prayer minutes change, so the prayer schedule is
+  /// rebuilt (PrayerTimeProvider listens).
+  final ValueNotifier<int> prePrayerChanged = ValueNotifier(0);
+
+  Future<void> setPrePrayerMinutes(int minutes) async {
+    final box = await Hive.openBox(OnboardingGate.boxName);
+    await box.put(prePrayerKey, minutes);
+    prePrayerChanged.value++;
+  }
+
+  /// Notification look of these reminders, for the pre-prayer ones too.
+  NotificationDetails detailsFor(AppLocalizations l10n) => _details(l10n);
+
   static bool isEnabledIn(Box box, IslamicReminder reminder) =>
       box.get(reminder.key, defaultValue: reminder.enabledByDefault) == true;
 

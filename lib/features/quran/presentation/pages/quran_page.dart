@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ayah_search_page.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
@@ -186,6 +187,10 @@ class _QuranPageState extends State<QuranPage>
                     ),
                     if (!_isSearching)
                       const SliverToBoxAdapter(child: _OfflineEntry()),
+                    if (_isSearching)
+                      SliverToBoxAdapter(
+                        child: _AyahSearchEntry(controller: _searchController),
+                      ),
                     SliverToBoxAdapter(
                       child: KeyedSubtree(
                         key: _tabsKey,
@@ -241,6 +246,54 @@ class _QuranPageState extends State<QuranPage>
           ),
         ],
       ),
+    );
+  }
+}
+
+/// While searching surahs: offers the same text as a search through every
+/// ayah (Arabic, transliteration, translation, or "2:255").
+class _AyahSearchEntry extends StatelessWidget {
+  const _AyahSearchEntry({required this.controller});
+
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final accent = AppColors.adaptiveAccent(context);
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        final q = value.text.trim();
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+          child: Material(
+            color: accent.withValues(alpha: .1),
+            borderRadius: BorderRadius.circular(16),
+            child: ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              leading: Icon(Icons.manage_search_rounded, color: accent),
+              title: Text(
+                q.isEmpty ? l10n.ayahSearchOpen : l10n.ayahSearchFor(q),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: accent, fontWeight: FontWeight.w800),
+              ),
+              trailing: Icon(Icons.chevron_right_rounded, color: accent),
+              onTap: () {
+                AnalyticsService().trackButtonTap('quran', 'ayah_search_open');
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => AyahSearchPage(initialQuery: q),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 }

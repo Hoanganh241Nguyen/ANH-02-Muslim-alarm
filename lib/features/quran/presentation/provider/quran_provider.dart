@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import '../../../../core/services/verse_widget_service.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_service/audio_service.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
 import '../../data/datasources/quran_local_data_source.dart';
 import '../../data/quran_audio_downloads.dart';
+import '../../data/reciter_access.dart';
 import '../../data/reciters.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/entities/ayah.dart';
@@ -32,9 +34,13 @@ class QuranProvider extends ChangeNotifier {
   void _initAudioPlayer() {
     _audioSubscriptions.add(
       audioHandler.player.playerStateStream.listen((state) {
+        if (state.processingState == ProcessingState.completed) {
+          _onPlaylistCompleted();
+        }
         if (!_isDisposed) notifyListeners();
       }),
     );
+    unawaited(_loadSpeed());
 
     _audioSubscriptions.add(
       audioHandler.player.sequenceStateStream.listen((sequenceState) {
@@ -188,8 +194,14 @@ class QuranProvider extends ChangeNotifier {
   double _playbackSpeed = 1.0;
   double get playbackSpeed => _playbackSpeed;
 
-  AudioServiceRepeatMode _repeatMode = AudioServiceRepeatMode.none;
-  AudioServiceRepeatMode get repeatMode => _repeatMode;
+  QuranLoop _loop = QuranLoop.off;
+  QuranLoop get loop => _loop;
+
+  /// Replays of the surah still to come for [QuranLoop.surah1]..[surah3].
+  int _surahLoopsLeft = 0;
+  int get surahLoopsLeft => _surahLoopsLeft;
+
+  static const _prefsBox = 'quran_audio_prefs';
 
   final List<Ayah> _bookmarks = [];
   List<Ayah> get bookmarks => _bookmarks;
@@ -243,6 +255,8 @@ class QuranProvider extends ChangeNotifier {
   }
 
   Future<void> loadSurahDetail(Surah surah) async {
+    // A new surah gets the full count of surah replays again.
+    _surahLoopsLeft = _loop.surahReplays;
     _currentSurah = surah;
     _isLoading = true;
     notifyListeners();
@@ -255,6 +269,7 @@ class QuranProvider extends ChangeNotifier {
 
         _hifz = null;
         _hifzMap = null;
+        await _enforceReciterAccess();
         // Nạp toàn bộ playlist vào native ngay khi load xong dữ liệu
         await _setSurahPlaylist();
       }
@@ -263,6 +278,28 @@ class QuranProvider extends ChangeNotifier {
     }
     _isLoading = false;
     notifyListeners();
+  }
+
+  /// Set when opening a surah switched back from a reciter whose ad unlock
+  /// ran out; the surah page shows it once ([takeExpiredReciter]).
+  Reciter? _expiredReciter;
+
+  Reciter? takeExpiredReciter() {
+    final r = _expiredReciter;
+    _expiredReciter = null;
+    return r;
+  }
+
+  /// Checked when a surah opens, never mid-recitation: a reciter whose
+  /// unlock ended keeps reciting the surah it was playing.
+  Future<void> _enforceReciterAccess() async {
+    final downloads = QuranAudioDownloads.instance;
+    final current = downloads.reciter;
+    final allowed = ReciterAccess.instance.allowedOr(current);
+    if (allowed.id == current.id) return;
+    if (audioHandler.player.playing) return;
+    _expiredReciter = current;
+    await downloads.setReciter(allowed);
   }
 
   MediaItem _mediaItemFor(Ayah ayah) => MediaItem(
@@ -293,6 +330,7 @@ class QuranProvider extends ChangeNotifier {
     if (map.isEmpty) return;
     _hifz = settings;
     _hifzMap = map;
+    unawaited(_applyLoop());
     _hifzPosition = 0;
     _currentAyah = _ayahs[map.first];
     _hasActiveAudioSession = true;
@@ -308,6 +346,7 @@ class QuranProvider extends ChangeNotifier {
     if (_hifz == null) return;
     _hifz = null;
     _hifzMap = null;
+    await _applyLoop();
     await audioHandler.pause();
     await _setSurahPlaylist();
     notifyListeners();
@@ -470,18 +509,66 @@ class QuranProvider extends ChangeNotifier {
     _playbackSpeed = speed;
     audioHandler.setSpeed(speed);
     notifyListeners();
+    Hive.openBox(_prefsBox)
+        .then((box) => box.put('speed', speed))
+        .catchError((Object e) {
+      debugPrint('Could not save Quran audio speed: $e');
+      return null;
+    });
   }
 
-  void toggleRepeatMode() {
-    if (_repeatMode == AudioServiceRepeatMode.none) {
-      _repeatMode = AudioServiceRepeatMode.one;
-    } else if (_repeatMode == AudioServiceRepeatMode.one) {
-      _repeatMode = AudioServiceRepeatMode.all;
-    } else {
-      _repeatMode = AudioServiceRepeatMode.none;
-    }
-    audioHandler.setRepeatMode(_repeatMode);
+  /// Sets how playback repeats: the current ayah, the whole surah a number
+  /// of extra times, or forever. Memorisation sessions keep their own
+  /// repetition and ignore it until they end.
+  Future<void> setLoop(QuranLoop loop) async {
+    _loop = loop;
+    _surahLoopsLeft = loop.surahReplays;
     notifyListeners();
+    await _applyLoop();
+  }
+
+  Future<void> _applyLoop() => audioHandler.setRepeatMode(
+        _loop == QuranLoop.ayah && _hifz == null
+            ? AudioServiceRepeatMode.one
+            : AudioServiceRepeatMode.none,
+      );
+
+  /// The last ayah of the surah finished: start it over while the loop
+  /// asks for more.
+  void _onPlaylistCompleted() {
+    if (_isDisposed || _hifz != null || _ayahs.isEmpty) return;
+    final again = switch (_loop) {
+      QuranLoop.infinite => true,
+      QuranLoop.surah1 || QuranLoop.surah2 || QuranLoop.surah3 =>
+        _surahLoopsLeft > 0,
+      _ => false,
+    };
+    if (!again) return;
+    if (_loop != QuranLoop.infinite) _surahLoopsLeft--;
+    unawaited(playAyah(_ayahs.first));
+  }
+
+  /// Jumps [offset] (negative to go back) within the ayah playing.
+  void seekBy(Duration offset) {
+    final duration = audioHandler.player.duration;
+    var target = audioHandler.player.position + offset;
+    if (target < Duration.zero) target = Duration.zero;
+    if (duration != null && target > duration) target = duration;
+    audioHandler.seek(target);
+  }
+
+  Future<void> _loadSpeed() async {
+    try {
+      final box = await Hive.openBox(_prefsBox);
+      final v = box.get('speed');
+      if (v is double && v > 0 && !_isDisposed) {
+        _playbackSpeed = v;
+        await audioHandler.setSpeed(v);
+        notifyListeners();
+      }
+    } catch (e) {
+      debugPrint('Could not read Quran audio speed: $e');
+    }
   }
 
   void _notifyPlaybackSoon() {
@@ -502,4 +589,22 @@ class QuranProvider extends ChangeNotifier {
     _audioSubscriptions.clear();
     super.dispose();
   }
+}
+
+/// How Quran playback repeats (the audio settings sheet).
+enum QuranLoop {
+  off,
+  ayah,
+  surah1,
+  surah2,
+  surah3,
+  infinite;
+
+  /// Extra times the whole surah plays after the first.
+  int get surahReplays => switch (this) {
+        QuranLoop.surah1 => 1,
+        QuranLoop.surah2 => 2,
+        QuranLoop.surah3 => 3,
+        _ => 0,
+      };
 }
