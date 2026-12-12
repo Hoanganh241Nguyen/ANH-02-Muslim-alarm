@@ -93,16 +93,8 @@ flutter:
     - assets/images/img_home_widget.webp
     - assets/images/img_quran_widget.webp
     - assets/images/img_splash_background.webp
-    - assets/images/icon/ic_battery.svg
-    - assets/images/icon/ic_battery_dialog.webp
     - assets/images/icon/kaaba.webp
     # Only the nav icons the app draws; the large PNG versions are not used.
-    - assets/images/icon/nav/ic_home.svg
-    - assets/images/icon/nav/ic_qibla.svg
-    - assets/images/icon/nav/ic_quran.svg
-    - assets/images/icon/nav/ic_tasbih.svg
-    - assets/images/icon/nav/ic_setting.svg
-    - assets/images/icon/nav/ic_premium.svg
     - assets/images/icon/beads/bead_lv1.webp
     - assets/images/icon/beads/bead_lv2.webp
     - assets/images/icon/beads/bead_lv3.webp
