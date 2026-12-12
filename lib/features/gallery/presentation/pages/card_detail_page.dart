@@ -1,12 +1,22 @@
+import 'dart:async';
+
+import '../../../../core/ads/ad_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ads_service.dart';
+
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/remote_config_service.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../data/gallery_media_service.dart';
 import '../../data/gallery_models.dart';
+import '../../data/gallery_unlocks.dart';
 import '../gallery_feed.dart';
 import '../widgets/gallery_widgets.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 /// One card large, pinch to zoom; the other cards of its category in a strip
 /// below, reached by swiping the card or tapping the strip. Download to
@@ -37,10 +47,18 @@ enum _Busy { none, download, share }
 class _CardDetailPageState extends State<CardDetailPage> {
   PageController? _pager;
   final ScrollController _strip = ScrollController();
-  int _index = 0;
-  bool _zoomed = false;
+
+  /// Current page and zoom, as notifiers: a swipe or pinch rebuilds only
+  /// the counter, pager physics, strip and buttons, not the whole page.
+  final ValueNotifier<int> _page = ValueNotifier(0);
+  final ValueNotifier<bool> _zoom = ValueNotifier(false);
+  int get _index => _page.value;
   _Busy _busy = _Busy.none;
   double? _progress;
+
+  /// The button whose rewarded ad is loading or showing.
+  _Busy _adFor = _Busy.none;
+  final GalleryUnlocks _unlocks = GalleryUnlocks.instance;
 
   GalleryFeed get feed => widget.feed;
   GreetingCard get _card => feed.items[_index];
@@ -51,7 +69,76 @@ class _CardDetailPageState extends State<CardDetailPage> {
   @override
   void initState() {
     super.initState();
+    unawaited(_unlocks.ensureLoaded());
     _locateInitial();
+  }
+
+  /// A premium card asks for one rewarded ad (once per card) before it is
+  /// downloaded or shared. True when the action may go ahead: the card was
+  /// open already, the ad was watched, or no ad could be loaded at all (the
+  /// user is not left stuck, as with the offline translation).
+  Future<bool> _ensureOpen(GreetingCard card, _Busy action) async {
+    if (_unlocks.isOpen(card)) return true;
+    final ads = AdsService.instance;
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+    setState(() => _adFor = action);
+    AnalyticsService().trackEvent(
+      'gallery_premium_ad_tap',
+      params: _params(card),
+    );
+    if (!ads.isRewardedReady(RewardedPlacement.gallery)) {
+      final loaded = await ads.ensureRewarded(RewardedPlacement.gallery);
+      if (!mounted) return false;
+      if (!loaded) {
+        setState(() => _adFor = _Busy.none);
+        AnalyticsService().trackEvent(
+          'gallery_premium_ad_unavailable',
+          params: _params(card),
+        );
+        return true;
+      }
+    }
+    final done = Completer<bool>();
+    var earned = false;
+    var closed = false;
+    void finish() {
+      if (!earned || !closed || done.isCompleted) return;
+      done.complete(true);
+    }
+
+    final shown = await ads.showRewarded(
+      RewardedPlacement.gallery,
+      onRewarded: (_) {
+        earned = true;
+        finish();
+      },
+      onClosed: () {
+        closed = true;
+        finish();
+        // The reward can arrive just after the close.
+        Future.delayed(const Duration(seconds: 1), () {
+          if (done.isCompleted) return;
+          done.complete(false);
+          _toast(messenger, l10n.galleryAdSkipped, Icons.info_outline_rounded);
+        });
+      },
+    );
+    if (!shown) {
+      if (mounted) setState(() => _adFor = _Busy.none);
+      _toast(messenger, l10n.skinAdNotReady, Icons.info_outline_rounded);
+      return false;
+    }
+    final ok = await done.future;
+    if (mounted) setState(() => _adFor = _Busy.none);
+    if (ok) {
+      await _unlocks.unlock(card);
+      AnalyticsService().trackEvent(
+        'gallery_premium_unlocked',
+        params: _params(card),
+      );
+    }
+    return ok;
   }
 
   /// Loads the category until the opened card is in it, then shows it.
@@ -65,17 +152,22 @@ class _CardDetailPageState extends State<CardDetailPage> {
     }
     if (!mounted) return;
     setState(() {
-      _index = i < 0 ? 0 : i;
+      _page.value = i < 0 ? 0 : i;
       _pager = PageController(initialPage: _index);
     });
     if (feed.items.isNotEmpty) _trackView();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _centerStrip(false));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _centerStrip(false);
+      _precacheAround(_index);
+    });
   }
 
   @override
   void dispose() {
     _pager?.dispose();
     _strip.dispose();
+    _page.dispose();
+    _zoom.dispose();
     super.dispose();
   }
 
@@ -116,26 +208,49 @@ class _CardDetailPageState extends State<CardDetailPage> {
     'category': c.categoryId,
   };
 
-  void _trackView() => AnalyticsService().trackEvent(
-    'gallery_card_view',
-    params: _params(_card),
-  );
+  void _trackView() {
+    AnalyticsService().trackEvent('gallery_card_view', params: _params(_card));
+    // Every Nth card viewed in this session: leaving the gallery may show
+    // the interstitial.
+    _viewsThisSession++;
+    if (_viewsThisSession % RemoteConfigService.interGalleryBrowseEveryN == 0) {
+      AdsService.instance.noteBreak(InterBreak.galleryBrowse);
+    }
+  }
+
+  /// Cards viewed since the app started (any visit to the gallery).
+  static int _viewsThisSession = 0;
 
   void _onPage(int i) {
-    setState(() {
-      _index = i;
-      _zoomed = false;
-    });
+    _page.value = i;
+    _zoom.value = false;
     _trackView();
     _centerStrip(true);
+    _precacheAround(i);
     if (i >= feed.items.length - 3) feed.loadMore();
   }
 
+  /// Starts decoding the cards on either side of [i], so a swipe lands on a
+  /// ready image instead of decoding it mid-animation.
+  void _precacheAround(int i) {
+    if (!mounted) return;
+    final width = _ZoomableCard.decodeWidth(context);
+    for (final j in [i + 1, i - 1]) {
+      if (j < 0 || j >= feed.items.length) continue;
+      precacheImage(
+        galleryImageProvider(feed.items[j].imageUrl, cacheWidth: width),
+        context,
+        onError: (_, _) {},
+      );
+    }
+  }
+
   Future<void> _download() async {
-    if (_busy != _Busy.none) return;
+    if (_busy != _Busy.none || _adFor != _Busy.none) return;
+    final card = _card;
+    if (!await _ensureOpen(card, _Busy.download) || !mounted) return;
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final card = _card;
     setState(() {
       _busy = _Busy.download;
       _progress = null;
@@ -155,6 +270,7 @@ class _CardDetailPageState extends State<CardDetailPage> {
           params: _params(card),
         );
         _toast(messenger, l10n.gallerySaved, Icons.check_circle_rounded);
+        AdsService.instance.noteBreak(InterBreak.gallerySave);
       case GallerySaveResult.denied:
         await _showSettingsHint(l10n);
       case GallerySaveResult.failed:
@@ -163,10 +279,11 @@ class _CardDetailPageState extends State<CardDetailPage> {
   }
 
   Future<void> _share() async {
-    if (_busy != _Busy.none) return;
+    if (_busy != _Busy.none || _adFor != _Busy.none) return;
+    final card = _card;
+    if (!await _ensureOpen(card, _Busy.share) || !mounted) return;
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final card = _card;
     setState(() {
       _busy = _Busy.share;
       _progress = null;
@@ -183,6 +300,7 @@ class _CardDetailPageState extends State<CardDetailPage> {
         'gallery_card_share',
         params: _params(card),
       );
+      AdsService.instance.noteBreak(InterBreak.gallerySave);
     } catch (_) {
       _toast(messenger, l10n.galleryShareFailed, Icons.error_outline_rounded);
     } finally {
@@ -201,7 +319,7 @@ class _CardDetailPageState extends State<CardDetailPage> {
           backgroundColor: GalleryColors.of(context).surface,
           content: Row(
             children: [
-              Icon(icon, color: GalleryColors.of(context).accent, size: 20),
+              AppIcon(icon, color: GalleryColors.of(context).accent, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -247,13 +365,10 @@ class _CardDetailPageState extends State<CardDetailPage> {
         foregroundColor: colors.text,
         systemOverlayStyle: colors.statusBar,
         centerTitle: true,
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
+        leadingWidth: AppBackButton.barWidth,
+        leading: AppBackButton(color: colors.text),
         title: ListenableBuilder(
-          listenable: feed,
+          listenable: Listenable.merge([feed, _page]),
           builder: (_, _) => Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -286,19 +401,19 @@ class _CardDetailPageState extends State<CardDetailPage> {
             child: _pager == null
                 ? Center(child: CircularProgressIndicator(color: colors.accent))
                 : ListenableBuilder(
-                    listenable: feed,
+                    listenable: Listenable.merge([feed, _zoom]),
                     builder: (context, _) => PageView.builder(
                       controller: _pager,
-                      physics: _zoomed
+                      // Builds the next page before it slides in.
+                      allowImplicitScrolling: true,
+                      physics: _zoom.value
                           ? const NeverScrollableScrollPhysics()
                           : const PageScrollPhysics(),
                       itemCount: feed.items.length,
                       onPageChanged: _onPage,
                       itemBuilder: (_, i) => _ZoomableCard(
                         card: feed.items[i],
-                        onZoomChanged: (z) {
-                          if (z != _zoomed) setState(() => _zoomed = z);
-                        },
+                        onZoomChanged: (z) => _zoom.value = z,
                       ),
                     ),
                   ),
@@ -307,7 +422,7 @@ class _CardDetailPageState extends State<CardDetailPage> {
             SizedBox(
               height: _thumbW * 1.25 + 8,
               child: ListenableBuilder(
-                listenable: feed,
+                listenable: Listenable.merge([feed, _page]),
                 builder: (context, _) =>
                     NotificationListener<ScrollNotification>(
                       onNotification: (n) {
@@ -336,34 +451,58 @@ class _CardDetailPageState extends State<CardDetailPage> {
           SafeArea(
             top: false,
             minimum: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _ActionButton(
-                    icon: Icons.download_rounded,
-                    label: _busy == _Busy.download
-                        ? _progressLabel(l10n)
-                        : l10n.galleryDownload,
-                    busy: _busy == _Busy.download,
-                    progress: _busy == _Busy.download ? _progress : null,
-                    filled: true,
-                    onPressed: _busy == _Busy.none ? _download : null,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _ActionButton(
-                    icon: Icons.share_rounded,
-                    label: _busy == _Busy.share
-                        ? _progressLabel(l10n)
-                        : l10n.galleryShare,
-                    busy: _busy == _Busy.share,
-                    progress: _busy == _Busy.share ? _progress : null,
-                    filled: false,
-                    onPressed: _busy == _Busy.none ? _share : null,
-                  ),
-                ),
-              ],
+            child: ListenableBuilder(
+              listenable: Listenable.merge([_unlocks, feed, _page]),
+              builder: (context, _) {
+                final locked = feed.items.isNotEmpty && _unlocks.needsAd(_card);
+                final idle = _busy == _Busy.none && _adFor == _Busy.none;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (locked) ...[
+                      _PremiumHint(text: l10n.galleryPremiumHint),
+                      const SizedBox(height: 10),
+                    ],
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _ActionButton(
+                            icon: locked
+                                ? Icons.smart_display_rounded
+                                : Icons.download_rounded,
+                            label: _busy == _Busy.download
+                                ? _progressLabel(l10n)
+                                : l10n.galleryDownload,
+                            busy:
+                                _busy == _Busy.download ||
+                                _adFor == _Busy.download,
+                            progress: _busy == _Busy.download
+                                ? _progress
+                                : null,
+                            filled: true,
+                            onPressed: idle ? _download : null,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _ActionButton(
+                            icon: locked
+                                ? Icons.smart_display_rounded
+                                : Icons.share_rounded,
+                            label: _busy == _Busy.share
+                                ? _progressLabel(l10n)
+                                : l10n.galleryShare,
+                            busy: _busy == _Busy.share || _adFor == _Busy.share,
+                            progress: _busy == _Busy.share ? _progress : null,
+                            filled: false,
+                            onPressed: idle ? _share : null,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ],
@@ -381,6 +520,15 @@ class _CardDetailPageState extends State<CardDetailPage> {
 /// The full image, fitted, with pinch-zoom and double-tap to zoom.
 class _ZoomableCard extends StatefulWidget {
   const _ZoomableCard({required this.card, required this.onZoomChanged});
+
+  /// Decode width of the full image: twice the screen in pixels, room for
+  /// zoom, while a larger original is not decoded at full size (a smaller
+  /// one is never scaled up).
+  static int decodeWidth(BuildContext context) =>
+      (MediaQuery.sizeOf(context).width *
+              MediaQuery.devicePixelRatioOf(context) *
+              2)
+          .round();
 
   final GreetingCard card;
   final ValueChanged<bool> onZoomChanged;
@@ -460,49 +608,100 @@ class _ZoomableCardState extends State<_ZoomableCard>
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: GalleryImage(
-                url: card.imageUrl,
-                fit: BoxFit.contain,
-                // The grid's thumbnail is cached already: show it until the
-                // original arrives.
-                placeholder: (_) => Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    GalleryImage(
-                      url: card.thumbnailUrl,
-                      fit: BoxFit.contain,
-                      cacheWidth: 360,
-                      placeholder: (_) => AspectRatio(
-                        aspectRatio: 1,
-                        child: GalleryShimmer(borderRadius: 14),
-                      ),
-                      error: (_) => SizedBox.shrink(),
+              child: Stack(
+                children: [
+                  GalleryImage(
+                    url: card.imageUrl,
+                    fit: BoxFit.contain,
+                    cacheWidth: _ZoomableCard.decodeWidth(context),
+                    // The grid's thumbnail is cached already: show it until the
+                    // original arrives.
+                    placeholder: (_) => Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        GalleryImage(
+                          url: card.thumbnailUrl,
+                          fit: BoxFit.contain,
+                          cacheWidth: galleryThumbWidth,
+                          placeholder: (_) => AspectRatio(
+                            aspectRatio: 1,
+                            child: GalleryShimmer(borderRadius: 14),
+                          ),
+                          error: (_) => SizedBox.shrink(),
+                        ),
+                        SizedBox(
+                          width: 28,
+                          height: 28,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.4,
+                            color: GalleryColors.of(context).accent,
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.4,
-                        color: GalleryColors.of(context).accent,
+                    error: (_) => AspectRatio(
+                      aspectRatio: 1,
+                      child: ColoredBox(
+                        color: GalleryColors.of(context).tile,
+                        child: AppIcon(
+                          Icons.broken_image_outlined,
+                          color: GalleryColors.of(context).muted,
+                          size: 40,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                error: (_) => AspectRatio(
-                  aspectRatio: 1,
-                  child: ColoredBox(
-                    color: GalleryColors.of(context).tile,
-                    child: Icon(
-                      Icons.broken_image_outlined,
-                      color: GalleryColors.of(context).muted,
-                      size: 40,
                     ),
                   ),
-                ),
+                  if (card.premium)
+                    const Positioned(
+                      top: 10,
+                      right: 10,
+                      child: GalleryDiamondBadge(size: 32),
+                    ),
+                ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Premium artwork · watch a short ad to download or share" above the
+/// buttons of a card that still asks for one.
+class _PremiumHint extends StatelessWidget {
+  const _PremiumHint({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = GalleryColors.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: const Color(0xFF3A7BFF).withValues(alpha: .14),
+        border: Border.all(
+          color: const Color(0xFF5AA8FF).withValues(alpha: .5),
+        ),
+      ),
+      child: Row(
+        children: [
+          const GalleryDiamondBadge(size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: colors.text,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -544,7 +743,7 @@ class _ActionButton extends StatelessWidget {
             ),
           )
         else
-          Icon(icon, size: 21),
+          AppIcon(icon, size: 21),
         const SizedBox(width: 8),
         Flexible(
           child: Text(
@@ -626,12 +825,24 @@ class _StripThumb extends StatelessWidget {
           opacity: selected ? 1 : .55,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(7),
-            child: GalleryImage(
-              url: card.thumbnailUrl,
-              cacheWidth: 180,
-              alignment: Alignment.topCenter,
-              placeholder: (_) => const GalleryShimmer(borderRadius: 7),
-              error: (_) => ColoredBox(color: colors.tile),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                GalleryImage(
+                  url: card.thumbnailUrl,
+                  // Same size as the grid: reuses its decoded image.
+                  cacheWidth: galleryThumbWidth,
+                  alignment: Alignment.topCenter,
+                  placeholder: (_) => const GalleryShimmer(borderRadius: 7),
+                  error: (_) => ColoredBox(color: colors.tile),
+                ),
+                if (card.premium)
+                  const Positioned(
+                    top: 3,
+                    right: 3,
+                    child: GalleryDiamondBadge(size: 16),
+                  ),
+              ],
             ),
           ),
         ),

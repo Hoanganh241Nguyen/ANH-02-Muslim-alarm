@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../widgets/list_item_follower.dart';
 import '../widgets/audio_settings_sheet.dart';
 import '../../../share_card/presentation/pages/verse_share_page.dart';
 import 'dart:math' as math;
@@ -6,6 +7,7 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart' show AudioPlayer;
 import '../../../../core/constants/app_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/ads/ad_policy.dart';
@@ -13,10 +15,11 @@ import '../../../../core/ads/ad_shimmer.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/services/remote_config_service.dart';
-import '../../../../injection_container.dart';
 import '../../../../core/ads/base_native_ad.dart';
+import '../../../../core/ads/prayer_screen_ads.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/ua_events.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/skin_controller.dart';
 import '../../../../core/widgets/title_frame.dart';
@@ -38,6 +41,7 @@ import '../../../../core/widgets/app_bar_scroll_hide.dart';
 import '../../data/quran_audio_downloads.dart';
 import 'quran_downloads_page.dart';
 import '../../../../core/services/reward_points_service.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class SurahDetailPage extends StatefulWidget {
   final Surah surah;
@@ -53,7 +57,8 @@ class SurahDetailPage extends StatefulWidget {
 
 class _SurahDetailPageState extends State<SurahDetailPage> {
   static const int _nativeAdInterval = 8;
-  static const int _maxInlineNativeAds = 3;
+
+  static const _maxInlineNativeAds = RemoteConfigService.nativeQuranDetailMax;
 
   final Map<int, GlobalKey> _itemKeys = {};
   final GlobalKey _hifzKey = GlobalKey();
@@ -132,7 +137,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
         padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
         child: Row(
           children: [
-            Icon(Icons.psychology_rounded, color: accent),
+            AppIcon(Icons.psychology_rounded, color: accent),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -206,9 +211,9 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
         ),
       );
     });
-    final warmAfter = sl<RemoteConfigService>().interSurahMinReadSeconds - 15;
+    const warmAfter = RemoteConfigService.interSurahMinReadSeconds - 15;
     _warmTimer = Timer(
-      Duration(seconds: math.max(0, warmAfter)),
+      const Duration(seconds: warmAfter),
       () => AdsService.instance.warmInterstitial(InterTrigger.surahExit),
     );
     _readTaskTimer = Timer(
@@ -230,54 +235,59 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   void dispose() {
     HifzGuide.dismiss();
     _highlightTimer?.cancel();
+    _follower.cancel();
     _listController.dispose();
     _warmTimer?.cancel();
     _readTaskTimer?.cancel();
     unawaited(_quranProvider.stopAudio());
     final readSeconds = DateTime.now().difference(_openedAt).inSeconds;
-    if (readSeconds >= sl<RemoteConfigService>().interSurahMinReadSeconds) {
+    unawaited(
+      UaEvents.instance.quranSessionEnd(
+        surah: widget.surah.number,
+        seconds: readSeconds,
+      ),
+    );
+    if (readSeconds >= RemoteConfigService.interSurahMinReadSeconds) {
       unawaited(AdsService.instance.onNaturalBreak(InterBreak.surahExit));
     }
     super.dispose();
   }
 
-  /// Brings ayah [number] into view. The list is lazy, so items far below
-  /// have no context yet: step through the list a screen at a time until the
-  /// item is built, then settle on it.
-  void _jumpToAyah(int number, [int attempt = 0]) {
+  /// Brings ayah [number] into view at once and highlights it briefly.
+  void _jumpToAyah(int number) {
     final ayahs = _quranProvider.ayahs;
     final index = ayahs.indexWhere((a) => a.number == number);
-    if (index <= 0 || attempt > 120) return;
-    if (attempt == 0) {
-      setState(() => _highlightAyah = number);
-      _highlightTimer?.cancel();
-      _highlightTimer = Timer(const Duration(milliseconds: 2600), () {
-        if (mounted) setState(() => _highlightAyah = null);
-      });
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_listController.hasClients) return;
-      final ctx = _itemKeys[index]?.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(
-          ctx,
-          duration: const Duration(milliseconds: 350),
-          curve: Curves.easeOutCubic,
-          alignment: 0.15,
-        );
-        return;
-      }
-      var maxBuilt = -1;
-      _itemKeys.forEach((i, key) {
-        if (key.currentContext != null && i > maxBuilt) maxBuilt = i;
-      });
-      final pos = _listController.position;
-      final step = pos.viewportDimension * 0.9;
-      final next = maxBuilt < index ? pos.pixels + step : pos.pixels - step;
-      _listController.jumpTo(next.clamp(0.0, pos.maxScrollExtent));
-      _jumpToAyah(number, attempt + 1);
+    if (index <= 0) return;
+    setState(() => _highlightAyah = number);
+    _highlightTimer?.cancel();
+    _highlightTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _highlightAyah = null);
     });
+    _follower.bring(index);
   }
+
+  /// Keeps the ayah being read in view, whatever the ads between the ayahs
+  /// do (see [ListItemFollower]).
+  late final ListItemFollower _follower = ListItemFollower(
+    controller: _listController,
+    contextOf: (index) => _itemKeys[index]?.currentContext,
+    highestBuilt: () {
+      var highest = -1;
+      _itemKeys.forEach((i, key) {
+        if (key.currentContext != null && i > highest) highest = i;
+      });
+      return highest;
+    },
+    insets: () {
+      final playerShown =
+          _quranProvider.hasActiveAudioSession &&
+          _quranProvider.currentAyah != null;
+      return (
+        top: AppBaseAppBar.contentInset(context),
+        bottom: playerShown ? 152 : 0,
+      );
+    },
+  );
 
   void _scrollToCurrentAyah(Ayah? currentAyah, List<Ayah> ayahs) {
     if (currentAyah == null || ayahs.isEmpty) return;
@@ -297,22 +307,20 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
       // The first ayah is already in view under the surah banner: scrolling
       // to it would push the banner out.
       if (index == 0) return;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final key = _itemKeys[index];
-        if (key?.currentContext != null) {
-          Scrollable.ensureVisible(
-            key!.currentContext!,
-            duration: const Duration(milliseconds: 600),
-            curve: Curves.easeInOutCubic,
-            alignment: 0.3,
-          );
-        }
-      });
+      _follower.bring(index, duration: const Duration(milliseconds: 600));
     }
   }
 
+  /// Opened from several screens, so it brings its own ads: the pinned
+  /// native, then the banner. The audio player sits above them.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PrayerScreenAds(
+    nativeType: ScreenAds.surahDetailCollap,
+    bannerType: ScreenAds.surahDetail,
+    child: Builder(builder: _buildPage),
+  );
+
+  Widget _buildPage(BuildContext context) {
     return Consumer<QuranProvider>(
       builder: (context, provider, child) {
         final ayahs = provider.ayahs;
@@ -331,21 +339,14 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
             extendBodyBehindAppBar: true,
             appBar: AppBaseAppBar(
               backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-              leadingWidth: 60,
-              leading: _HeaderButton(
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                child: Icon(
-                  AppIcons.arrowBackIosNew,
-                  color: textColor,
-                  size: 18,
-                ),
+              leading: AppBackButton(
                 onTap: () {
                   AnalyticsService().trackButtonTap(
                     'surah_detail',
                     'back',
                     params: {'surah_number': widget.surah.number},
                   );
-                  Navigator.pop(context);
+                  Navigator.maybePop(context);
                 },
               ),
               title: widget.surah.englishName,
@@ -382,292 +383,295 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                   )
                 : Stack(
                     children: [
-                      ListView.builder(
-                        controller: _listController,
-                        padding: EdgeInsets.fromLTRB(
-                          20,
-                          AppBaseAppBar.contentInset(context) + 20,
-                          20,
-                          showAudioPlayer ? 152 : 20,
-                        ),
-                        itemCount:
-                            ayahs.length + 1 + _nativeAdCount(ayahs.length),
-                        itemBuilder: (context, index) {
-                          if (index == 0) {
-                            final credit = _translationCredit;
-                            if (credit == null) {
+                      Listener(
+                        // A touch takes over from the jump to an ayah.
+                        onPointerDown: (_) => _follower.cancel(),
+                        child: ListView.builder(
+                          scrollCacheExtent: kListAdPrefetchExtent,
+                          controller: _listController,
+                          padding: EdgeInsets.fromLTRB(
+                            20,
+                            AppBaseAppBar.contentInset(context) + 20,
+                            20,
+                            showAudioPlayer ? 152 : 20,
+                          ),
+                          itemCount:
+                              ayahs.length + 1 + _nativeAdCount(ayahs.length),
+                          itemBuilder: (context, index) {
+                            if (index == 0) {
+                              final credit = _translationCredit;
+                              if (credit == null) {
+                                return Column(
+                                  children: [
+                                    _buildSurahBanner(),
+                                    _buildBismillah(),
+                                  ],
+                                );
+                              }
                               return Column(
                                 children: [
                                   _buildSurahBanner(),
                                   _buildBismillah(),
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 16),
+                                    child: Text(
+                                      credit,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: mutedColor,
+                                      ),
+                                    ),
+                                  ),
                                 ],
                               );
                             }
-                            return Column(
-                              children: [
-                                _buildSurahBanner(),
-                                _buildBismillah(),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 16),
-                                  child: Text(
-                                    credit,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      color: mutedColor,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            final contentIndex = index - 1;
+                            if (_isNativeAdSlot(contentIndex, ayahs.length)) {
+                              return _buildInlineNativeAd(isDark);
+                            }
+
+                            final ayahIndex = _ayahIndexForContentIndex(
+                              contentIndex,
+                              ayahs.length,
                             );
-                          }
-                          final contentIndex = index - 1;
-                          if (_isNativeAdSlot(contentIndex, ayahs.length)) {
-                            return _buildInlineNativeAd(isDark);
-                          }
+                            final ayah = ayahs[ayahIndex];
+                            final isPlaying =
+                                provider.currentAyah?.number == ayah.number &&
+                                provider.currentAyah?.surahNumber ==
+                                    ayah.surahNumber;
 
-                          final ayahIndex = _ayahIndexForContentIndex(
-                            contentIndex,
-                            ayahs.length,
-                          );
-                          final ayah = ayahs[ayahIndex];
-                          final isPlaying =
-                              provider.currentAyah?.number == ayah.number &&
-                              provider.currentAyah?.surahNumber ==
-                                  ayah.surahNumber;
+                            _itemKeys[ayahIndex] ??= GlobalKey();
 
-                          _itemKeys[ayahIndex] ??= GlobalKey();
-
-                          return AnimatedContainer(
-                            key: _itemKeys[ayahIndex],
-                            duration: const Duration(milliseconds: 400),
-                            margin: const EdgeInsets.only(bottom: 24),
-                            decoration: BoxDecoration(
-                              color: _highlightAyah == ayah.number
-                                  ? AppColors.emerald.withValues(alpha: .12)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 10,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.adaptiveAccent(
-                                      context,
-                                    ).withValues(alpha: isDark ? .16 : .12),
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: AppColors.adaptiveBorder(
+                            return AnimatedContainer(
+                              key: _itemKeys[ayahIndex],
+                              duration: const Duration(milliseconds: 400),
+                              margin: const EdgeInsets.only(bottom: 24),
+                              decoration: BoxDecoration(
+                                color: _highlightAyah == ayah.number
+                                    ? AppColors.emerald.withValues(alpha: .12)
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.adaptiveAccent(
                                         context,
-                                        alpha: .14,
+                                      ).withValues(alpha: isDark ? .16 : .12),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: AppColors.adaptiveBorder(
+                                          context,
+                                          alpha: .14,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 28,
-                                        height: 28,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.adaptiveAccent(
-                                            context,
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 28,
+                                          height: 28,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.adaptiveAccent(
+                                              context,
+                                            ),
+                                            shape: BoxShape.circle,
                                           ),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            '${ayah.number}',
-                                            style: TextStyle(
-                                              color: isDark
-                                                  ? AppColors.darkBackground
-                                                  : Colors.white,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.bold,
+                                          child: Center(
+                                            child: Text(
+                                              '${ayah.number}',
+                                              style: TextStyle(
+                                                color: isDark
+                                                    ? AppColors.darkBackground
+                                                    : Colors.white,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Flexible(
-                                        child: Text(
-                                          [
-                                            AppLocalizations.of(
-                                              context,
-                                            ).juzNumber(ayah.juz),
-                                            if (ayah.page != null)
+                                        const SizedBox(width: 10),
+                                        Flexible(
+                                          child: Text(
+                                            [
                                               AppLocalizations.of(
                                                 context,
-                                              ).pageNumber(ayah.page!),
-                                          ].join(' • '),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            color: mutedColor.withValues(
-                                              alpha: 0.82,
+                                              ).juzNumber(ayah.juz),
+                                              if (ayah.page != null)
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).pageNumber(ayah.page!),
+                                            ].join(' • '),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: mutedColor.withValues(
+                                                alpha: 0.82,
+                                              ),
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w700,
                                             ),
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700,
                                           ),
                                         ),
-                                      ),
-                                      const Spacer(),
-                                      IconButton(
-                                        icon: Icon(
-                                          provider.isBookmarked(ayah)
-                                              ? AppIcons.bookmark
-                                              : AppIcons.bookmarkBorder,
-                                          color: AppColors.emerald,
-                                          size: 20,
-                                        ),
-                                        onPressed: () {
-                                          AnalyticsService().trackButtonTap(
-                                            'surah_detail',
+                                        const Spacer(),
+                                        IconButton(
+                                          icon: AppIcon(
                                             provider.isBookmarked(ayah)
-                                                ? 'ayah_bookmark_remove'
-                                                : 'ayah_bookmark_add',
-                                            params: {
-                                              'surah_number':
-                                                  widget.surah.number,
-                                              'ayah': ayah.number,
-                                            },
-                                          );
-                                          provider.toggleBookmark(ayah);
-                                        },
-                                      ),
-                                      IconButton(
-                                        tooltip: AppLocalizations.of(
-                                          context,
-                                        ).shareAsImage,
-                                        icon: Icon(
-                                          Icons.ios_share_rounded,
-                                          color: AppColors.emerald,
-                                          size: 20,
+                                                ? AppIcons.bookmark
+                                                : AppIcons.bookmarkBorder,
+                                            color: AppColors.emerald,
+                                            size: 20,
+                                          ),
+                                          onPressed: () {
+                                            AnalyticsService().trackButtonTap(
+                                              'surah_detail',
+                                              provider.isBookmarked(ayah)
+                                                  ? 'ayah_bookmark_remove'
+                                                  : 'ayah_bookmark_add',
+                                              params: {
+                                                'surah_number':
+                                                    widget.surah.number,
+                                                'ayah': ayah.number,
+                                              },
+                                            );
+                                            provider.toggleBookmark(ayah);
+                                          },
                                         ),
-                                        onPressed: () => VerseSharePage.open(
-                                          context,
-                                          VerseShareContent(
-                                            arabic: ayah.text,
-                                            transliteration:
-                                                ayah.transliteration,
-                                            translation:
-                                                ayah.translation,
-                                            reference:
-                                                '${widget.surah.englishName} ${widget.surah.number}:${ayah.number}',
+                                        IconButton(
+                                          tooltip: AppLocalizations.of(
+                                            context,
+                                          ).shareAsImage,
+                                          icon: AppIcon(
+                                            Icons.ios_share_rounded,
+                                            color: AppColors.emerald,
+                                            size: 20,
+                                          ),
+                                          onPressed: () => VerseSharePage.open(
+                                            context,
+                                            VerseShareContent(
+                                              arabic: ayah.text,
+                                              transliteration:
+                                                  ayah.transliteration,
+                                              translation: ayah.translation,
+                                              reference:
+                                                  '${widget.surah.englishName} ${widget.surah.number}:${ayah.number}',
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      IconButton(
-                                        icon: Icon(
-                                          isPlaying && provider.isPlaying
-                                              ? AppIcons.pauseCircleFilled
-                                              : AppIcons.playCircleFill,
-                                          color: AppColors.emerald,
-                                          size: 24,
-                                        ),
-                                        onPressed: () {
-                                          AnalyticsService().trackButtonTap(
-                                            'surah_detail',
+                                        IconButton(
+                                          icon: AppIcon(
                                             isPlaying && provider.isPlaying
-                                                ? 'ayah_audio_pause'
-                                                : 'ayah_audio_play',
-                                            params: {
-                                              'surah_number':
-                                                  widget.surah.number,
-                                              'ayah': ayah.number,
-                                            },
-                                          );
-                                          provider.saveLastRead(
-                                            widget.surah,
-                                            ayah.number,
-                                          );
-                                          if (isPlaying) {
-                                            provider.togglePlay();
-                                          } else {
-                                            provider.playAyah(ayah);
-                                          }
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 20),
-                                GestureDetector(
-                                  onTap: _hideText
-                                      ? () => setState(() {
-                                          if (!_revealed.remove(ayahIndex)) {
-                                            _revealed.add(ayahIndex);
-                                          }
-                                        })
-                                      : null,
-                                  child: ImageFiltered(
-                                    enabled:
-                                        _hideText &&
-                                        !_revealed.contains(ayahIndex),
-                                    imageFilter: ImageFilter.blur(
-                                      sigmaX: 9,
-                                      sigmaY: 9,
+                                                ? AppIcons.pauseCircleFilled
+                                                : AppIcons.playCircleFill,
+                                            color: AppColors.emerald,
+                                            size: 24,
+                                          ),
+                                          onPressed: () {
+                                            AnalyticsService().trackButtonTap(
+                                              'surah_detail',
+                                              isPlaying && provider.isPlaying
+                                                  ? 'ayah_audio_pause'
+                                                  : 'ayah_audio_play',
+                                              params: {
+                                                'surah_number':
+                                                    widget.surah.number,
+                                                'ayah': ayah.number,
+                                              },
+                                            );
+                                            provider.saveLastRead(
+                                              widget.surah,
+                                              ayah.number,
+                                            );
+                                            if (isPlaying) {
+                                              provider.togglePlay();
+                                            } else {
+                                              provider.playAyah(ayah);
+                                            }
+                                          },
+                                        ),
+                                      ],
                                     ),
-                                    child: RecitedAyahText(
-                                      text: ayah.text,
-                                      surah: ayah.surahNumber,
-                                      ayah: ayah.number,
-                                      player:
-                                          isPlaying &&
-                                              provider.hasActiveAudioSession
-                                          ? provider.audioHandler.player
-                                          : null,
-                                      highlightColor: AppColors.adaptiveAccent(
-                                        context,
+                                  ),
+                                  const SizedBox(height: 20),
+                                  GestureDetector(
+                                    onTap: _hideText
+                                        ? () => setState(() {
+                                            if (!_revealed.remove(ayahIndex)) {
+                                              _revealed.add(ayahIndex);
+                                            }
+                                          })
+                                        : null,
+                                    child: ImageFiltered(
+                                      enabled:
+                                          _hideText &&
+                                          !_revealed.contains(ayahIndex),
+                                      imageFilter: ImageFilter.blur(
+                                        sigmaX: 9,
+                                        sigmaY: 9,
                                       ),
-                                      style: AppTypography.arabic(
+                                      child: RecitedAyahText(
+                                        text: ayah.text,
+                                        surah: ayah.surahNumber,
+                                        ayah: ayah.number,
+                                        player:
+                                            isPlaying &&
+                                                provider.hasActiveAudioSession
+                                            ? provider.audioHandler.player
+                                            : null,
+                                        highlightColor:
+                                            AppColors.adaptiveAccent(context),
+                                        style: AppTypography.arabic(
+                                          color: textColor,
+                                          size: 28,
+                                          height: 2.2,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  if (ayah.transliteration.isNotEmpty &&
+                                      !(_hideText &&
+                                          !_revealed.contains(ayahIndex))) ...[
+                                    const SizedBox(height: 14),
+                                    Text(
+                                      ayah.transliteration,
+                                      style: TextStyle(
+                                        fontSize: 15,
                                         color: textColor,
-                                        size: 28,
-                                        height: 2.2,
+                                        fontWeight: FontWeight.w700,
+                                        height: 1.45,
                                       ),
                                     ),
-                                  ),
-                                ),
-                                if (ayah.transliteration.isNotEmpty &&
-                                    !(_hideText &&
-                                        !_revealed.contains(ayahIndex))) ...[
-                                  const SizedBox(height: 14),
+                                  ],
+                                  const SizedBox(height: 16),
                                   Text(
-                                    ayah.transliteration,
+                                    _translations?[ayah.number] ??
+                                        ayah.translation,
                                     style: TextStyle(
-                                      fontSize: 15,
-                                      color: textColor,
-                                      fontWeight: FontWeight.w700,
-                                      height: 1.45,
+                                      fontSize: 16,
+                                      color: mutedColor,
+                                      height: 1.5,
                                     ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Divider(
+                                    color: isDark
+                                        ? AppColors.softGold.withValues(
+                                            alpha: .16,
+                                          )
+                                        : Colors.black12,
                                   ),
                                 ],
-                                const SizedBox(height: 16),
-                                Text(
-                                  _translations?[ayah.number] ??
-                                      ayah.translation,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: mutedColor,
-                                    height: 1.5,
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                Divider(
-                                  color: isDark
-                                      ? AppColors.softGold.withValues(
-                                          alpha: .16,
-                                        )
-                                      : Colors.black12,
-                                ),
-                              ],
-                            ),
-                          );
-                        },
+                              ),
+                            );
+                          },
+                        ),
                       ),
                       if (provider.hifz != null)
                         Positioned(
@@ -703,13 +707,6 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
     Color mutedColor,
   ) {
     final ayah = provider.currentAyah!;
-    final duration = provider.duration;
-    final position = provider.position;
-    final hasDuration = duration > Duration.zero;
-    final sliderMax = hasDuration ? duration.inMilliseconds.toDouble() : 1.0;
-    final sliderValue = hasDuration
-        ? math.min(position.inMilliseconds.toDouble(), sliderMax)
-        : 0.0;
     final surface = isDark ? AppColors.darkSurface : Colors.white;
     final accent = AppColors.adaptiveAccent(context);
 
@@ -742,7 +739,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                       color: accent.withValues(alpha: isDark ? .18 : .10),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(AppIcons.graphicEq, color: accent),
+                    child: AppIcon(AppIcons.graphicEq, color: accent),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -788,57 +785,16 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                       );
                       unawaited(provider.stopAudio());
                     },
-                    icon: Icon(AppIcons.close, color: mutedColor, size: 20),
+                    icon: AppIcon(AppIcons.close, color: mutedColor, size: 20),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  Text(
-                    _formatDuration(position),
-                    style: AppTypography.caption(
-                      context,
-                      color: mutedColor,
-                      size: 10,
-                    ),
-                  ),
-                  Expanded(
-                    child: SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        trackHeight: 3,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 6,
-                        ),
-                        overlayShape: const RoundSliderOverlayShape(
-                          overlayRadius: 14,
-                        ),
-                        activeTrackColor: accent,
-                        inactiveTrackColor: accent.withValues(alpha: .16),
-                        thumbColor: accent,
-                        overlayColor: accent.withValues(alpha: .12),
-                      ),
-                      child: Slider(
-                        value: sliderValue,
-                        min: 0,
-                        max: sliderMax,
-                        onChanged: hasDuration
-                            ? (value) => provider.seek(
-                                Duration(milliseconds: value.round()),
-                              )
-                            : null,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    _formatDuration(duration),
-                    style: AppTypography.caption(
-                      context,
-                      color: mutedColor,
-                      size: 10,
-                    ),
-                  ),
-                ],
+              _PlaybackProgress(
+                player: provider.audioPlayer,
+                accent: accent,
+                mutedColor: mutedColor,
+                onSeek: provider.seek,
               ),
               const SizedBox(height: 2),
               Row(
@@ -887,7 +843,7 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
                       child: SizedBox(
                         width: 48,
                         height: 48,
-                        child: Icon(
+                        child: AppIcon(
                           provider.isPlaying
                               ? AppIcons.pause
                               : AppIcons.playArrow,
@@ -950,19 +906,12 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
     return IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      icon: Icon(icon, size: 26),
+      icon: AppIcon(icon, size: 26),
       color: AppColors.adaptiveAccent(context),
       disabledColor: AppColors.adaptiveSecondaryText(
         context,
       ).withValues(alpha: .34),
     );
-  }
-
-  String _formatDuration(Duration duration) {
-    final totalSeconds = duration.inSeconds;
-    final minutes = totalSeconds ~/ 60;
-    final seconds = totalSeconds % 60;
-    return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
   /// The surah's name in an ornamental frame at the head of the text, as
@@ -1078,26 +1027,141 @@ class _SurahDetailPageState extends State<SurahDetailPage> {
   }
 
   Widget _buildInlineNativeAd(bool isDark) {
-    return BaseNativeAd(
-      type: ScreenAds.quranDetailList,
-      // Tall enough for the small template's two text lines and full CTA.
-      height: 132,
-      margin: const EdgeInsets.only(bottom: 24),
-      decoration: BoxDecoration(
-        // Same grey as the template, so the shimmer and the ad match.
-        color: kAdBackground,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: AppColors.adaptiveBorder(context, alpha: .12),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? .20 : .05),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
+    return Builder(
+      builder: (slot) => BaseNativeAd(
+        type: ScreenAds.quranDetailList,
+        onUnavailable: () => _follower.onSlotCollapsing(slot),
+        height: kListNativeHeight,
+        margin: const EdgeInsets.only(bottom: 24),
+        decoration: BoxDecoration(
+          // Same grey as the template, so the shimmer and the ad match.
+          color: kAdBackground,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: AppColors.adaptiveBorder(context, alpha: .12),
           ),
-        ],
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? .20 : .05),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+/// Time, seek bar and length of the ayah playing. Listens to the player
+/// itself, a few times a second, so the position does not rebuild the page.
+class _PlaybackProgress extends StatefulWidget {
+  const _PlaybackProgress({
+    required this.player,
+    required this.accent,
+    required this.mutedColor,
+    required this.onSeek,
+  });
+
+  final AudioPlayer player;
+  final Color accent;
+  final Color mutedColor;
+  final ValueChanged<Duration> onSeek;
+
+  @override
+  State<_PlaybackProgress> createState() => _PlaybackProgressState();
+}
+
+class _PlaybackProgressState extends State<_PlaybackProgress> {
+  late Stream<Duration> _position;
+
+  @override
+  void initState() {
+    super.initState();
+    _position = _positionOf(widget.player);
+  }
+
+  @override
+  void didUpdateWidget(_PlaybackProgress old) {
+    super.didUpdateWidget(old);
+    if (old.player != widget.player) _position = _positionOf(widget.player);
+  }
+
+  static Stream<Duration> _positionOf(AudioPlayer player) =>
+      player.createPositionStream(
+        minPeriod: const Duration(milliseconds: 250),
+        maxPeriod: const Duration(milliseconds: 250),
+      );
+
+  static String _format(Duration duration) {
+    final totalSeconds = duration.inSeconds;
+    final minutes = totalSeconds ~/ 60;
+    final seconds = totalSeconds % 60;
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final player = widget.player;
+    final accent = widget.accent;
+    final labelStyle = AppTypography.caption(
+      context,
+      color: widget.mutedColor,
+      size: 10,
+    );
+    return StreamBuilder<Duration?>(
+      stream: player.durationStream,
+      initialData: player.duration,
+      builder: (context, durationSnap) {
+        final duration = durationSnap.data ?? Duration.zero;
+        return StreamBuilder<Duration>(
+          stream: _position,
+          initialData: player.position,
+          builder: (context, positionSnap) {
+            final position = positionSnap.data ?? Duration.zero;
+            final hasDuration = duration > Duration.zero;
+            final sliderMax = hasDuration
+                ? duration.inMilliseconds.toDouble()
+                : 1.0;
+            final sliderValue = hasDuration
+                ? math.min(position.inMilliseconds.toDouble(), sliderMax)
+                : 0.0;
+            return Row(
+              children: [
+                Text(_format(position), style: labelStyle),
+                Expanded(
+                  child: SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      trackHeight: 3,
+                      thumbShape: const RoundSliderThumbShape(
+                        enabledThumbRadius: 6,
+                      ),
+                      overlayShape: const RoundSliderOverlayShape(
+                        overlayRadius: 14,
+                      ),
+                      activeTrackColor: accent,
+                      inactiveTrackColor: accent.withValues(alpha: .16),
+                      thumbColor: accent,
+                      overlayColor: accent.withValues(alpha: .12),
+                    ),
+                    child: Slider(
+                      value: sliderValue,
+                      min: 0,
+                      max: sliderMax,
+                      onChanged: hasDuration
+                          ? (value) => widget.onSeek(
+                              Duration(milliseconds: value.round()),
+                            )
+                          : null,
+                    ),
+                  ),
+                ),
+                Text(_format(duration), style: labelStyle),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }
@@ -1154,7 +1218,7 @@ class _SurahDownloadButton extends StatelessWidget {
           return _HeaderButton(
             tooltip: l10n.offlineAvailable,
             onTap: () => QuranDownloadsPage.open(context),
-            child: Icon(
+            child: AppIcon(
               AppIcons.offlinePin,
               color: AppColors.adaptiveAccent(context),
               size: 20,
@@ -1164,7 +1228,7 @@ class _SurahDownloadButton extends StatelessWidget {
         return _HeaderButton(
           tooltip: l10n.offlineDownloadAudio,
           onTap: () => _download(context),
-          child: Icon(AppIcons.download, color: color, size: 20),
+          child: AppIcon(AppIcons.download, color: color, size: 20),
         );
       },
     );
@@ -1258,7 +1322,7 @@ class _ReciterChipState extends State<_ReciterChip>
               visualDensity: VisualDensity.compact,
             ),
             onPressed: _open,
-            icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+            icon: const AppIcon(Icons.record_voice_over_rounded, size: 18),
             label: Text(
               name,
               maxLines: 1,
@@ -1337,7 +1401,7 @@ class _AudioSettingsButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 18, color: color),
+              AppIcon(icon, size: 18, color: color),
               if (label != null) ...[
                 const SizedBox(width: 4),
                 Text(

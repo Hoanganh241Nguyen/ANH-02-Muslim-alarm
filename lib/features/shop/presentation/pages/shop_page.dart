@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/ads/ads_service.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/iap_service.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -14,6 +15,7 @@ import '../../../../core/widgets/tool_page.dart';
 import '../../../skins/presentation/pages/skin_page.dart';
 import '../widgets/purchase_result_dialog.dart';
 import '../../../../core/services/premium_service.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class ShopPage extends StatefulWidget {
   const ShopPage({super.key, this.initialProductId});
@@ -42,6 +44,8 @@ class _ShopPageState extends State<ShopPage> {
   @override
   void initState() {
     super.initState();
+    // Closing the shop back to Home: no interstitial right after it.
+    AdsService.instance.claimNextExit();
     _selectedId = widget.initialProductId ?? _selectedId;
     _initIAP();
   }
@@ -112,11 +116,11 @@ class _ShopPageState extends State<ShopPage> {
       primaryLabel: opensSkins ? l10n.iapChooseTheme : null,
     );
     _resultShowing = false;
-    if (!mounted || !opensSkins || action != PurchaseResultAction.primary) {
-      return;
-    }
+    if (!mounted) return;
+    // Bought: nothing left to sell here, so the paywall closes at once.
     final navigator = Navigator.of(context);
     navigator.pop();
+    if (!opensSkins || action != PurchaseResultAction.primary) return;
     // Opened from the skins page: going back lands there already.
     final fromSkins =
         widget.initialProductId != null &&
@@ -269,7 +273,17 @@ class _ShopPageState extends State<ShopPage> {
                     children: [
                       IconButton(
                         onPressed: () => Navigator.pop(context),
-                        icon: Icon(AppIcons.close, color: text),
+                        // Round outline so the way out is easy to see.
+                        style: IconButton.styleFrom(
+                          shape: CircleBorder(
+                            side: BorderSide(
+                              color: text.withValues(alpha: .55),
+                              width: 1.4,
+                            ),
+                          ),
+                          backgroundColor: Colors.black.withValues(alpha: .2),
+                        ),
+                        icon: AppIcon(AppIcons.close, color: text, size: 20),
                         tooltip: MaterialLocalizations.of(
                           context,
                         ).closeButtonTooltip,
@@ -423,6 +437,33 @@ class _ShopPageState extends State<ShopPage> {
                         textAlign: TextAlign.center,
                         style: TextStyle(color: muted, fontSize: 11.5),
                       ),
+                      // Debug builds only: test the purchase flow without
+                      // paying. Never in a release build.
+                      if (kDebugMode)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            TextButton.icon(
+                              onPressed: () => _iapService
+                                  .debugSimulatePurchase(selected.id),
+                              icon: const AppIcon(Icons.bug_report, size: 16),
+                              label: const Text('DEBUG: Mua thành công'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.redAccent,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () async {
+                                await _iapService.debugResetPurchases();
+                                if (mounted) setState(() {});
+                              },
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.redAccent,
+                              ),
+                              child: const Text('Reset'),
+                            ),
+                          ],
+                        ),
                     ],
                   ),
                 ),
@@ -539,7 +580,11 @@ class _Hero extends StatelessWidget {
               ),
             ],
           ),
-          child: SvgPicture.asset('assets/images/icon/nav/ic_premium.svg'),
+          child: AppIcon(
+            Icons.workspace_premium_rounded,
+            color: AppColors.softGold,
+            size: 28,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
@@ -677,7 +722,7 @@ class _PlanTile extends StatelessWidget {
                               ),
                             ),
                             child: selected
-                                ? Icon(
+                                ? AppIcon(
                                     Icons.check_rounded,
                                     size: 16,
                                     color: onAccent,
@@ -838,7 +883,7 @@ class _BenefitsCard extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: accent.withValues(alpha: isDark ? .16 : .1),
                     ),
-                    child: Icon(icon, color: accent, size: 15),
+                    child: AppIcon(icon, color: accent, size: 15),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -852,7 +897,7 @@ class _BenefitsCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Icon(AppIcons.checkCircle, color: accent, size: 17),
+                  AppIcon(AppIcons.checkCircle, color: accent, size: 17),
                 ],
               ),
             ),

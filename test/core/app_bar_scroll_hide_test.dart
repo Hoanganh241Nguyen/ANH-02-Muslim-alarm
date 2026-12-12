@@ -25,14 +25,14 @@ void main() {
   double barHeight(WidgetTester t) =>
       t.getSize(find.byType(CollapsibleAppBar)).height;
 
-  testWidgets('hides on scroll down, returns on scroll up', (t) async {
+  testWidgets('stays on screen while the user scrolls', (t) async {
     final controller = ScrollController();
     await t.pumpWidget(page(controller));
     expect(barHeight(t), 64);
 
     await t.drag(find.byType(ListView), const Offset(0, -300));
     await t.pumpAndSettle();
-    expect(barHeight(t), 0);
+    expect(barHeight(t), 64);
 
     await t.drag(find.byType(ListView), const Offset(0, 60));
     await t.pumpAndSettle();

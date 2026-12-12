@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "ગોપનીયતા પસંદગીઓ",
   "privacyPolicy": "ગોપનીયતા નીતિ",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1290,6 +1291,7 @@
   "calibratingCompass": "કેલિબ્રેટ થઈ રહ્યું છે… તમારો ફોન 8 ના આકારમાં ફેરવો",
   "exploreMore": "શોધો",
   "dailyToolkit": "દૈનિક ઇસ્લામિક સાધનો",
+  "toolkitMore": "More",
   "namesOfAllah": "અલ્લાહના 99 નામો",
   "asmaUlHusna": "અસ્મા ઉલ-હુસ્ના",
   "searchNames": "નામ અથવા અર્થ શોધો",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "બધી થીમ અને તસ્બીહ મણકા અનલૉક થયા",
   "iapChooseTheme": "થીમ પસંદ કરો",
   "hifzGuide": "યાદ કરવા અહીં ટેપ કરો: આયતો ફરી ફરી સાંભળો અને પોતાની ચકાસણી માટે લખાણ છુપાવો",
-  "gotIt": "સમજાયું"
+  "gotIt": "સમજાયું",
+  "alarmVibrateOnly": "આ નમાઝ માટે ફક્ત વાઇબ્રેટ",
+  "prayerAlertQuestion": "નમાઝના સમયની જાણ કેવી રીતે કરવી?",
+  "prayerAlertAdhan": "અઝાન",
+  "prayerAlertChangeLater": "તમે હોમ પર દરેક નમાઝ માટે આ બદલી શકો છો.",
+  "inviteFriends": "મિત્રોને આમંત્રણ આપો",
+  "inviteFriendsSubtitle": "જે દિવસે આમંત્રણ આપો, તે દિવસે {points} પોઈન્ટ મેળવો",
+  "inviteSheetTitle": "મિત્રોને આમંત્રણ આપો, પોઈન્ટ કમાઓ",
+  "inviteRewardYou": "તમે, દિવસમાં એક વાર",
+  "inviteRewardFriend": "તમારો મિત્ર, ઇન્સ્ટોલ કરે ત્યારે",
+  "inviteDoneToday": "આજે મળી ગયું, કાલે ફરી આવો",
+  "inviteSheetBody": "Quran Pro શેર કરો જેથી તમારા મિત્રો કોઈ નમાઝ ન ચૂકે. પોઈન્ટથી થીમ અને તસ્બીહના મણકા અનલૉક થાય છે.",
+  "inviteShareButton": "આમંત્રણ લિંક શેર કરો",
+  "inviteShareMessage": "અસ્સલામુ અલૈકુમ! હું અઝાન, કિબ્લા અને કુરાન સાથે નમાઝના સમય માટે Quran Pro વાપરું છું. મારી લિંકથી ઇન્સ્ટોલ કરો અને {points} મફત પોઈન્ટ મેળવો: {link}",
+  "inviteWelcomeTitle": "તમારા મિત્ર તરફથી સ્વાગત ભેટ",
+  "pointsTaskInvite": "મિત્રને આમંત્રણ આપો",
+  "appNewsSetting": "ઍપ સમાચાર",
+  "appNewsSettingSubtitle": "ઍપ અપડેટ અને ક્યારેક રિમાઇન્ડર"
 }

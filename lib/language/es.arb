@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Opciones de privacidad",
   "privacyPolicy": "Política de privacidad",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Calibrando… mueve el teléfono dibujando un 8",
   "exploreMore": "Explorar",
   "dailyToolkit": "Herramientas islámicas diarias",
+  "toolkitMore": "Más",
   "namesOfAllah": "Los 99 Nombres de Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Buscar nombres o significados",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Día de Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Las fechas Hijri se calculan (Umm al-Qura) y pueden diferir en un día del avistamiento lunar local.",
+  "calendarHijri": "Hégira",
+  "calendarGregorian": "Gregoriano",
   "holyMessageText1": "Los mejores de ustedes son quienes tienen los mejores modales y carácter. (Sahih Bukhari)",
   "holyMessageText2": "Allah no mira vuestras apariencias ni vuestras posesiones, sino que mira vuestros corazones y vuestras obras. (Muslim)",
   "holyMessageText3": "Las obras más amadas por Allah son las más constantes, aunque sean pequeñas. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Todos los temas y cuentas de tasbih desbloqueados",
   "iapChooseTheme": "Elige un tema",
   "hifzGuide": "Toca aquí para memorizar: repite las aleyas y oculta el texto para ponerte a prueba",
-  "gotIt": "Entendido"
+  "gotIt": "Entendido",
+  "alarmVibrateOnly": "Solo vibrar en esta oración",
+  "prayerAlertQuestion": "¿Cómo quieres que te avisen las horas de oración?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Puedes cambiarlo para cada oración en Inicio.",
+  "inviteFriends": "Invitar amigos",
+  "inviteFriendsSubtitle": "Consigue {points} puntos cada día que invites",
+  "inviteSheetTitle": "Invita amigos, gana puntos",
+  "inviteRewardYou": "Tú, una vez al día",
+  "inviteRewardFriend": "Tu amigo, al instalarla",
+  "inviteDoneToday": "Recibido hoy, vuelve mañana",
+  "inviteSheetBody": "Comparte Quran Pro para que tus amigos nunca se pierdan una oración. Los puntos desbloquean temas y cuentas de tasbih.",
+  "inviteShareButton": "Compartir enlace de invitación",
+  "inviteShareMessage": "¡Assalamu alaikum! Uso Quran Pro para los horarios de oración con adhan, alquibla y el Corán. Instálala con mi enlace y consigue {points} puntos gratis: {link}",
+  "inviteWelcomeTitle": "Un regalo de bienvenida de tu amigo",
+  "pointsTaskInvite": "Invitar a un amigo",
+  "appNewsSetting": "Novedades de la app",
+  "appNewsSettingSubtitle": "Actualizaciones y recordatorios ocasionales"
 }

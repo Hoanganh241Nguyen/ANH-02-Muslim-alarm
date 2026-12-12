@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "സ്വകാര്യതാ ഓപ്ഷനുകൾ",
   "privacyPolicy": "സ്വകാര്യതാ നയം",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ഏകദേശ സ്ഥലം",
   "exploreMore": "പര്യവേക്ഷണം",
   "dailyToolkit": "ദൈനംദിന ഇസ്ലാമിക ഉപകരണങ്ങൾ",
+  "toolkitMore": "More",
   "namesOfAllah": "അല്ലാഹുവിന്റെ 99 നാമങ്ങൾ",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "പേരുകളോ അർത്ഥങ്ങളോ തിരയുക",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "എല്ലാ തീമുകളും തസ്ബീഹ് മുത്തുകളും അൺലോക്ക് ചെയ്തു",
   "iapChooseTheme": "ഒരു തീം തിരഞ്ഞെടുക്കുക",
   "hifzGuide": "മനഃപാഠമാക്കാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക: ആയത്തുകൾ ആവർത്തിക്കുക, സ്വയം പരിശോധിക്കാൻ എഴുത്ത് മറയ്ക്കുക",
-  "gotIt": "മനസ്സിലായി"
+  "gotIt": "മനസ്സിലായി",
+  "alarmVibrateOnly": "ഈ നമസ്കാരത്തിന് വൈബ്രേറ്റ് മാത്രം",
+  "prayerAlertQuestion": "നമസ്കാര സമയം എങ്ങനെ അറിയിക്കണം?",
+  "prayerAlertAdhan": "ബാങ്ക്",
+  "prayerAlertChangeLater": "ഹോമിൽ ഓരോ നമസ്കാരത്തിനും ഇത് മാറ്റാം.",
+  "inviteFriends": "സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ",
+  "inviteFriendsSubtitle": "ക്ഷണിക്കുന്ന ഓരോ ദിവസവും {points} പോയിന്റ് നേടൂ",
+  "inviteSheetTitle": "സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ, പോയിന്റ് നേടൂ",
+  "inviteRewardYou": "നിങ്ങൾ, ദിവസം ഒരിക്കൽ",
+  "inviteRewardFriend": "നിങ്ങളുടെ സുഹൃത്ത്, ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ",
+  "inviteDoneToday": "ഇന്ന് ലഭിച്ചു, നാളെ വീണ്ടും വരൂ",
+  "inviteSheetBody": "നിങ്ങളുടെ സുഹൃത്തുക്കൾക്ക് ഒരു നമസ്കാരവും നഷ്ടമാകാതിരിക്കാൻ Quran Pro പങ്കിടൂ. പോയിന്റുകൾ തീമുകളും തസ്ബീഹ് മണികളും അൺലോക്ക് ചെയ്യുന്നു.",
+  "inviteShareButton": "ക്ഷണ ലിങ്ക് പങ്കിടൂ",
+  "inviteShareMessage": "അസ്സലാമു അലൈക്കും! ബാങ്ക്, ഖിബ്‌ല, ഖുർആൻ എന്നിവയോടൊപ്പം നമസ്കാര സമയങ്ങൾക്കായി ഞാൻ Quran Pro ഉപയോഗിക്കുന്നു. എന്റെ ലിങ്ക് വഴി ഇൻസ്റ്റാൾ ചെയ്ത് {points} സൗജന്യ പോയിന്റ് നേടൂ: {link}",
+  "inviteWelcomeTitle": "നിങ്ങളുടെ സുഹൃത്തിൽ നിന്നുള്ള സ്വാഗത സമ്മാനം",
+  "pointsTaskInvite": "ഒരു സുഹൃത്തിനെ ക്ഷണിക്കൂ",
+  "appNewsSetting": "ആപ്പ് വാർത്തകൾ",
+  "appNewsSettingSubtitle": "ആപ്പ് അപ്‌ഡേറ്റുകളും ഇടയ്ക്കിടെ ഓർമ്മപ്പെടുത്തലുകളും"
 }

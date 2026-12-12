@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../constants/app_icons.dart';
+import 'ad_collapse_button.dart';
+import 'ad_gaps.dart';
 import 'ad_preloader.dart';
 import 'ad_shimmer.dart';
 import 'ad_unit_ids.dart';
 import 'ads_service.dart';
 import 'base_native_ad.dart';
+import '../offline/offline_gate.dart';
 
 /// Where the Home native stands, so Main can lay out around it.
 enum HomeNativeStatus {
@@ -40,10 +42,8 @@ class HomeNativeOverlay extends StatefulWidget {
   /// The "high" template: header, media and full-width CTA.
   static const double adHeight = 300;
 
-  static const double _bottomGap = 8;
-
   /// Height Home must keep free at its bottom while the ad shows.
-  static const double reservedHeight = adHeight + _bottomGap + 8;
+  static const double reservedHeight = adHeight + 8;
 
   /// After the user collapses the ad, it stays away at least this long, even
   /// if they leave Home and come back sooner: the banner shows meanwhile,
@@ -52,14 +52,24 @@ class HomeNativeOverlay extends StatefulWidget {
 
   static DateTime? _lastClosedByUser;
 
-  /// Set by Main when an interstitial showed on the way back to Home: no
-  /// native this visit, only the banner. Cleared when the user leaves Home.
-  static bool skipNext = false;
+  /// Main tells it when an interstitial showed on the way back to Home: no
+  /// native then, only the banner, until the user has stayed on Home for
+  /// [RemoteConfigService.homeNativeAfterInter] (Main sets [HomeNativeInterGate.onReady]
+  /// to bring the native back). Leaving Home clears it.
+  static final HomeNativeInterGate interGate = HomeNativeInterGate(
+    onReady: () {},
+  );
+
+  static bool get skipNext => interGate.skipNative;
 
   /// What a new overlay starts as: pending (it will try to load) unless ads
   /// are off or the user closed the last one under [minGapAfterClose] ago.
   static HomeNativeStatus initialStatus() {
-    if (!AdsService.instance.enabled || skipNext) return HomeNativeStatus.done;
+    if (!AdsService.instance.enabled ||
+        skipNext ||
+        !OfflineGate.instance.online.value) {
+      return HomeNativeStatus.done;
+    }
     return _gapLeft() > Duration.zero
         ? HomeNativeStatus.done
         : HomeNativeStatus.pending;
@@ -109,6 +119,17 @@ class HomeNativeOverlay extends StatefulWidget {
 class _HomeNativeOverlayState extends State<HomeNativeOverlay> {
   Timer? _timeout;
   Timer? _gapTimer;
+  Timer? _leaveTimer;
+
+  /// The card slides down and fades before the slot is given up, so a
+  /// failed load (or a close) does not make the shimmer vanish in one frame.
+  bool _leaving = false;
+
+  /// A failed load: BaseNativeAd drops its shimmer at once, so the card
+  /// shows its own shimmer while it slides out.
+  bool _leavingFromShimmer = false;
+
+  static const Duration _leaveDuration = Duration(milliseconds: 280);
 
   HomeNativeStatus get _status => HomeNativeOverlay.status.value;
 
@@ -155,96 +176,108 @@ class _HomeNativeOverlayState extends State<HomeNativeOverlay> {
   void dispose() {
     _timeout?.cancel();
     _gapTimer?.cancel();
+    _leaveTimer?.cancel();
     super.dispose();
   }
 
   void _close() {
     _timeout?.cancel();
+    if (_leaving || _status == HomeNativeStatus.done) return;
+    // The slot is given up at once (Home eases its padding back and the
+    // banner starts) while the card slides out on top.
+    _leavingFromShimmer = _status == HomeNativeStatus.pending;
+    if (mounted) _leaving = true;
     _status = HomeNativeStatus.done;
+    if (!mounted) return;
+    _leaveTimer = Timer(_leaveDuration, () {
+      if (mounted) setState(() => _leaving = false);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_status == HomeNativeStatus.done) return const SizedBox.shrink();
-    final showing = _status == HomeNativeStatus.showing;
+    if (_status == HomeNativeStatus.done && !_leaving) {
+      return const SizedBox.shrink();
+    }
     return Align(
       alignment: Alignment.bottomCenter,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          12,
-          0,
-          12,
-          HomeNativeOverlay._bottomGap,
-        ),
-        child: DecoratedBox(
-          // The card (shimmer while loading, then the ad) is there from the
-          // start of the round.
-          decoration: BoxDecoration(
-            color: kAdBackground,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x59000000),
-                blurRadius: 18,
-                offset: Offset(0, -4),
-              ),
-            ],
-          ),
-          child: Stack(
-            children: [
-              BaseNativeAd(
-                type: ScreenAds.home,
-                height: HomeNativeOverlay.adHeight,
-                decoration: BoxDecoration(
-                  color: kAdBackground,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                // The launch preload is a single request; one bad response
-                // used to leave Home with only its banner for the session.
-                retries: 2,
-                onLoaded: () {
-                  _timeout?.cancel();
-                  _status = HomeNativeStatus.showing;
-                },
-                onUnavailable: _close,
-              ),
-              // Level with the headline, in the room the template keeps at
-              // the end of its header row (headerEndInsetDp), so it covers
-              // none of the ad.
-              if (showing)
-                Positioned(
-                  top: HomeNativeOverlayLayout.buttonTop,
-                  right: HomeNativeOverlayLayout.buttonRight,
-                  child: Semantics(
-                    button: true,
-                    label: MaterialLocalizations.of(context).closeButtonTooltip,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () {
-                        HomeNativeOverlay._lastClosedByUser = DateTime.now();
-                        _close();
-                      },
-                      child: Container(
-                        width: HomeNativeOverlayLayout.buttonSize,
-                        height: HomeNativeOverlayLayout.buttonSize,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0x33111827)),
-                        ),
-                        child: const Icon(
-                          AppIcons.expandMore,
-                          color: Color(0xFF374151),
-                          size: 20,
-                        ),
-                      ),
-                    ),
+      child: IgnorePointer(
+        ignoring: _leaving,
+        child: AnimatedSlide(
+          offset: _leaving ? const Offset(0, .35) : Offset.zero,
+          duration: _leaveDuration,
+          curve: Curves.easeInCubic,
+          child: AnimatedOpacity(
+            opacity: _leaving ? 0 : 1,
+            duration: _leaveDuration,
+            curve: Curves.easeIn,
+            child: DecoratedBox(
+              // The card (shimmer while loading, then the ad) is there from the
+              // start of the round.
+              decoration: BoxDecoration(
+                color: kAdBackground,
+                borderRadius: kPinnedAdRadius,
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x59000000),
+                    blurRadius: 18,
+                    offset: Offset(0, -4),
                   ),
-                ),
-            ],
+                ],
+              ),
+              child: Stack(
+                children: [
+                  if (_leaving && _leavingFromShimmer)
+                    AdShimmer(
+                      height: HomeNativeOverlay.adHeight,
+                      borderRadius: kPinnedAdRadius,
+                      layout: AdShimmerLayout.high,
+                      headerEndInset: HomeNativeOverlayLayout.headerEndInset,
+                    )
+                  else
+                    BaseNativeAd(
+                      type: ScreenAds.home,
+                      height: HomeNativeOverlay.adHeight,
+                      decoration: BoxDecoration(
+                        color: kAdBackground,
+                        borderRadius: kPinnedAdRadius,
+                      ),
+                      // The launch preload is a single request; one bad response
+                      // used to leave Home with only its banner for the session.
+                      retries: 2,
+                      onLoaded: () {
+                        _timeout?.cancel();
+                        _status = HomeNativeStatus.showing;
+                      },
+                      onUnavailable: _close,
+                    ),
+                  // Over the shimmer too, so the user can put the ad away
+                  // without waiting for it to load.
+                  AdCollapseButton(
+                    onTap: () {
+                      HomeNativeOverlay._lastClosedByUser = DateTime.now();
+                      _close();
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// The strip of the system navigation bar under a pinned native, in the ad's
+/// color: the card reaches the bottom edge of the screen while its call to
+/// action stays clear of the system's buttons and gestures.
+class PinnedAdFooter extends StatelessWidget {
+  const PinnedAdFooter({super.key});
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: kAdBackground,
+    child: SafeArea(top: false, child: const SizedBox(width: double.infinity)),
+  );
 }

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Voľby ochrany súkromia",
   "privacyPolicy": "Zásady ochrany osobných údajov",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Odhadovaná poloha",
   "exploreMore": "Preskúmať",
   "dailyToolkit": "Denné islamské nástroje",
+  "toolkitMore": "More",
   "namesOfAllah": "99 mien Alláha",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Hľadať mená alebo významy",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Všetky témy a korálky tasbihu odomknuté",
   "iapChooseTheme": "Vyberte tému",
   "hifzGuide": "Ťuknutím sem sa učte naspamäť: opakujte ájy a skryte text, aby ste sa preverili",
-  "gotIt": "Rozumiem"
+  "gotIt": "Rozumiem",
+  "alarmVibrateOnly": "Iba vibrácie pre túto modlitbu",
+  "prayerAlertQuestion": "Ako vás majú upozorňovať časy modlitieb?",
+  "prayerAlertAdhan": "Azán",
+  "prayerAlertChangeLater": "Pri každej modlitbe to môžete zmeniť na domovskej obrazovke.",
+  "inviteFriends": "Pozvať priateľov",
+  "inviteFriendsSubtitle": "Získajte {points} bodov za každý deň, keď pozvete",
+  "inviteSheetTitle": "Pozvite priateľov, získajte body",
+  "inviteRewardYou": "Vy, raz denne",
+  "inviteRewardFriend": "Váš priateľ, po inštalácii",
+  "inviteDoneToday": "Dnes získané, vráťte sa zajtra",
+  "inviteSheetBody": "Zdieľajte Quran Pro, aby vaši priatelia nezmeškali žiadnu modlitbu. Body odomykajú vzhľady a korálky na tasbíh.",
+  "inviteShareButton": "Zdieľať odkaz s pozvánkou",
+  "inviteShareMessage": "Assalamu alajkum! Používam Quran Pro na časy modlitieb s adhánom, qiblou a Koránom. Nainštaluj si ho cez môj odkaz a získaj {points} bodov zadarmo: {link}",
+  "inviteWelcomeTitle": "Uvítací darček od priateľa",
+  "pointsTaskInvite": "Pozvať priateľa",
+  "appNewsSetting": "Novinky v aplikácii",
+  "appNewsSettingSubtitle": "Aktualizácie aplikácie a občasné pripomienky"
 }

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Kev xaiv ntiag tug",
   "privacyPolicy": "Txoj Cai Tswj Ntiag Tug",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Qhov chaw kwv yees",
   "exploreMore": "Tshawb nrhiav",
   "dailyToolkit": "Cov cuab yeej Islam txhua hnub",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Lub Npe ntawm Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Nrhiav npe lossis lub ntsiab lus",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Tag nrho cov ntsiab lus thiab tasbih hlaws qhib lawm",
   "iapChooseTheme": "Xaiv ib lub ntsiab lus",
   "hifzGuide": "Coj ntawm no los cim: rov hais cov ayah thiab muab cov ntawv zais los sim koj tus kheej",
-  "gotIt": "Paub lawm"
+  "gotIt": "Paub lawm",
+  "alarmVibrateOnly": "Tsuas co rau qhov kev thov Vajtswv no",
+  "prayerAlertQuestion": "Lub sijhawm thov Vajtswv yuav ceeb toom koj li cas?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Koj hloov tau qhov no rau txhua lub sijhawm ntawm nplooj tsev.",
+  "inviteFriends": "Caw phooj ywg",
+  "inviteFriendsSubtitle": "Tau {points} Qhab nia txhua hnub koj caw",
+  "inviteSheetTitle": "Caw phooj ywg, tau Qhab nia",
+  "inviteRewardYou": "Koj, ib hnub ib zaug",
+  "inviteRewardFriend": "Koj tus phooj ywg, thaum lawv nruab",
+  "inviteDoneToday": "Tau txais hnub no lawm, tag kis rov los",
+  "inviteSheetBody": "Qhia Quran Pro kom koj cov phooj ywg tsis plam ib zaug thov. Qhab nia qhib cov ntsiab lus thiab cov hlaws Tasbih.",
+  "inviteShareButton": "Qhia txuas caw",
+  "inviteShareMessage": "Assalamu alaikum! Kuv siv Quran Pro rau sijhawm thov nrog adhan, Qibla thiab Qur'an. Nruab nws nrog kuv txoj txuas thiab tau {points} Qhab nia dawb: {link}",
+  "inviteWelcomeTitle": "Khoom plig txais tos los ntawm koj tus phooj ywg",
+  "pointsTaskInvite": "Caw ib tug phooj ywg",
+  "appNewsSetting": "Xov xwm app",
+  "appNewsSettingSubtitle": "Kev hloov tshiab thiab lus ceeb toom qee zaus"
 }

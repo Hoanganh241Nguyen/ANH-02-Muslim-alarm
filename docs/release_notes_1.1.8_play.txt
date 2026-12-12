@@ -1,0 +1,870 @@
+<en-US>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-US>
+<af>
+Nuut in 1.1.8:
+• Nuwe vas-opspoorder: Sunnah-vasdae, Ramadan-inhaaldae en jou maandelikse logboek
+• Vinnige toegang tot Khatm, Zakat, Wudu- en Salah-gids en Qada-gebede vanaf Tuis
+• Werk vanlyn: Koran, afgelaaide klank, gebedstye en adhan
+• Adhan-skerm pas nou by jou programtema
+• Temas gratis die hele Ramadan-maand
+• Sien die punte wat jy verdien terwyl jy gaan
+• Regstellings vir gebedsopspoorder en leeskaart, vinniger laai
+</af>
+<am>
+በ1.1.8 አዲስ ነገሮች:
+• አዲስ የጾም መከታተያ: የሱና ጾሞች፣ የረመዳን ቀዳ ቀናት እና ወርሃዊ መዝገብ
+• ከመነሻ ገጽ ወደ ኸትም፣ ዘካ፣ የውዱእ እና ሰላት መመሪያ እና ቀዳ ሰላቶች በፍጥነት ይድረሱ
+• ያለ ኢንተርኔት ይሰራል: ቁርአን፣ የወረዱ ድምጾች፣ የሰላት ሰዓቶች እና አዛን
+• የአዛን ማያ ገጽ አሁን ከመተግበሪያዎ ገጽታ ጋር ይስማማል
+• ገጽታዎች በረመዳን ወር ሙሉ ነጻ
+• የሚያገኙትን ነጥቦች ወዲያውኑ ይመልከቱ
+• የሰላት መከታተያ እና የንባብ ካርድ ማስተካከያዎች፣ ፈጣን ጭነት
+</am>
+<ar>
+الجديد في 1.1.8:
+• متتبع الصيام الجديد: صيام السنة وأيام قضاء رمضان وسجلك الشهري
+• وصول سريع إلى الختمة والزكاة ودليل الوضوء والصلاة وقضاء الصلوات من الصفحة الرئيسية
+• يعمل دون إنترنت: القرآن والصوتيات المحمّلة ومواقيت الصلاة والأذان
+• شاشة الأذان تتناسق الآن مع سمة التطبيق
+• السمات مجانية طوال شهر رمضان
+• شاهد النقاط التي تكسبها أولاً بأول
+• إصلاحات لمتتبع الصلاة وبطاقة القراءة وتحميل أسرع
+</ar>
+<az-AZ>
+1.1.8-də yeniliklər:
+• Yeni oruc izləyicisi: sünnə oruclar, Ramazan qəza günləri və aylıq qeydləriniz
+• Ana səhifədən Xətm, Zəkat, Dəstəmaz və Namaz bələdçisi və qəza namazlarına sürətli giriş
+• İnternetsiz işləyir: Quran, yüklənmiş səslər, namaz vaxtları və azan
+• Azan ekranı indi tətbiq mövzunuza uyğun gəlir
+• Mövzular bütün Ramazan ayı boyunca pulsuz
+• Qazandığınız xalları dərhal görün
+• Namaz izləyicisi və oxu kartı düzəlişləri, daha sürətli yükləmə
+</az-AZ>
+<be>
+Што новага ў 1.1.8:
+• Новы трэкер посту: пасты сунны, дні адпрацоўкі Рамадана і ваш штомесячны журнал
+• Хуткі доступ да Хатма, Закята, дапаможніка па вуду і намазе і каза-намазаў з галоўнай
+• Працуе без інтэрнэту: Каран, спампаванае аўдыя, час малітваў і азан
+• Экран азану цяпер адпавядае тэме праграмы
+• Тэмы бясплатныя ўвесь месяц Рамадан
+• Бачце балы, якія зарабляеце, адразу
+• Выпраўленні трэкера малітваў і карткі чытання, хутчэйшая загрузка
+</be>
+<bg>
+Какво ново в 1.1.8:
+• Нов тракер за пост: сунна постове, дни за наваксване от Рамадан и месечен дневник
+• Бърз достъп до Хатм, Зекят, ръководство за абдест и намаз и каза намази от началния екран
+• Работи без интернет: Коран, изтеглено аудио, времена за молитва и езан
+• Екранът на езана вече съответства на темата на приложението
+• Темите са безплатни през целия месец Рамадан
+• Виждайте спечелените точки веднага
+• Поправки в тракера за молитви и картата за четене, по-бързо зареждане
+</bg>
+<bn-BD>
+1.1.8-এ নতুন যা আছে:
+• নতুন রোজা ট্র্যাকার: সুন্নত রোজা, রমজানের কাজা রোজা ও আপনার মাসিক লগ
+• হোম থেকে খতম, যাকাত, অজু ও নামাজ গাইড এবং কাজা নামাজে দ্রুত প্রবেশ
+• ইন্টারনেট ছাড়াই চলে: কুরআন, ডাউনলোড করা অডিও, নামাজের সময় ও আজান
+• আজান স্ক্রিন এখন আপনার অ্যাপ থিমের সাথে মেলে
+• পুরো রমজান মাসে থিম ফ্রি
+• অর্জিত পয়েন্ট সাথে সাথে দেখুন
+• নামাজ ট্র্যাকার ও পড়ার কার্ডের সমস্যা সমাধান, দ্রুত লোডিং
+</bn-BD>
+<ca>
+Novetats de la 1.1.8:
+• Nou seguiment del dejuni: dejunis de la Sunna, dies de recuperació del Ramadà i el teu registre mensual
+• Accés ràpid a Khatm, Zakat, guia de Wudu i Salah i oracions Qada des de l'inici
+• Funciona sense connexió: Alcorà, àudio descarregat, horaris de pregària i adhan
+• La pantalla de l'adhan ara s'adapta al tema de l'app
+• Temes gratuïts tot el mes del Ramadà
+• Mira els punts que guanyes al moment
+• Correccions i càrrega més ràpida
+</ca>
+<cs-CZ>
+Novinky ve verzi 1.1.8:
+• Nový sledovač půstu: sunna půsty, dny k nahrazení z ramadánu a měsíční záznam
+• Rychlý přístup k Chatmu, Zakátu, průvodci wudú a salátem a modlitbám qada z domovské obrazovky
+• Funguje offline: Korán, stažené audio, časy modliteb a azán
+• Obrazovka azánu nyní odpovídá motivu aplikace
+• Motivy zdarma po celý měsíc ramadán
+• Získané body uvidíte hned
+• Opravy sledování modliteb a karty čtení, rychlejší načítání
+</cs-CZ>
+<da-DK>
+Nyt i 1.1.8:
+• Ny faste-tracker: sunnah-faster, ramadan-dage der skal indhentes og din månedlige log
+• Hurtig adgang til Khatm, Zakat, guide til wudu og salah samt qada-bønner fra startsiden
+• Virker offline: Koranen, downloadet lyd, bedetider og adhan
+• Adhan-skærmen matcher nu appens tema
+• Temaer gratis hele ramadanmåneden
+• Se de point, du optjener, med det samme
+• Rettelser til bede-tracker og læsekort, hurtigere indlæsning
+</da-DK>
+<de-DE>
+Neu in 1.1.8:
+• Neuer Fasten-Tracker: Sunnah-Fasten, nachzuholende Ramadan-Tage und dein Monatsprotokoll
+• Schnellzugriff auf Khatm, Zakat, Wudu- und Salah-Anleitung und Qada-Gebete von der Startseite
+• Funktioniert offline: Koran, heruntergeladene Audios, Gebetszeiten und Adhan
+• Der Adhan-Bildschirm passt jetzt zu deinem App-Design
+• Designs den ganzen Ramadan über kostenlos
+• Sieh deine verdienten Punkte sofort
+• Korrekturen am Gebets-Tracker und an der Lesekarte, schnelleres Laden
+</de-DE>
+<el-GR>
+Τι νέο υπάρχει στην 1.1.8:
+• Νέα παρακολούθηση νηστείας: νηστείες Σούνα, ημέρες αναπλήρωσης Ραμαζανιού και μηνιαίο ημερολόγιο
+• Γρήγορη πρόσβαση σε Χατμ, Ζακάτ, οδηγό Γουντού και Σαλάτ και προσευχές Καντά από την αρχική
+• Λειτουργεί χωρίς σύνδεση: Κοράνι, ληφθέντα ηχητικά, ώρες προσευχής και αδάν
+• Η οθόνη του αδάν ταιριάζει πλέον με το θέμα της εφαρμογής
+• Θέματα δωρεάν όλο τον μήνα του Ραμαζανιού
+• Δείτε αμέσως τους πόντους που κερδίζετε
+• Διορθώσεις σφαλμάτων και ταχύτερη φόρτωση
+</el-GR>
+<en-AU>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-AU>
+<en-CA>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-CA>
+<en-GB>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-GB>
+<en-IN>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-IN>
+<en-SG>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-SG>
+<en-ZA>
+What's new in 1.1.8:
+• New Fasting tracker: Sunnah fasts, Ramadan make-up days and your monthly log
+• Quick access to Khatm, Zakat, Wudu & Salah guide and Qada prayers from Home
+• Works offline: Quran, downloaded audio, prayer times and adhan
+• Adhan screen now matches your app theme
+• Themes free all month during Ramadan
+• See the points you earn as you go
+• Prayer tracker and reading card fixes, faster loading
+</en-ZA>
+<es-419>
+Novedades de la 1.1.8:
+• Nuevo registro de ayuno: ayunos de la Sunna, días por recuperar de Ramadán y tu registro mensual
+• Acceso rápido a Khatm, Zakat, guía de Wudu y Salah y oraciones Qada desde Inicio
+• Funciona sin conexión: Corán, audio descargado, horarios de oración y adhan
+• La pantalla del adhan ahora combina con el tema de la app
+• Temas gratis todo el mes de Ramadán
+• Ve al instante los puntos que ganas
+• Correcciones y carga más rápida
+</es-419>
+<es-ES>
+Novedades de la 1.1.8:
+• Nuevo registro de ayuno: ayunos de la Sunna, días por recuperar de Ramadán y tu registro mensual
+• Acceso rápido a Khatm, Zakat, guía de Wudu y Salah y oraciones Qada desde Inicio
+• Funciona sin conexión: Corán, audio descargado, horarios de oración y adhan
+• La pantalla del adhan ahora combina con el tema de la app
+• Temas gratis todo el mes de Ramadán
+• Ve al instante los puntos que ganas
+• Correcciones y carga más rápida
+</es-ES>
+<es-US>
+Novedades de la 1.1.8:
+• Nuevo registro de ayuno: ayunos de la Sunna, días por recuperar de Ramadán y tu registro mensual
+• Acceso rápido a Khatm, Zakat, guía de Wudu y Salah y oraciones Qada desde Inicio
+• Funciona sin conexión: Corán, audio descargado, horarios de oración y adhan
+• La pantalla del adhan ahora combina con el tema de la app
+• Temas gratis todo el mes de Ramadán
+• Ve al instante los puntos que ganas
+• Correcciones y carga más rápida
+</es-US>
+<et>
+Uut versioonis 1.1.8:
+• Uus paastujälgija: sunna paastud, Ramadani tasa tehtavad päevad ja sinu kuulogi
+• Kiire ligipääs Khatmile, Zakatile, wudu ja salah' juhendile ning qada palvetele avalehelt
+• Töötab võrguühenduseta: Koraan, allalaaditud heli, palveajad ja adhan
+• Adhani ekraan sobib nüüd rakenduse teemaga
+• Teemad on kogu Ramadani kuu tasuta
+• Näe teenitud punkte kohe
+• Palvejälgija ja lugemiskaardi parandused, kiirem laadimine
+</et>
+<eu-ES>
+1.1.8 bertsioaren berrikuntzak:
+• Barau-jarraitzaile berria: Sunnako barauak, Ramadaneko berreskuratzeko egunak eta zure hileko erregistroa
+• Sarbide azkarra Khatm, Zakat, Wudu eta Salah gidara eta Qada otoitzetara hasierako pantailatik
+• Konexiorik gabe dabil: Koranoa, deskargatutako audioa, otoitz-orduak eta adhana
+• Adhanaren pantaila orain aplikazioaren gaiarekin bat dator
+• Gaiak doan Ramadan hilabete osoan
+• Ikusi irabazten dituzun puntuak berehala
+• Zuzenketak eta karga azkarragoa
+</eu-ES>
+<fa>
+تازه‌های نسخه 1.1.8:
+• ردیاب روزه جدید: روزه‌های سنت، روزه‌های قضای رمضان و گزارش ماهانه شما
+• دسترسی سریع به ختم، زکات، راهنمای وضو و نماز و نمازهای قضا از صفحه اصلی
+• بدون اینترنت کار می‌کند: قرآن، صوت‌های دانلودشده، اوقات نماز و اذان
+• صفحه اذان اکنون با پوسته برنامه هماهنگ است
+• پوسته‌ها در تمام ماه رمضان رایگان
+• امتیازهایی را که می‌گیرید همان لحظه ببینید
+• رفع اشکال ردیاب نماز و کارت مطالعه، بارگذاری سریع‌تر
+</fa>
+<fa-AE>
+تازه‌های نسخه 1.1.8:
+• ردیاب روزه جدید: روزه‌های سنت، روزه‌های قضای رمضان و گزارش ماهانه شما
+• دسترسی سریع به ختم، زکات، راهنمای وضو و نماز و نمازهای قضا از صفحه اصلی
+• بدون اینترنت کار می‌کند: قرآن، صوت‌های دانلودشده، اوقات نماز و اذان
+• صفحه اذان اکنون با پوسته برنامه هماهنگ است
+• پوسته‌ها در تمام ماه رمضان رایگان
+• امتیازهایی را که می‌گیرید همان لحظه ببینید
+• رفع اشکال ردیاب نماز و کارت مطالعه، بارگذاری سریع‌تر
+</fa-AE>
+<fa-AF>
+تازه‌های نسخه 1.1.8:
+• ردیاب روزه جدید: روزه‌های سنت، روزه‌های قضای رمضان و گزارش ماهانه شما
+• دسترسی سریع به ختم، زکات، راهنمای وضو و نماز و نمازهای قضا از صفحه اصلی
+• بدون اینترنت کار می‌کند: قرآن، صوت‌های دانلودشده، اوقات نماز و اذان
+• صفحه اذان اکنون با پوسته برنامه هماهنگ است
+• پوسته‌ها در تمام ماه رمضان رایگان
+• امتیازهایی را که می‌گیرید همان لحظه ببینید
+• رفع اشکال ردیاب نماز و کارت مطالعه، بارگذاری سریع‌تر
+</fa-AF>
+<fa-IR>
+تازه‌های نسخه 1.1.8:
+• ردیاب روزه جدید: روزه‌های سنت، روزه‌های قضای رمضان و گزارش ماهانه شما
+• دسترسی سریع به ختم، زکات، راهنمای وضو و نماز و نمازهای قضا از صفحه اصلی
+• بدون اینترنت کار می‌کند: قرآن، صوت‌های دانلودشده، اوقات نماز و اذان
+• صفحه اذان اکنون با پوسته برنامه هماهنگ است
+• پوسته‌ها در تمام ماه رمضان رایگان
+• امتیازهایی را که می‌گیرید همان لحظه ببینید
+• رفع اشکال ردیاب نماز و کارت مطالعه، بارگذاری سریع‌تر
+</fa-IR>
+<fi-FI>
+Uutta versiossa 1.1.8:
+• Uusi paastoseuranta: sunna-paastot, korvattavat ramadanpäivät ja kuukausiloki
+• Nopea pääsy Khatmiin, Zakatiin, wudun ja salatin oppaaseen sekä qada-rukouksiin aloitusnäytöltä
+• Toimii ilman verkkoa: Koraani, ladattu ääni, rukousajat ja adhan
+• Adhan-näkymä sopii nyt sovelluksen teemaan
+• Teemat ilmaisia koko ramadankuukauden
+• Näe ansaitsemasi pisteet heti
+• Korjauksia rukousseurantaan ja lukukorttiin, nopeampi lataus
+</fi-FI>
+<fil>
+Bago sa 1.1.8:
+• Bagong Fasting tracker: Sunnah na pag-aayuno, mga araw na babayaran mula Ramadan at ang iyong buwanang log
+• Mabilis na access sa Khatm, Zakat, gabay sa Wudu at Salah at Qada na pagdarasal mula sa Home
+• Gumagana kahit offline: Quran, na-download na audio, oras ng pagdarasal at adhan
+• Tugma na ang adhan screen sa tema ng app mo
+• Libre ang mga tema buong buwan ng Ramadan
+• Makita agad ang mga puntos na nakukuha mo
+• Mga ayos at mas mabilis na pag-load
+</fil>
+<fr-CA>
+Nouveautés de la 1.1.8 :
+• Nouveau suivi du jeûne : jeûnes de la Sunna, jours de Ramadan à rattraper et votre journal mensuel
+• Accès rapide au Khatm, à la Zakat, au guide des ablutions et de la prière et aux prières Qada depuis l'accueil
+• Fonctionne hors ligne : Coran, audio téléchargé, horaires de prière et adhan
+• L'écran de l'adhan s'accorde désormais au thème de l'app
+• Thèmes gratuits tout le mois de Ramadan
+• Voyez vos points gagnés en direct
+• Corrections et chargement plus rapide
+</fr-CA>
+<fr-FR>
+Nouveautés de la 1.1.8 :
+• Nouveau suivi du jeûne : jeûnes de la Sunna, jours de Ramadan à rattraper et votre journal mensuel
+• Accès rapide au Khatm, à la Zakat, au guide des ablutions et de la prière et aux prières Qada depuis l'accueil
+• Fonctionne hors ligne : Coran, audio téléchargé, horaires de prière et adhan
+• L'écran de l'adhan s'accorde désormais au thème de l'app
+• Thèmes gratuits tout le mois de Ramadan
+• Voyez vos points gagnés en direct
+• Corrections et chargement plus rapide
+</fr-FR>
+<gl-ES>
+Novidades da 1.1.8:
+• Novo seguimento do xaxún: xaxúns da Sunna, días de Ramadán por recuperar e o teu rexistro mensual
+• Acceso rápido a Khatm, Zakat, guía de Wudu e Salah e oracións Qada desde o inicio
+• Funciona sen conexión: Corán, audio descargado, horarios de oración e adhan
+• A pantalla do adhan agora combina co tema da app
+• Temas de balde todo o mes de Ramadán
+• Mira ao momento os puntos que gañas
+• Correccións no seguimento de oracións e na tarxeta de lectura, carga máis rápida
+</gl-ES>
+<gu>
+1.1.8 માં નવું શું છે:
+• નવું રોઝા ટ્રેકર: સુન્નત રોઝા, રમઝાનના કઝા દિવસો અને તમારો માસિક લૉગ
+• હોમ પરથી ખત્મ, ઝકાત, વુઝૂ અને નમાઝ માર્ગદર્શિકા અને કઝા નમાઝ સુધી ઝડપી પહોંચ
+• ઇન્ટરનેટ વગર ચાલે છે: કુરાન, ડાઉનલોડ કરેલ ઑડિયો, નમાઝના સમય અને અઝાન
+• અઝાન સ્ક્રીન હવે તમારી ઍપ થીમ સાથે મેળ ખાય છે
+• આખા રમઝાન મહિનામાં થીમ મફત
+• તમે કમાતા પૉઇન્ટ તરત જુઓ
+• નમાઝ ટ્રેકર અને વાંચન કાર્ડમાં સુધારા, ઝડપી લોડિંગ
+</gu>
+<hi-IN>
+1.1.8 में नया क्या है:
+• नया रोज़ा ट्रैकर: सुन्नत रोज़े, रमज़ान के क़ज़ा दिन और आपका मासिक लॉग
+• होम से ख़त्म, ज़कात, वुज़ू और नमाज़ गाइड और क़ज़ा नमाज़ तक तुरंत पहुँच
+• बिना इंटरनेट के चलता है: क़ुरआन, डाउनलोड किया ऑडियो, नमाज़ के समय और अज़ान
+• अज़ान स्क्रीन अब आपकी ऐप थीम से मेल खाती है
+• पूरे रमज़ान महीने थीम मुफ़्त
+• कमाए गए पॉइंट तुरंत देखें
+• नमाज़ ट्रैकर और पढ़ने के कार्ड में सुधार, तेज़ लोडिंग
+</hi-IN>
+<hr>
+Novo u verziji 1.1.8:
+• Novo praćenje posta: sunnet postovi, dani Ramazana za naknadu i vaš mjesečni dnevnik
+• Brz pristup hatmi, zekatu, vodiču za abdest i namaz te kaza namazima s početnog zaslona
+• Radi bez interneta: Kur'an, preuzeti audio, vremena namaza i ezan
+• Zaslon ezana sada odgovara temi aplikacije
+• Teme besplatne cijeli mjesec Ramazana
+• Odmah vidite bodove koje osvajate
+• Popravci praćenja namaza i kartice čitanja, brže učitavanje
+</hr>
+<hu-HU>
+Újdonságok az 1.1.8-ban:
+• Új böjtkövető: szunna böjtök, pótolandó ramadáni napok és havi napló
+• Gyors elérés a Khatmhoz, a Zakáthoz, a wudú és szalát útmutatóhoz és a qada imákhoz a kezdőlapról
+• Internet nélkül is működik: Korán, letöltött hang, imaidők és adhan
+• Az adhan képernyő mostantól illeszkedik az alkalmazás témájához
+• A témák egész ramadán hónapban ingyenesek
+• Lásd azonnal a megszerzett pontokat
+• Az imakövető és az olvasókártya javításai, gyorsabb betöltés
+</hu-HU>
+<hy-AM>
+Ինչ նոր է 1.1.8-ում.
+• Նոր ծոմի հետևիչ՝ սուննա ծոմեր, Ռամադանի լրացման օրեր և ձեր ամսական գրանցամատյանը
+• Արագ մուտք Խաթմ, Զաքաթ, վուդուի և սալաթի ուղեցույց և քադա աղոթքներ գլխավոր էջից
+• Աշխատում է առանց ինտերնետի՝ Ղուրան, ներբեռնված աուդիո, աղոթքի ժամեր և ազան
+• Ազանի էկրանն այժմ համապատասխանում է հավելվածի թեմային
+• Թեմաներն անվճար են Ռամադանի ողջ ամսվա ընթացքում
+• Տեսեք վաստակած միավորներն անմիջապես
+• Աղոթքի հետևիչի և ընթերցանության քարտի ուղղումներ, ավելի արագ բեռնում
+</hy-AM>
+<id>
+Yang baru di 1.1.8:
+• Pelacak puasa baru: puasa sunah, hari qada Ramadan, dan catatan bulanan Anda
+• Akses cepat ke Khatam, Zakat, panduan Wudu & Salat, dan salat Qada dari Beranda
+• Bisa offline: Al-Qur'an, audio yang diunduh, jadwal salat, dan azan
+• Layar azan kini menyesuaikan tema aplikasi
+• Tema gratis sepanjang bulan Ramadan
+• Lihat poin yang Anda dapat secara langsung
+• Perbaikan pelacak salat dan kartu bacaan, pemuatan lebih cepat
+</id>
+<is-IS>
+Nýtt í 1.1.8:
+• Ný föstuskráning: sunnah-föstur, Ramadan-dagar til að bæta upp og mánaðarleg skrá
+• Fljótur aðgangur að Khatm, Zakat, leiðbeiningum um wudu og salah og qada-bænum frá heimaskjá
+• Virkar án nettengingar: Kóraninn, niðurhalað hljóð, bænatímar og adhan
+• Adhan-skjárinn passar nú við þema forritsins
+• Þemu ókeypis allan Ramadan-mánuðinn
+• Sjáðu stigin sem þú færð strax
+• Lagfæringar á bænaskráningu og lestrarspjaldi, hraðari hleðsla
+</is-IS>
+<it-IT>
+Novità della 1.1.8:
+• Nuovo tracker del digiuno: digiuni della Sunna, giorni di Ramadan da recuperare e il tuo registro mensile
+• Accesso rapido a Khatm, Zakat, guida a Wudu e Salah e preghiere Qada dalla Home
+• Funziona offline: Corano, audio scaricati, orari di preghiera e adhan
+• La schermata dell'adhan ora si abbina al tema dell'app
+• Temi gratis per tutto il mese di Ramadan
+• Vedi subito i punti che guadagni
+• Correzioni e caricamento più veloce
+</it-IT>
+<iw-IL>
+מה חדש בגרסה 1.1.8:
+• מעקב צום חדש: צומות סונה, ימי השלמה של רמדאן ויומן חודשי
+• גישה מהירה לח'תם, זכאת, מדריך וודוא ותפילה ותפילות קדא ממסך הבית
+• עובד ללא אינטרנט: הקוראן, אודיו שהורד, זמני תפילה ואד'אן
+• מסך האד'אן מותאם עכשיו לערכת הנושא של האפליקציה
+• ערכות נושא בחינם כל חודש הרמדאן
+• ראו מיד את הנקודות שאתם צוברים
+• תיקונים במעקב התפילות ובכרטיס הקריאה, טעינה מהירה יותר
+</iw-IL>
+<ja-JP>
+1.1.8 の新機能:
+• 断食トラッカーを追加：スンナの断食、ラマダンの補い日、月間記録
+• ホームからハトム、ザカート、ウドゥとサラートのガイド、カダー礼拝へすぐアクセス
+• オフラインでも使用可能：クルアーン、ダウンロード済み音声、礼拝時刻、アザーン
+• アザーン画面がアプリのテーマに合わせて変化
+• ラマダン期間中はテーマが1か月まるごと無料
+• 獲得したポイントをその場で確認
+• 礼拝トラッカーと読書カードの修正、読み込みを高速化
+</ja-JP>
+<ka-GE>
+სიახლეები 1.1.8-ში:
+• ახალი მარხვის ტრეკერი: სუნა მარხვები, რამადანის აღსადგენი დღეები და თქვენი თვიური ჟურნალი
+• სწრაფი წვდომა ხათმზე, ზაქათზე, ვუდუსა და სალათის გზამკვლევსა და ყადა ლოცვებზე მთავარი გვერდიდან
+• მუშაობს ინტერნეტის გარეშე: ყურანი, ჩამოტვირთული აუდიო, ლოცვის დრო და აზანი
+• აზანის ეკრანი ახლა აპის თემას ერგება
+• თემები უფასოა რამადანის მთელი თვე
+• ნახეთ მოპოვებული ქულები მაშინვე
+• ლოცვის ტრეკერისა და კითხვის ბარათის გასწორებები, უფრო სწრაფი ჩატვირთვა
+</ka-GE>
+<kk>
+1.1.8 нұсқасындағы жаңалықтар:
+• Жаңа ораза трекері: сүннет оразалар, Рамазанның қаза күндері және айлық журналыңыз
+• Басты беттен Хатым, Зекет, дәрет пен намаз нұсқаулығы және қаза намаздарға жылдам өту
+• Интернетсіз жұмыс істейді: Құран, жүктелген аудио, намаз уақыттары және азан
+• Азан экраны енді қолданба тақырыбына сәйкес келеді
+• Тақырыптар Рамазан айы бойы тегін
+• Жинаған ұпайларыңызды бірден көріңіз
+• Намаз трекері мен оқу картасы түзетілді, жылдамырақ жүктеу
+</kk>
+<km-KH>
+អ្វីថ្មីនៅក្នុង 1.1.8៖
+• កម្មវិធីតាមដានការតមអាហារថ្មី៖ ការតមស៊ុណ្ណះ ថ្ងៃសងរ៉ាម៉ាដន និងកំណត់ត្រាប្រចាំខែរបស់អ្នក
+• ចូលប្រើខាត់ម ហ្សាកាត់ ការណែនាំវូឌូ និងសឡាត និងការបន់ស្រន់ក៏ដាបានរហ័សពីទំព័រដើម
+• ដំណើរការដោយគ្មានអ៊ីនធឺណិត៖ គម្ពីរគួរអាន សំឡេងដែលបានទាញយក ម៉ោងបន់ស្រន់ និងអាហ្សាន
+• អេក្រង់អាហ្សានឥឡូវត្រូវនឹងស្បែកកម្មវិធីរបស់អ្នក
+• ស្បែកឥតគិតថ្លៃពេញមួយខែរ៉ាម៉ាដន
+• មើលពិន្ទុដែលអ្នកទទួលបានភ្លាមៗ
+• ការកែលម្អកម្មវិធីតាមដានការបន់ស្រន់ និងកាតអាន ផ្ទុកលឿនជាងមុន
+</km-KH>
+<kn-IN>
+1.1.8 ನಲ್ಲಿ ಹೊಸದೇನು:
+• ಹೊಸ ಉಪವಾಸ ಟ್ರ್ಯಾಕರ್: ಸುನ್ನತ್ ಉಪವಾಸಗಳು, ರಮಝಾನ್‌ನ ಖಝಾ ದಿನಗಳು ಮತ್ತು ನಿಮ್ಮ ಮಾಸಿಕ ದಾಖಲೆ
+• ಮುಖಪುಟದಿಂದ ಖತ್ಮ್, ಝಕಾತ್, ವುಝೂ ಮತ್ತು ನಮಾಝ್ ಮಾರ್ಗದರ್ಶಿ ಹಾಗೂ ಖಝಾ ನಮಾಝ್‌ಗೆ ತ್ವರಿತ ಪ್ರವೇಶ
+• ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ಕುರ್‌ಆನ್, ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಆಡಿಯೋ, ನಮಾಝ್ ಸಮಯಗಳು ಮತ್ತು ಅಝಾನ್
+• ಅಝಾನ್ ಪರದೆ ಈಗ ನಿಮ್ಮ ಆ್ಯಪ್ ಥೀಮ್‌ಗೆ ಹೊಂದುತ್ತದೆ
+• ರಮಝಾನ್ ತಿಂಗಳು ಪೂರ್ತಿ ಥೀಮ್‌ಗಳು ಉಚಿತ
+• ನೀವು ಗಳಿಸುವ ಅಂಕಗಳನ್ನು ತಕ್ಷಣ ನೋಡಿ
+• ನಮಾಝ್ ಟ್ರ್ಯಾಕರ್ ಮತ್ತು ಓದುವ ಕಾರ್ಡ್ ಸರಿಪಡಿಕೆ, ವೇಗದ ಲೋಡಿಂಗ್
+</kn-IN>
+<ko-KR>
+1.1.8 새로운 기능:
+• 새로운 금식 기록: 순나 금식, 라마단 보충일, 월별 기록
+• 홈에서 하틈, 자카트, 우두와 살라 가이드, 카다 예배로 바로 이동
+• 오프라인에서도 사용 가능: 꾸란, 다운로드한 오디오, 예배 시간, 아잔
+• 아잔 화면이 앱 테마에 맞춰 바뀝니다
+• 라마단 한 달 내내 테마 무료
+• 획득한 포인트를 바로 확인
+• 예배 기록과 읽기 카드 수정, 더 빠른 로딩
+</ko-KR>
+<ky-KG>
+1.1.8 версиясындагы жаңылыктар:
+• Жаңы орозо трекери: сүннөт орозолор, Рамазандын каза күндөрү жана айлык журналыңыз
+• Башкы беттен Хатм, Зекет, даарат жана намаз боюнча колдонмо жана каза намаздарга тез өтүү
+• Интернетсиз иштейт: Куран, жүктөлгөн аудио, намаз убакыттары жана азан
+• Азан экраны эми колдонмонун темасына шайкеш
+• Темалар Рамазан айы бою акысыз
+• Тапкан упайларыңызды дароо көрүңүз
+• Намаз трекери жана окуу картасы оңдолду, ылдамыраак жүктөө
+</ky-KG>
+<lo-LA>
+ມີຫຍັງໃໝ່ໃນ 1.1.8:
+• ຕົວຕິດຕາມການຖືສິນອົດໃໝ່: ການຖືສິນອົດຊຸນນະຫ໌, ວັນຊົດເຊີຍຣອມະດອນ ແລະ ບັນທຶກປະຈຳເດືອນ
+• ເຂົ້າເຖິງຄັດມ໌, ຊະກາດ, ຄູ່ມືວຸດູ ແລະ ສະລາດ ແລະ ການລະມາດກໍດໍໄດ້ໄວຈາກໜ້າຫຼັກ
+• ໃຊ້ໄດ້ໂດຍບໍ່ມີອິນເຕີເນັດ: ອັລກຸຣອານ, ສຽງທີ່ດາວໂຫຼດແລ້ວ, ເວລາລະມາດ ແລະ ອາຊານ
+• ໜ້າຈໍອາຊານຕອນນີ້ເຂົ້າກັບທີມຂອງແອັບ
+• ທີມຟຣີຕະຫຼອດເດືອນຣອມະດອນ
+• ເບິ່ງຄະແນນທີ່ທ່ານໄດ້ຮັບທັນທີ
+• ແກ້ໄຂຕົວຕິດຕາມການລະມາດ ແລະ ບັດອ່ານ, ໂຫຼດໄວຂຶ້ນ
+</lo-LA>
+<lt>
+Kas naujo 1.1.8:
+• Naujas pasninko sekiklis: sunos pasninkai, atidirbtinos Ramadano dienos ir mėnesio žurnalas
+• Greita prieiga prie Khatm, Zakato, vudu ir salato vadovo bei qada maldų iš pradžios ekrano
+• Veikia neprisijungus: Koranas, atsisiųstas garsas, maldų laikai ir adhanas
+• Adhano ekranas dabar dera prie programėlės temos
+• Temos nemokamos visą Ramadano mėnesį
+• Iš karto matykite uždirbtus taškus
+• Maldų sekiklio ir skaitymo kortelės pataisos, greitesnis įkėlimas
+</lt>
+<lv>
+Jaunumi versijā 1.1.8:
+• Jauns gavēņa izsekotājs: sunnas gavēņi, Ramadāna atstrādājamās dienas un mēneša žurnāls
+• Ātra piekļuve Hatmam, Zakātam, vudū un salāta ceļvedim un qada lūgšanām no sākuma ekrāna
+• Darbojas bezsaistē: Korāns, lejupielādētais audio, lūgšanu laiki un azāns
+• Azāna ekrāns tagad atbilst lietotnes motīvam
+• Motīvi bez maksas visu Ramadāna mēnesi
+• Redziet nopelnītos punktus uzreiz
+• Lūgšanu izsekotāja un lasīšanas kartītes labojumi, ātrāka ielāde
+</lv>
+<mk-MK>
+Што е ново во 1.1.8:
+• Нов следач на пост: сунет постови, денови од Рамазан за надоместување и месечен дневник
+• Брз пристап до Хатма, Зекат, водич за абдест и намаз и каза намази од почетната страница
+• Работи без интернет: Куран, преземено аудио, времиња за намаз и езан
+• Екранот за езан сега одговара на темата на апликацијата
+• Темите се бесплатни цел месец Рамазан
+• Веднаш видете ги поените што ги освојувате
+• Поправки во следачот на намази и картичката за читање, побрзо вчитување
+</mk-MK>
+<ml-IN>
+1.1.8-ൽ പുതിയത്:
+• പുതിയ നോമ്പ് ട്രാക്കർ: സുന്നത്ത് നോമ്പുകൾ, റമദാനിലെ ഖദാ ദിവസങ്ങൾ, നിങ്ങളുടെ മാസ ലോഗ്
+• ഹോമിൽ നിന്ന് ഖത്മ്, സകാത്ത്, വുദൂ-നമസ്കാര ഗൈഡ്, ഖദാ നമസ്കാരങ്ങൾ എന്നിവയിലേക്ക് വേഗത്തിൽ
+• ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും: ഖുർആൻ, ഡൗൺലോഡ് ചെയ്ത ഓഡിയോ, നമസ്കാര സമയങ്ങൾ, ബാങ്ക്
+• ബാങ്ക് സ്ക്രീൻ ഇപ്പോൾ ആപ്പ് തീമിനൊപ്പം മാറും
+• റമദാൻ മാസം മുഴുവൻ തീമുകൾ സൗജന്യം
+• നേടുന്ന പോയിന്റുകൾ ഉടനെ കാണാം
+• നമസ്കാര ട്രാക്കറിലും വായനാ കാർഡിലും തിരുത്തലുകൾ, വേഗത്തിലുള്ള ലോഡിംഗ്
+</ml-IN>
+<mn-MN>
+1.1.8 хувилбарын шинэчлэл:
+• Шинэ мацаг хянагч: сүннэ мацаг, Рамаданы нөхөх өдрүүд болон сарын тэмдэглэл
+• Нүүр хуудаснаас Хатм, Зака, вуду болон намазын заавар, када намаз руу шуурхай орох
+• Интернэтгүй ажиллана: Коран, татсан аудио, намазын цаг болон азан
+• Азаны дэлгэц одоо аппын загвартай тохирно
+• Загварууд Рамадан сар турш үнэгүй
+• Цуглуулсан оноогоо шууд хараарай
+• Намаз хянагч болон уншлагын картын засвар, илүү хурдан ачаалал
+</mn-MN>
+<mr-IN>
+1.1.8 मध्ये नवीन काय:
+• नवीन रोजा ट्रॅकर: सुन्नत रोजे, रमजानचे कजा दिवस आणि तुमचा मासिक लॉग
+• होममधून खत्म, जकात, वुजू व नमाज मार्गदर्शक आणि कजा नमाजपर्यंत झटपट पोहोच
+• इंटरनेटशिवाय चालते: कुरआन, डाउनलोड केलेला ऑडिओ, नमाजच्या वेळा आणि अजान
+• अजान स्क्रीन आता तुमच्या ॲप थीमशी जुळते
+• संपूर्ण रमजान महिना थीम मोफत
+• मिळवलेले पॉइंट लगेच पाहा
+• नमाज ट्रॅकर आणि वाचन कार्डमधील सुधारणा, जलद लोडिंग
+</mr-IN>
+<ms>
+Apa yang baharu dalam 1.1.8:
+• Penjejak puasa baharu: puasa sunat, hari qada Ramadan dan log bulanan anda
+• Akses pantas ke Khatam, Zakat, panduan Wuduk & Solat dan solat Qada dari Laman Utama
+• Berfungsi di luar talian: Al-Quran, audio yang dimuat turun, waktu solat dan azan
+• Skrin azan kini sepadan dengan tema aplikasi anda
+• Tema percuma sepanjang bulan Ramadan
+• Lihat mata yang anda peroleh serta-merta
+• Pembaikan penjejak solat dan kad bacaan, pemuatan lebih pantas
+</ms>
+<ms-MY>
+Apa yang baharu dalam 1.1.8:
+• Penjejak puasa baharu: puasa sunat, hari qada Ramadan dan log bulanan anda
+• Akses pantas ke Khatam, Zakat, panduan Wuduk & Solat dan solat Qada dari Laman Utama
+• Berfungsi di luar talian: Al-Quran, audio yang dimuat turun, waktu solat dan azan
+• Skrin azan kini sepadan dengan tema aplikasi anda
+• Tema percuma sepanjang bulan Ramadan
+• Lihat mata yang anda peroleh serta-merta
+• Pembaikan penjejak solat dan kad bacaan, pemuatan lebih pantas
+</ms-MY>
+<my-MM>
+1.1.8 တွင် အသစ်များ:
+• ဥပုသ်စောင့်ခြင်း မှတ်တမ်းအသစ်: ဆွန္နသ်ဥပုသ်၊ ရမဒန်ပြန်ဆပ်ရမည့်ရက်များနှင့် လစဉ်မှတ်တမ်း
+• ပင်မစာမျက်နှာမှ ခတ်မ်၊ ဇကာတ်၊ ဝူဒူနှင့် ဆလာတ်လမ်းညွှန်နှင့် ကဇာဝတ်ပြုခြင်းသို့ အမြန်ဝင်ရောက်
+• အင်တာနက်မရှိဘဲ အသုံးပြုနိုင်: ကုရ်အာန်၊ ဒေါင်းလုဒ်လုပ်ထားသော အသံ၊ ဝတ်ပြုချိန်နှင့် အာဇာန်
+• အာဇာန်မျက်နှာပြင်သည် အက်ပ်အပြင်အဆင်နှင့် ကိုက်ညီလာပြီ
+• ရမဒန်လတစ်လလုံး အပြင်အဆင်များ အခမဲ့
+• ရရှိသော အမှတ်များကို ချက်ချင်းကြည့်ပါ
+• ဝတ်ပြုမှတ်တမ်းနှင့် ဖတ်ရှုကတ် ပြင်ဆင်မှုများ၊ ပိုမြန်သော ဖွင့်ချိန်
+</my-MM>
+<ne-NP>
+1.1.8 मा नयाँ के छ:
+• नयाँ रोजा ट्र्याकर: सुन्नत रोजा, रमजानका कजा दिन र तपाईंको मासिक लग
+• होमबाट खत्म, जकात, वुजू र नमाज गाइड र कजा नमाजमा छिटो पहुँच
+• इन्टरनेटबिना चल्छ: कुरान, डाउनलोड गरिएको अडियो, नमाजको समय र अजान
+• अजान स्क्रिन अब तपाईंको एप थिमसँग मिल्छ
+• पूरै रमजान महिना थिम निःशुल्क
+• कमाएका अंक तुरुन्तै हेर्नुहोस्
+• नमाज ट्र्याकर र पठन कार्डमा सुधार, छिटो लोडिङ
+</ne-NP>
+<nl-NL>
+Nieuw in 1.1.8:
+• Nieuwe vastentracker: soennah-vasten, in te halen ramadandagen en je maandlogboek
+• Snel naar Khatm, Zakat, de wudu- en salah-gids en qada-gebeden vanaf Home
+• Werkt offline: Koran, gedownloade audio, gebedstijden en adhan
+• Het adhan-scherm past nu bij het thema van je app
+• Thema's de hele ramadanmaand gratis
+• Zie direct de punten die je verdient
+• Verbeteringen aan gebedstracker en leeskaart, sneller laden
+</nl-NL>
+<no-NO>
+Nytt i 1.1.8:
+• Ny fastesporing: sunnah-faster, ramadandager som skal tas igjen og månedslogg
+• Rask tilgang til Khatm, Zakat, veiledning for wudu og salah og qada-bønner fra startsiden
+• Fungerer uten nett: Koranen, nedlastet lyd, bønnetider og adhan
+• Adhan-skjermen passer nå til appens tema
+• Temaer gratis hele ramadanmåneden
+• Se poengene du tjener med en gang
+• Rettelser i bønnesporing og lesekort, raskere lasting
+</no-NO>
+<pa>
+1.1.8 ਵਿੱਚ ਨਵਾਂ ਕੀ ਹੈ:
+• ਨਵਾਂ ਰੋਜ਼ਾ ਟ੍ਰੈਕਰ: ਸੁੰਨਤ ਰੋਜ਼ੇ, ਰਮਜ਼ਾਨ ਦੇ ਕਜ਼ਾ ਦਿਨ ਅਤੇ ਤੁਹਾਡਾ ਮਹੀਨਾਵਾਰ ਲੌਗ
+• ਹੋਮ ਤੋਂ ਖ਼ਤਮ, ਜ਼ਕਾਤ, ਵੁਜ਼ੂ ਅਤੇ ਨਮਾਜ਼ ਗਾਈਡ ਅਤੇ ਕਜ਼ਾ ਨਮਾਜ਼ ਤੱਕ ਤੇਜ਼ ਪਹੁੰਚ
+• ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦਾ ਹੈ: ਕੁਰਆਨ, ਡਾਊਨਲੋਡ ਕੀਤਾ ਆਡੀਓ, ਨਮਾਜ਼ ਦੇ ਸਮੇਂ ਅਤੇ ਅਜ਼ਾਨ
+• ਅਜ਼ਾਨ ਸਕ੍ਰੀਨ ਹੁਣ ਤੁਹਾਡੀ ਐਪ ਥੀਮ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ
+• ਪੂਰੇ ਰਮਜ਼ਾਨ ਮਹੀਨੇ ਥੀਮ ਮੁਫ਼ਤ
+• ਕਮਾਏ ਪੁਆਇੰਟ ਤੁਰੰਤ ਦੇਖੋ
+• ਨਮਾਜ਼ ਟ੍ਰੈਕਰ ਅਤੇ ਪੜ੍ਹਨ ਕਾਰਡ ਵਿੱਚ ਸੁਧਾਰ, ਤੇਜ਼ ਲੋਡਿੰਗ
+</pa>
+<pl-PL>
+Nowości w 1.1.8:
+• Nowy dziennik postu: posty sunny, dni Ramadanu do odrobienia i miesięczny rejestr
+• Szybki dostęp do Chatmu, Zakatu, przewodnika po wudu i salacie oraz modlitw qada z ekranu głównego
+• Działa offline: Koran, pobrane nagrania, godziny modlitw i azan
+• Ekran azanu pasuje teraz do motywu aplikacji
+• Motywy za darmo przez cały miesiąc Ramadan
+• Zdobyte punkty widzisz od razu
+• Poprawki dziennika modlitw i karty czytania, szybsze ładowanie
+</pl-PL>
+<pt-BR>
+Novidades da 1.1.8:
+• Novo registro de jejum: jejuns da Sunnah, dias de Ramadã a repor e seu registro mensal
+• Acesso rápido a Khatm, Zakat, guia de Wudu e Salah e orações Qada pela tela inicial
+• Funciona offline: Alcorão, áudios baixados, horários de oração e adhan
+• A tela do adhan agora combina com o tema do app
+• Temas grátis durante todo o mês do Ramadã
+• Veja na hora os pontos que você ganha
+• Correções no registro de orações e no cartão de leitura, carregamento mais rápido
+</pt-BR>
+<pt-PT>
+Novidades da 1.1.8:
+• Novo registo de jejum: jejuns da Sunnah, dias do Ramadão por compensar e o seu registo mensal
+• Acesso rápido a Khatm, Zakat, guia de Wudu e Salah e orações Qada a partir do ecrã inicial
+• Funciona offline: Alcorão, áudio transferido, horários de oração e adhan
+• O ecrã do adhan acompanha agora o tema da aplicação
+• Temas gratuitos durante todo o mês do Ramadão
+• Veja de imediato os pontos que ganha
+• Correções e carregamento mais rápido
+</pt-PT>
+<rm>
+Novitads en 1.1.8:
+• Nov tracker da gigin: gigins da la Sunna, dis dal Ramadan da recuperar e tes protocol mensil
+• Access svelt a Khatm, Zakat, guida per Wudu e Salah ed uraziuns Qada da la pagina principala
+• Funcziuna offline: Coran, audio telechargià, uras d'uraziun ed adhan
+• Il visur da l'adhan s'adatta ussa al tema da l'app
+• Temas gratuits tut il mais dal Ramadan
+• Vesa immediat ils puncts che ti gudagnas
+• Correcturas dal tracker d'uraziuns e da la carta da lectura, chargiar pli svelt
+</rm>
+<ro>
+Noutăți în 1.1.8:
+• Nou jurnal de post: posturi Sunnah, zile de Ramadan de recuperat și jurnalul tău lunar
+• Acces rapid la Khatm, Zakat, ghidul de Wudu și Salah și rugăciunile Qada din ecranul principal
+• Funcționează offline: Coran, audio descărcat, orele de rugăciune și adhan
+• Ecranul adhanului se potrivește acum cu tema aplicației
+• Teme gratuite toată luna Ramadanului
+• Vezi imediat punctele pe care le câștigi
+• Remedieri și încărcare mai rapidă
+</ro>
+<ru-RU>
+Что нового в 1.1.8:
+• Новый трекер поста: посты сунны, дни восполнения Рамадана и ваш месячный журнал
+• Быстрый доступ к Хатму, Закяту, руководству по омовению и намазу и каза-намазам с главного экрана
+• Работает без интернета: Коран, скачанное аудио, время намаза и азан
+• Экран азана теперь соответствует теме приложения
+• Темы бесплатны весь месяц Рамадан
+• Сразу видно, сколько баллов вы заработали
+• Исправления трекера намазов и карточки чтения, более быстрая загрузка
+</ru-RU>
+<si-LK>
+1.1.8 හි අලුත් දේ:
+• නව නිරාහාර ට්‍රැකරය: සුන්නත් නිරාහාර, රාමසාන් කළා දින සහ ඔබේ මාසික ලොගය
+• මුල් පිටුවෙන් ඛත්ම්, සකාත්, වුළූ සහ සලාත් මාර්ගෝපදේශය සහ කළා සලාත් වෙත ඉක්මන් ප්‍රවේශය
+• අන්තර්ජාලය නොමැතිව ක්‍රියා කරයි: කුර්ආනය, බාගත කළ ශ්‍රව්‍ය, සලාත් වේලාවන් සහ අදාන්
+• අදාන් තිරය දැන් ඔබේ යෙදුම් තේමාවට ගැළපේ
+• රාමසාන් මාසය පුරා තේමා නොමිලේ
+• ඔබ උපයන ලකුණු වහාම බලන්න
+• සලාත් ට්‍රැකරය සහ කියවීමේ කාඩ්පතේ නිවැරදි කිරීම්, වේගවත් පූරණය
+</si-LK>
+<sk>
+Novinky vo verzii 1.1.8:
+• Nový sledovač pôstu: sunna pôsty, dni ramadánu na nahradenie a mesačný záznam
+• Rýchly prístup k Chatmu, Zakátu, sprievodcovi wudú a salátom a modlitbám qada z domovskej obrazovky
+• Funguje offline: Korán, stiahnuté audio, časy modlitieb a azán
+• Obrazovka azánu teraz zodpovedá motívu aplikácie
+• Motívy zadarmo počas celého mesiaca ramadán
+• Získané body uvidíte hneď
+• Opravy sledovania modlitieb a karty čítania, rýchlejšie načítanie
+</sk>
+<sl>
+Novosti v različici 1.1.8:
+• Novo sledenje posta: sunnet posti, dnevi ramazana za nadomestitev in mesečni dnevnik
+• Hiter dostop do hatme, zekata, vodiča za abdest in namaz ter kaza namazov z začetnega zaslona
+• Deluje brez povezave: Koran, preneseni zvok, časi molitev in ezan
+• Zaslon ezana se zdaj ujema s temo aplikacije
+• Teme brezplačne ves mesec ramazan
+• Takoj vidite točke, ki jih zaslužite
+• Popravki sledenja molitev in kartice za branje, hitrejše nalaganje
+</sl>
+<sq>
+Të reja në 1.1.8:
+• Ndjekës i ri i agjërimit: agjërimet sunet, ditët e Ramazanit për t'u kompensuar dhe regjistri juaj mujor
+• Qasje e shpejtë te Hatmja, Zekati, udhëzuesi për abdes dhe namaz dhe namazet kaza nga faqja kryesore
+• Funksionon pa internet: Kurani, audio e shkarkuar, kohët e namazit dhe ezani
+• Ekrani i ezanit tani përputhet me temën e aplikacionit
+• Temat falas gjatë gjithë muajit të Ramazanit
+• Shikoni menjëherë pikët që fitoni
+• Rregullime dhe ngarkim më i shpejtë
+</sq>
+<sr>
+Шта је ново у 1.1.8:
+• Ново праћење поста: сунет постови, дани Рамазана за надокнаду и ваш месечни дневник
+• Брз приступ хатми, зекату, водичу за абдест и намаз и каза намазима са почетног екрана
+• Ради без интернета: Куран, преузети аудио, времена намаза и езан
+• Екран езана сада одговара теми апликације
+• Теме бесплатне цео месец Рамазан
+• Одмах видите бодове које освајате
+• Исправке праћења намаза и картице за читање, брже учитавање
+</sr>
+<sv-SE>
+Nytt i 1.1.8:
+• Ny fastespårare: sunnah-fastor, ramadandagar att ta igen och din månadslogg
+• Snabb åtkomst till Khatm, Zakat, guide för wudu och salah och qada-böner från startsidan
+• Fungerar offline: Koranen, nedladdat ljud, bönetider och adhan
+• Adhan-skärmen matchar nu appens tema
+• Teman gratis hela ramadanmånaden
+• Se poängen du tjänar direkt
+• Rättningar i bönespåraren och läskortet, snabbare laddning
+</sv-SE>
+<sw>
+Mapya katika 1.1.8:
+• Kifuatiliaji kipya cha saumu: saumu za Sunnah, siku za kulipa Ramadhani na kumbukumbu yako ya mwezi
+• Fikia haraka Khitma, Zaka, mwongozo wa Udhu na Swala na swala za Qadhaa kutoka Mwanzo
+• Inafanya kazi bila intaneti: Qur'ani, sauti zilizopakuliwa, nyakati za swala na adhana
+• Skrini ya adhana sasa inaendana na mandhari ya programu
+• Mandhari bure mwezi mzima wa Ramadhani
+• Ona alama unazopata papo hapo
+• Marekebisho na upakiaji wa haraka zaidi
+</sw>
+<ta-IN>
+1.1.8 இல் புதியவை:
+• புதிய நோன்பு டிராக்கர்: சுன்னத் நோன்புகள், ரமலான் களா நாட்கள் மற்றும் உங்கள் மாதாந்திர பதிவு
+• முகப்பிலிருந்து கத்ம், ஜகாத், உளூ மற்றும் தொழுகை வழிகாட்டி, களா தொழுகைகளுக்கு விரைவு அணுகல்
+• இணையம் இல்லாமலும் இயங்கும்: குர்ஆன், பதிவிறக்கிய ஆடியோ, தொழுகை நேரங்கள் மற்றும் பாங்கு
+• பாங்கு திரை இப்போது உங்கள் ஆப் தீமுக்கு ஏற்ப மாறும்
+• ரமலான் மாதம் முழுவதும் தீம்கள் இலவசம்
+• நீங்கள் பெறும் புள்ளிகளை உடனே பாருங்கள்
+• பிழை திருத்தங்கள், வேகமான ஏற்றம்
+</ta-IN>
+<te-IN>
+1.1.8 లో కొత్తవి:
+• కొత్త ఉపవాస ట్రాకర్: సున్నత్ ఉపవాసాలు, రమజాన్ ఖజా రోజులు మరియు మీ నెలవారీ లాగ్
+• హోమ్ నుండి ఖత్మ్, జకాత్, వుజూ మరియు నమాజ్ గైడ్, ఖజా నమాజ్‌లకు త్వరిత యాక్సెస్
+• ఇంటర్నెట్ లేకుండానూ పనిచేస్తుంది: ఖురాన్, డౌన్‌లోడ్ చేసిన ఆడియో, నమాజ్ సమయాలు మరియు అజాన్
+• అజాన్ స్క్రీన్ ఇప్పుడు మీ యాప్ థీమ్‌కు సరిపోతుంది
+• రమజాన్ నెల మొత్తం థీమ్‌లు ఉచితం
+• మీరు సంపాదించే పాయింట్లను వెంటనే చూడండి
+• నమాజ్ ట్రాకర్ మరియు చదివే కార్డ్ సవరణలు, వేగవంతమైన లోడింగ్
+</te-IN>
+<th>
+มีอะไรใหม่ใน 1.1.8:
+• ตัวติดตามการถือศีลอดใหม่: การถือศีลอดซุนนะฮ์ วันชดใช้รอมฎอน และบันทึกรายเดือน
+• เข้าถึงคอตัม ซะกาต คู่มือวุฎูอ์และละหมาด และละหมาดกอฎอได้เร็วจากหน้าหลัก
+• ใช้งานได้แบบออฟไลน์: อัลกุรอาน เสียงที่ดาวน์โหลด เวลาละหมาด และอะซาน
+• หน้าจออะซานเข้ากับธีมของแอปแล้ว
+• ธีมฟรีตลอดเดือนรอมฎอน
+• ดูแต้มที่ได้รับได้ทันที
+• แก้ไขตัวติดตามละหมาดและการ์ดอ่าน โหลดเร็วขึ้น
+</th>
+<tr-TR>
+1.1.8'deki yenilikler:
+• Yeni oruç takibi: sünnet oruçlar, Ramazan kaza günleri ve aylık kaydınız
+• Ana sayfadan Hatim, Zekat, abdest ve namaz rehberi ile kaza namazlarına hızlı erişim
+• İnternetsiz çalışır: Kuran, indirilen sesler, namaz vakitleri ve ezan
+• Ezan ekranı artık uygulama temanızla uyumlu
+• Temalar Ramazan ayı boyunca ücretsiz
+• Kazandığınız puanları anında görün
+• Namaz takibi ve okuma kartı düzeltmeleri, daha hızlı yükleme
+</tr-TR>
+<uk>
+Що нового в 1.1.8:
+• Новий трекер посту: пости сунни, дні надолуження Рамадану та ваш місячний журнал
+• Швидкий доступ до Хатму, Закяту, посібника з омовіння та намазу і каза-намазів з головного екрана
+• Працює без інтернету: Коран, завантажене аудіо, час намазу та азан
+• Екран азану тепер відповідає темі застосунку
+• Теми безкоштовні весь місяць Рамадан
+• Одразу бачите зароблені бали
+• Виправлення трекера намазів і картки читання, швидше завантаження
+</uk>
+<ur>
+1.1.8 میں نیا کیا ہے:
+• نیا روزہ ٹریکر: سنت روزے، رمضان کے قضا دن اور آپ کا ماہانہ ریکارڈ
+• ہوم سے ختم، زکوٰۃ، وضو اور نماز گائیڈ اور قضا نمازوں تک فوری رسائی
+• انٹرنیٹ کے بغیر چلتا ہے: قرآن، ڈاؤن لوڈ شدہ آڈیو، نماز کے اوقات اور اذان
+• اذان اسکرین اب آپ کی ایپ تھیم سے میل کھاتی ہے
+• پورے رمضان تھیمز مفت
+• حاصل کردہ پوائنٹس فوراً دیکھیں
+• نماز ٹریکر اور ریڈنگ کارڈ کی درستگی، تیز لوڈنگ
+</ur>
+<vi>
+Có gì mới trong 1.1.8:
+• Thêm Theo dõi nhịn chay: ngày chay Sunnah, ngày bù Ramadan và nhật ký theo tháng
+• Mở nhanh Khatm, Zakat, Hướng dẫn Wudu & Salah và Qada ngay ở trang chủ
+• Dùng được khi không có mạng: Quran, audio đã tải, giờ cầu nguyện và adhan
+• Màn hình adhan đổi theo giao diện bạn chọn
+• Giao diện miễn phí cả tháng Ramadan
+• Hiển thị Điểm nhận được ngay khi tích lũy
+• Sửa lỗi theo dõi cầu nguyện, thẻ đọc tiếp và tải nhanh hơn
+</vi>
+<zh-CN>
+1.1.8 新功能：
+• 全新斋戒记录：圣行斋戒、莱麦丹补斋日和每月记录
+• 从首页快速进入全经诵读、天课、小净与礼拜指南及补礼拜
+• 支持离线使用：古兰经、已下载音频、礼拜时间和宣礼
+• 宣礼界面现在与应用主题保持一致
+• 莱麦丹整月主题免费
+• 即时查看获得的积分
+• 修复礼拜记录和阅读卡片问题，加载更快
+</zh-CN>
+<zh-HK>
+1.1.8 新功能：
+• 全新齋戒紀錄：聖行齋戒、齋月補齋日和每月紀錄
+• 從首頁快速進入全經誦讀、天課、小淨與禮拜指南及補禮拜
+• 支援離線使用：古蘭經、已下載音訊、禮拜時間和宣禮
+• 宣禮畫面現在與應用程式主題一致
+• 齋月整月主題免費
+• 即時查看獲得的積分
+• 修正禮拜紀錄和閱讀卡片問題，載入更快
+</zh-HK>
+<zh-TW>
+1.1.8 新功能：
+• 全新齋戒紀錄：聖行齋戒、齋月補齋日和每月紀錄
+• 從首頁快速進入全經誦讀、天課、小淨與禮拜指南及補禮拜
+• 支援離線使用：古蘭經、已下載音訊、禮拜時間和宣禮
+• 宣禮畫面現在與應用程式主題一致
+• 齋月整月主題免費
+• 即時查看獲得的積分
+• 修正禮拜紀錄和閱讀卡片問題，載入更快
+</zh-TW>
+<zu>
+Okusha ku-1.1.8:
+• Isilandeli esisha sokuzila: ukuzila kweSunnah, izinsuku zokubuyisela zeRamadan nerekhodi lanyanga
+• Vula ngokushesha i-Khatm, Zakat, umhlahlandlela we-Wudu ne-Salah ne-Qada ekhaya
+• Isebenza ngaphandle kwe-inthanethi: IQur'an, umsindo olandiwe, izikhathi zomthandazo ne-adhan
+• Isikrini se-adhan manje sihambisana netimu yohlelo lwakho
+• Amatimu mahhala yonke inyanga yeRamadan
+• Bona amaphuzu owatholayo ngokushesha
+• Ukulungiswa kwamaphutha nokulayisha okusheshayo
+</zu>

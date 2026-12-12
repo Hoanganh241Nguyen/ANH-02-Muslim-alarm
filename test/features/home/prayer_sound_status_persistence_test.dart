@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geocoding_platform_interface/geocoding_platform_interface.dart';
 import 'package:geolocator_platform_interface/geolocator_platform_interface.dart';
+import 'package:h01_muslim_alarm/features/home/domain/entities/alert_time.dart';
 import 'package:h01_muslim_alarm/features/home/domain/entities/prayer_time.dart';
 import 'package:h01_muslim_alarm/features/home/presentation/providers/prayer_time_provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -82,9 +83,8 @@ void main() {
 
   test('vibrate and off survive the app being killed and reopened', () async {
     final first = await launch();
-    await first.toggleSoundStatus(PrayerType.fajr); // ring -> vibrate
-    await first.toggleSoundStatus(PrayerType.isha); // ring -> vibrate
-    await first.toggleSoundStatus(PrayerType.isha); // vibrate -> off
+    await first.setAlert(AlertTime.fajr, status: SoundStatus.vibrate);
+    await first.setAlert(AlertTime.isha, status: SoundStatus.silent);
     expect(statusOf(first, PrayerType.fajr), SoundStatus.vibrate);
     expect(statusOf(first, PrayerType.isha), SoundStatus.silent);
 
@@ -102,15 +102,15 @@ void main() {
 
   test('the choice is kept when prayer times are recomputed', () async {
     final provider = await launch();
-    await provider.toggleSoundStatus(PrayerType.asr);
+    await provider.setAlert(AlertTime.asr, status: SoundStatus.vibrate);
     await provider.fetchPrayerTimes(askPermission: false);
     expect(statusOf(provider, PrayerType.asr), SoundStatus.vibrate);
   });
 
   test('turning a prayer back on is saved too', () async {
     final first = await launch();
-    for (var i = 0; i < 3; i++) {
-      await first.toggleSoundStatus(PrayerType.dhuhr); // back to ring
+    for (final status in [SoundStatus.silent, SoundStatus.ring]) {
+      await first.setAlert(AlertTime.dhuhr, status: status);
     }
     await Hive.close();
     final reopened = await launch();

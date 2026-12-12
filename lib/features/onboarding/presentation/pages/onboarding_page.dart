@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/ads/ad_preloader.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
@@ -16,8 +17,12 @@ import '../../../../core/services/onboarding_funnel.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/app_language_options.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../home/domain/entities/prayer_time.dart';
+import '../../../home/presentation/providers/prayer_time_provider.dart';
 import '../../../main/presentation/pages/main_page.dart';
 import 'onboarding_gate.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 part 'onboarding_page_parts/onboarding_pages.dart';
 part 'onboarding_page_parts/onboarding_widgets.dart';
@@ -48,6 +53,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
   TimeOfDay _reminderTime = const TimeOfDay(hour: 20, minute: 0);
   bool _notificationsEnabled = false;
 
+  /// The notification step was answered: the system prompt was shown, or
+  /// the user chose "Maybe later". Not asked again in this onboarding.
+  bool _notificationsAnswered = false;
+  bool _askingNotifications = false;
+
+  /// How prayer times alert: the adhan (preselected, what most users
+  /// install a prayer app for) or vibrate only. Saved for all five prayers
+  /// when onboarding ends; each can still be changed on Home.
+  SoundStatus _prayerAlert = SoundStatus.ring;
+
   // The setup step's native reloads once after each field the user fills
   // in (name, daily goal, reminder time), each time with the next unit.
   static const _setupAdTypes = [
@@ -59,26 +74,28 @@ class _OnboardingPageState extends State<OnboardingPage> {
   int _setupInputs = 0;
   final FocusNode _nameFocus = FocusNode();
   String _committedName = '';
-  bool _setupClicksPreloaded = false;
+  final Set<ScreenAds> _stepPreloaded = {};
 
   ScreenAds get _setupAdType => _setupAdTypes[_setupInputs];
 
-  /// A setup field was changed: next native, and the one after it loading.
+  /// A setup field was changed: the next native, requested now. Nothing is
+  /// loaded ahead any more: most users fill in one field or none, and each
+  /// spare left unseen lowered the account's show rate.
   void _onSetupInput() {
     if (_setupInputs >= _setupAdTypes.length - 1) return;
     setState(() => _setupInputs++);
-    if (_setupInputs < _setupAdTypes.length - 1) {
-      unawaited(
-        AdPreloader.instance.preloadNative(_setupAdTypes[_setupInputs + 1]),
-      );
-    }
   }
 
-  /// Before the setup step shows: its first "after input" native ready.
-  void _preloadSetupClicks() {
-    if (_setupClicksPreloaded) return;
-    _setupClicksPreloaded = true;
-    unawaited(AdPreloader.instance.preloadNative(_setupAdTypes[1]));
+  /// The native of the step after [page], loading while [page] is shown.
+  void _preloadStepAfter(int page) {
+    final next = switch (page) {
+      0 => ScreenAds.onboardingFeatures,
+      1 => ScreenAds.onboardingPermission,
+      2 => ScreenAds.onboardingSetup,
+      _ => null,
+    };
+    if (next == null || !_stepPreloaded.add(next)) return;
+    unawaited(AdPreloader.instance.preloadNative(next));
   }
 
   @override
@@ -119,7 +136,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void _rebuild(VoidCallback fn) => setState(fn);
 
-  Future<void> _next() async {
+  /// [later]: "Maybe later" on the notification step, the only way past it
+  /// that does not ask for the permission.
+  Future<void> _next({bool later = false}) async {
+    if (_askingNotifications) return;
     if (_index == 0) {
       if (!_hasSelectedLanguage) return;
 
@@ -131,12 +151,19 @@ class _OnboardingPageState extends State<OnboardingPage> {
       }
     }
 
-    // Leaving the notification step without allowing ("Maybe later" or
-    // Next): record it, unless the prompt was already answered.
-    if (_index == 2 && !_notificationsEnabled) {
-      unawaited(
-        OnboardingFunnel.notificationResult(granted: false, action: 'later'),
-      );
+    if (_index == 2 && later) {
+      _notificationsAnswered = true;
+      if (!_notificationsEnabled) {
+        unawaited(
+          OnboardingFunnel.notificationResult(granted: false, action: 'later'),
+        );
+      }
+    }
+    // "Next" asks. So does "Get started", for users who swiped past the
+    // notification step without answering it.
+    if (_index >= 2 && !_notificationsEnabled && !_notificationsAnswered) {
+      await _enableNotifications();
+      if (!mounted) return;
     }
 
     if (_index == _pagesCount - 1) {
@@ -162,6 +189,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
       '${_reminderTime.hour.toString().padLeft(2, '0')}:'
           '${_reminderTime.minute.toString().padLeft(2, '0')}',
     );
+    unawaited(
+      AnalyticsService().trackEvent(
+        'onboarding_prayer_alert',
+        params: {'mode': _prayerAlert.name, 'skipped': skipped ? 1 : 0},
+      ),
+    );
+    if (mounted) {
+      await context.read<PrayerTimeProvider>().setAllSoundStatuses(
+        _prayerAlert,
+      );
+    }
     await DailyGoalReminderService.instance.syncFromStorage();
     await IslamicRemindersService.instance.syncFromStorage();
     await AnalyticsService().trackEvent('onboarding_completed');
@@ -172,12 +210,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Future<void> _enableNotifications() async {
-    await AnalyticsService().trackButtonTap(
-      'onboarding',
-      'enable_notifications',
-    );
-    await NotificationService().requestPermissions(includeAlarmSettings: true);
-    await _refreshNotificationsEnabled();
+    if (_askingNotifications) return;
+    _askingNotifications = true;
+    try {
+      await AnalyticsService().trackButtonTap(
+        'onboarding',
+        'enable_notifications',
+      );
+      await NotificationService().requestPermissions(
+        includeAlarmSettings: true,
+      );
+      await _refreshNotificationsEnabled();
+    } catch (e) {
+      // Never keeps the user from going on.
+      debugPrint('Notification permission request failed: $e');
+    } finally {
+      _askingNotifications = false;
+      _notificationsAnswered = true;
+    }
     unawaited(
       OnboardingFunnel.notificationResult(
         granted: _notificationsEnabled,
@@ -332,14 +382,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     children: [
                       const SizedBox(width: 12),
                       if (_index > 0)
-                        IconButton(
-                          onPressed: () => _pageController.previousPage(
+                        AppBackButton(
+                          color: Colors.white,
+                          onTap: () => _pageController.previousPage(
                             duration: const Duration(milliseconds: 360),
                             curve: Curves.easeOutCubic,
-                          ),
-                          icon: const Icon(
-                            AppIcons.arrowBack,
-                            color: Colors.white,
                           ),
                         ),
                     ],
@@ -350,7 +397,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     controller: _pageController,
                     onPageChanged: (value) {
                       setState(() => _index = value);
-                      if (value >= 2) _preloadSetupClicks();
+                      _preloadStepAfter(value);
                       OnboardingFunnel.stepView(value);
                     },
                     children: [
@@ -381,7 +428,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       if (_index == 2) ...[
                         const SizedBox(height: 8),
                         TextButton(
-                          onPressed: _next,
+                          onPressed: () => _next(later: true),
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white70,
                             textStyle: AppTypography.body(

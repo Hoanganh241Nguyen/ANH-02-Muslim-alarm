@@ -135,23 +135,26 @@ void main() {
       expect(await repo.getCategories(), hasLength(2));
     });
 
-    test('the bundled set has at least 10 cards in each of the 6 categories', () async {
-      final repo = MockGalleryRepository(
-        loadJson: () => File('assets/json/gallery_mock.json').readAsString(),
-        latency: Duration.zero,
-      );
-      final cats = await repo.getCategories();
-      expect(cats, hasLength(6));
-      for (final c in cats) {
-        final page = await repo.getCards(categoryId: c.id);
-        expect(page.items.length, greaterThanOrEqualTo(10), reason: c.id);
-        for (final card in page.items) {
-          final asset = galleryAssetPath(card.imageUrl);
-          expect(asset, isNotNull, reason: card.id);
-          expect(File(asset!).existsSync(), isTrue, reason: asset);
+    test(
+      'the bundled set has at least 10 cards in each of the 6 categories',
+      () async {
+        final repo = MockGalleryRepository(
+          loadJson: () => File('assets/json/gallery_mock.json').readAsString(),
+          latency: Duration.zero,
+        );
+        final cats = await repo.getCategories();
+        expect(cats, hasLength(6));
+        for (final c in cats) {
+          final page = await repo.getCards(categoryId: c.id);
+          expect(page.items.length, greaterThanOrEqualTo(10), reason: c.id);
+          for (final card in page.items) {
+            final asset = galleryAssetPath(card.imageUrl);
+            expect(asset, isNotNull, reason: card.id);
+            expect(File(asset!).existsSync(), isTrue, reason: asset);
+          }
         }
-      }
-    });
+      },
+    );
   });
 
   group('GalleryFeed', () {
@@ -193,6 +196,53 @@ void main() {
       await feed.refresh();
       expect(feed.error, isNull);
       expect(feed.items.map((c) => c.categoryId).toSet(), {'ramadan'});
+    });
+  });
+
+  group('GalleryQuery.interleavePremium', () {
+    GreetingCard card(String id, {bool premium = false}) => GreetingCard(
+      id: id,
+      categoryId: 'c',
+      thumbnailUrl: 't',
+      imageUrl: 'i',
+      createdAt: DateTime.utc(2026),
+      premium: premium,
+    );
+
+    test('spreads premium cards, never side by side, keeping order', () {
+      final cards = [
+        for (var i = 0; i < 5; i++) card('p$i', premium: true),
+        for (var i = 0; i < 25; i++) card('f$i'),
+      ];
+      final out = GalleryQuery.interleavePremium(cards);
+      expect(out.length, cards.length);
+      final at = [
+        for (var i = 0; i < out.length; i++)
+          if (out[i].premium) i,
+      ];
+      expect(at, [1, 8, 12, 19, 26]);
+      expect(out.where((c) => c.premium).map((c) => c.id), [
+        'p0',
+        'p1',
+        'p2',
+        'p3',
+        'p4',
+      ]);
+      expect(out.where((c) => !c.premium).map((c) => c.id).first, 'f0');
+    });
+
+    test('leftover premium cards go at the end', () {
+      final out = GalleryQuery.interleavePremium([
+        card('p0', premium: true),
+        card('p1', premium: true),
+        card('f0'),
+      ]);
+      expect(out.map((c) => c.id), ['f0', 'p0', 'p1']);
+    });
+
+    test('no premium cards: unchanged', () {
+      final cards = [card('a'), card('b')];
+      expect(GalleryQuery.interleavePremium(cards), same(cards));
     });
   });
 }

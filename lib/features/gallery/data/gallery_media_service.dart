@@ -36,9 +36,10 @@ class GalleryMediaService {
   }) async {
     final tmp = await getTemporaryDirectory();
     final dir = Directory('${tmp.path}/gallery');
-    if (!dir.existsSync()) dir.createSync(recursive: true);
+    // Async file calls: the UI thread is the platform main thread here.
+    await dir.create(recursive: true);
     final file = File('${dir.path}/${_safe(card.id)}${_extension(card)}');
-    if (file.existsSync() && file.lengthSync() > 0) {
+    if (await file.exists() && await file.length() > 0) {
       onProgress?.call(1);
       return file;
     }
@@ -62,7 +63,7 @@ class GalleryMediaService {
       return await File(part).rename(file.path);
     } catch (_) {
       final leftover = File(part);
-      if (leftover.existsSync()) leftover.deleteSync();
+      if (await leftover.exists()) await leftover.delete();
       rethrow;
     }
   }

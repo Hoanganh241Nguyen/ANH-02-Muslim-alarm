@@ -4,4 +4,6 @@
     <!-- Neutral near-black: every app skin is dark, so the system launch
          window must not flash a light color before the skin's splash. -->
     <color name="splash_background">#0B0B0D</color>
+    <!-- Icon tint of Firebase Messaging notifications. -->
+    <color name="notification_accent">#0F6B5A</color>
 </resources>

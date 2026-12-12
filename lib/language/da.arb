@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privatlivsvalg",
   "privacyPolicy": "Privatlivspolitik",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Eserieret placering",
   "exploreMore": "Udforsk",
   "dailyToolkit": "Daglige islamiske værktøjer",
+  "toolkitMore": "More",
   "namesOfAllah": "Allahs 99 navne",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Søg efter navne eller betydninger",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Alle temaer og tasbih-perler er låst op",
   "iapChooseTheme": "Vælg et tema",
   "hifzGuide": "Tryk her for at lære udenad: gentag ayaer og skjul teksten for at teste dig selv",
-  "gotIt": "Forstået"
+  "gotIt": "Forstået",
+  "alarmVibrateOnly": "Kun vibration for denne bøn",
+  "prayerAlertQuestion": "Hvordan skal bønnetider give dig besked?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Du kan ændre det for hver bøn på startskærmen.",
+  "inviteFriends": "Inviter venner",
+  "inviteFriendsSubtitle": "Få {points} point hver dag, du inviterer",
+  "inviteSheetTitle": "Inviter venner, optjen point",
+  "inviteRewardYou": "Dig, én gang om dagen",
+  "inviteRewardFriend": "Din ven, når de installerer",
+  "inviteDoneToday": "Modtaget i dag, kom tilbage i morgen",
+  "inviteSheetBody": "Del Quran Pro, så dine venner aldrig går glip af en bøn. Point låser op for temaer og tasbih-perler.",
+  "inviteShareButton": "Del invitationslink",
+  "inviteShareMessage": "Assalamu alaikum! Jeg bruger Quran Pro til bønnetider med adhan, qibla og Koranen. Installer den via mit link og få {points} gratis point: {link}",
+  "inviteWelcomeTitle": "En velkomstgave fra din ven",
+  "pointsTaskInvite": "Inviter en ven",
+  "appNewsSetting": "Nyheder om appen",
+  "appNewsSettingSubtitle": "Appopdateringer og lejlighedsvise påmindelser"
 }

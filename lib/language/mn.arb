@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Нууцлалын сонголт",
   "privacyPolicy": "Нууцлалын бодлого",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Ойролцоо байршил",
   "exploreMore": "Судлах",
   "dailyToolkit": "Өдөр тутмын исламын хэрэгслүүд",
+  "toolkitMore": "More",
   "namesOfAllah": "Allah-ын 99 нэр",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Нэр эсвэл утгаар хайх",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Бүх сэдэв болон тасбихын бөмбөлөг нээгдлээ",
   "iapChooseTheme": "Сэдэв сонгох",
   "hifzGuide": "Цээжлэхийн тулд энд дарна уу: аятуудыг давтаж, өөрийгөө шалгахын тулд бичвэрийг нууна уу",
-  "gotIt": "Ойлголоо"
+  "gotIt": "Ойлголоо",
+  "alarmVibrateOnly": "Энэ залбиралд зөвхөн чичиргээ",
+  "prayerAlertQuestion": "Залбирлын цагийг яаж мэдэгдэх вэ?",
+  "prayerAlertAdhan": "Азан",
+  "prayerAlertChangeLater": "Үүнийг нүүр хуудсанд залбирал бүрээр өөрчилж болно.",
+  "inviteFriends": "Найзуудаа урих",
+  "inviteFriendsSubtitle": "Урьсан өдөр бүр {points} оноо аваарай",
+  "inviteSheetTitle": "Найзуудаа урьж, оноо цуглуул",
+  "inviteRewardYou": "Та, өдөрт нэг удаа",
+  "inviteRewardFriend": "Таны найз, суулгах үед",
+  "inviteDoneToday": "Өнөөдөр авсан, маргааш дахин ирээрэй",
+  "inviteSheetBody": "Найзууд тань намазаа алгасахгүйн тулд Quran Pro-г хуваалцаарай. Оноогоор загвар болон тасбихын сувд нээгдэнэ.",
+  "inviteShareButton": "Урилгын холбоос хуваалцах",
+  "inviteShareMessage": "Ассаламу алейкум! Би намазын цаг, азан, кибла болон Коранд Quran Pro ашигладаг. Миний холбоосоор суулгаад {points} үнэгүй оноо аваарай: {link}",
+  "inviteWelcomeTitle": "Найзаас тань ирсэн угтах бэлэг",
+  "pointsTaskInvite": "Найзаа урих",
+  "appNewsSetting": "Аппын мэдээ",
+  "appNewsSettingSubtitle": "Аппын шинэчлэлт ба хааяа сануулга"
 }

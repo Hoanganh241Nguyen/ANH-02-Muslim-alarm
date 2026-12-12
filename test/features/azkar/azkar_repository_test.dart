@@ -22,6 +22,12 @@ void main() {
     }
   });
 
+  test('every category has card artwork of its own', () {
+    final arts = [for (final c in categories) c.art];
+    expect(arts, everyElement(isNotNull));
+    expect(arts.toSet(), hasLength(arts.length));
+  });
+
   test('falls back to English when the language has no translation', () {
     final z = categories.first.items.first;
     expect(z.translationFor('vi'), z.translationFor('en'));

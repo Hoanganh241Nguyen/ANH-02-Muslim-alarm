@@ -11,6 +11,7 @@ import '../home/domain/entities/prayer_time.dart';
 import '../onboarding/presentation/pages/onboarding_gate.dart';
 import '../prayer_tracker/presentation/widgets/prayer_check_button.dart'
     show prayerLabel;
+import '../../core/widgets/app_icon.dart';
 
 /// Suggests the home screen widget once the user has seen their prayer
 /// times: an in-app pitch with a live preview first, and the launcher's own
@@ -170,7 +171,7 @@ class _PromptSheet extends StatelessWidget {
                     borderRadius: BorderRadius.circular(25),
                   ),
                 ),
-                icon: const Icon(Icons.add_rounded),
+                icon: const AppIcon(Icons.add_rounded),
                 label: Text(
                   l10n.widgetPromptAdd,
                   style: const TextStyle(fontWeight: FontWeight.w800),

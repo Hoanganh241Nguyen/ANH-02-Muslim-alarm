@@ -10,6 +10,8 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 /// What gets drawn on a share card: an ayah or a dua.
 class VerseShareContent {
@@ -28,10 +30,10 @@ class VerseShareContent {
   final String reference;
 
   String get plainText => [
-        arabic,
-        if (translation.isNotEmpty) translation,
-        '— $reference',
-      ].join('\n\n');
+    arabic,
+    if (translation.isNotEmpty) translation,
+    '— $reference',
+  ].join('\n\n');
 }
 
 class _CardBackground {
@@ -63,9 +65,9 @@ class VerseSharePage extends StatefulWidget {
   final VerseShareContent content;
 
   static Future<void> open(BuildContext context, VerseShareContent content) {
-    return Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => VerseSharePage(content: content)),
-    );
+    return Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => VerseSharePage(content: content)));
   }
 
   @override
@@ -140,7 +142,11 @@ class _VerseSharePageState extends State<VerseSharePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.shareImageTitle)),
+      appBar: AppBar(
+        leadingWidth: AppBackButton.barWidth,
+        leading: const AppBackButton(),
+        title: Text(l10n.shareImageTitle),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -231,7 +237,7 @@ class _VerseSharePageState extends State<VerseSharePage> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: _busy ? null : _save,
-                      icon: const Icon(Icons.download_rounded),
+                      icon: const AppIcon(Icons.download_rounded),
                       label: Text(l10n.save),
                     ),
                   ),
@@ -245,7 +251,7 @@ class _VerseSharePageState extends State<VerseSharePage> {
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Icon(Icons.share_rounded),
+                          : const AppIcon(Icons.share_rounded),
                       label: Text(l10n.shareImageShare),
                     ),
                   ),
@@ -281,10 +287,10 @@ class _ShareCard extends StatelessWidget {
     final arabicSize = len > 600
         ? 18.0
         : len > 300
-            ? 21.0
-            : len > 120
-                ? 24.0
-                : 28.0;
+        ? 21.0
+        : len > 120
+        ? 24.0
+        : 28.0;
     const gold = Color(0xFFE9C46A);
     return AspectRatio(
       aspectRatio: 4 / 5,
@@ -314,7 +320,7 @@ class _ShareCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
             child: Column(
               children: [
-                const Icon(Icons.auto_awesome, color: gold, size: 18),
+                const AppIcon(Icons.auto_awesome, color: gold, size: 18),
                 Expanded(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,

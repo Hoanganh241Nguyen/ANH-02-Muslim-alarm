@@ -6,9 +6,37 @@ import '../ads/prayer_screen_ads.dart';
 import '../constants/app_colors.dart';
 import '../theme/skin_backdrop.dart';
 import '../theme/skin_controller.dart';
+import '../../features/holy_message/exit_message_scope.dart';
 
 /// The app's patterned background (light or night), drawn behind Home and
 /// the tool pages that used to be bottom-nav tabs.
+/// Lays [child] out at the size of the whole screen, pinned to the top,
+/// whatever room its parent has. A page's body gets shorter when a bottom
+/// banner (Scaffold.bottomNavigationBar) or native comes in; a background
+/// sized to the body was then scaled and re-centred, so the artwork jumped
+/// up. Sized to the screen it stays still and the ad just covers its
+/// bottom.
+class ScreenSizedBackdrop extends StatelessWidget {
+  const ScreenSizedBackdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context);
+    return ClipRect(
+      child: OverflowBox(
+        alignment: Alignment.topCenter,
+        minWidth: screen.width,
+        maxWidth: screen.width,
+        minHeight: screen.height,
+        maxHeight: screen.height,
+        child: child,
+      ),
+    );
+  }
+}
+
 class AppBackground extends StatelessWidget {
   const AppBackground({super.key});
 
@@ -21,17 +49,19 @@ class AppBackground extends StatelessWidget {
     // Its own layer: scrolling content on top never repaints the (blurred)
     // artwork, it is drawn once and reused every frame.
     return RepaintBoundary(
-      child: isDark
-          ? SkinBackdropView(
-              skin: SkinController.current,
-              cacheWidth: cacheWidth,
-            )
-          : Image.asset(
-              'assets/images/img_background.webp',
-              fit: BoxFit.cover,
-              cacheWidth: cacheWidth,
-              filterQuality: FilterQuality.low,
-            ),
+      child: ScreenSizedBackdrop(
+        child: isDark
+            ? SkinBackdropView(
+                skin: SkinController.current,
+                cacheWidth: cacheWidth,
+              )
+            : Image.asset(
+                'assets/images/img_background.webp',
+                fit: BoxFit.cover,
+                cacheWidth: cacheWidth,
+                filterQuality: FilterQuality.low,
+              ),
+      ),
     );
   }
 }
@@ -55,20 +85,25 @@ class ToolPage extends StatelessWidget {
 
   final Widget child;
 
-  /// Screens used around a prayer (Qibla, Tasbih) get the Home ad layout
+  /// Qibla, Tasbih and the Quran list get the Home ad layout
   /// (native pinned at the bottom, then banner) with these placements,
   /// instead of the plain tool banner.
   final ({ScreenAds native, ScreenAds banner})? prayerAds;
 
-  /// Pushes [page] as a tool page; completes when it is closed.
+  /// Pushes [page] as a tool page; completes when it is closed. With
+  /// [exitMessage] (the screen's name) leaving it shows the reminder first.
   static Future<void> open(
     BuildContext context,
     Widget page, {
     ({ScreenAds native, ScreenAds banner})? prayerAds,
+    String? exitMessage,
   }) {
+    final tool = ToolPage(prayerAds: prayerAds, child: page);
     return Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (_) => ToolPage(prayerAds: prayerAds, child: page),
+        builder: (_) => exitMessage == null
+            ? tool
+            : ExitMessageScope(screen: exitMessage, child: tool),
       ),
     );
   }

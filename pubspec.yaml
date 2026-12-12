@@ -2,7 +2,7 @@ name: h01_muslim_alarm
 description: "Quran Pro: Al Quran Majeed - Prayer Times, Qibla, Quran & Gamification"
 publish_to: 'none'
 
-version: 1.1.6+14
+version: 1.2.3+23
 
 environment:
   sdk: '>=3.10.8 <4.0.0'
@@ -36,7 +36,7 @@ dependencies:
   # Audio & Quran (SCR-06A)
   just_audio: ^0.9.36
   audio_service: ^0.18.15
-  google_mobile_ads: ^8.0.0
+  google_mobile_ads: ^9.3.0
   in_app_purchase: ^3.2.0
   in_app_purchase_android: ^0.5.0
 
@@ -52,12 +52,15 @@ dependencies:
   firebase_analytics: ^12.4.5
   firebase_crashlytics: ^5.2.6
   firebase_remote_config: ^6.0.0
+  firebase_messaging: ^16.0.0
   url_launcher: ^6.3.2
   hijri: ^3.0.1
   cached_network_image: ^4.1.1
   gal: ^3.0.1
   share_plus: ^12.0.2
-  gma_mediation_meta: ^1.5.2
+  gma_mediation_meta: ^1.7.3
+  package_info_plus: ^9.0.1
+  connectivity_plus: ^7.3.1
 
 dev_dependencies:
   flutter_test:
@@ -111,10 +114,17 @@ flutter:
     - assets/images/icon/beads/bead_lv9.webp
     - assets/images/icon/beads/bead_lv10.webp
     - assets/images/skins/
+    # Photographs for the adhan screen (docs/prayer_alert.md).
+    - assets/images/adhan/
     - assets/images/qibla/
+    # Illustrated card backgrounds (scripts/card_art/card_art.py).
+    - assets/images/card_art/
     - assets/images/icon/prayer/
+    # Adhan sounds; the native alarm reads them from here too.
+    - assets/audio/
     - assets/sounds/splash.m4a
     - assets/sounds/tasbih.mp3
+    - assets/sounds/points_chime.m4a
     - assets/json/ayah_full.json
     - assets/json/surah.json
     # Per-word recitation times of the ayah audio (from quran.com, Alafasy).
@@ -126,6 +136,7 @@ flutter:
     - assets/json/gallery_mock.json
     # Islamic Gallery cards (drawn by scripts/gallery_cards/generate_cards.py).
     - assets/images/gallery/
+    - assets/images/gallery/thumbs/
     # Fonts used through google_fonts, bundled so text never waits on (or
     # fails without) a download from fonts.gstatic.com.
     - assets/google_fonts/

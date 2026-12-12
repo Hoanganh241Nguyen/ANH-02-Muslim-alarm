@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "プライバシーの選択",
   "privacyPolicy": "プライバシーポリシー",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "調整中… スマートフォンを8の字に動かしてください",
   "exploreMore": "探索",
   "dailyToolkit": "毎日のイスラムツール",
+  "toolkitMore": "もっと見る",
   "namesOfAllah": "アッラーの99の御名",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "名前や意味を検索",
@@ -1309,6 +1311,8 @@
   "eventArafah": "アラファの日",
   "eventEidAlAdha": "イード・アル＝アドハー",
   "hijriDateNote": "Hijri の日付は計算(ウンム・アル＝クラー)によるもので、お住まいの地域の新月観測と1日ずれることがあります。",
+  "calendarHijri": "ヒジュラ暦",
+  "calendarGregorian": "西暦",
   "holyMessageText1": "あなた方のうち最も優れているのは、最も良い振る舞いと人柄を持つ者です。(Sahih Bukhari)",
   "holyMessageText2": "アッラーはあなた方の外見や財産ではなく、心と行いをご覧になります。(Muslim)",
   "holyMessageText3": "アッラーに最も愛される行いは、たとえ小さくても最も継続されるものです。(Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "すべてのテーマとタスビーフのビーズを解放",
   "iapChooseTheme": "テーマを選ぶ",
   "hifzGuide": "ここをタップして暗記：アーヤを繰り返し、文字を隠して自分を確かめましょう",
-  "gotIt": "わかりました"
+  "gotIt": "わかりました",
+  "alarmVibrateOnly": "この礼拝はバイブのみ",
+  "prayerAlertQuestion": "礼拝時刻の通知方法は？",
+  "prayerAlertAdhan": "アザーン",
+  "prayerAlertChangeLater": "ホーム画面で礼拝ごとに変更できます。",
+  "inviteFriends": "友達を招待",
+  "inviteFriendsSubtitle": "招待した日は毎日{points}ポイント獲得",
+  "inviteSheetTitle": "友達を招待してポイントを獲得",
+  "inviteRewardYou": "あなた：1日1回",
+  "inviteRewardFriend": "友達：インストール時",
+  "inviteDoneToday": "本日分は受け取り済み。また明日どうぞ",
+  "inviteSheetBody": "Quran Pro をシェアして、友達が礼拝を逃さないようにしましょう。ポイントでテーマやタスビーフの玉を解放できます。",
+  "inviteShareButton": "招待リンクをシェア",
+  "inviteShareMessage": "アッサラーム・アライクム！礼拝時刻、アザーン、キブラ、クルアーンに Quran Pro を使っています。私のリンクからインストールすると {points} ポイントが無料でもらえます：{link}",
+  "inviteWelcomeTitle": "友達からのウェルカムギフト",
+  "pointsTaskInvite": "友達を招待する",
+  "appNewsSetting": "アプリのお知らせ",
+  "appNewsSettingSubtitle": "アプリの更新情報とときどきのリマインダー"
 }

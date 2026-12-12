@@ -10,6 +10,7 @@ import '../../../../language/generated/app_localizations.dart';
 import '../../domain/entities/surah.dart';
 import '../pages/surah_detail_page.dart';
 import '../provider/quran_provider.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class QuranSurahList extends StatelessWidget {
   const QuranSurahList({
@@ -98,7 +99,7 @@ class QuranSurahList extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(
+                const AppIcon(
                   AppIcons.bookmarkBorder,
                   size: 64,
                   color: AppColors.secondaryText,
@@ -159,8 +160,7 @@ class _SurahListNativeAd extends StatelessWidget {
     final isDark = AppColors.isDark(context);
     return BaseNativeAd(
       type: ScreenAds.quranList,
-      // Tall enough for the small template's two text lines and full CTA.
-      height: 132,
+      height: kListNativeHeight,
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         // Same grey as the template, so the shimmer and the ad match.
@@ -606,7 +606,7 @@ class _BookmarkItem extends StatelessWidget {
               color: accent.withValues(alpha: isDark ? .16 : .12),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(AppIcons.bookmark, color: accent, size: 22),
+            child: AppIcon(AppIcons.bookmark, color: accent, size: 22),
           ),
           title: Text(
             l10n.surahVerse(surah.englishName, ayah.number),

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privaatsusvalikud",
   "privacyPolicy": "Privaatsuspoliitika",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Hinnanguline asukoht",
   "exploreMore": "Avasta",
   "dailyToolkit": "Igapäevased islami tööriistad",
+  "toolkitMore": "More",
   "namesOfAllah": "Allahi 99 nime",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Otsi nimesid või tähendusi",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Kõik teemad ja tasbihi helmed on avatud",
   "iapChooseTheme": "Vali teema",
   "hifzGuide": "Puuduta siin, et pähe õppida: korda salme ja peida tekst, et end proovile panna",
-  "gotIt": "Selge"
+  "gotIt": "Selge",
+  "alarmVibrateOnly": "Selle palve puhul ainult vibreerimine",
+  "prayerAlertQuestion": "Kuidas palveajad sind teavitavad?",
+  "prayerAlertAdhan": "Azaan",
+  "prayerAlertChangeLater": "Saad seda iga palve jaoks avakuval muuta.",
+  "inviteFriends": "Kutsu sõpru",
+  "inviteFriendsSubtitle": "Saa {points} punkti igal päeval, kui kutsud",
+  "inviteSheetTitle": "Kutsu sõpru, teeni punkte",
+  "inviteRewardYou": "Sina, kord päevas",
+  "inviteRewardFriend": "Sinu sõber, kui ta installib",
+  "inviteDoneToday": "Täna saadud, tule homme tagasi",
+  "inviteSheetBody": "Jaga Quran Pro'd, et su sõbrad ei jätaks ühtki palvet vahele. Punktidega avad teemad ja tasbihi helmed.",
+  "inviteShareButton": "Jaga kutselinki",
+  "inviteShareMessage": "Assalamu alaikum! Kasutan Quran Pro'd palveaegade jaoks koos adhaani, qibla ja Koraaniga. Installi see minu lingiga ja saa {points} tasuta punkti: {link}",
+  "inviteWelcomeTitle": "Tervituskink sõbralt",
+  "pointsTaskInvite": "Kutsu sõber",
+  "appNewsSetting": "Rakenduse uudised",
+  "appNewsSettingSubtitle": "Rakenduse uuendused ja aeg-ajalt meeldetuletused"
 }

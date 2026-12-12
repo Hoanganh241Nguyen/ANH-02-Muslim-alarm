@@ -8,6 +8,8 @@ class PrayerAlarmModel {
     this.soundAsset = 'noti_adhan_al_afassi.mp3',
     this.snoozeMinutes = 10,
     this.enabled = true,
+    this.vibrateOnly = false,
+    this.vibrate = true,
   });
 
   final int id;
@@ -19,6 +21,13 @@ class PrayerAlarmModel {
   final int snoozeMinutes;
   final bool enabled;
 
+  /// This prayer is set to vibrate: no athan plays, so the screen does not
+  /// offer "vibrate only" again.
+  final bool vibrateOnly;
+
+  /// Whether the phone vibrates for this prayer, with or without the athan.
+  final bool vibrate;
+
   PrayerAlarmModel copyWith({
     int? id,
     String? prayerName,
@@ -28,6 +37,8 @@ class PrayerAlarmModel {
     String? soundAsset,
     int? snoozeMinutes,
     bool? enabled,
+    bool? vibrateOnly,
+    bool? vibrate,
   }) {
     return PrayerAlarmModel(
       id: id ?? this.id,
@@ -38,6 +49,8 @@ class PrayerAlarmModel {
       soundAsset: soundAsset ?? this.soundAsset,
       snoozeMinutes: snoozeMinutes ?? this.snoozeMinutes,
       enabled: enabled ?? this.enabled,
+      vibrateOnly: vibrateOnly ?? this.vibrateOnly,
+      vibrate: vibrate ?? this.vibrate,
     );
   }
 
@@ -51,6 +64,8 @@ class PrayerAlarmModel {
       'soundAsset': soundAsset,
       'snoozeMinutes': snoozeMinutes,
       'enabled': enabled,
+      'vibrateOnly': vibrateOnly,
+      'vibrate': vibrate,
     };
   }
 
@@ -70,8 +85,16 @@ class PrayerAlarmModel {
       soundAsset: json['soundAsset'] as String? ?? 'noti_adhan_al_afassi.mp3',
       snoozeMinutes: (json['snoozeMinutes'] as num?)?.toInt() ?? 10,
       enabled: json['enabled'] as bool? ?? true,
+      vibrateOnly: json['vibrateOnly'] as bool? ?? false,
+      vibrate: json['vibrate'] as bool? ?? true,
     );
   }
+
+  /// The quote older versions stored for every alarm, in Vietnamese
+  /// whatever the app's language. The adhan screen shows the localized
+  /// quote in its place.
+  static const legacyQuote =
+      'Hãy tạm dừng công việc và dành thời gian cho Allah.';
 
   static String localizedName(String prayerName) {
     switch (prayerName.toLowerCase()) {

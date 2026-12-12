@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privacykeuzes",
   "privacyPolicy": "Privacybelied",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1290,6 +1291,7 @@
   "calibratingCompass": "Kalibrearje… beweechje dyn tillefoan yn in acht",
   "exploreMore": "Ûntdekke",
   "dailyToolkit": "Deistige islamityske ark",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Nammen fan Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Sykje nammen of betsjuttingen",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Alle tema's en tasbih-kralen ûntskoattele",
   "iapChooseTheme": "Kies in tema",
   "hifzGuide": "Tik hjir om út 'e holle te learen: werhelje ayahs en ferstopje de tekst om dysels te testen",
-  "gotIt": "Begrepen"
+  "gotIt": "Begrepen",
+  "alarmVibrateOnly": "Allinnich trilje foar dit gebed",
+  "prayerAlertQuestion": "Hoe moatte gebedstiden dy warskôgje?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Dit kinsto foar elk gebed op it begjinskerm feroarje.",
+  "inviteFriends": "Freonen útnoegje",
+  "inviteFriendsSubtitle": "Krij {points} punten elke dei datst útnoegest",
+  "inviteSheetTitle": "Noegje freonen út, fertsjinje punten",
+  "inviteRewardYou": "Do, ien kear deis",
+  "inviteRewardFriend": "Dyn freon, by it ynstallearjen",
+  "inviteDoneToday": "Hjoed ûntfongen, kom moarn werom",
+  "inviteSheetBody": "Diel Quran Pro, sadat dyn freonen gjin gebed misse. Mei punten iepenest temâ's en tasbih-kralen.",
+  "inviteShareButton": "Útnoegingskeppeling diele",
+  "inviteShareMessage": "Assalamu alaikum! Ik brûk Quran Pro foar gebedstiden mei adhan, qibla en de Koran. Ynstallearje it mei myn keppeling en krij {points} fergese punten: {link}",
+  "inviteWelcomeTitle": "In wolkomstkado fan dyn freon",
+  "pointsTaskInvite": "Noegje in freon út",
+  "appNewsSetting": "App-nijs",
+  "appNewsSettingSubtitle": "App-updates en sa no en dan in herinnering"
 }

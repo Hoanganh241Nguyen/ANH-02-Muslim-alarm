@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Подешавања приватности",
   "privacyPolicy": "Политика приватности",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Процењена локација",
   "exploreMore": "Истражи",
   "dailyToolkit": "Дневни исламски алати",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Аллахових имена",
   "asmaUlHusna": "Асма ул-Хусна",
   "searchNames": "Претражи имена или значења",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Све теме и перле бројанице откључане",
   "iapChooseTheme": "Изаберите тему",
   "hifzGuide": "Додирните овде за учење напамет: понављајте ајете и сакријте текст да се проверите",
-  "gotIt": "Разумем"
+  "gotIt": "Разумем",
+  "alarmVibrateOnly": "Само вибрација за овај намаз",
+  "prayerAlertQuestion": "Како да вас обавештавамо о времену намаза?",
+  "prayerAlertAdhan": "Езан",
+  "prayerAlertChangeLater": "Ово можете променити за сваки намаз на почетном екрану.",
+  "inviteFriends": "Позови пријатеље",
+  "inviteFriendsSubtitle": "Добиј {points} поена сваког дана када позовеш",
+  "inviteSheetTitle": "Позови пријатеље, освоји поене",
+  "inviteRewardYou": "Ти, једном дневно",
+  "inviteRewardFriend": "Твој пријатељ, када инсталира",
+  "inviteDoneToday": "Примљено данас, врати се сутра",
+  "inviteSheetBody": "Подели Quran Pro да твоји пријатељи никад не пропусте намаз. Поени откључавају теме и зрна за тесбих.",
+  "inviteShareButton": "Подели линк позивнице",
+  "inviteShareMessage": "Есселаму алејкум! Користим Quran Pro за вактове уз езан, киблу и Кур'ан. Инсталирај га преко мог линка и добиј {points} бесплатних поена: {link}",
+  "inviteWelcomeTitle": "Поклон добродошлице од пријатеља",
+  "pointsTaskInvite": "Позови пријатеља",
+  "appNewsSetting": "Новости о апликацији",
+  "appNewsSettingSubtitle": "Ажурирања апликације и повремени подсетници"
 }

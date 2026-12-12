@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Integritetsval",
   "privacyPolicy": "Integritetspolicy",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Uppskattad plats",
   "exploreMore": "Utforska",
   "dailyToolkit": "Dagliga islamiska verktyg",
+  "toolkitMore": "More",
   "namesOfAllah": "Allahs 99 namn",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Sök namn eller betydelser",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Arafah-dagen",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Hijri-datum är beräknade (Umm al-Qura) och kan skilja en dag från din lokala månobservation.",
+  "calendarHijri": "Hijri",
+  "calendarGregorian": "Gregoriansk",
   "holyMessageText1": "Bäst bland er är de som har bäst uppförande och karaktär. (Sahih Bukhari)",
   "holyMessageText2": "Allah ser inte på era former och ägodelar, utan Han ser på era hjärtan och era handlingar. (Muslim)",
   "holyMessageText3": "De gärningar som Allah älskar mest är de mest stadiga, även om de är små. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Alla teman och tasbih-pärlor är upplåsta",
   "iapChooseTheme": "Välj ett tema",
   "hifzGuide": "Tryck här för att lära dig utantill: upprepa verser och dölj texten för att testa dig själv",
-  "gotIt": "Uppfattat"
+  "gotIt": "Uppfattat",
+  "alarmVibrateOnly": "Endast vibration för den här bönen",
+  "prayerAlertQuestion": "Hur ska bönetider meddela dig?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Du kan ändra detta för varje bön på startskärmen.",
+  "inviteFriends": "Bjud in vänner",
+  "inviteFriendsSubtitle": "Få {points} poäng varje dag du bjuder in",
+  "inviteSheetTitle": "Bjud in vänner, tjäna poäng",
+  "inviteRewardYou": "Du, en gång om dagen",
+  "inviteRewardFriend": "Din vän, när de installerar",
+  "inviteDoneToday": "Mottaget i dag, kom tillbaka i morgon",
+  "inviteSheetBody": "Dela Quran Pro så att dina vänner aldrig missar en bön. Poäng låser upp teman och tasbih-pärlor.",
+  "inviteShareButton": "Dela inbjudningslänk",
+  "inviteShareMessage": "Assalamu alaikum! Jag använder Quran Pro för bönetider med adhan, qibla och Koranen. Installera den via min länk och få {points} gratispoäng: {link}",
+  "inviteWelcomeTitle": "En välkomstgåva från din vän",
+  "pointsTaskInvite": "Bjud in en vän",
+  "appNewsSetting": "Nyheter om appen",
+  "appNewsSettingSubtitle": "Appuppdateringar och påminnelser ibland"
 }

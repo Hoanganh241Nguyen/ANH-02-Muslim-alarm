@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Настройки конфиденциальности",
   "privacyPolicy": "Политика конфиденциальности",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Калибровка… двигайте телефон восьмёркой",
   "exploreMore": "Обзор",
   "dailyToolkit": "Ежедневные исламские инструменты",
+  "toolkitMore": "Ещё",
   "namesOfAllah": "99 имён Аллаха",
   "asmaUlHusna": "Асма уль-Хусна",
   "searchNames": "Поиск по именам или значениям",
@@ -1309,6 +1311,8 @@
   "eventArafah": "День Арафа",
   "eventEidAlAdha": "Ид аль-Адха",
   "hijriDateNote": "Даты хиджры рассчитаны (Умм аль-Кура) и могут отличаться на день от местного наблюдения луны.",
+  "calendarHijri": "Хиджра",
+  "calendarGregorian": "Григорианский",
   "holyMessageText1": "Лучшие из вас — те, у кого наилучший нрав и характер. (Сахих аль-Бухари)",
   "holyMessageText2": "Аллах не смотрит на ваш облик и имущество, но смотрит на ваши сердца и деяния. (Муслим)",
   "holyMessageText3": "Самые любимые Аллахом деяния — самые постоянные, даже если они малы. (аль-Бухари)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Все темы и бусины тасбиха разблокированы",
   "iapChooseTheme": "Выбрать тему",
   "hifzGuide": "Нажмите здесь, чтобы заучивать: повторяйте аяты и скрывайте текст, чтобы проверить себя",
-  "gotIt": "Понятно"
+  "gotIt": "Понятно",
+  "alarmVibrateOnly": "Только вибрация для этого намаза",
+  "prayerAlertQuestion": "Как оповещать о времени намаза?",
+  "prayerAlertAdhan": "Азан",
+  "prayerAlertChangeLater": "Это можно изменить для каждого намаза на главном экране.",
+  "inviteFriends": "Пригласить друзей",
+  "inviteFriendsSubtitle": "Получайте {points} баллов в каждый день, когда приглашаете",
+  "inviteSheetTitle": "Приглашайте друзей, получайте баллы",
+  "inviteRewardYou": "Вы — раз в день",
+  "inviteRewardFriend": "Ваш друг — после установки",
+  "inviteDoneToday": "Сегодня получено, возвращайтесь завтра",
+  "inviteSheetBody": "Поделитесь Quran Pro, чтобы ваши друзья не пропускали намаз. Баллы открывают темы и бусины для тасбиха.",
+  "inviteShareButton": "Поделиться ссылкой",
+  "inviteShareMessage": "Ассаляму алейкум! Я пользуюсь Quran Pro для времени намазов с азаном, киблой и Кораном. Установи по моей ссылке и получи {points} бесплатных баллов: {link}",
+  "inviteWelcomeTitle": "Приветственный подарок от друга",
+  "pointsTaskInvite": "Пригласить друга",
+  "appNewsSetting": "Новости приложения",
+  "appNewsSettingSubtitle": "Обновления приложения и редкие напоминания"
 }

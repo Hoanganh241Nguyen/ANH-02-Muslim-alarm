@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:flutter/foundation.dart';
 
 import '../data/gallery_models.dart';
@@ -19,7 +21,8 @@ class GalleryFeed extends ChangeNotifier {
   final int pageSize;
 
   final List<GreetingCard> _items = [];
-  List<GreetingCard> get items => List.unmodifiable(_items);
+  // A read-only view, not a copy: the grid, pager and strip read it per item.
+  late final List<GreetingCard> items = UnmodifiableListView(_items);
 
   int _page = 0;
   bool _hasMore = true;

@@ -22,7 +22,7 @@ class PrayerAlarmService {
     required String prayerName,
     required DateTime scheduledTime,
     String? prayerNameLocalized,
-    String quote = 'Hãy tạm dừng công việc và dành thời gian cho Allah.',
+    String quote = '',
     String soundAsset = 'noti_adhan_al_afassi.mp3',
     int snoozeMinutes = 10,
     bool enabled = true,
@@ -90,8 +90,22 @@ class PrayerAlarmService {
 
   Future<void> closeAlarmActivity() => _methodChannel.closeAlarmActivity();
 
-  Future<void> openApp(int id, {DateTime? scheduledTime}) =>
-      _methodChannel.openApp(id, scheduledTime: scheduledTime);
+  Future<void> vibrateOnly(PrayerAlarmModel alarm) =>
+      _methodChannel.vibrateOnly(alarm);
+
+  Future<void> openApp(
+    int id, {
+    DateTime? scheduledTime,
+    String? target,
+    String? prayerName,
+  }) => _methodChannel.openApp(
+    id,
+    scheduledTime: scheduledTime,
+    target: target,
+    prayerName: prayerName,
+  );
+
+  Future<void> setAlarmMuted(bool muted) => _methodChannel.setMuted(muted);
 
   Future<bool> checkExactAlarmPermission() {
     return _methodChannel.checkExactAlarmPermission();

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privacykeuzes",
   "privacyPolicy": "Privacybeleid",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Kalibreren… beweeg je telefoon in een achtje",
   "exploreMore": "Ontdekken",
   "dailyToolkit": "Dagelijkse islamitische tools",
+  "toolkitMore": "Meer",
   "namesOfAllah": "99 Namen van Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Zoek namen of betekenissen",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Dag van Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Hijri-data worden berekend (Umm al-Qura) en kunnen een dag afwijken van de lokale maanwaarneming.",
+  "calendarHijri": "Hidjri",
+  "calendarGregorian": "Gregoriaans",
   "holyMessageText1": "De besten onder jullie zijn degenen met de beste manieren en het beste karakter. (Sahih Bukhari)",
   "holyMessageText2": "Allah kijkt niet naar jullie uiterlijk en bezittingen, maar Hij kijkt naar jullie harten en daden. (Muslim)",
   "holyMessageText3": "De meest geliefde daden bij Allah zijn de meest constante, ook al zijn ze klein. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Alle thema's en tasbih-kralen ontgrendeld",
   "iapChooseTheme": "Kies een thema",
   "hifzGuide": "Tik hier om uit je hoofd te leren: herhaal ayaat en verberg de tekst om jezelf te testen",
-  "gotIt": "Begrepen"
+  "gotIt": "Begrepen",
+  "alarmVibrateOnly": "Alleen trillen voor dit gebed",
+  "prayerAlertQuestion": "Hoe moeten gebedstijden je waarschuwen?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Je kunt dit per gebed wijzigen op het startscherm.",
+  "inviteFriends": "Vrienden uitnodigen",
+  "inviteFriendsSubtitle": "Krijg {points} punten op elke dag dat je uitnodigt",
+  "inviteSheetTitle": "Nodig vrienden uit, verdien punten",
+  "inviteRewardYou": "Jij, één keer per dag",
+  "inviteRewardFriend": "Je vriend, bij installatie",
+  "inviteDoneToday": "Vandaag ontvangen, kom morgen terug",
+  "inviteSheetBody": "Deel Quran Pro zodat je vrienden nooit een gebed missen. Met punten ontgrendel je thema's en tasbih-kralen.",
+  "inviteShareButton": "Uitnodigingslink delen",
+  "inviteShareMessage": "Assalamu alaikum! Ik gebruik Quran Pro voor gebedstijden met adhan, qibla en de Koran. Installeer het via mijn link en krijg {points} gratis punten: {link}",
+  "inviteWelcomeTitle": "Een welkomstcadeau van je vriend",
+  "pointsTaskInvite": "Nodig een vriend uit",
+  "appNewsSetting": "App-nieuws",
+  "appNewsSettingSubtitle": "App-updates en af en toe een herinnering"
 }

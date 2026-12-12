@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +11,7 @@ import '../../domain/entities/surah.dart';
 import '../pages/surah_detail_page.dart';
 import '../provider/quran_provider.dart';
 import 'continue_reading_button.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class ContinueReadingCard extends StatelessWidget {
   const ContinueReadingCard({super.key, required this.onShowSurahPicker});
@@ -17,13 +20,18 @@ class ContinueReadingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<QuranProvider>(
-      builder: (context, provider, child) {
+    // Rebuilds only when the surah or ayah shown changes, not on every
+    // change of the provider (audio state, bookmarks, search).
+    return Selector<QuranProvider, (Surah?, int)>(
+      selector: (_, p) =>
+          (p.lastReadSurah ?? p.surahs.firstOrNull, p.lastReadAyah ?? 1),
+      builder: (context, shown, child) {
+        final provider = context.read<QuranProvider>();
         final l10n = AppLocalizations.of(context);
-        final lastSurah = provider.lastReadSurah ?? provider.surahs.firstOrNull;
+        final lastSurah = shown.$1;
         if (lastSurah == null) return const SizedBox.shrink();
 
-        final int currentAyah = provider.lastReadAyah ?? 1;
+        final int currentAyah = shown.$2;
         final double progress = currentAyah / lastSurah.numberOfAyahs;
         final int percentage = (progress * 100).toInt();
 
@@ -76,6 +84,26 @@ class ContinueReadingCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                // The art's light swoosh ran right through the progress
+                // bar: blur the art under the progress row (its top edge
+                // sits under the divider) and shade it a little.
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height:
+                      96, // Up to the divider's line (bottom 88 + half its 16).
+                  child: IgnorePointer(
+                    child: ClipRect(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                        child: ColoredBox(
+                          color: Colors.black.withValues(alpha: .08),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 Positioned(
                   top: 0,
                   right: 30,
@@ -103,7 +131,7 @@ class ContinueReadingCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: const Icon(
+                        child: const AppIcon(
                           AppIcons.menuBook,
                           color: Colors.white,
                           size: 20,
@@ -145,7 +173,7 @@ class ContinueReadingCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Icon(
+                        AppIcon(
                           AppIcons.keyboardArrowDown,
                           color: Colors.white.withValues(alpha: .82),
                           size: 25,
@@ -185,7 +213,7 @@ class ContinueReadingCard extends StatelessWidget {
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 9),
-                          child: Icon(
+                          child: AppIcon(
                             AppIcons.brightness7,
                             size: 13,
                             color: AppColors.gold.withValues(alpha: .9),
@@ -223,7 +251,7 @@ class ContinueReadingCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        const AppIcon(
                           AppIcons.article,
                           color: Colors.white,
                           size: 13,

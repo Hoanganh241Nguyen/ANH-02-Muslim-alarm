@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Zgjedhjet e privatësisë",
   "privacyPolicy": "Politika e privatësisë",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Vendndodhje e përafërt",
   "exploreMore": "Eksploro",
   "dailyToolkit": "Mjetet islame të përditshme",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Emrat e Allahut",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Kërko emra ose kuptime",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Të gjitha temat dhe rruazat e tespihut u zhbllokuan",
   "iapChooseTheme": "Zgjidhni një temë",
   "hifzGuide": "Prek këtu për të mësuar përmendësh: përsërit ajetet dhe fshih tekstin për të provuar veten",
-  "gotIt": "E kuptova"
+  "gotIt": "E kuptova",
+  "alarmVibrateOnly": "Vetëm dridhje për këtë namaz",
+  "prayerAlertQuestion": "Si t'ju njoftojnë kohët e namazit?",
+  "prayerAlertAdhan": "Ezani",
+  "prayerAlertChangeLater": "Mund ta ndryshoni këtë për çdo namaz në ekranin kryesor.",
+  "inviteFriends": "Fto miqtë",
+  "inviteFriendsSubtitle": "Merr {points} pikë çdo ditë që fton",
+  "inviteSheetTitle": "Fto miqtë, fito pikë",
+  "inviteRewardYou": "Ti, një herë në ditë",
+  "inviteRewardFriend": "Shoku yt, kur e instalon",
+  "inviteDoneToday": "U mor sot, kthehu nesër",
+  "inviteSheetBody": "Ndaje Quran Pro që miqtë e tu të mos humbasin asnjë namaz. Pikët hapin tema dhe kokrra tesbihu.",
+  "inviteShareButton": "Ndaj lidhjen e ftesës",
+  "inviteShareMessage": "Esselamu alejkum! Përdor Quran Pro për kohët e namazit me ezan, kibël dhe Kuran. Instaloje me lidhjen time dhe merr {points} pikë falas: {link}",
+  "inviteWelcomeTitle": "Një dhuratë mirëseardhjeje nga shoku yt",
+  "pointsTaskInvite": "Fto një mik",
+  "appNewsSetting": "Lajme nga aplikacioni",
+  "appNewsSettingSubtitle": "Përditësime të aplikacionit dhe kujtesa herë pas here"
 }

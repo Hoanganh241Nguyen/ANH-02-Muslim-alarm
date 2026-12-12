@@ -14,6 +14,8 @@ import '../widgets/surah_picker_sheet.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
 import '../../../../core/constants/app_icons.dart';
 import 'quran_downloads_page.dart';
+import '../../../../core/ads/base_native_ad.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class QuranPage extends StatefulWidget {
   const QuranPage({super.key});
@@ -171,6 +173,7 @@ class _QuranPageState extends State<QuranPage>
               ),
               Expanded(
                 child: CustomScrollView(
+                  scrollCacheExtent: kListAdPrefetchExtent,
                   controller: _scrollController,
                   physics: const BouncingScrollPhysics(),
                   slivers: [
@@ -274,14 +277,14 @@ class _AyahSearchEntry extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
-              leading: Icon(Icons.manage_search_rounded, color: accent),
+              leading: AppIcon(Icons.manage_search_rounded, color: accent),
               title: Text(
                 q.isEmpty ? l10n.ayahSearchOpen : l10n.ayahSearchFor(q),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: accent, fontWeight: FontWeight.w800),
               ),
-              trailing: Icon(Icons.chevron_right_rounded, color: accent),
+              trailing: AppIcon(Icons.chevron_right_rounded, color: accent),
               onTap: () {
                 AnalyticsService().trackButtonTap('quran', 'ayah_search_open');
                 Navigator.of(context).push(
@@ -329,7 +332,7 @@ class _OfflineEntry extends StatelessWidget {
                     color: accent.withValues(alpha: .14),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(AppIcons.download, color: accent, size: 20),
+                  child: AppIcon(AppIcons.download, color: accent, size: 20),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -352,7 +355,7 @@ class _OfflineEntry extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(AppIcons.arrowForwardIos, color: muted, size: 16),
+                AppIcon(AppIcons.arrowForwardIos, color: muted, size: 16),
               ],
             ),
           ),

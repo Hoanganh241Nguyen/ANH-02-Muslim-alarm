@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
@@ -14,6 +15,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -21,6 +23,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import java.io.File
+import kotlin.math.pow
 
 class PrayerAlarmSoundService : Service() {
     private var mediaPlayer: MediaPlayer? = null
@@ -28,6 +31,28 @@ class PrayerAlarmSoundService : Service() {
     private var audioFocusRequest: AudioFocusRequest? = null
     private val handler = Handler(Looper.getMainLooper())
     private var playingAlarm: PrayerAlarmData? = null
+        set(value) {
+            if (value == null) {
+                ringingSince = 0L
+            } else if (value.scheduledTime != field?.scheduledTime) {
+                finished = false
+                ringingSince = SystemClock.elapsedRealtime()
+            }
+            field = value
+            currentAlarm = value
+        }
+
+    // Latest start request seen: stopping with it keeps the service for a
+    // start that is still on its way (see ACTION_STOP).
+    private var lastStartId = 0
+
+    // Speaker button on the alarm screen: silent (no athan, no vibration) while the
+    // screen stays up; a later start for the same athan keeps it silent.
+    private var muted = false
+
+    // A sound played once ([playsOnce]) has ended: the vibration ended with it, and a
+    // later start for the same athan must not bring either back.
+    private var finished = false
 
     // Auto-stop after MAX_ALARM_DURATION_MS counts as the user stopping it, so a recreated
     // alarm screen cannot start the same athan again.
@@ -36,22 +61,40 @@ class PrayerAlarmSoundService : Service() {
         if (alarm != null) {
             PrayerAlarmReceiver.dismiss(this, alarm.id, alarm.scheduledTime)
         }
-        stopSelf()
+        stopSelf(lastStartId)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStartId = startId
         if (intent == null) {
             stopSelf(startId)
             return START_NOT_STICKY
         }
 
+        if (intent.action == ACTION_MUTE) {
+            setMuted(intent.getBooleanExtra(EXTRA_MUTED, true))
+            return START_NOT_STICKY
+        }
+
         if (intent.action == ACTION_STOP) {
-            stopSelf()
+            // Stop the sound now, but end the service only if no start came in
+            // after this stop: a bare stopSelf() also dropped a pending
+            // startForegroundService() request before its onStartCommand ran,
+            // and Android then crashed the app with
+            // ForegroundServiceDidNotStartInTimeException (Crashlytics, 1.1.0+).
+            handler.removeCallbacks(timeoutRunnable)
+            playingAlarm = null
+            PrayerAlarmStore.setPlaying(this, null)
+            stopAudio()
+            stopVibration()
+            stopSelf(startId)
             return START_NOT_STICKY
         }
 
         // startForeground() first, before any other work (see startAlarmForeground).
-        val alarm = PrayerAlarmData.fromIntent(intent)
+        // A second start for the athan already playing (e.g. from the Dart screen) may
+        // lack the notification texts: keep the ones it started with.
+        val alarm = PrayerAlarmData.fromIntent(intent).withTextsFrom(playingAlarm)
         if (!startAlarmForeground(alarm)) {
             stopSelf(startId)
             return START_NOT_STICKY
@@ -60,19 +103,28 @@ class PrayerAlarmSoundService : Service() {
             // Stopped while this start request was in flight: startForeground() above
             // satisfied startForegroundService(); now go away without playing.
             Log.d(TAG, "Not playing prayer alarm that was already stopped: id=${alarm.id}")
-            stopSelf()
+            stopSelf(startId)
             return START_NOT_STICKY
         }
-        if (alarm.vibrateOnly || PrayerAlarmStore.isVibrateOnly(this, alarm.scheduledTime)) {
-            // Set to vibrate: no athan, but still tracked so "Tắt" and the timeout stop it.
+        if (muted || alarm.vibrateOnly || PrayerAlarmStore.isVibrateOnly(this, alarm.scheduledTime)) {
+            // Set to vibrate (or muted): no athan, but still tracked so "Tắt" and the
+            // timeout stop it.
             playingAlarm = alarm
             PrayerAlarmStore.setPlaying(this, alarm)
         } else {
             startAudio(alarm)
         }
-        startVibration()
+        if (!muted && !finished && alarm.vibrate) startVibration()
+        // Brief only when nothing can show the alarm (see PrayerAlarmReceiver.fire); a
+        // later start from the alarm screen or the Dart side means a screen is up, so the
+        // athan may then ring for the full time.
+        val duration = if (intent.getBooleanExtra(EXTRA_BRIEF_ONLY, false)) {
+            BRIEF_ALARM_DURATION_MS
+        } else {
+            MAX_ALARM_DURATION_MS
+        }
         handler.removeCallbacks(timeoutRunnable)
-        handler.postDelayed(timeoutRunnable, MAX_ALARM_DURATION_MS)
+        handler.postDelayed(timeoutRunnable, duration)
         return START_NOT_STICKY
     }
 
@@ -88,7 +140,7 @@ class PrayerAlarmSoundService : Service() {
      */
     private fun startAlarmForeground(alarm: PrayerAlarmData): Boolean {
         try {
-            PrayerAlarmReceiver.createChannel(this)
+            PrayerAlarmReceiver.createChannel(this, alarm.vibrate)
         } catch (e: Exception) {
             Log.e(TAG, "Could not create alarm channel", e)
         }
@@ -98,14 +150,14 @@ class PrayerAlarmSoundService : Service() {
             Log.e(TAG, "Could not build alarm notification", e)
             null
         }
-        if (full != null && tryStartForeground(alarm.id, full)) return true
-        val minimal = NotificationCompat.Builder(this, PrayerAlarmReceiver.CHANNEL_ID)
+        if (full != null && tryStartForeground(PrayerAlarmReceiver.notificationId(alarm.id), full)) return true
+        val minimal = NotificationCompat.Builder(this, PrayerAlarmReceiver.channelIdFor(alarm))
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(alarm.prayerNameLocalized.ifEmpty { alarm.prayerName })
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .build()
-        return tryStartForeground(alarm.id, minimal)
+        return tryStartForeground(PrayerAlarmReceiver.notificationId(alarm.id), minimal)
     }
 
     private fun tryStartForeground(id: Int, notification: Notification): Boolean =
@@ -120,6 +172,21 @@ class PrayerAlarmSoundService : Service() {
             Log.e(TAG, "Could not start alarm sound as a foreground service", e)
             false
         }
+
+    private fun setMuted(value: Boolean) {
+        val alarm = playingAlarm ?: return
+        if (muted == value) return
+        muted = value
+        if (value) {
+            stopAudio()
+            stopVibration()
+        } else {
+            if (!alarm.vibrateOnly && !PrayerAlarmStore.isVibrateOnly(this, alarm.scheduledTime)) {
+                startAudio(alarm)
+            }
+            if (alarm.vibrate) startVibration()
+        }
+    }
 
     override fun onDestroy() {
         handler.removeCallbacks(timeoutRunnable)
@@ -137,7 +204,7 @@ class PrayerAlarmSoundService : Service() {
             Log.d(TAG, "Task removed while ringing: stopping athan id=${alarm.id}")
             PrayerAlarmReceiver.dismiss(this, alarm.id, alarm.scheduledTime)
         }
-        stopSelf()
+        stopSelf(lastStartId)
         super.onTaskRemoved(rootIntent)
     }
 
@@ -200,7 +267,13 @@ class PrayerAlarmSoundService : Service() {
                     }
                 }
             }
-            isLooping = true
+            isLooping = !playsOnce(alarm.soundAsset)
+            setOnCompletionListener {
+                finished = true
+                stopVibration()
+            }
+            val volume = mediumVolume()
+            setVolume(volume, volume)
             setOnPreparedListener { it.start() }
             setOnErrorListener { player, _, _ ->
                 player.release()
@@ -208,6 +281,31 @@ class PrayerAlarmSoundService : Service() {
                 true
             }
             prepareAsync()
+        }
+    }
+
+    /**
+     * Player volume that makes the athan sound like the phone's alarm volume at its middle
+     * step. Only ever turns it down: a phone already set at or below the middle plays at the
+     * user's own volume, and the system's alarm volume is never changed.
+     */
+    private fun mediumVolume(): Float {
+        val audio = audioManager ?: return 1f
+        val stream = AudioManager.STREAM_ALARM
+        val current = audio.getStreamVolume(stream)
+        val medium = (audio.getStreamMaxVolume(stream) + 1) / 2
+        if (current <= medium) return 1f
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return FALLBACK_MEDIUM_VOLUME
+        return try {
+            // The steps are not linear, so compare their real loudness.
+            val speaker = AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
+            val drop = audio.getStreamVolumeDb(stream, medium, speaker) -
+                audio.getStreamVolumeDb(stream, current, speaker)
+            val volume = 10f.pow(drop / 20f)
+            if (volume.isNaN()) FALLBACK_MEDIUM_VOLUME else volume.coerceIn(MIN_MEDIUM_VOLUME, 1f)
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Could not read the alarm volume curve", e)
+            FALLBACK_MEDIUM_VOLUME
         }
     }
 
@@ -299,6 +397,13 @@ class PrayerAlarmSoundService : Service() {
         }
     }
 
+    /**
+     * Short clips repeat until the athan is stopped. The "ding" and the full-length
+     * recordings (named adhan_*) play once. Must match AdhanSound.playsOnce in Dart.
+     */
+    private fun playsOnce(soundAsset: String): Boolean =
+        normalizeSoundName(soundAsset).let { it == "noti_default" || it.startsWith("adhan_") }
+
     private fun normalizeSoundName(soundAsset: String): String =
         soundAsset.substringAfterLast('/').substringBeforeLast(".")
 
@@ -316,21 +421,61 @@ class PrayerAlarmSoundService : Service() {
             .build()
 
     companion object {
-        private const val TAG = "PrayerAlarmSoundService"
-        private const val ACTION_STOP = "com.noorquran.app.action.STOP_SOUND"
-        private const val MAX_ALARM_DURATION_MS = 10 * 60 * 1000L
+        /** The alarm this service is ringing, if any (for texts the Dart side lacks). */
+        @Volatile
+        var currentAlarm: PrayerAlarmData? = null
+            private set
 
-        fun start(context: Context, alarm: PrayerAlarmData) {
+        /** When [currentAlarm] started ringing (elapsedRealtime), 0 when none rings. */
+        @Volatile
+        var ringingSince: Long = 0L
+            private set
+
+        private const val TAG = "PrayerAlarmSoundService"
+
+        /** Medium volume when the phone's volume curve is unknown. */
+        private const val FALLBACK_MEDIUM_VOLUME = .5f
+
+        /** An athan must stay audible whatever curve the phone reports. */
+        private const val MIN_MEDIUM_VOLUME = .2f
+        private const val ACTION_STOP = "com.noorquran.app.action.STOP_SOUND"
+        private const val ACTION_MUTE = "com.noorquran.app.action.MUTE_SOUND"
+        private const val EXTRA_MUTED = "extra_muted"
+        private const val MAX_ALARM_DURATION_MS = 10 * 60 * 1000L
+        private const val EXTRA_BRIEF_ONLY = "extra_brief_only"
+
+        /** How long the athan rings when no notification or screen can stop it. */
+        private const val BRIEF_ALARM_DURATION_MS = 30 * 1000L
+
+        fun start(context: Context, alarm: PrayerAlarmData, briefOnly: Boolean = false) {
             if (PrayerAlarmStore.isHandled(context, alarm.scheduledTime)) {
                 Log.d(TAG, "Prayer alarm id=${alarm.id} was already stopped; not starting sound")
                 return
             }
-            val intent = Intent(context, PrayerAlarmSoundService::class.java).also { alarm.putInto(it) }
+            val intent = Intent(context, PrayerAlarmSoundService::class.java).also {
+                alarm.putInto(it)
+                it.putExtra(EXTRA_BRIEF_ONLY, briefOnly)
+            }
             try {
                 ContextCompat.startForegroundService(context, intent)
             } catch (e: Exception) {
                 // Android 12+: hệ thống có thể chặn khởi động FGS từ nền.
                 Log.e(TAG, "Could not start prayer alarm sound service", e)
+            }
+        }
+
+        /** Silences (or brings back) the athan ringing now, without stopping it. */
+        fun setMuted(context: Context, muted: Boolean) {
+            if (currentAlarm == null) return
+            try {
+                context.startService(
+                    Intent(context, PrayerAlarmSoundService::class.java).apply {
+                        action = ACTION_MUTE
+                        putExtra(EXTRA_MUTED, muted)
+                    },
+                )
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "Could not mute the alarm sound", e)
             }
         }
 

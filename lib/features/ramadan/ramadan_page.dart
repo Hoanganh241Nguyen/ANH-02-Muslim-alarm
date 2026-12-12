@@ -7,10 +7,12 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/analytics_service.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/widgets/art_card.dart';
 import '../../core/widgets/feature_scaffold.dart';
 import '../../language/generated/app_localizations.dart';
 import '../azkar/data/azkar_repository.dart';
@@ -20,6 +22,9 @@ import '../home/presentation/providers/prayer_time_provider.dart';
 import '../onboarding/presentation/pages/onboarding_gate.dart';
 import 'ramadan_service.dart';
 import '../../core/widgets/base_app_bar.dart';
+import '../../core/offline/offline_gate.dart';
+import '../../core/offline/offline_guard.dart';
+import '../../core/widgets/app_icon.dart';
 
 class RamadanPage extends StatefulWidget {
   const RamadanPage({super.key});
@@ -46,7 +51,10 @@ class _RamadanPageState extends State<RamadanPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      OfflineGuard(feature: OfflineFeature.ramadan, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final status = RamadanService.statusFor(DateTime.now());
     final times = {
@@ -77,12 +85,13 @@ class _RamadanPageState extends State<RamadanPage> {
           const SizedBox(height: 14),
           _SuhoorReminderCard(inRamadan: status.inRamadan),
           const SizedBox(height: 10),
-          FeatureCard(
+          ArtCard(
+            art: CardArt.ramadanDua,
             padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
             onTap: _openIftarDua,
             child: Row(
               children: [
-                const FeatureIcon(Icons.restaurant_menu_rounded),
+                const ArtIcon(Icons.restaurant_menu_rounded),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -91,13 +100,12 @@ class _RamadanPageState extends State<RamadanPage> {
                       context,
                       size: 14,
                       weight: FontWeight.w800,
+                      color: OnArt.title,
+                      shadows: OnArt.shadow,
                     ),
                   ),
                 ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.adaptiveSecondaryText(context),
-                ),
+                const ArtChevron(),
               ],
             ),
           ),
@@ -149,20 +157,15 @@ class _StatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Container(
+    return ArtCard(
+      art: CardArt.ramadanStatus,
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.emerald, AppColors.darkBackground],
-        ),
-        border: Border.all(color: AppColors.softGold.withValues(alpha: .25)),
-      ),
+      radius: 24,
+      minHeight: 96,
+      highlight: true,
       child: Row(
         children: [
-          Icon(Icons.nights_stay_rounded, color: AppColors.softGold, size: 40),
+          AppIcon(AppIcons.ramadan, color: AppColors.softGold, size: 40),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -236,7 +239,7 @@ class _TimesCard extends StatelessWidget {
     Widget time(IconData icon, String title, DateTime at) => Expanded(
       child: Column(
         children: [
-          Icon(icon, color: accent),
+          AppIcon(icon, color: accent),
           const SizedBox(height: 6),
           Text(title, style: AppTypography.caption(context, size: 12)),
           Text(
@@ -276,8 +279,8 @@ class _TimesCard extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              time(Icons.wb_twilight_rounded, l10n.ramadanSuhoorEnds, fajr),
-              time(Icons.nights_stay_rounded, l10n.ramadanIftar, maghrib),
+              time(AppIcons.fajr, l10n.ramadanSuhoorEnds, fajr),
+              time(AppIcons.wbTwilight, l10n.ramadanIftar, maghrib),
             ],
           ),
         ],
@@ -298,11 +301,12 @@ class _SuhoorReminderCard extends StatelessWidget {
       valueListenable: Hive.box(
         OnboardingGate.boxName,
       ).listenable(keys: const [RamadanService.suhoorKey]),
-      builder: (context, box, _) => FeatureCard(
+      builder: (context, box, _) => ArtCard(
+        art: CardArt.ramadanSuhoor,
         padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
         child: Row(
           children: [
-            const FeatureIcon(Icons.alarm_rounded),
+            const ArtIcon(Icons.alarm_rounded),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -314,20 +318,25 @@ class _SuhoorReminderCard extends StatelessWidget {
                       context,
                       size: 14,
                       weight: FontWeight.w800,
+                      color: OnArt.title,
+                      shadows: OnArt.shadow,
                     ),
                   ),
                   Text(
                     inRamadan
                         ? l10n.ramadanSuhoorReminderSubtitle
                         : l10n.ramadanSuhoorReminderLater,
-                    style: AppTypography.caption(context),
+                    style: AppTypography.caption(
+                      context,
+                      color: OnArt.caption,
+                      shadows: OnArt.shadow,
+                    ),
                   ),
                 ],
               ),
             ),
-            Switch.adaptive(
+            ArtSwitch(
               value: RamadanService.suhoorEnabledIn(box),
-              activeThumbColor: AppColors.adaptiveAccent(context),
               onChanged: (on) async {
                 AnalyticsService().trackButtonTap(
                   'ramadan',

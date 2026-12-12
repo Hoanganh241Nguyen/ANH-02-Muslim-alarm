@@ -1,38 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Native among list items (144dp, kListNativeHeight in Dart): the ad's picture
+     in a square tile, then brand row (icon, "Ad", advertiser), headline, body and
+     the CTA. Many ads come without an icon, so the picture carries the brand.
+     AdMob asks for at least 120dp for a video. -->
 <com.google.android.gms.ads.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/native_ad_view"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="#F1F3F5">
+    android:layout_height="match_parent"
+    android:background="#F1F3F5"
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="10dp">
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
-        <ImageView
-            android:id="@+id/ad_app_icon"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:contentDescription="@null"
-            android:scaleType="centerCrop" />
+        <FrameLayout
+            android:id="@+id/ad_media_tile"
+            android:layout_width="128dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/native_list_media_bg">
+
+            <!-- The same picture, blurred, behind one that does not fill the square. -->
+            <ImageView
+                android:id="@+id/ad_media_backdrop"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.55"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <com.google.android.gms.ads.nativead.MediaView
+                android:id="@+id/ad_media"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp">
 
-            <!-- AdMob requires a visible "Ad" label on native ads. -->
+            <!-- The end padding is for the AdChoices mark, which AdMob draws in the
+                 corner of this view (the padding above keeps it off the card's
+                 rounded corner). -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="24dp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingEnd="16dp">
 
+                <ImageView
+                    android:id="@+id/ad_app_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/native_icon_bg"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop" />
+
+                <!-- AdMob requires a visible "Ad" label on native ads. -->
                 <TextView
                     android:id="@+id/ad_badge"
                     android:layout_width="wrap_content"
@@ -46,35 +82,59 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/ad_headline"
+                    android:id="@+id/ad_advertiser"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="#0A0C11"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:textColor="#5B616D"
+                    android:textSize="11sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/ad_body"
+            <!-- The factory gives the body the lines the headline leaves free. -->
+            <LinearLayout
+                android:id="@+id/ad_texts"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:textColor="#5B616D"
-                android:textSize="12sp" />
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ad_headline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="#0A0C11"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/ad_body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="2"
+                    android:textColor="#5B616D"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/ad_call_to_action"
                 android:layout_width="match_parent"
                 android:layout_height="34dp"
-                android:layout_marginTop="8dp"
                 android:background="#118C6F"
+                android:ellipsize="end"
                 android:gravity="center"
+                android:maxLines="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />

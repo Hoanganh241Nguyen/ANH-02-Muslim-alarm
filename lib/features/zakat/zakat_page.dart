@@ -5,11 +5,15 @@ import 'package:intl/intl.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/services/analytics_service.dart';
+import '../../core/ads/ad_policy.dart';
+import '../../core/ads/ads_service.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/feature_scaffold.dart';
 import '../../language/generated/app_localizations.dart';
 import 'zakat_calculator.dart';
 import '../../core/widgets/base_app_bar.dart';
+import '../../core/offline/offline_gate.dart';
+import '../../core/offline/offline_guard.dart';
 
 /// Zakat calculator. Amounts are in the user's own currency; entries are
 /// kept on the device so prices need not be typed again.
@@ -73,6 +77,11 @@ class _ZakatPageState extends State<ZakatPage> {
   void _changed(String field) {
     _box?.put(field, _value(field));
     setState(() {});
+    // Assets entered in this visit: leaving Zakat may show the
+    // interstitial (values saved from an earlier visit do not count).
+    if (_result.netWealth > 0) {
+      AdsService.instance.noteBreak(InterBreak.zakatDone);
+    }
   }
 
   ZakatResult get _result => ZakatCalculator.calculate(
@@ -90,7 +99,10 @@ class _ZakatPageState extends State<ZakatPage> {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      OfflineGuard(feature: OfflineFeature.zakat, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final result = _result;
     return FeatureScaffold(

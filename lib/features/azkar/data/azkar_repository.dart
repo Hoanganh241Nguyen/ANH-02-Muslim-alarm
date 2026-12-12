@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/widgets/art_card.dart';
 import '../../../language/generated/app_localizations.dart';
 
 /// One remembrance from Hisn al-Muslim: Arabic text, how many times to say
@@ -55,6 +56,11 @@ class AzkarCategory {
   /// own section after Hisn al-Muslim.
   bool get isQuranDua =>
       key.length > 1 && key.startsWith('q') && key[1] == key[1].toUpperCase();
+
+  /// Its illustration; null for a category without one.
+  CardArt? get art => isQuranDua
+      ? CardArt.values.asNameMap()['quran${key.substring(1)}']
+      : CardArt.values.asNameMap()[key];
 
   String title(AppLocalizations l10n) {
     switch (key) {

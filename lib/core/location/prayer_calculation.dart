@@ -71,7 +71,8 @@ const _hanafiCountries = {
   'IN',
   'BD',
   'AF',
-  'TR',
+  // Not TR: Diyanet, whose times Turkish mosques and apps follow, publishes
+  // Asr at the first shadow length (asr-i evvel), about 35 min earlier.
   'UZ',
   'TJ',
   'KZ',

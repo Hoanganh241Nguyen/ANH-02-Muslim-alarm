@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "የግላዊነት ምርጫዎች",
   "privacyPolicy": "የግላዊነት ፖሊሲ",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "የተገመተ አካባቢ",
   "exploreMore": "ያስሱ",
   "dailyToolkit": "የዕለት ተዕለት እስላማዊ መሳሪያዎች",
+  "toolkitMore": "More",
   "namesOfAllah": "99 የአላህ ስሞች",
   "asmaUlHusna": "አስማኡል ሁስና",
   "searchNames": "ስሞችን ወይም ትርጉሞችን ይፈልጉ",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "ሁሉም ገጽታዎች እና የሰብሐ ዶቃዎች ተከፍተዋል",
   "iapChooseTheme": "ገጽታ ይምረጡ",
   "hifzGuide": "ለመሸምደድ እዚህ ይንኩ፦ አንቀጾችን ይድገሙ እና ራስዎን ለመፈተን ጽሑፉን ይደብቁ",
-  "gotIt": "ገባኝ"
+  "gotIt": "ገባኝ",
+  "alarmVibrateOnly": "ለዚህ ሶላት ንዝረት ብቻ",
+  "prayerAlertQuestion": "የሶላት ጊዜዎች እንዴት ያሳውቁዎት?",
+  "prayerAlertAdhan": "አዛን",
+  "prayerAlertChangeLater": "ይህን ለእያንዳንዱ ሶላት በመነሻ ገጽ ላይ መቀየር ይችላሉ።",
+  "inviteFriends": "ጓደኞችን ይጋብዙ",
+  "inviteFriendsSubtitle": "በጋበዙ ቁጥር በቀን {points} ነጥቦችን ያግኙ",
+  "inviteSheetTitle": "ጓደኞችን ይጋብዙ፣ ነጥቦችን ያግኙ",
+  "inviteRewardYou": "እርስዎ፣ በቀን አንድ ጊዜ",
+  "inviteRewardFriend": "ጓደኛዎ፣ ሲጭኑት",
+  "inviteDoneToday": "ዛሬ ተቀብለዋል፣ ነገ ይመለሱ",
+  "inviteSheetBody": "ጓደኞችዎ ሶላት እንዳያመልጣቸው Quran Proን ያጋሩ። ነጥቦች ገጽታዎችንና የተስቢህ ዶቃዎችን ይከፍታሉ።",
+  "inviteShareButton": "የግብዣ ሊንክ ያጋሩ",
+  "inviteShareMessage": "አሰላሙ ዐለይኩም! የሶላት ጊዜያትን ከአዛን፣ ቂብላና ቁርኣን ጋር ለማግኘት Quran Proን እጠቀማለሁ። በእኔ ሊንክ ጭነው {points} ነጻ ነጥቦችን ያግኙ፦ {link}",
+  "inviteWelcomeTitle": "ከጓደኛዎ የእንኳን ደህና መጡ ስጦታ",
+  "pointsTaskInvite": "ጓደኛ ይጋብዙ",
+  "appNewsSetting": "የመተግበሪያ ዜና",
+  "appNewsSettingSubtitle": "የመተግበሪያ ዝማኔዎች እና አልፎ አልፎ ማስታወሻዎች"
 }

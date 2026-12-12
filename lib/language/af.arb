@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privaatheidskeuses",
   "privacyPolicy": "Privaatheidsbeleid",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Geskatte ligging",
   "exploreMore": "Verken",
   "dailyToolkit": "Daaglikse Islamitiese gereedskap",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Name van Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Soek name of betekenisse",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Elke tema en tasbih-krale ontsluit",
   "iapChooseTheme": "Kies 'n tema",
   "hifzGuide": "Tik hier om te memoriseer: herhaal ayahs en versteek die teks om jouself te toets",
-  "gotIt": "Reg so"
+  "gotIt": "Reg so",
+  "alarmVibrateOnly": "Net vibreer vir hierdie gebed",
+  "prayerAlertQuestion": "Hoe moet gebedstye jou waarsku?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Jy kan dit vir elke gebed op die tuisskerm verander.",
+  "inviteFriends": "Nooi vriende",
+  "inviteFriendsSubtitle": "Kry {points} Punte elke dag wat jy nooi",
+  "inviteSheetTitle": "Nooi vriende, verdien Punte",
+  "inviteRewardYou": "Jy, een keer per dag",
+  "inviteRewardFriend": "Jou vriend, wanneer hulle installeer",
+  "inviteDoneToday": "Vandag ontvang, kom môre terug",
+  "inviteSheetBody": "Deel Quran Pro sodat jou vriende nooit 'n salaah mis nie. Punte ontsluit temas en tasbieg-krale.",
+  "inviteShareButton": "Deel uitnodigingskakel",
+  "inviteShareMessage": "Assalamu alaikum! Ek gebruik Quran Pro vir salaahtye met adhaan, Qibla en die Koran. Installeer dit met my skakel en kry {points} gratis Punte: {link}",
+  "inviteWelcomeTitle": "'n Welkomsgeskenk van jou vriend",
+  "pointsTaskInvite": "Nooi 'n vriend",
+  "appNewsSetting": "Toepnuus",
+  "appNewsSettingSubtitle": "Toepopdaterings en af en toe herinnerings"
 }

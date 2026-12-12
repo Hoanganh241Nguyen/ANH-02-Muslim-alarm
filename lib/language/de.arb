@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Datenschutzoptionen",
   "privacyPolicy": "Datenschutzerklärung",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Kalibrierung… bewegen Sie Ihr Handy in einer Acht",
   "exploreMore": "Entdecken",
   "dailyToolkit": "Tägliche islamische Werkzeuge",
+  "toolkitMore": "Mehr",
   "namesOfAllah": "99 Namen Allahs",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Namen oder Bedeutungen suchen",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Tag von Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Hijri-Daten werden berechnet (Umm al-Qura) und können um einen Tag von Ihrer lokalen Mondsichtung abweichen.",
+  "calendarHijri": "Hidschri",
+  "calendarGregorian": "Gregorianisch",
   "holyMessageText1": "Die Besten unter euch sind diejenigen mit dem besten Benehmen und Charakter. (Sahih Bukhari)",
   "holyMessageText2": "Allah schaut nicht auf eure Gestalt und euren Besitz, sondern Er schaut auf eure Herzen und eure Taten. (Muslim)",
   "holyMessageText3": "Die liebsten Taten bei Allah sind die beständigsten, auch wenn sie klein sind. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Alle Designs und Tasbih-Perlen freigeschaltet",
   "iapChooseTheme": "Design auswählen",
   "hifzGuide": "Hier tippen zum Auswendiglernen: Ayat wiederholen und den Text ausblenden, um dich zu prüfen",
-  "gotIt": "Verstanden"
+  "gotIt": "Verstanden",
+  "alarmVibrateOnly": "Nur Vibration für dieses Gebet",
+  "prayerAlertQuestion": "Wie sollen dich Gebetszeiten erinnern?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Du kannst das für jedes Gebet auf dem Startbildschirm ändern.",
+  "inviteFriends": "Freunde einladen",
+  "inviteFriendsSubtitle": "Erhalte {points} Punkte an jedem Tag, an dem du einlädst",
+  "inviteSheetTitle": "Freunde einladen, Punkte sammeln",
+  "inviteRewardYou": "Du, einmal pro Tag",
+  "inviteRewardFriend": "Dein Freund, nach der Installation",
+  "inviteDoneToday": "Heute erhalten, komm morgen wieder",
+  "inviteSheetBody": "Teile Quran Pro, damit deine Freunde kein Gebet verpassen. Mit Punkten schaltest du Designs und Tasbih-Perlen frei.",
+  "inviteShareButton": "Einladungslink teilen",
+  "inviteShareMessage": "Assalamu alaikum! Ich nutze Quran Pro für Gebetszeiten mit Adhan, Qibla und dem Koran. Installiere es über meinen Link und erhalte {points} Punkte gratis: {link}",
+  "inviteWelcomeTitle": "Ein Willkommensgeschenk von deinem Freund",
+  "pointsTaskInvite": "Einen Freund einladen",
+  "appNewsSetting": "App-Neuigkeiten",
+  "appNewsSettingSubtitle": "App-Updates und gelegentliche Erinnerungen"
 }

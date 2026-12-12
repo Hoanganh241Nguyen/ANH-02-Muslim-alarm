@@ -8,7 +8,7 @@ import 'reciters.dart';
 /// rewarded ad. Previews stay free for all.
 ///
 /// Existing users already on a now-locked reciter keep it for [graceDuration]
-/// first (see [init]). Turning `rewarded_reciter_on_off` off, or ads being
+/// first (see [init]). Turning `ads_rewarded` off, or ads being
 /// off (Premium, "remove ads"), opens every reciter: never a dead end.
 class ReciterAccess extends ChangeNotifier {
   ReciterAccess._();

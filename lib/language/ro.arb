@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Opțiuni de confidențialitate",
   "privacyPolicy": "Politica de confidențialitate",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Locație estimată",
   "exploreMore": "Explorează",
   "dailyToolkit": "Instrumente islamice zilnice",
+  "toolkitMore": "More",
   "namesOfAllah": "Cele 99 de nume ale lui Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Caută nume sau înțelesuri",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Ziua Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Datele Hijri sunt calculate (Umm al-Qura) și pot diferi cu o zi față de observarea locală a lunii.",
+  "calendarHijri": "Hegira",
+  "calendarGregorian": "Gregorian",
   "holyMessageText1": "Cei mai buni dintre voi sunt cei cu cele mai bune maniere și caracter. (Sahih Bukhari)",
   "holyMessageText2": "Allah nu se uită la înfățișarea și averea voastră, ci se uită la inimile și faptele voastre. (Muslim)",
   "holyMessageText3": "Faptele cele mai iubite de Allah sunt cele mai constante, chiar dacă sunt mici. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Toate temele și mărgelele de tasbih sunt deblocate",
   "iapChooseTheme": "Alege o temă",
   "hifzGuide": "Atinge aici pentru a memora: repetă versetele și ascunde textul ca să te verifici",
-  "gotIt": "Am înțeles"
+  "gotIt": "Am înțeles",
+  "alarmVibrateOnly": "Doar vibrație pentru această rugăciune",
+  "prayerAlertQuestion": "Cum să te anunțe orele de rugăciune?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Poți schimba asta pentru fiecare rugăciune pe ecranul principal.",
+  "inviteFriends": "Invită prieteni",
+  "inviteFriendsSubtitle": "Primești {points} puncte în fiecare zi în care inviți",
+  "inviteSheetTitle": "Invită prieteni, câștigă puncte",
+  "inviteRewardYou": "Tu, o dată pe zi",
+  "inviteRewardFriend": "Prietenul tău, la instalare",
+  "inviteDoneToday": "Primit azi, revino mâine",
+  "inviteSheetBody": "Distribuie Quran Pro ca prietenii tăi să nu rateze nicio rugăciune. Punctele deblochează teme și mărgele de tasbih.",
+  "inviteShareButton": "Distribuie linkul de invitație",
+  "inviteShareMessage": "Assalamu alaikum! Folosesc Quran Pro pentru orele rugăciunilor cu adhan, qibla și Coranul. Instalează-l prin linkul meu și primești {points} puncte gratuite: {link}",
+  "inviteWelcomeTitle": "Un cadou de bun venit de la prietenul tău",
+  "pointsTaskInvite": "Invită un prieten",
+  "appNewsSetting": "Noutăți despre aplicație",
+  "appNewsSettingSubtitle": "Actualizări și mementouri ocazionale"
 }

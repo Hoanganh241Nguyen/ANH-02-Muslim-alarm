@@ -45,6 +45,56 @@ void main() {
     expect(points.balance, before + DailyTask.prayers.points);
   });
 
+  test(
+    'daily gift: fixed amounts, once a day, survives a missed day',
+    () async {
+      final points = RewardPointsService.instance;
+      final start = points.balance;
+      expect(RewardPointsService.dailyGifts.fold(0, (a, b) => a + b), 150);
+
+      expect(points.claimDailyGift(), 10);
+      expect(points.claimDailyGift(), 0);
+      expect(points.dailyGiftReady, isFalse);
+      expect(points.dailyGiftsClaimed, 1);
+
+      // Two days later: the second gift, not the first again.
+      now = now.add(const Duration(days: 2));
+      expect(points.dailyGiftReady, isTrue);
+      expect(points.claimDailyGift(), 10);
+      expect(points.dailyGiftsClaimed, 2);
+
+      // Kept across a restart.
+      await points.load();
+      expect(points.dailyGiftReady, isFalse);
+      expect(points.dailyGiftsClaimed, 2);
+
+      for (final gift in RewardPointsService.dailyGifts.skip(2)) {
+        now = now.add(const Duration(days: 1));
+        expect(points.claimDailyGift(), gift);
+      }
+      expect(points.balance, start + 150);
+      // The full round stays shown today, a new one starts tomorrow.
+      expect(points.dailyGiftsClaimed, 7);
+      now = now.add(const Duration(days: 1));
+      expect(points.dailyGiftsClaimed, 0);
+      expect(points.claimDailyGift(), 10);
+    },
+  );
+
+  test('moving the clock back and forth pays nothing twice', () {
+    final points = RewardPointsService.instance;
+    points.complete(DailyTask.quran);
+    final balance = points.balance;
+    final today = now;
+    now = today.subtract(const Duration(days: 1));
+    expect(points.complete(DailyTask.quran), isFalse);
+    expect(points.claimDailyGift(), 0);
+    now = today;
+    expect(points.complete(DailyTask.quran), isFalse);
+    expect(points.claimDailyGift(), 0);
+    expect(points.balance, balance);
+  });
+
   test('spend needs enough points', () async {
     final points = RewardPointsService.instance;
     final balance = points.balance;
@@ -54,10 +104,8 @@ void main() {
   });
 
   test('prayer-time skin follows the prayer periods', () {
-    PrayerTime p(PrayerType type, int h, int m) => PrayerTime(
-      type: type,
-      time: DateTime(2026, 12, 6, h, m),
-    );
+    PrayerTime p(PrayerType type, int h, int m) =>
+        PrayerTime(type: type, time: DateTime(2026, 12, 6, h, m));
     final times = [
       p(PrayerType.fajr, 5, 10),
       p(PrayerType.dhuhr, 11, 50),

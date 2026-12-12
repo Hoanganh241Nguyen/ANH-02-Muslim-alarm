@@ -12,7 +12,7 @@ class PrayerAlarmMethodChannel {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     await _channel.invokeMethod<bool>('scheduleNativeAlarm', {
       ...alarm.toJson(),
-      'body': body ?? 'Đã đến giờ ${alarm.prayerName}',
+      'body': body ?? alarm.prayerNameLocalized,
       'payload': alarm.prayerName,
       'triggerAtMillis': alarm.scheduledTime.millisecondsSinceEpoch,
     });
@@ -33,6 +33,28 @@ class PrayerAlarmMethodChannel {
     await _channel.invokeMethod<bool>('snoozeNativeAlarm', alarm.toJson());
   }
 
+  /// Stops this athan and sets its prayer to vibrate from now on (native
+  /// keeps the choice until the app saves it, see takePendingVibratePrayers).
+  Future<void> vibrateOnly(PrayerAlarmModel alarm) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    await _channel.invokeMethod<bool>('vibrateOnlyPrayer', alarm.toJson());
+  }
+
+  /// Prayers switched to "vibrate only" from an athan since the last call.
+  Future<List<String>> takePendingVibratePrayers() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return const [];
+    try {
+      final list = await _channel.invokeListMethod<String>(
+        'takePendingVibratePrayers',
+      );
+      return list ?? const [];
+    } on MissingPluginException {
+      return const [];
+    } on PlatformException {
+      return const [];
+    }
+  }
+
   Future<void> startSound(PrayerAlarmModel alarm) async {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     await _channel.invokeMethod<bool>('startAlarmSound', alarm.toJson());
@@ -47,13 +69,43 @@ class PrayerAlarmMethodChannel {
     });
   }
 
-  /// Stops the athan, closes the alarm screen and opens the app.
-  Future<void> openApp(int id, {DateTime? scheduledTime}) async {
+  /// Stops the athan, closes the alarm screen and opens the app, on
+  /// [target] (quran, qibla, pray) when given.
+  Future<void> openApp(
+    int id, {
+    DateTime? scheduledTime,
+    String? target,
+    String? prayerName,
+  }) async {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     await _channel.invokeMethod<bool>('openApp', {
       'id': id,
       'scheduledTime': scheduledTime?.millisecondsSinceEpoch ?? 0,
+      'target': ?target,
+      'prayerName': ?prayerName,
     });
+  }
+
+  /// Silences the athan ringing now (or brings it back) without stopping it.
+  Future<void> setMuted(bool muted) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    await _channel.invokeMethod<bool>('setAlarmMuted', {'muted': muted});
+  }
+
+  /// The tool the alarm screen asked to open when it started the app
+  /// (cold start); null when there is none.
+  Future<Map<String, Object?>?> takeOpenTarget() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return null;
+    try {
+      final map = await _channel.invokeMapMethod<String, Object?>(
+        'takeAlarmOpenTarget',
+      );
+      return map;
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    }
   }
 
   Future<void> closeAlarmActivity() async {

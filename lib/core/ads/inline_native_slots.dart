@@ -82,7 +82,7 @@ class InlineNativeCard extends StatelessWidget {
     return BaseNativeAd(
       type: type,
       // Tall enough for the small template's two text lines and full CTA.
-      height: 132,
+      height: kListNativeHeight,
       margin: margin,
       decoration: BoxDecoration(
         color: kAdBackground,

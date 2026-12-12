@@ -33,6 +33,10 @@ enum ScreenAds {
   calendar,
   nativeFullscreen,
 
+  /// Full screen native after the splash of the very first launch, in place
+  /// of the interstitial the later launches get.
+  firstOpen,
+
   /// Prayer tracker: inline under the period mode card (native_follow).
   follow,
 
@@ -57,6 +61,12 @@ enum ScreenAds {
   /// Wudu and salah guide, Home ad layout (PrayerScreenAds).
   prayerGuide,
 
+  /// One prayer's alert settings (Home's bells), Home ad layout.
+  prayerAlert,
+
+  /// The gift wheel, Home ad layout.
+  giftWheel,
+
   /// Bottom banner of the Qibla / Quran / Tasbih tool pages.
   tool,
 
@@ -72,6 +82,33 @@ enum ScreenAds {
 
   /// Offline downloads page: natives among the surahs, banner at the bottom.
   offlineDownloads,
+
+  /// "More" tools page opened from the Home toolkit: natives among the
+  /// tools, banner at the bottom.
+  moreTools,
+
+  /// Inline among the steps of the Wudu and Salah guide.
+  prayerGuideList,
+
+  /// Banner at the bottom of the athan (prayer alarm) screen.
+  prayerAlarm,
+
+  /// Banner at the bottom of the daily Islamic message screen.
+  holyMessage,
+
+  /// Banner at the bottom of the surah reading page (the screen users stay
+  /// on longest after Home).
+  surahDetail,
+
+  /// The list screens' Home-style native with the collapse button
+  /// (PrayerScreenAds), on top of the natives among their items.
+  quranListCollap,
+  surahDetailCollap,
+  namesAllahCollap,
+  azkarListCollap,
+  azkarReaderCollap,
+  offlineDownloadsCollap,
+  moreToolsCollap,
 }
 
 /// Where a rewarded ad is offered; each has its own AdMob unit.
@@ -87,6 +124,12 @@ enum RewardedPlacement {
 
   /// Saving the whole app-language translation for offline reading.
   translation,
+
+  /// Downloading or sharing a premium (diamond) gallery card.
+  gallery,
+
+  /// A spin of the gift wheel (`rewarded_wheel`).
+  wheel,
 }
 
 /// Production units (AdMob app "Quran Pro: Al Quran Majeed", publisher
@@ -97,7 +140,7 @@ class AdUnitIds {
   static String get nativeFullscreen {
     return _native(
       release: 'ca-app-pub-7446948853711764/9729344762',
-    ); // native_fullscreen_splash (7402389312 was made as a banner by mistake)
+    ); // native_fullscreen_splash
   }
 
   static String get interstitialNormal => _interstitial(
@@ -128,6 +171,12 @@ class AdUnitIds {
         'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
       // No unit of its own: shares rewarded_skin, with its own on/off key.
       RewardedPlacement.translation =>
+        'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
+      // TODO(admob): own unit (rewarded_gallery); shares rewarded_skin.
+      RewardedPlacement.gallery =>
+        'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
+      // TODO(admob): own unit (rewarded_wheel); shares rewarded_skin.
+      RewardedPlacement.wheel =>
         'ca-app-pub-7446948853711764/5312633787', // rewarded_skin
     };
   }
@@ -184,6 +233,7 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.quranList:
       case ScreenAds.calendar:
       case ScreenAds.nativeFullscreen:
+      case ScreenAds.firstOpen:
       case ScreenAds.follow:
       case ScreenAds.onboardingFeatures:
       case ScreenAds.onboardingPermission:
@@ -193,106 +243,25 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.onboardingSetupClick3:
       case ScreenAds.qada:
       case ScreenAds.prayerGuide:
+      case ScreenAds.prayerAlert:
+      case ScreenAds.giftWheel:
       case ScreenAds.tool:
       case ScreenAds.feature:
       case ScreenAds.azkarList:
       case ScreenAds.azkarReader:
       case ScreenAds.offlineDownloads:
-        return '';
-    }
-  }
-
-  String get nativeConfigKey {
-    switch (this) {
-      case ScreenAds.home:
-        return 'native_home_on_off';
-      case ScreenAds.pray:
-        return 'native_pray_on_off';
-      case ScreenAds.language1:
-        return 'native_language_1_on_off';
-      case ScreenAds.language2:
-        return 'native_language_2_on_off';
-      case ScreenAds.namesAllah:
-        return 'native_99_names_on_off';
-      case ScreenAds.quranDetailList:
-        return 'native_quran_detail_list_on_off';
-      case ScreenAds.tasbihCollap:
-        return 'native_tasbih_on_off';
-      case ScreenAds.qiblaCollap:
-        return 'native_qibla_on_off';
-      case ScreenAds.quranList:
-        return 'native_quran_list_on_off';
-      case ScreenAds.nativeFullscreen:
-        return 'native_fullscreen_on_off';
-      case ScreenAds.follow:
-        return 'native_follow_on_off';
-      case ScreenAds.onboardingFeatures:
-        return 'native_onboarding_features_on_off';
-      case ScreenAds.onboardingPermission:
-        return 'native_onboarding_permission_on_off';
-      case ScreenAds.onboardingSetup:
-        return 'native_onboarding_setup_on_off';
-      case ScreenAds.onboardingSetupClick1:
-      case ScreenAds.onboardingSetupClick2:
-      case ScreenAds.onboardingSetupClick3:
-        return 'native_onboarding_3_click_on_off';
-      case ScreenAds.qada:
-        return 'native_qada_on_off';
-      case ScreenAds.prayerGuide:
-        return 'native_prayer_guide_on_off';
-      case ScreenAds.azkarList:
-        return 'native_azkar_list_on_off';
-      case ScreenAds.azkarReader:
-        return 'native_azkar_reader_on_off';
-      case ScreenAds.offlineDownloads:
-        return 'native_offline_on_off';
-      case ScreenAds.splash:
-      case ScreenAds.calendar:
-      case ScreenAds.tool:
-      case ScreenAds.feature:
-        return '';
-    }
-  }
-
-  String get bannerConfigKey {
-    switch (this) {
-      case ScreenAds.home:
-        return 'banner_home_on_off';
-      case ScreenAds.pray:
-        return 'banner_pray_on_off';
-      case ScreenAds.tasbihCollap:
-        return 'banner_tasbih_on_off';
-      case ScreenAds.calendar:
-        return 'banner_calendar_on_off';
-      case ScreenAds.qiblaCollap:
-        return 'banner_qibla_on_off';
-      case ScreenAds.splash:
-        return 'banner_splash_on_off';
-      case ScreenAds.tool:
-        return 'banner_tool_on_off';
-      case ScreenAds.feature:
-        return 'banner_feature_on_off';
-      case ScreenAds.offlineDownloads:
-        return 'banner_offline_on_off';
-      case ScreenAds.qada:
-        return 'banner_qada_on_off';
-      case ScreenAds.prayerGuide:
-        return 'banner_prayer_guide_on_off';
-      case ScreenAds.language1:
-      case ScreenAds.language2:
-      case ScreenAds.namesAllah:
-      case ScreenAds.quranDetailList:
-      case ScreenAds.quranList:
-      case ScreenAds.nativeFullscreen:
-      case ScreenAds.follow:
-      case ScreenAds.onboardingFeatures:
-      case ScreenAds.onboardingPermission:
-      case ScreenAds.onboardingSetup:
-      case ScreenAds.onboardingSetupClick1:
-      case ScreenAds.onboardingSetupClick2:
-      case ScreenAds.onboardingSetupClick3:
-      case ScreenAds.azkarList:
-      case ScreenAds.azkarReader:
+      case ScreenAds.moreTools:
+      case ScreenAds.prayerGuideList:
+      case ScreenAds.prayerAlarm:
+      case ScreenAds.holyMessage:
+      case ScreenAds.surahDetail:
+      case ScreenAds.quranListCollap:
+      case ScreenAds.surahDetailCollap:
+      case ScreenAds.namesAllahCollap:
+      case ScreenAds.azkarListCollap:
+      case ScreenAds.azkarReaderCollap:
+      case ScreenAds.offlineDownloadsCollap:
+      case ScreenAds.moreToolsCollap:
         return '';
     }
   }
@@ -311,6 +280,11 @@ extension ScreenAdsExtension on ScreenAds {
       // banner, with its own on/off key.
       case ScreenAds.tool:
       case ScreenAds.offlineDownloads:
+      case ScreenAds.moreTools:
+      // The athan screen has no banner unit of its own yet either.
+      case ScreenAds.prayerAlarm:
+      case ScreenAds.holyMessage:
+      case ScreenAds.surahDetail:
         return AdUnitIds._banner(
           release: 'ca-app-pub-7446948853711764/4602187345',
         ); // banner_tool
@@ -329,6 +303,8 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.qiblaCollap:
       case ScreenAds.qada:
       case ScreenAds.prayerGuide:
+      case ScreenAds.prayerAlert:
+      case ScreenAds.giftWheel:
         return AdUnitIds._banner(
           release: 'ca-app-pub-7446948853711764/4602187345',
         ); // banner_tool
@@ -339,6 +315,7 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.quranDetailList:
       case ScreenAds.quranList:
       case ScreenAds.nativeFullscreen:
+      case ScreenAds.firstOpen:
       case ScreenAds.follow:
       case ScreenAds.onboardingFeatures:
       case ScreenAds.onboardingPermission:
@@ -348,6 +325,14 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.onboardingSetupClick3:
       case ScreenAds.azkarList:
       case ScreenAds.azkarReader:
+      case ScreenAds.prayerGuideList:
+      case ScreenAds.quranListCollap:
+      case ScreenAds.surahDetailCollap:
+      case ScreenAds.namesAllahCollap:
+      case ScreenAds.azkarListCollap:
+      case ScreenAds.azkarReaderCollap:
+      case ScreenAds.offlineDownloadsCollap:
+      case ScreenAds.moreToolsCollap:
         return '';
     }
   }
@@ -406,6 +391,8 @@ extension ScreenAdsExtension on ScreenAds {
       // its own); each keeps its own on/off key.
       case ScreenAds.azkarList:
       case ScreenAds.offlineDownloads:
+      case ScreenAds.moreTools:
+      case ScreenAds.prayerGuideList:
         return AdUnitIds._native(
           release: 'ca-app-pub-7446948853711764/3463144308',
         ); // native_quran_list
@@ -415,17 +402,30 @@ extension ScreenAdsExtension on ScreenAds {
         ); // native_quran_detail
       case ScreenAds.nativeFullscreen:
         return AdUnitIds.nativeFullscreen;
+      case ScreenAds.firstOpen:
+        return AdUnitIds._native(
+          release: 'ca-app-pub-7446948853711764/7402389312',
+        ); // full screen native, first launch (the owner's id, 2026-12-13)
       case ScreenAds.home:
         return AdUnitIds._native(
           release: 'ca-app-pub-7446948853711764/2358780342',
         ); // native_home
-      // Prayer screens (PrayerScreenAds): no units of their own yet, so
-      // they share the Home native; each keeps its own on/off key.
+      // Prayer and list screens (PrayerScreenAds): no units of their own
+      // yet, so they share the Home native.
       case ScreenAds.pray:
       case ScreenAds.tasbihCollap:
       case ScreenAds.qiblaCollap:
       case ScreenAds.qada:
       case ScreenAds.prayerGuide:
+      case ScreenAds.prayerAlert:
+      case ScreenAds.giftWheel:
+      case ScreenAds.quranListCollap:
+      case ScreenAds.surahDetailCollap:
+      case ScreenAds.namesAllahCollap:
+      case ScreenAds.azkarListCollap:
+      case ScreenAds.azkarReaderCollap:
+      case ScreenAds.offlineDownloadsCollap:
+      case ScreenAds.moreToolsCollap:
         return AdUnitIds._native(
           release: 'ca-app-pub-7446948853711764/2358780342',
         ); // native_home
@@ -434,6 +434,9 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.calendar:
       case ScreenAds.tool:
       case ScreenAds.feature:
+      case ScreenAds.prayerAlarm:
+      case ScreenAds.holyMessage:
+      case ScreenAds.surahDetail:
         return '';
     }
   }
@@ -445,13 +448,53 @@ extension ScreenAdsExtension on ScreenAds {
 
   /// Shown as the Home-style overlay (Home, PrayerScreenAds) with the
   /// collapse button in its header row (see HomeNativeOverlayLayout).
+  /// Placements whose natives look the same (factory, options) and so can
+  /// show one another's preloaded ad: a spare loaded for one is never
+  /// wasted when the user opens another, and the screen opened shows an ad
+  /// at once. Null: the placement only takes its own (onboarding, language,
+  /// full screen, follow...). The ad keeps the unit it was requested with;
+  /// Firebase `ad_revenue` still names the placement it showed in.
+  String? get nativePool => switch (this) {
+    // Home layout with the collapse button (Home, prayer screens).
+    ScreenAds.home ||
+    ScreenAds.pray ||
+    ScreenAds.tasbihCollap ||
+    ScreenAds.qiblaCollap ||
+    ScreenAds.qada => 'collapse',
+    _ when nativeInsetsPage => 'collapse',
+    // Small inline template in lists.
+    ScreenAds.quranList ||
+    ScreenAds.quranDetailList ||
+    ScreenAds.azkarList ||
+    ScreenAds.azkarReader ||
+    ScreenAds.offlineDownloads ||
+    ScreenAds.moreTools ||
+    ScreenAds.prayerGuideList => 'small_list',
+    _ => null,
+  };
+
   bool get hasCollapseButton => switch (this) {
     ScreenAds.home ||
     ScreenAds.pray ||
     ScreenAds.tasbihCollap ||
     ScreenAds.qiblaCollap ||
-    ScreenAds.qada ||
-    ScreenAds.prayerGuide => true,
+    ScreenAds.qada => true,
+    _ => nativeInsetsPage,
+  };
+
+  /// PrayerScreenAds on a list screen that also has natives among its items:
+  /// the page ends above the pinned native, so none scrolls under it.
+  bool get nativeInsetsPage => switch (this) {
+    ScreenAds.prayerGuide ||
+    ScreenAds.prayerAlert ||
+    ScreenAds.giftWheel ||
+    ScreenAds.quranListCollap ||
+    ScreenAds.surahDetailCollap ||
+    ScreenAds.namesAllahCollap ||
+    ScreenAds.azkarListCollap ||
+    ScreenAds.azkarReaderCollap ||
+    ScreenAds.offlineDownloadsCollap ||
+    ScreenAds.moreToolsCollap => true,
     _ => false,
   };
 
@@ -463,12 +506,15 @@ extension ScreenAdsExtension on ScreenAds {
   NativeAdFactoryId get nativeFactory {
     switch (this) {
       case ScreenAds.nativeFullscreen:
+      case ScreenAds.firstOpen:
         return NativeAdFactoryId.fullscreen;
       case ScreenAds.quranDetailList:
       case ScreenAds.quranList:
       case ScreenAds.azkarList:
       case ScreenAds.azkarReader:
       case ScreenAds.offlineDownloads:
+      case ScreenAds.moreTools:
+      case ScreenAds.prayerGuideList:
         return NativeAdFactoryId.small;
       case ScreenAds.follow:
         return NativeAdFactoryId.row;

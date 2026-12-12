@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "گزینه‌های حریم خصوصی",
   "privacyPolicy": "سیاست حریم خصوصی",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "در حال کالیبره… گوشی را به شکل عدد ۸ حرکت دهید",
   "exploreMore": "کاوش",
   "dailyToolkit": "ابزارهای اسلامی روزانه",
+  "toolkitMore": "بیشتر",
   "namesOfAllah": "۹۹ نام الله",
   "asmaUlHusna": "اسماء الحسنی",
   "searchNames": "جستجوی نام‌ها یا معانی",
@@ -1309,6 +1311,8 @@
   "eventArafah": "روز عرفه",
   "eventEidAlAdha": "عید قربان",
   "hijriDateNote": "تاریخ‌های هجری محاسبه‌شده‌اند (ام‌القری) و ممکن است یک روز با رؤیت هلال محلی شما تفاوت داشته باشند.",
+  "calendarHijri": "هجری قمری",
+  "calendarGregorian": "میلادی",
   "holyMessageText1": "بهترینِ شما کسانی هستند که اخلاق و رفتارشان از همه نیکوتر باشد. (صحیح بخاری)",
   "holyMessageText2": "الله به چهره‌ها و دارایی‌های شما نمی‌نگرد، بلکه به دل‌ها و کردار شما می‌نگرد. (مسلم)",
   "holyMessageText3": "محبوب‌ترین کارها نزد الله پایدارترین آن‌هاست، هرچند اندک باشد. (بخاری)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "همه پوسته‌ها و دانه‌های تسبیح باز شدند",
   "iapChooseTheme": "یک پوسته انتخاب کنید",
   "hifzGuide": "برای حفظ کردن اینجا بزنید: آیات را تکرار کنید و متن را پنهان کنید تا خود را بسنجید",
-  "gotIt": "متوجه شدم"
+  "gotIt": "متوجه شدم",
+  "alarmVibrateOnly": "فقط لرزش برای این نماز",
+  "prayerAlertQuestion": "اوقات نماز چگونه به شما اطلاع دهد؟",
+  "prayerAlertAdhan": "اذان",
+  "prayerAlertChangeLater": "می‌توانید این را برای هر نماز در صفحه اصلی تغییر دهید.",
+  "inviteFriends": "دعوت از دوستان",
+  "inviteFriendsSubtitle": "هر روز که دعوت کنید {points} امتیاز بگیرید",
+  "inviteSheetTitle": "دوستان را دعوت کنید، امتیاز بگیرید",
+  "inviteRewardYou": "شما، روزی یک بار",
+  "inviteRewardFriend": "دوست شما، هنگام نصب",
+  "inviteDoneToday": "امروز دریافت شد، فردا برگردید",
+  "inviteSheetBody": "Quran Pro را به اشتراک بگذارید تا دوستانتان هیچ نمازی را از دست ندهند. امتیازها پوسته‌ها و دانه‌های تسبیح را باز می‌کنند.",
+  "inviteShareButton": "اشتراک‌گذاری لینک دعوت",
+  "inviteShareMessage": "السلام علیکم! من از Quran Pro برای اوقات نماز با اذان، قبله و قرآن استفاده می‌کنم. با لینک من نصبش کن و {points} امتیاز رایگان بگیر: {link}",
+  "inviteWelcomeTitle": "هدیه خوش‌آمدگویی از دوستتان",
+  "pointsTaskInvite": "دعوت از یک دوست",
+  "appNewsSetting": "اخبار برنامه",
+  "appNewsSettingSubtitle": "به‌روزرسانی‌های برنامه و یادآوری‌های گاه‌به‌گاه"
 }

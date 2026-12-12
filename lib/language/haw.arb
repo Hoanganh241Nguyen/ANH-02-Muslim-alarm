@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Nā koho pilikino",
   "privacyPolicy": "Kulekele Pilikino",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1290,6 +1291,7 @@
   "calibratingCompass": "Ke hoʻoponopono nei… e neʻe i kāu kelepona ma ke ʻano 8",
   "exploreMore": "Ala ʻimi",
   "dailyToolkit": "Nā mea hana Islam o kēlā me kēia lā",
+  "toolkitMore": "More",
   "namesOfAllah": "99 inoa o Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "E ʻimi i nā inoa a i ʻole nā manaʻo",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Ua wehe ʻia nā kumuhana a pau a me nā lei tasbih",
   "iapChooseTheme": "E koho i kumuhana",
   "hifzGuide": "Kaomi ma ʻaneʻi e hoʻopaʻanaʻau: hana hou i nā pauku a hūnā i ka huaʻōlelo e hoʻāʻo iā ʻoe iho",
-  "gotIt": "Ua maopopo"
+  "gotIt": "Ua maopopo",
+  "alarmVibrateOnly": "Haʻalulu wale nō no kēia pule",
+  "prayerAlertQuestion": "Pehea e hoʻomaopopo ai nā manawa pule iā ʻoe?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Hiki iā ʻoe ke hoʻololi i kēia no kēlā me kēia pule ma ka ʻaoʻao home.",
+  "inviteFriends": "Kono i nā hoaaloha",
+  "inviteFriendsSubtitle": "Loaʻa {points} Helu i kēlā me kēia lā āu e kono ai",
+  "inviteSheetTitle": "Kono i nā hoaaloha, loaʻa nā Helu",
+  "inviteRewardYou": "ʻO ʻoe, hoʻokahi manawa i ka lā",
+  "inviteRewardFriend": "Kou hoaaloha, ke hoʻouka lākou",
+  "inviteDoneToday": "Ua loaʻa i kēia lā, e hoʻi mai i ka lā ʻapōpō",
+  "inviteSheetBody": "E kaʻana like iā Quran Pro i ʻole e hala kekahi pule o kou mau hoaaloha. Wehe nā Helu i nā kumuhana a me nā pōhaku Tasbih.",
+  "inviteShareButton": "Kaʻana like i ka loulou kono",
+  "inviteShareMessage": "Assalamu alaikum! Hoʻohana au iā Quran Pro no nā manawa pule me ka adhan, ka Qibla a me ka Korana. E hoʻouka me kaʻu loulou a loaʻa iā ʻoe nā Helu manuahi {points}: {link}",
+  "inviteWelcomeTitle": "He makana hoʻokipa mai kou hoaaloha",
+  "pointsTaskInvite": "Kono i kahi hoaaloha",
+  "appNewsSetting": "Nū hou polokalamu",
+  "appNewsSettingSubtitle": "Nā hōʻano hou a me nā hoʻomanaʻo i kekahi manawa"
 }

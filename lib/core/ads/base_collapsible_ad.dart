@@ -8,6 +8,7 @@ import 'ad_unit_ids.dart';
 import 'ads_service.dart';
 import 'base_banner_ad.dart';
 import 'base_native_ad.dart';
+import '../widgets/app_icon.dart';
 
 class BaseCollapsibleAd extends StatefulWidget {
   const BaseCollapsibleAd({
@@ -118,7 +119,7 @@ class _BaseCollapsibleAdState extends State<BaseCollapsibleAd> {
                 child: const SizedBox(
                   width: 28,
                   height: 28,
-                  child: Icon(AppIcons.expandMore, size: 22),
+                  child: AppIcon(AppIcons.expandMore, size: 22),
                 ),
               ),
             ),

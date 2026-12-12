@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Memorize (Hifz) icon: an open book with a repeat badge, read as
 /// "read it again and again".
@@ -26,7 +27,7 @@ class HifzIcon extends StatelessWidget {
           Positioned(
             left: 0,
             top: 0,
-            child: Icon(Icons.menu_book_rounded, color: color, size: 22),
+            child: AppIcon(Icons.menu_book_rounded, color: color, size: 22),
           ),
           Positioned(
             right: 0,
@@ -42,7 +43,7 @@ class HifzIcon extends StatelessWidget {
                   width: 1.5,
                 ),
               ),
-              child: const Icon(
+              child: const AppIcon(
                 Icons.repeat_rounded,
                 color: Colors.white,
                 size: 10,

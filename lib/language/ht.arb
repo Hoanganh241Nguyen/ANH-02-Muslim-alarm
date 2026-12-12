@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Chwa sou vi prive",
   "privacyPolicy": "Règleman sou Konfidansyalite",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Pozisyon apwoksimatif",
   "exploreMore": "Eksplore",
   "dailyToolkit": "Zouti Islamik chak jou",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Non Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Chèche non oswa siyifikasyon",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Tout tèm ak grenn tasbi debloke",
   "iapChooseTheme": "Chwazi yon tèm",
   "hifzGuide": "Tape la a pou aprann pa kè: repete ayah yo epi kache tèks la pou teste tèt ou",
-  "gotIt": "Mwen konprann"
+  "gotIt": "Mwen konprann",
+  "alarmVibrateOnly": "Vibre sèlman pou lapriyè sa a",
+  "prayerAlertQuestion": "Kijan lè lapriyè yo dwe avèti w?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Ou ka chanje sa pou chak lapriyè sou ekran Akèy la.",
+  "inviteFriends": "Envite zanmi",
+  "inviteFriendsSubtitle": "Jwenn {points} Pwen chak jou ou envite",
+  "inviteSheetTitle": "Envite zanmi, genyen Pwen",
+  "inviteRewardYou": "Ou menm, yon fwa pa jou",
+  "inviteRewardFriend": "Zanmi ou, lè yo enstale l",
+  "inviteDoneToday": "Resevwa jodi a, tounen demen",
+  "inviteSheetBody": "Pataje Quran Pro pou zanmi ou yo pa janm rate yon lapriyè. Pwen yo debloke tèm ak grenn Tasbih.",
+  "inviteShareButton": "Pataje lyen envitasyon",
+  "inviteShareMessage": "Assalamu alaikum! Mwen sèvi ak Quran Pro pou lè lapriyè ak adhan, Qibla ak Koran. Enstale l ak lyen mwen an epi jwenn {points} Pwen gratis: {link}",
+  "inviteWelcomeTitle": "Yon kado byenvini nan men zanmi ou",
+  "pointsTaskInvite": "Envite yon zanmi",
+  "appNewsSetting": "Nouvèl aplikasyon an",
+  "appNewsSettingSubtitle": "Mizajou aplikasyon ak rapèl tanzantan"
 }

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Məxfilik seçimləri",
   "privacyPolicy": "Məxfilik siyasəti",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Kalibrləmə… telefonunuzu 8 rəqəmi şəklində hərəkət etdirin",
   "exploreMore": "Kəşf et",
   "dailyToolkit": "Gündəlik İslami alətlər",
+  "toolkitMore": "More",
   "namesOfAllah": "Allahın 99 adı",
   "asmaUlHusna": "Əsmaül-Hüsna",
   "searchNames": "Adları və ya mənaları axtarın",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Ərəfə günü",
   "eventEidAlAdha": "Qurban bayramı",
   "hijriDateNote": "Hicri tarixlər hesablanır (Ümmül-Qürra) və yerli ay görünməsindən bir gün fərqlənə bilər.",
+  "calendarHijri": "Hicri",
+  "calendarGregorian": "Miladi",
   "holyMessageText1": "Aranızda ən xeyirliniz əxlaqca ən gözəl olanınızdır. (Səhih Buxari)",
   "holyMessageText2": "Allah sizin surətlərinizə və mallarınıza baxmır, lakin qəlblərinizə və əməllərinizə baxır. (Müslim)",
   "holyMessageText3": "Allaha ən sevimli əməllər, az olsa belə, ən davamlı olanlardır. (Buxari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Bütün temalar və təsbeh muncuqları açıldı",
   "iapChooseTheme": "Tema seçin",
   "hifzGuide": "Əzbərləmək üçün bura toxunun: ayələri təkrarlayın və özünüzü yoxlamaq üçün mətni gizlədin",
-  "gotIt": "Aydındır"
+  "gotIt": "Aydındır",
+  "alarmVibrateOnly": "Bu namaz üçün yalnız vibrasiya",
+  "prayerAlertQuestion": "Namaz vaxtları sizə necə xəbər versin?",
+  "prayerAlertAdhan": "Azan",
+  "prayerAlertChangeLater": "Bunu ana ekranda hər namaz üçün dəyişə bilərsiniz.",
+  "inviteFriends": "Dostları dəvət et",
+  "inviteFriendsSubtitle": "Dəvət etdiyin hər gün {points} xal qazan",
+  "inviteSheetTitle": "Dostları dəvət et, xal qazan",
+  "inviteRewardYou": "Sən, gündə bir dəfə",
+  "inviteRewardFriend": "Dostun, quraşdırdıqda",
+  "inviteDoneToday": "Bu gün alındı, sabah yenə gəl",
+  "inviteSheetBody": "Quran Pro-nu paylaş ki, dostların heç bir namazı qaçırmasın. Xallar mövzuları və təsbeh muncuqlarını açır.",
+  "inviteShareButton": "Dəvət linkini paylaş",
+  "inviteShareMessage": "Əssəlamu aleykum! Azan, qiblə və Quran ilə namaz vaxtları üçün Quran Pro istifadə edirəm. Linkimlə quraşdır və {points} pulsuz xal qazan: {link}",
+  "inviteWelcomeTitle": "Dostundan xoş gəldin hədiyyəsi",
+  "pointsTaskInvite": "Dost dəvət et",
+  "appNewsSetting": "Tətbiq xəbərləri",
+  "appNewsSettingSubtitle": "Tətbiq yeniləmələri və arabir xatırlatmalar"
 }

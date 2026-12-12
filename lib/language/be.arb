@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Налады прыватнасці",
   "privacyPolicy": "Палітыка прыватнасці",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Прыблізнае месцазнаходжанне",
   "exploreMore": "Агляд",
   "dailyToolkit": "Штодзённыя ісламскія інструменты",
+  "toolkitMore": "More",
   "namesOfAllah": "99 імёнаў Алаха",
   "asmaUlHusna": "Асма уль-Хусна",
   "searchNames": "Пошук імёнаў або значэнняў",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Усе тэмы і зерні тасбіха разблакіраваны",
   "iapChooseTheme": "Выберыце тэму",
   "hifzGuide": "Націсніце тут, каб вывучыць на памяць: паўтарайце аяты і хавайце тэкст, каб праверыць сябе",
-  "gotIt": "Зразумела"
+  "gotIt": "Зразумела",
+  "alarmVibrateOnly": "Толькі вібрацыя для гэтага намаза",
+  "prayerAlertQuestion": "Як апавяшчаць пра час намазу?",
+  "prayerAlertAdhan": "Азан",
+  "prayerAlertChangeLater": "Гэта можна змяніць для кожнага намаза на галоўным экране.",
+  "inviteFriends": "Запрасіць сяброў",
+  "inviteFriendsSubtitle": "Атрымлівайце {points} балаў кожны дзень, калі запрашаеце",
+  "inviteSheetTitle": "Запрашайце сяброў, зарабляйце балы",
+  "inviteRewardYou": "Вы — раз на дзень",
+  "inviteRewardFriend": "Ваш сябар — пасля ўсталёўкі",
+  "inviteDoneToday": "Сёння атрымана, вяртайцеся заўтра",
+  "inviteSheetBody": "Падзяліцеся Quran Pro, каб вашы сябры не прапускалі намаз. Балы адкрываюць тэмы і пацеркі для тасбіха.",
+  "inviteShareButton": "Падзяліцца спасылкай",
+  "inviteShareMessage": "Ас-саламу алейкум! Я карыстаюся Quran Pro для часу намазаў з азанам, кіблай і Каранам. Усталюйце па маёй спасылцы і атрымайце {points} бясплатных балаў: {link}",
+  "inviteWelcomeTitle": "Вітальны падарунак ад сябра",
+  "pointsTaskInvite": "Запрасіць сябра",
+  "appNewsSetting": "Навіны праграмы",
+  "appNewsSettingSubtitle": "Абнаўленні праграмы і рэдкія напаміны"
 }

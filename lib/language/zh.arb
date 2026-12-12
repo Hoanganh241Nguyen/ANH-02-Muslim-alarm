@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "隐私选项",
   "privacyPolicy": "隐私政策",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "正在校准… 请将手机画 8 字",
   "exploreMore": "探索",
   "dailyToolkit": "每日伊斯兰工具",
+  "toolkitMore": "更多",
   "namesOfAllah": "真主的 99 个尊名",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "搜索名称或含义",
@@ -1309,6 +1311,8 @@
   "eventArafah": "阿拉法特日",
   "eventEidAlAdha": "宰牲节",
   "hijriDateNote": "Hijri 日期为推算所得（乌姆库拉历），可能与您当地的见月结果相差一天。",
+  "calendarHijri": "伊斯兰历",
+  "calendarGregorian": "公历",
   "holyMessageText1": "你们中最优秀的人，是品行和性情最好的人。（Sahih Bukhari）",
   "holyMessageText2": "真主不看你们的外貌和财产，而是看你们的内心和行为。（Muslim）",
   "holyMessageText3": "真主最喜爱的功修，是最持之以恒的，即使很少。（Bukhari）",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "所有主题和念珠样式已解锁",
   "iapChooseTheme": "选择主题",
   "hifzGuide": "点按此处背诵：重复聆听经文，并隐藏文字来检验自己",
-  "gotIt": "知道了"
+  "gotIt": "知道了",
+  "alarmVibrateOnly": "此次礼拜仅振动",
+  "prayerAlertQuestion": "礼拜时间如何提醒您？",
+  "prayerAlertAdhan": "宣礼",
+  "prayerAlertChangeLater": "您可以在首页为每次礼拜单独更改。",
+  "inviteFriends": "邀请好友",
+  "inviteFriendsSubtitle": "每天邀请可得 {points} 积分",
+  "inviteSheetTitle": "邀请好友，赚取积分",
+  "inviteRewardYou": "你：每天一次",
+  "inviteRewardFriend": "好友：安装后",
+  "inviteDoneToday": "今日已领取，明天再来",
+  "inviteSheetBody": "分享 Quran Pro，让好友不再错过任何一次礼拜。积分可解锁主题和念珠样式。",
+  "inviteShareButton": "分享邀请链接",
+  "inviteShareMessage": "色俩目！我用 Quran Pro 查看礼拜时间，有邦克提醒、朝向和《古兰经》。通过我的链接安装，即可免费获得 {points} 积分：{link}",
+  "inviteWelcomeTitle": "来自好友的欢迎礼物",
+  "pointsTaskInvite": "邀请一位好友",
+  "appNewsSetting": "应用消息",
+  "appNewsSettingSubtitle": "应用更新和不定期提醒"
 }

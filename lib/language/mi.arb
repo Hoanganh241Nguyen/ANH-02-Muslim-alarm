@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Ngā kōwhiringa tūmataiti",
   "privacyPolicy": "Kaupapa Here Tūmataiti",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Wāhi ōkawa",
   "exploreMore": "Tūhura",
   "dailyToolkit": "Ngā taputapu Ihirama o ia rā",
+  "toolkitMore": "More",
   "namesOfAllah": "Ngā Ingoa 99 o Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Rapua ngā ingoa, ngā tikanga rānei",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Kua tuwhera ngā kaupapa katoa me ngā peera tasbih",
   "iapChooseTheme": "Kōwhiria he kaupapa",
   "hifzGuide": "Pāwhiri ki konei hei ako ā-ngākau: tāruaruatia ngā ayah, hunaia te kuputuhi hei whakamātautau i a koe",
-  "gotIt": "Kua mārama"
+  "gotIt": "Kua mārama",
+  "alarmVibrateOnly": "Wiri anake mō tēnei īnoi",
+  "prayerAlertQuestion": "Me pēhea e whakamōhio ai ngā wā īnoi ki a koe?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Ka taea e koe te huri mō ia īnoi i te whārangi matua.",
+  "inviteFriends": "Pōwhiri hoa",
+  "inviteFriendsSubtitle": "Whiwhi {points} Piro i ia rā ka pōwhiri koe",
+  "inviteSheetTitle": "Pōwhiritia ō hoa, whiwhi Piro",
+  "inviteRewardYou": "Ko koe, kotahi i te rā",
+  "inviteRewardFriend": "Tō hoa, ina tāuta ia",
+  "inviteDoneToday": "Kua whiwhi i tēnei rā, hoki mai āpōpō",
+  "inviteSheetBody": "Tiria a Quran Pro kia kore ai ō hoa e ngaro i tētahi karakia. Ka huakina e ngā Piro ngā kaupapa me ngā pirepire Tasbih.",
+  "inviteShareButton": "Tiri hono pōwhiri",
+  "inviteShareMessage": "Assalamu alaikum! Ka whakamahi au i a Quran Pro mō ngā wā karakia me te adhan, te Qibla me te Korana. Tāutahia mā taku hono, ka whiwhi {points} Piro utukore: {link}",
+  "inviteWelcomeTitle": "He koha pōwhiri nā tō hoa",
+  "pointsTaskInvite": "Pōwhiri i tētahi hoa",
+  "appNewsSetting": "Pūrongo taupānga",
+  "appNewsSettingSubtitle": "Ngā whakahou me ngā whakamahara i ētahi wā"
 }

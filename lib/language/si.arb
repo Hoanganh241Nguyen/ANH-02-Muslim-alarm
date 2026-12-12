@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "පෞද්ගලිකත්ව තේරීම්",
   "privacyPolicy": "රහස්‍යතා ප්‍රතිපත්තිය",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ඇස්තමේන්තු කළ ස්ථානය",
   "exploreMore": "ගවේෂණය කරන්න",
   "dailyToolkit": "දෛනික ඉස්ලාමීය මෙවලම්",
+  "toolkitMore": "More",
   "namesOfAllah": "අල්ලාහ්ගේ නාම 99",
   "asmaUlHusna": "අස්මාඋල් හුස්නා",
   "searchNames": "නම් හෝ අර්ථ සොයන්න",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "සියලු තේමා සහ තස්බීහ් පබළු අගුළු හැරිණි",
   "iapChooseTheme": "තේමාවක් තෝරන්න",
   "hifzGuide": "කටපාඩම් කිරීමට මෙහි තට්ටු කරන්න: ආයත් නැවත නැවත අසා ඔබව පරීක්ෂා කිරීමට පාඨය සඟවන්න",
-  "gotIt": "තේරුණා"
+  "gotIt": "තේරුණා",
+  "alarmVibrateOnly": "මෙම නැමදුමට කම්පනය පමණි",
+  "prayerAlertQuestion": "නැමදුම් වේලාවන් දැනුම් දිය යුත්තේ කෙසේද?",
+  "prayerAlertAdhan": "අසාන්",
+  "prayerAlertChangeLater": "මුල් පිටුවේ එක් එක් නැමදුම සඳහා මෙය වෙනස් කළ හැක.",
+  "inviteFriends": "මිතුරන්ට ආරාධනා කරන්න",
+  "inviteFriendsSubtitle": "ආරාධනා කරන සෑම දිනකම {points} ලකුණු ලබා ගන්න",
+  "inviteSheetTitle": "මිතුරන්ට ආරාධනා කර ලකුණු උපයන්න",
+  "inviteRewardYou": "ඔබ, දිනකට වරක්",
+  "inviteRewardFriend": "ඔබේ මිතුරා, ස්ථාපනය කළ විට",
+  "inviteDoneToday": "අද ලැබුණා, හෙට නැවත එන්න",
+  "inviteSheetBody": "ඔබේ මිතුරන්ට කිසිදු සලාතයක් මග නොහැරෙන්න Quran Pro බෙදා ගන්න. ලකුණු මඟින් තේමා සහ තස්බීහ් පබළු අගුළු හැරේ.",
+  "inviteShareButton": "ආරාධනා සබැඳිය බෙදා ගන්න",
+  "inviteShareMessage": "අස්සලාමු අලෙයිකුම්! මම අසාන්, කිබ්ලාව සහ කුර්ආනය සමඟ සලාත් වේලාවන් සඳහා Quran Pro භාවිත කරමි. මගේ සබැඳියෙන් ස්ථාපනය කර නොමිලේ ලකුණු {points} ලබා ගන්න: {link}",
+  "inviteWelcomeTitle": "ඔබේ මිතුරාගෙන් පිළිගැනීමේ තෑග්ගක්",
+  "pointsTaskInvite": "මිතුරෙකුට ආරාධනා කරන්න",
+  "appNewsSetting": "යෙදුම් පුවත්",
+  "appNewsSettingSubtitle": "යෙදුම් යාවත්කාලීන සහ ඉඳහිට සිහිකැඳවීම්"
 }

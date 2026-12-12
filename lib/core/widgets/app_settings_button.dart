@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geolocator/geolocator.dart' show Geolocator;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -10,8 +9,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../constants/app_colors.dart';
 import '../theme/app_typography.dart';
-import '../prayer_alarm/adhan_background_page.dart';
 import '../prayer_alarm/prayer_alarm_service.dart';
+import '../services/alarm_health.dart';
 import '../services/analytics_service.dart';
 import '../services/battery_service.dart';
 import '../services/daily_goal_reminder_service.dart';
@@ -22,13 +21,22 @@ import '../../features/onboarding/presentation/pages/onboarding_gate.dart';
 import '../../features/shop/presentation/pages/shop_page.dart';
 import '../../language/app_language_options.dart';
 import 'app_bar_scroll_hide.dart';
+import 'issue_badge.dart';
 import 'base_app_bar.dart';
 import 'tool_page.dart';
 import '../../features/skins/presentation/pages/skin_page.dart';
+import '../../features/troubleshoot/troubleshoot_page.dart';
 import '../../features/debug/remote_config_debug_page.dart';
 import '../services/premium_service.dart';
+import '../services/push_service.dart';
 import '../services/reward_points_service.dart';
+import '../services/invite_service.dart';
+import 'invite_friends_sheet.dart';
 import '../ads/ads_service.dart';
+import '../ads/consent_service.dart';
+import '../offline/offline_gate.dart';
+import '../offline/offline_guard.dart';
+import 'app_icon.dart';
 
 class AppSettingsButton extends StatelessWidget {
   const AppSettingsButton({super.key, this.onTap, this.tooltip = 'Premium'});
@@ -37,28 +45,45 @@ class AppSettingsButton extends StatelessWidget {
   final String tooltip;
 
   @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: PremiumService.instance.active,
+    // Bought: nothing left to sell, so the button goes.
+    builder: (context, premium, _) =>
+        premium ? const SizedBox.shrink() : _buildButton(context),
+  );
+
+  Widget _buildButton(BuildContext context) {
+    // The gold and the badge of every other Premium button in the app.
     return Tooltip(
       message: tooltip,
-      child: Material(
-        color: isDark ? AppColors.darkEmerald : AppColors.emerald,
-        shape: const CircleBorder(),
-        elevation: isDark ? 4 : 2,
-        shadowColor: AppColors.emerald.withValues(alpha: .22),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap ?? () => _openPaywall(context),
-          child: SizedBox(
-            width: 42,
-            height: 42,
-            child: Center(
-              // Golden crescent and star, CC0 from freesvg.org (#114168).
-              child: SvgPicture.asset(
-                'assets/images/icon/nav/ic_premium.svg',
-                width: 26,
-                height: 26,
-                fit: BoxFit.contain,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFF8DF9B), Color(0xFFDDB155)],
+          ),
+          border: Border.all(color: const Color(0xFFFFF0C7)),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFFDDB155).withValues(alpha: .35),
+              blurRadius: 12,
+            ),
+          ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap ?? () => _openPaywall(context),
+            child: SizedBox(
+              width: 42,
+              height: 42,
+              child: AppIcon(
+                Icons.workspace_premium_rounded,
+                size: 24,
+                color: AppColors.darkBackground,
               ),
             ),
           ),
@@ -122,13 +147,7 @@ class AppSettingsSheet extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
                     child: AppTopBar(
                       title: AppLocalizations.of(context).settings,
-                      leading: showBackButton
-                          ? AppTopBarIcon(
-                              icon: AppIcons.arrowBack,
-                              color: text,
-                              onTap: () => Navigator.pop(context),
-                            )
-                          : null,
+                      leading: showBackButton ? const AppBackButton() : null,
                       padding: EdgeInsets.zero,
                       titleColor: text,
                     ),
@@ -200,15 +219,19 @@ class AppSettingsSheet extends StatelessWidget {
                                   ).chooseDisplayLanguage,
                                   onTap: () => _showLanguageSheet(context),
                                 ),
-                                _SettingsTile(
-                                  icon: AppIcons.palette,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).skinsTitle,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).skinsSettingsSubtitle,
-                                  onTap: () => SkinPage.open(context),
+                                OfflineDim(
+                                  feature: OfflineFeature.skins,
+                                  badgeInset: 12,
+                                  child: _SettingsTile(
+                                    icon: AppIcons.palette,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).skinsTitle,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).skinsSettingsSubtitle,
+                                    onTap: () => SkinPage.open(context),
+                                  ),
                                 ),
                                 // TEMP: Dark mode toggle hidden; the app is forced to
                                 // dark mode in app.dart (_themeModeFromBox). Uncomment
@@ -249,21 +272,41 @@ class AppSettingsSheet extends StatelessWidget {
                                   onTap: () =>
                                       _showNotificationAlarmSheet(context),
                                 ),
-                                _SettingsTile(
-                                  icon: Icons.wallpaper_rounded,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).adhanBackgroundTitle,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).adhanBackgroundSubtitle,
-                                  onTap: () {
-                                    AnalyticsService().trackButtonTap(
-                                      'main_settings',
-                                      'adhan_background',
-                                    );
-                                    AdhanBackgroundPage.open(context);
-                                  },
+                                AlarmHealthBuilder(
+                                  builder: (context, issues) => _SettingsTile(
+                                    icon: Icons.build_rounded,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).troubleshootTitle,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).troubleshootSubtitle,
+                                    badge: issues.length,
+                                    onTap: () => TroubleshootPage.open(context),
+                                  ),
+                                ),
+                                OfflineDim(
+                                  feature: OfflineFeature.skins,
+                                  badgeInset: 12,
+                                  child: _SettingsTile(
+                                    icon: Icons.wallpaper_rounded,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).adhanBackgroundTitle,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).adhanBackgroundSubtitle,
+                                    onTap: () {
+                                      AnalyticsService().trackButtonTap(
+                                        'main_settings',
+                                        'adhan_background',
+                                      );
+                                      SkinPage.open(
+                                        context,
+                                        initialTab: SkinPage.adhanTab,
+                                      );
+                                    },
+                                  ),
                                 ),
                                 const _DailyReminderTile(),
                                 const _IslamicReminderTiles(),
@@ -333,6 +376,20 @@ class AppSettingsSheet extends StatelessWidget {
                             child: Column(
                               children: [
                                 _SettingsTile(
+                                  icon: Icons.card_giftcard_rounded,
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).inviteFriends,
+                                  subtitle: AppLocalizations.of(context)
+                                      .inviteFriendsSubtitle(
+                                        InviteService.inviterPoints,
+                                      ),
+                                  onTap: () => showInviteFriendsSheet(
+                                    context,
+                                    from: 'settings',
+                                  ),
+                                ),
+                                _SettingsTile(
                                   icon: AppIcons.starRate,
                                   title: AppLocalizations.of(context).rateApp,
                                   subtitle: AppLocalizations.of(
@@ -363,6 +420,26 @@ class AppSettingsSheet extends StatelessWidget {
                                     context,
                                     _privacyPolicyUrl,
                                   ),
+                                ),
+                                // GDPR (EEA / UK users only): change the
+                                // ad consent given on the first launch.
+                                ValueListenableBuilder<bool>(
+                                  valueListenable: ConsentService
+                                      .instance
+                                      .privacyOptionsRequired,
+                                  builder: (context, required, _) => required
+                                      ? _SettingsTile(
+                                          icon: AppIcons.privacyTip,
+                                          title: AppLocalizations.of(
+                                            context,
+                                          ).privacyChoices,
+                                          subtitle: AppLocalizations.of(
+                                            context,
+                                          ).howYourDataIsHandled,
+                                          onTap: () => ConsentService.instance
+                                              .showPrivacyOptions(),
+                                        )
+                                      : const SizedBox.shrink(),
                                 ),
                                 _SettingsTile(
                                   icon: AppIcons.article,
@@ -671,12 +748,16 @@ class _SettingsTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.badge = 0,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+
+  /// The red number before the chevron; none at 0.
+  final int badge;
 
   @override
   Widget build(BuildContext context) {
@@ -694,7 +775,7 @@ class _SettingsTile extends StatelessWidget {
             shape: BoxShape.circle,
             color: accent.withValues(alpha: isDark ? .18 : .1),
           ),
-          child: Icon(icon, color: accent, size: 20),
+          child: AppIcon(icon, color: accent, size: 20),
         ),
         title: Text(
           title,
@@ -712,9 +793,15 @@ class _SettingsTile extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        trailing: Icon(
-          AppIcons.chevronRight,
-          color: text.withValues(alpha: .34),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (badge > 0) ...[
+              IssueBadge(count: badge),
+              const SizedBox(width: 6),
+            ],
+            AppIcon(AppIcons.chevronRight, color: text.withValues(alpha: .34)),
+          ],
         ),
         onTap: onTap,
       ),
@@ -757,7 +844,7 @@ class _SettingsSwitchTile extends StatelessWidget {
             shape: BoxShape.circle,
             color: accent.withValues(alpha: isDark ? .18 : .1),
           ),
-          child: Icon(icon, color: accent, size: 20),
+          child: AppIcon(icon, color: accent, size: 20),
         ),
         title: Text(
           title,
@@ -865,7 +952,7 @@ Future<bool> _ensureNotificationPermission(BuildContext context) async {
   return false;
 }
 
-/// Friday and azkar reminder switches.
+/// Friday, azkar and app news switches.
 class _IslamicReminderTiles extends StatelessWidget {
   const _IslamicReminderTiles();
 
@@ -878,6 +965,7 @@ class _IslamicReminderTiles extends StatelessWidget {
           for (final r in IslamicReminder.values) r.key,
           IslamicRemindersService.prePrayerKey,
           HomeWidgetService.countdownKey,
+          PushService.enabledKey,
         ],
       ),
       builder: (context, box, _) => _NotificationPermissionBuilder(
@@ -910,7 +998,7 @@ class _IslamicReminderTiles extends StatelessWidget {
                       ListTile(
                         title: Text(l10n.prePrayerMinutes(m)),
                         trailing: m == preMinutes
-                            ? const Icon(Icons.check_rounded)
+                            ? const AppIcon(Icons.check_rounded)
                             : null,
                         onTap: () => Navigator.pop(sheetContext, m),
                       ),
@@ -990,7 +1078,7 @@ class _IslamicReminderTiles extends StatelessWidget {
                   },
                 ),
               _SettingsSwitchTile(
-                icon: Icons.wb_twilight_rounded,
+                icon: Icons.volunteer_activism_rounded,
                 title: l10n.azkarReminderSetting,
                 subtitle: l10n.azkarReminderAfterPrayers(l10n.fajr, l10n.asr),
                 value: azkar,
@@ -1001,6 +1089,20 @@ class _IslamicReminderTiles extends StatelessWidget {
                   );
                   if (!await askPermission(on)) return;
                   await IslamicRemindersService.instance.setAzkarEnabled(on);
+                },
+              ),
+              _SettingsSwitchTile(
+                icon: Icons.campaign_outlined,
+                title: l10n.appNewsSetting,
+                subtitle: l10n.appNewsSettingSubtitle,
+                value: allowed && PushService.isEnabledIn(box),
+                onChanged: (on) async {
+                  AnalyticsService().trackButtonTap(
+                    'main_settings',
+                    on ? 'app_news_on' : 'app_news_off',
+                  );
+                  if (!await askPermission(on)) return;
+                  await PushService.instance.setEnabled(on);
                 },
               ),
             ],
@@ -1139,7 +1241,7 @@ class _PickerTile extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            AppIcon(
               selected ? AppIcons.checkCircle : AppIcons.radioButtonOff,
               color: selected ? accent : text.withValues(alpha: .34),
             ),
@@ -1227,7 +1329,11 @@ class _AboutDialog extends StatelessWidget {
                             color: AppColors.softGold.withValues(alpha: .38),
                           ),
                         ),
-                        child: Icon(AppIcons.mosque, color: accent, size: 30),
+                        child: AppIcon(
+                          AppIcons.mosque,
+                          color: accent,
+                          size: 30,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -1287,7 +1393,7 @@ class _AboutDialog extends StatelessWidget {
                                   alpha: isDark ? .16 : .1,
                                 ),
                               ),
-                              child: Icon(icon, color: accent, size: 18),
+                              child: AppIcon(icon, color: accent, size: 18),
                             ),
                             const SizedBox(width: 12),
                             Expanded(

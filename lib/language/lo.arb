@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "ຕົວເລືອກຄວາມເປັນສ່ວນຕົວ",
   "privacyPolicy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ສະຖານທີ່ໂດຍປະມານ",
   "exploreMore": "ສຳຫຼວດ",
   "dailyToolkit": "ເຄື່ອງມືອິດສະລາມປະຈຳວັນ",
+  "toolkitMore": "More",
   "namesOfAllah": "99 ພະນາມຂອງອັລລອຮ໌",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "ຄົ້ນຫາຊື່ ຫຼື ຄວາມໝາຍ",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "ປົດລັອກທຸກທີມ ແລະ ລູກປະຄຳຕັສບີຮ໌ແລ້ວ",
   "iapChooseTheme": "ເລືອກທີມ",
   "hifzGuide": "ແຕະບ່ອນນີ້ເພື່ອທ່ອງຈຳ: ຟັງອາຍະຊ້ຳ ແລະ ເຊື່ອງຂໍ້ຄວາມເພື່ອທົດສອບຕົນເອງ",
-  "gotIt": "ເຂົ້າໃຈແລ້ວ"
+  "gotIt": "ເຂົ້າໃຈແລ້ວ",
+  "alarmVibrateOnly": "ສັ່ນເທົ່ານັ້ນສຳລັບການລະໝາດນີ້",
+  "prayerAlertQuestion": "ຈະແຈ້ງເວລາລະໝາດແນວໃດ?",
+  "prayerAlertAdhan": "ອາຊານ",
+  "prayerAlertChangeLater": "ທ່ານສາມາດປ່ຽນໄດ້ສຳລັບແຕ່ລະເວລາໃນໜ້າຫຼັກ.",
+  "inviteFriends": "ເຊີນໝູ່",
+  "inviteFriendsSubtitle": "ຮັບ {points} ຄະແນນທຸກມື້ທີ່ທ່ານເຊີນ",
+  "inviteSheetTitle": "ເຊີນໝູ່, ຮັບຄະແນນ",
+  "inviteRewardYou": "ທ່ານ, ມື້ລະເທື່ອ",
+  "inviteRewardFriend": "ໝູ່ຂອງທ່ານ, ເມື່ອຕິດຕັ້ງ",
+  "inviteDoneToday": "ໄດ້ຮັບແລ້ວມື້ນີ້, ກັບມາໃໝ່ມື້ອື່ນ",
+  "inviteSheetBody": "ແບ່ງປັນ Quran Pro ເພື່ອໃຫ້ໝູ່ຂອງທ່ານບໍ່ພາດການລະໝາດ. ຄະແນນໃຊ້ປົດລັອກທີມ ແລະ ລູກປັດຕັສບີຫ໌.",
+  "inviteShareButton": "ແບ່ງປັນລິ້ງເຊີນ",
+  "inviteShareMessage": "ອັສສະລາມຸອະລັຍກຸມ! ຂ້ອຍໃຊ້ Quran Pro ສຳລັບເວລາລະໝາດ ພ້ອມອາຊານ, ກິບລັດ ແລະ ກຸຣອານ. ຕິດຕັ້ງຜ່ານລິ້ງຂອງຂ້ອຍ ແລ້ວຮັບ {points} ຄະແນນຟຣີ: {link}",
+  "inviteWelcomeTitle": "ຂອງຂວັນຕ້ອນຮັບຈາກໝູ່ຂອງທ່ານ",
+  "pointsTaskInvite": "ເຊີນໝູ່ຄົນໜຶ່ງ",
+  "appNewsSetting": "ຂ່າວແອັບ",
+  "appNewsSettingSubtitle": "ອັບເດດແອັບ ແລະ ການແຈ້ງເຕືອນເປັນບາງຄັ້ງ"
 }

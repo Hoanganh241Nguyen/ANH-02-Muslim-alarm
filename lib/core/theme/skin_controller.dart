@@ -8,6 +8,7 @@ import '../../features/home/domain/entities/prayer_time.dart';
 import 'app_skin.dart';
 import 'compass_theme.dart';
 import '../services/premium_service.dart';
+import '../prayer_alarm/adhan_background.dart';
 
 /// Holds the selected app skin and which skins are unlocked.
 ///
@@ -22,11 +23,13 @@ class SkinController extends ChangeNotifier {
   static const String _selectedKey = 'selected_skin';
   static const String _unlockedKey = 'unlocked_skins';
   static const String _trialsKey = 'trials';
+  static const String _giftsKey = 'gift_trials';
   static const String _ramadanAutoKey = 'ramadan_auto_year';
   static const String _beforeRamadanKey = 'skin_before_ramadan';
   static const String _titleFrameKey = 'title_frame';
   static const String _compassKey = 'compass_skin';
   static const String _ownedCompassesKey = 'owned_compasses';
+  static const String _ownedAdhanKey = 'owned_adhan_backgrounds';
 
   /// Old free launch trial (it opened everything); removed, the key is
   /// only cleared.
@@ -41,7 +44,7 @@ class SkinController extends ChangeNotifier {
   static DateTime Function() clock = DateTime.now;
 
   /// How long one rewarded ad unlocks a single skin or bead; main() sets it
-  /// from Remote Config `rewarded_skin_trial_hours` (24 h by default).
+  /// from `RemoteConfigService.rewardedSkinTrial` (24 h).
   /// Buying Premium opens everything for good.
   static Duration trialDuration = const Duration(hours: 24);
 
@@ -69,6 +72,11 @@ class SkinController extends ChangeNotifier {
 
   /// Trial key (skin id, or `bead_<level>`) -> end of its ad trial.
   final Map<String, DateTime> _trials = {};
+
+  /// Trials won on the gift wheel: these may be longer than [trialDuration],
+  /// up to [maxGift].
+  final Set<String> _gifts = {};
+  static const Duration maxGift = Duration(days: 3);
   Timer? _expiryTimer;
   bool _isPremium = false;
 
@@ -104,8 +112,8 @@ class SkinController extends ChangeNotifier {
 
   AppSkin get skin => current;
 
-  /// Whether the standalone compasses are offered (Remote Config
-  /// `compass_skins_on_off`, set by main()). Off: the compass always
+  /// Whether the standalone compasses are offered (set by main()
+  /// from `RemoteConfigService.compassSkinsOn`). Off: the compass always
   /// follows the app skin.
   static bool compassSkinsEnabled = false;
 
@@ -161,6 +169,33 @@ class SkinController extends ChangeNotifier {
     selectCompass(compass);
   }
 
+  final Set<String> _ownedAdhan = {};
+
+  /// Whether the adhan picture [asset] is open for good (free, Premium or
+  /// bought with points).
+  bool isAdhanOwned(String asset) =>
+      AdhanBackground.free.contains(asset) ||
+      isPremium ||
+      _ownedAdhan.contains(asset);
+
+  bool isAdhanUnlocked(String asset) =>
+      isAdhanOwned(asset) || hasTrial(AdhanBackground.trialKey(asset));
+
+  /// Opens [asset] for a rewarded-ad trial and picks it.
+  Future<void> trialAdhan(String asset, {String? prayer}) async {
+    startTrial(AdhanBackground.trialKey(asset));
+    await AdhanBackground.select(asset, prayer: prayer);
+    notifyListeners();
+  }
+
+  /// Opens [asset] for good (bought with points) and picks it.
+  Future<void> ownAdhan(String asset, {String? prayer}) async {
+    _ownedAdhan.add(asset);
+    await _box?.put(_ownedAdhanKey, _ownedAdhan.toList());
+    await AdhanBackground.select(asset, prayer: prayer);
+    notifyListeners();
+  }
+
   /// Opens the boxes and applies the saved skin. Call before runApp.
   Future<void> load() async {
     try {
@@ -190,17 +225,36 @@ class SkinController extends ChangeNotifier {
           (_box!.get(_ownedCompassesKey) as List?)?.whereType<String>() ??
               const <String>[],
         );
+      _ownedAdhan
+        ..clear()
+        ..addAll(
+          (_box!.get(_ownedAdhanKey) as List?)?.whereType<String>().map(
+                AdhanBackground.renamed,
+              ) ??
+              const <String>[],
+        );
+      AdhanBackground.unlockCheck = isAdhanUnlocked;
       _skinsSeen = _box!.get(_skinsSeenKey) == true;
       if (_box!.containsKey(_launchTrialKey)) _box!.delete(_launchTrialKey);
       _trials.clear();
+      _gifts
+        ..clear()
+        ..addAll(
+          (_box!.get(_giftsKey) as List?)?.whereType<String>() ??
+              const <String>[],
+        );
       final rawTrials = (_box!.get(_trialsKey) as Map?) ?? const {};
       // Trials saved under a longer duration (the old 3 days, or a larger
       // Remote Config value since lowered) are cut to the current one.
-      final latestEnd = clock().add(trialDuration);
+      final now = clock();
       rawTrials.forEach((key, value) {
         if (key is String && value is int) {
           final end = DateTime.fromMillisecondsSinceEpoch(value);
-          _trials[key] = end.isAfter(latestEnd) ? latestEnd : end;
+          final gift = _gifts.contains(key) && maxGift > trialDuration;
+          final latestEnd = now.add(gift ? maxGift : trialDuration);
+          _trials[AdhanBackground.renamedTrial(key)] = end.isAfter(latestEnd)
+              ? latestEnd
+              : end;
         }
       });
       final saved = AppSkins.byId(_box!.get(_selectedKey) as String?);
@@ -335,11 +389,20 @@ class SkinController extends ChangeNotifier {
   Duration? trialLeft(String key) =>
       hasTrial(key) ? _trials[key]!.difference(clock()) : null;
 
-  /// Starts (or restarts) the [trialDuration] trial of [key] alone, after a
-  /// rewarded ad.
-  void startTrial(String key) {
-    _trials[key] = clock().add(trialDuration);
-    _trials.removeWhere((_, end) => !end.isAfter(clock()));
+  /// Starts (or restarts) the trial of [key] alone: [trialDuration] after a
+  /// rewarded ad, or [giftFor] when won on the gift wheel. Never shortens a
+  /// trial that has longer to go.
+  void startTrial(String key, {Duration? giftFor}) {
+    final now = clock();
+    final end = now.add(giftFor ?? trialDuration);
+    final running = _trials[key];
+    if (running == null || end.isAfter(running)) {
+      _trials[key] = end;
+      giftFor == null ? _gifts.remove(key) : _gifts.add(key);
+    }
+    _trials.removeWhere((_, end) => !end.isAfter(now));
+    _gifts.removeWhere((key) => !_trials.containsKey(key));
+    _box?.put(_giftsKey, _gifts.toList());
     _box?.put(
       _trialsKey,
       _trials.map((k, v) => MapEntry(k, v.millisecondsSinceEpoch)),

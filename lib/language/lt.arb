@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privatumo pasirinkimai",
   "privacyPolicy": "Privatumo politika",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Apytikslė vieta",
   "exploreMore": "Naršyti",
   "dailyToolkit": "Kasdieniai islamo įrankiai",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Allah vardai",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Ieškoti vardų ar reikšmių",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Visos temos ir tasbih karoliukai atrakinti",
   "iapChooseTheme": "Pasirinkite temą",
   "hifzGuide": "Bakstelėkite čia, kad mokytumėtės atmintinai: kartokite ajas ir paslėpkite tekstą, kad pasitikrintumėte",
-  "gotIt": "Supratau"
+  "gotIt": "Supratau",
+  "alarmVibrateOnly": "Tik vibracija šiai maldai",
+  "prayerAlertQuestion": "Kaip pranešti apie maldos laikus?",
+  "prayerAlertAdhan": "Azanas",
+  "prayerAlertChangeLater": "Tai galite pakeisti kiekvienai maldai pradžios ekrane.",
+  "inviteFriends": "Pakviesti draugus",
+  "inviteFriendsSubtitle": "Gauk {points} taškų kiekvieną dieną, kai pakvieti",
+  "inviteSheetTitle": "Pakviesk draugus, uždirbk taškų",
+  "inviteRewardYou": "Tu – kartą per dieną",
+  "inviteRewardFriend": "Tavo draugas – įdiegęs",
+  "inviteDoneToday": "Šiandien gauta, grįžk rytoj",
+  "inviteSheetBody": "Pasidalink Quran Pro, kad draugai nepraleistų nė vienos maldos. Taškai atrakina temas ir tasbih karoliukus.",
+  "inviteShareButton": "Dalytis kvietimo nuoroda",
+  "inviteShareMessage": "Assalamu alaikum! Naudoju Quran Pro maldų laikams su adhanu, kibla ir Koranu. Įdiek per mano nuorodą ir gauk {points} nemokamų taškų: {link}",
+  "inviteWelcomeTitle": "Sveikinimo dovana nuo draugo",
+  "pointsTaskInvite": "Pakviesti draugą",
+  "appNewsSetting": "Programėlės naujienos",
+  "appNewsSettingSubtitle": "Programėlės naujiniai ir retkarčiais priminimai"
 }

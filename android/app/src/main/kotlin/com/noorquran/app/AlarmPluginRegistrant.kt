@@ -13,6 +13,8 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
  * (splash sound, ads, Remote Config) behind the athan. The alarm plays its
  * sound natively and never needs audio_service, so it is left out here.
  *
+ * firebase_messaging is left out too: pushes belong to the main app.
+ *
  * Keep this list in step with GeneratedPluginRegistrant when plugins are
  * added or removed.
  */

@@ -7,12 +7,12 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/remote_config_service.dart';
-import '../../../../injection_container.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../data/names_of_allah_data.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class NamesOfAllahPage extends StatefulWidget {
   const NamesOfAllahPage({super.key});
@@ -23,17 +23,16 @@ class NamesOfAllahPage extends StatefulWidget {
 
 class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
   // The first native ad sits after this many names, then one every
-  // `native_99_names_every_n` names (Remote Config), when not searching.
+  // [RemoteConfigService.names99NativeEveryN] names, when not searching.
   static const _adAfter = 6;
 
   /// List positions (in the combined list) that hold a native ad.
   Set<int> _adSlots(int nameCount) {
-    final every = sl<RemoteConfigService>().names99NativeEveryN;
+    const every = RemoteConfigService.names99NativeEveryN;
     final slots = <int>{};
     var namesBefore = _adAfter;
     while (namesBefore < nameCount) {
       slots.add(namesBefore + slots.length);
-      if (every <= 0) break;
       namesBefore += every;
     }
     return slots;
@@ -87,7 +86,6 @@ class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isDark = AppColors.isDark(context);
-    final textColor = AppColors.adaptiveText(context);
     final names = _filtered;
     final showAd = _query.trim().isEmpty;
     final adSlots = showAd ? _adSlots(names.length) : const <int>{};
@@ -98,10 +96,7 @@ class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
         extendBodyBehindAppBar: true,
         appBar: AppBaseAppBar(
           backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-          leading: IconButton(
-            icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-            onPressed: () => Navigator.pop(context),
-          ),
+          leading: const AppBackButton(),
           title: l10n.namesOfAllah,
           subtitle: l10n.asmaUlHusna,
         ),
@@ -120,11 +115,11 @@ class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
                   style: AppTypography.body(context, size: 14),
                   decoration: InputDecoration(
                     hintText: l10n.searchNames,
-                    prefixIcon: const Icon(AppIcons.search),
+                    prefixIcon: const AppIcon(AppIcons.search),
                     suffixIcon: _query.isEmpty
                         ? null
                         : IconButton(
-                            icon: const Icon(AppIcons.close),
+                            icon: const AppIcon(AppIcons.close),
                             onPressed: () => setState(() {
                               _searchController.clear();
                               _query = '';
@@ -161,6 +156,7 @@ class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
                       ),
                     )
                   : ListView.builder(
+                      scrollCacheExtent: kListAdPrefetchExtent,
                       padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
                       itemCount: names.length + adSlots.length,
                       itemBuilder: (context, index) {

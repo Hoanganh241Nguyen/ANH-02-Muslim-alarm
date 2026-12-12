@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "ಗೌಪ್ಯತೆ ಆಯ್ಕೆಗಳು",
   "privacyPolicy": "ಗೌಪ್ಯತಾ ನೀತಿ",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ಅಂದಾಜು ಸ್ಥಳ",
   "exploreMore": "ಇನ್ನಷ್ಟು ನೋಡಿ",
   "dailyToolkit": "ದೈನಂದಿನ ಇಸ್ಲಾಮಿಕ್ ಉಪಕರಣಗಳು",
+  "toolkitMore": "More",
   "namesOfAllah": "ಅಲ್ಲಾಹನ 99 ನಾಮಗಳು",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "ಹೆಸರುಗಳು ಅಥವಾ ಅರ್ಥಗಳನ್ನು ಹುಡುಕಿ",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "ಎಲ್ಲಾ ಥೀಮ್‌ಗಳು ಮತ್ತು ತಸ್ಬೀಹ್ ಮಣಿಗಳು ಅನ್‌ಲಾಕ್ ಆಗಿವೆ",
   "iapChooseTheme": "ಥೀಮ್ ಆಯ್ಕೆಮಾಡಿ",
   "hifzGuide": "ಕಂಠಪಾಠಕ್ಕೆ ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ: ಆಯತ್‌ಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ ಮತ್ತು ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಲು ಪಠ್ಯವನ್ನು ಮರೆಮಾಡಿ",
-  "gotIt": "ಅರ್ಥವಾಯಿತು"
+  "gotIt": "ಅರ್ಥವಾಯಿತು",
+  "alarmVibrateOnly": "ಈ ನಮಾಜ್‌ಗೆ ಕೇವಲ ಕಂಪನ",
+  "prayerAlertQuestion": "ನಮಾಜ್ ಸಮಯವನ್ನು ಹೇಗೆ ತಿಳಿಸಬೇಕು?",
+  "prayerAlertAdhan": "ಅಜಾನ್",
+  "prayerAlertChangeLater": "ಹೋಮ್‌ನಲ್ಲಿ ಪ್ರತಿ ನಮಾಜ್‌ಗೆ ಇದನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
+  "inviteFriends": "ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ",
+  "inviteFriendsSubtitle": "ಆಹ್ವಾನಿಸುವ ಪ್ರತಿದಿನ {points} ಪಾಯಿಂಟ್ ಪಡೆಯಿರಿ",
+  "inviteSheetTitle": "ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ, ಪಾಯಿಂಟ್ ಗಳಿಸಿ",
+  "inviteRewardYou": "ನೀವು, ದಿನಕ್ಕೆ ಒಮ್ಮೆ",
+  "inviteRewardFriend": "ನಿಮ್ಮ ಸ್ನೇಹಿತ, ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದಾಗ",
+  "inviteDoneToday": "ಇಂದು ಪಡೆದಿದ್ದೀರಿ, ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ",
+  "inviteSheetBody": "ನಿಮ್ಮ ಸ್ನೇಹಿತರು ಯಾವುದೇ ನಮಾಜ್ ತಪ್ಪಿಸಿಕೊಳ್ಳದಂತೆ Quran Pro ಹಂಚಿಕೊಳ್ಳಿ. ಪಾಯಿಂಟ್‌ಗಳಿಂದ ಥೀಮ್‌ಗಳು ಮತ್ತು ತಸ್ಬೀಹ್ ಮಣಿಗಳು ಅನ್‌ಲಾಕ್ ಆಗುತ್ತವೆ.",
+  "inviteShareButton": "ಆಹ್ವಾನ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
+  "inviteShareMessage": "ಅಸ್ಸಲಾಮು ಅಲೈಕುಮ್! ಅಜಾನ್, ಕಿಬ್ಲಾ ಮತ್ತು ಕುರಾನ್ ಸಹಿತ ನಮಾಜ್ ಸಮಯಕ್ಕಾಗಿ ನಾನು Quran Pro ಬಳಸುತ್ತೇನೆ. ನನ್ನ ಲಿಂಕ್ ಮೂಲಕ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ {points} ಉಚಿತ ಪಾಯಿಂಟ್ ಪಡೆಯಿರಿ: {link}",
+  "inviteWelcomeTitle": "ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಂದ ಸ್ವಾಗತ ಉಡುಗೊರೆ",
+  "pointsTaskInvite": "ಒಬ್ಬ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ",
+  "appNewsSetting": "ಆ್ಯಪ್ ಸುದ್ದಿ",
+  "appNewsSettingSubtitle": "ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್‌ಗಳು ಮತ್ತು ಆಗಾಗ ಜ್ಞಾಪನೆಗಳು"
 }

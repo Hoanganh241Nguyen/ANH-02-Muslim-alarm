@@ -32,6 +32,7 @@ class GreetingCard extends Equatable {
     required this.thumbnailUrl,
     required this.imageUrl,
     required this.createdAt,
+    this.premium = false,
   });
 
   factory GreetingCard.fromJson(Map<String, dynamic> json) => GreetingCard(
@@ -42,6 +43,7 @@ class GreetingCard extends Equatable {
     createdAt:
         DateTime.tryParse(json['createdAt'] as String? ?? '') ??
         DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+    premium: json['premium'] == true,
   );
 
   final String id;
@@ -50,6 +52,10 @@ class GreetingCard extends Equatable {
   final String imageUrl;
   final DateTime createdAt;
 
+  /// A rich artwork (diamond badge): downloading or sharing it asks for one
+  /// rewarded ad first (GalleryUnlocks).
+  final bool premium;
+
   @override
   List<Object?> get props => [
     id,
@@ -57,6 +63,7 @@ class GreetingCard extends Equatable {
     thumbnailUrl,
     imageUrl,
     createdAt,
+    premium,
   ];
 }
 

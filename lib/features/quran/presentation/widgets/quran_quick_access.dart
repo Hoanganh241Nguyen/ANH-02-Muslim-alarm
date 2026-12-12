@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class QuranQuickAccess extends StatelessWidget {
   const QuranQuickAccess({super.key, required this.onOpenTab});
@@ -93,7 +94,7 @@ class _QuickAccessItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, color: accent, size: 24),
+                AppIcon(icon, color: accent, size: 24),
                 const SizedBox(height: 8),
                 Text(
                   title,

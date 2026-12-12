@@ -1576,6 +1576,12 @@ abstract class AppLocalizations {
   /// **'Previous dhikr'**
   String get previousDhikr;
 
+  /// Settings row that reopens the GDPR ad consent form (EEA/UK only).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy choices'**
+  String get privacyChoices;
+
   /// Extracted visible text from lib/core/widgets/app_settings_button.dart.
   ///
   /// In en, this message translates to:
@@ -2134,6 +2140,24 @@ abstract class AppLocalizations {
   /// **'Daily Reminder'**
   String get holyMessage;
 
+  /// No description provided for @holyMessageTeaserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You received a sacred message today!'**
+  String get holyMessageTeaserTitle;
+
+  /// No description provided for @holyMessageTeaserSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap below to open today\'s secret message'**
+  String get holyMessageTeaserSubtitle;
+
+  /// No description provided for @holyMessageOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get holyMessageOpen;
+
   /// App UI text.
   ///
   /// In en, this message translates to:
@@ -2241,6 +2265,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily Islamic Toolkit'**
   String get dailyToolkit;
+
+  /// No description provided for @toolkitMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get toolkitMore;
+
+  /// No description provided for @toolDescQibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the exact Qibla direction anywhere'**
+  String get toolDescQibla;
+
+  /// No description provided for @toolDescNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the 99 beautiful names and their meanings'**
+  String get toolDescNames;
+
+  /// No description provided for @toolDescQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Read, listen and reflect on the Quran every day'**
+  String get toolDescQuran;
+
+  /// No description provided for @toolDescCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri dates and Islamic events at a glance'**
+  String get toolDescCalendar;
+
+  /// No description provided for @toolDescTasbih.
+  ///
+  /// In en, this message translates to:
+  /// **'Count your daily dhikr with ease'**
+  String get toolDescTasbih;
+
+  /// No description provided for @toolDescMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open today\'s sacred message and reminder'**
+  String get toolDescMessage;
+
+  /// No description provided for @toolDescGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful Islamic cards to save and share'**
+  String get toolDescGallery;
+
+  /// No description provided for @toolDescAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning and evening remembrance'**
+  String get toolDescAzkar;
+
+  /// No description provided for @toolDescKhatm.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan and finish a complete Quran reading'**
+  String get toolDescKhatm;
+
+  /// No description provided for @toolDescZakat.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate the zakat you owe in seconds'**
+  String get toolDescZakat;
+
+  /// No description provided for @toolDescGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step wudu and prayer guide'**
+  String get toolDescGuide;
+
+  /// No description provided for @toolDescQada.
+  ///
+  /// In en, this message translates to:
+  /// **'Track and make up missed prayers'**
+  String get toolDescQada;
+
+  /// No description provided for @toolDescRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor, iftar and your Ramadan days'**
+  String get toolDescRamadan;
+
+  /// No description provided for @toolDescFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Track voluntary and obligatory fasts'**
+  String get toolDescFasting;
+
+  /// No description provided for @toolGroupPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get toolGroupPrayer;
+
+  /// No description provided for @toolGroupQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get toolGroupQuran;
+
+  /// No description provided for @toolGroupDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get toolGroupDaily;
+
+  /// No description provided for @toolGroupUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get toolGroupUtilities;
 
   /// No description provided for @namesOfAllah.
   ///
@@ -2355,6 +2493,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hijri dates are calculated (Umm al-Qura) and may differ by a day from your local moon sighting.'**
   String get hijriDateNote;
+
+  /// No description provided for @calendarHijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri'**
+  String get calendarHijri;
+
+  /// No description provided for @calendarGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get calendarGregorian;
 
   /// Daily reminder hadith shown in the Daily Reminder dialog.
   ///
@@ -3802,6 +3952,36 @@ abstract class AppLocalizations {
   /// **'Open app'**
   String get alarmOpenApp;
 
+  /// No description provided for @alarmPrayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pray now'**
+  String get alarmPrayNow;
+
+  /// No description provided for @alarmReadQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get alarmReadQuran;
+
+  /// No description provided for @alarmQiblaDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla direction'**
+  String get alarmQiblaDirection;
+
+  /// No description provided for @alarmMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute athan'**
+  String get alarmMute;
+
+  /// No description provided for @alarmUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute athan'**
+  String get alarmUnmute;
+
   /// No description provided for @splashAdsNotice.
   ///
   /// In en, this message translates to:
@@ -4528,6 +4708,18 @@ abstract class AppLocalizations {
   /// **'Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha'**
   String get skinPrayerTimeDesc;
 
+  /// No description provided for @skinRamadanPremiumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium · Free during Ramadan'**
+  String get skinRamadanPremiumNote;
+
+  /// No description provided for @skinRamadanFreeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Free in Ramadan'**
+  String get skinRamadanFreeBadge;
+
   /// No description provided for @skinPrayerTimeBadge.
   ///
   /// In en, this message translates to:
@@ -4767,6 +4959,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No cards here yet.'**
   String get galleryEmpty;
+
+  /// No description provided for @galleryPremiumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium artwork · watch a short ad to download or share it'**
+  String get galleryPremiumHint;
+
+  /// No description provided for @galleryAdSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the whole ad to unlock this artwork'**
+  String get galleryAdSkipped;
+
+  /// No description provided for @toolkitKhatm.
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm'**
+  String get toolkitKhatm;
+
+  /// No description provided for @toolkitZakat.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get toolkitZakat;
+
+  /// No description provided for @toolkitGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu & Salah'**
+  String get toolkitGuide;
+
+  /// No description provided for @toolkitQada.
+  ///
+  /// In en, this message translates to:
+  /// **'Qada prayers'**
+  String get toolkitQada;
+
+  /// No description provided for @toolkitFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get toolkitFasting;
+
+  /// No description provided for @fastingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting tracker'**
+  String get fastingTitle;
+
+  /// No description provided for @fastingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah fasts, make-up days and your log'**
+  String get fastingSubtitle;
+
+  /// No description provided for @fastingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get fastingToday;
+
+  /// No description provided for @fastDayEid.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid: fasting is not allowed'**
+  String get fastDayEid;
+
+  /// No description provided for @fastDayTashreeq.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of Tashreeq: fasting is not allowed'**
+  String get fastDayTashreeq;
+
+  /// No description provided for @fastDayRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan: obligatory fast'**
+  String get fastDayRamadan;
+
+  /// No description provided for @fastDayArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get fastDayArafah;
+
+  /// No description provided for @fastDayAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashura (10 Muharram)'**
+  String get fastDayAshura;
+
+  /// No description provided for @fastDayTasua.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasu\'a (9 Muharram)'**
+  String get fastDayTasua;
+
+  /// No description provided for @fastDayDhulHijjah.
+  ///
+  /// In en, this message translates to:
+  /// **'First days of Dhu al-Hijjah'**
+  String get fastDayDhulHijjah;
+
+  /// No description provided for @fastDayWhiteDays.
+  ///
+  /// In en, this message translates to:
+  /// **'White days (13–15)'**
+  String get fastDayWhiteDays;
+
+  /// No description provided for @fastDayMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday fast'**
+  String get fastDayMonday;
+
+  /// No description provided for @fastDayThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday fast'**
+  String get fastDayThursday;
+
+  /// No description provided for @fastDayShawwal.
+  ///
+  /// In en, this message translates to:
+  /// **'Six days of Shawwal'**
+  String get fastDayShawwal;
+
+  /// No description provided for @fastDayOrdinary.
+  ///
+  /// In en, this message translates to:
+  /// **'No special fast today'**
+  String get fastDayOrdinary;
+
+  /// No description provided for @fastingSunnahTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah'**
+  String get fastingSunnahTag;
+
+  /// No description provided for @fastingMarkToday.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m fasting today'**
+  String get fastingMarkToday;
+
+  /// No description provided for @fastingMarkedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting today'**
+  String get fastingMarkedToday;
+
+  /// No description provided for @fastingQadaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan days to make up'**
+  String get fastingQadaTitle;
+
+  /// No description provided for @fastingQadaOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String fastingQadaOwed(int count);
+
+  /// No description provided for @fastingQadaDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} made up'**
+  String fastingQadaDone(int count);
+
+  /// No description provided for @fastingLogAsSunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah or voluntary fast'**
+  String get fastingLogAsSunnah;
+
+  /// No description provided for @fastingLogAsQada.
+  ///
+  /// In en, this message translates to:
+  /// **'Making up a Ramadan day'**
+  String get fastingLogAsQada;
+
+  /// No description provided for @fastingClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fasted'**
+  String get fastingClear;
+
+  /// No description provided for @fastingThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days fasted this month'**
+  String fastingThisMonth(int count);
+
+  /// No description provided for @fastingUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Sunnah fasts'**
+  String get fastingUpcoming;
+
+  /// No description provided for @fastingInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String fastingInDays(int days);
+
+  /// No description provided for @fastingLegendFasted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasted'**
+  String get fastingLegendFasted;
+
+  /// No description provided for @fastingLegendForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'No fasting'**
+  String get fastingLegendForbidden;
+
+  /// No description provided for @fastingFutureDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You can log a day once it comes.'**
+  String get fastingFutureDay;
+
+  /// No description provided for @fastingForbiddenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting is not allowed on this day.'**
+  String get fastingForbiddenDay;
 
   /// No description provided for @galleryDownload.
   ///
@@ -5175,6 +5595,876 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save {percent}%'**
   String paywallSavePercent(int percent);
+
+  /// No description provided for @pointsGainToast.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} points · Total {total}'**
+  String pointsGainToast(int points, int total);
+
+  /// No description provided for @pointsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get pointsUnit;
+
+  /// No description provided for @pointsCelebrateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points earned!'**
+  String get pointsCelebrateTitle;
+
+  /// No description provided for @pointsCelebrateTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {points} points'**
+  String pointsCelebrateTotal(int points);
+
+  /// No description provided for @pointsCelebrateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to continue'**
+  String get pointsCelebrateHint;
+
+  /// No description provided for @appUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get appUpdateTitle;
+
+  /// No description provided for @appUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Quran Pro to get the latest features, better performance and a smoother experience.'**
+  String get appUpdateBody;
+
+  /// No description provided for @appUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get appUpdateNow;
+
+  /// No description provided for @appUpdateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get appUpdateLater;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature needs an internet connection. Turn on Wi-Fi or mobile data and it will open by itself.'**
+  String get offlineBody;
+
+  /// No description provided for @offlineStillWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Still available offline'**
+  String get offlineStillWorks;
+
+  /// No description provided for @offlineDownloadedAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded audio'**
+  String get offlineDownloadedAudio;
+
+  /// No description provided for @offlinePrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times & adhan'**
+  String get offlinePrayerTimes;
+
+  /// No description provided for @offlineRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get offlineRetry;
+
+  /// No description provided for @offlineStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Still no connection'**
+  String get offlineStill;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · Only the Quran and prayer times work. Turn on internet for every feature'**
+  String get offlineBanner;
+
+  /// No description provided for @offlineDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Without internet only the Quran, downloaded audio and prayer times with the adhan work. Turn on Wi-Fi or mobile data to use Qibla, Tasbih, Azkar and every other feature.'**
+  String get offlineDialogBody;
+
+  /// No description provided for @offlineContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue offline'**
+  String get offlineContinue;
+
+  /// No description provided for @offlineTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on internet'**
+  String get offlineTurnOn;
+
+  /// No description provided for @skinsTabAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan'**
+  String get skinsTabAdhan;
+
+  /// No description provided for @adOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad…'**
+  String get adOpening;
+
+  /// No description provided for @skinRamadanFreeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'🌙 Free all month during Ramadan'**
+  String get skinRamadanFreeLine;
+
+  /// No description provided for @skinRamadanFreeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'🌙 Free now, all of Ramadan'**
+  String get skinRamadanFreeNow;
+
+  /// No description provided for @alarmVibrateOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate only for this prayer'**
+  String get alarmVibrateOnly;
+
+  /// No description provided for @prayerAlertQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How should prayer times alert you?'**
+  String get prayerAlertQuestion;
+
+  /// No description provided for @prayerAlertAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan'**
+  String get prayerAlertAdhan;
+
+  /// No description provided for @prayerAlertChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this for each prayer on Home.'**
+  String get prayerAlertChangeLater;
+
+  /// No description provided for @inviteFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get inviteFriends;
+
+  /// No description provided for @inviteFriendsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {points} Points each day you invite'**
+  String inviteFriendsSubtitle(int points);
+
+  /// No description provided for @inviteSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends, earn Points'**
+  String get inviteSheetTitle;
+
+  /// No description provided for @inviteRewardYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You, once a day'**
+  String get inviteRewardYou;
+
+  /// No description provided for @inviteRewardFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend, when they install'**
+  String get inviteRewardFriend;
+
+  /// No description provided for @inviteDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Received today, come back tomorrow'**
+  String get inviteDoneToday;
+
+  /// No description provided for @inviteSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Quran Pro so your friends never miss a prayer. Points unlock skins and tasbih beads.'**
+  String get inviteSheetBody;
+
+  /// No description provided for @inviteShareButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite link'**
+  String get inviteShareButton;
+
+  /// No description provided for @inviteShareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu alaikum! I use Quran Pro for prayer times with adhan, Qibla and the Quran. Install it with my link and get {points} free Points: {link}'**
+  String inviteShareMessage(int points, String link);
+
+  /// No description provided for @inviteWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A welcome gift from your friend'**
+  String get inviteWelcomeTitle;
+
+  /// No description provided for @pointsTaskInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get pointsTaskInvite;
+
+  /// No description provided for @appNewsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'App news'**
+  String get appNewsSetting;
+
+  /// No description provided for @appNewsSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App updates and occasional reminders'**
+  String get appNewsSettingSubtitle;
+
+  /// No description provided for @dailyGiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily gift'**
+  String get dailyGiftTitle;
+
+  /// No description provided for @dailyGiftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss a day? You carry on where you left off.'**
+  String get dailyGiftHint;
+
+  /// No description provided for @dailyGiftDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dailyGiftDay(int day);
+
+  /// No description provided for @dailyGiftClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim +{points}'**
+  String dailyGiftClaim(int points);
+
+  /// No description provided for @giftWheelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift wheel'**
+  String get giftWheelTitle;
+
+  /// No description provided for @giftWheelSubtitleSpins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spin ready} other{{count} spins ready}}'**
+  String giftWheelSubtitleSpins(int count);
+
+  /// No description provided for @giftWheelSubtitleAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad for another spin'**
+  String get giftWheelSubtitleAd;
+
+  /// No description provided for @giftWheelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'No spins left today. Come back tomorrow!'**
+  String get giftWheelDone;
+
+  /// No description provided for @giftWheelSpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get giftWheelSpin;
+
+  /// No description provided for @giftWheelWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad: +{points} points, +1 spin'**
+  String giftWheelWatchAd(int points);
+
+  /// No description provided for @giftWheelAdsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {total} ads left today'**
+  String giftWheelAdsLeft(int left, int total);
+
+  /// No description provided for @giftWheelAdEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} points and 1 spin added'**
+  String giftWheelAdEarned(int points);
+
+  /// No description provided for @giftWheelWon.
+  ///
+  /// In en, this message translates to:
+  /// **'You got {points} points'**
+  String giftWheelWon(int points);
+
+  /// No description provided for @giftWheelOdds.
+  ///
+  /// In en, this message translates to:
+  /// **'Chances on each spin'**
+  String get giftWheelOdds;
+
+  /// No description provided for @giftWheelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every spin wins. The slices look the same size, but the chances are the ones shown here. If every skin or bead is already open, you get {points} points instead.'**
+  String giftWheelNote(int points);
+
+  /// No description provided for @discoverMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your morning with the remembrance of Allah'**
+  String get discoverMorning;
+
+  /// No description provided for @discoverEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Close your day in peace with the evening azkar'**
+  String get discoverEvening;
+
+  /// No description provided for @discoverSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'A few duas before you sleep'**
+  String get discoverSleep;
+
+  /// No description provided for @discoverLateNight.
+  ///
+  /// In en, this message translates to:
+  /// **'The night is quiet: a few verses of the Quran before Fajr'**
+  String get discoverLateNight;
+
+  /// No description provided for @discoverFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'It is Friday: take a moment for Surah Al-Kahf'**
+  String get discoverFriday;
+
+  /// No description provided for @discoverBeforePrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} is close. Find the Qibla and get ready'**
+  String discoverBeforePrayer(String prayer);
+
+  /// No description provided for @discoverAfterPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'After {prayer}, stay a moment for tasbih'**
+  String discoverAfterPrayer(String prayer);
+
+  /// No description provided for @discoverRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor, iftar and duas: everything for today\'s fast'**
+  String get discoverRamadan;
+
+  /// No description provided for @discoverFastMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is Monday, a day many choose to fast'**
+  String get discoverFastMonday;
+
+  /// No description provided for @discoverFastThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is Thursday, a day many choose to fast'**
+  String get discoverFastThursday;
+
+  /// No description provided for @discoverQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'A page of the Quran a day, with translation and recitation'**
+  String get discoverQuran;
+
+  /// No description provided for @discoverNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the 99 Names of Allah, one at a time'**
+  String get discoverNames;
+
+  /// No description provided for @discoverTasbih.
+  ///
+  /// In en, this message translates to:
+  /// **'Count your dhikr anywhere with the digital tasbih'**
+  String get discoverTasbih;
+
+  /// No description provided for @discoverKhatm.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your Khatm and finish the Quran at your own pace'**
+  String get discoverKhatm;
+
+  /// No description provided for @discoverGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful Islamic cards to share with those you love'**
+  String get discoverGallery;
+
+  /// No description provided for @discoverCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'See the Hijri date and the days that matter ahead'**
+  String get discoverCalendar;
+
+  /// No description provided for @prayerAlertNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get prayerAlertNotify;
+
+  /// No description provided for @prayerAlertAppliesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies every day at {prayer}.'**
+  String prayerAlertAppliesTo(String prayer);
+
+  /// No description provided for @prayerAlertVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get prayerAlertVibrate;
+
+  /// No description provided for @prayerAlertVibrateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone vibrates when the time comes.'**
+  String get prayerAlertVibrateNote;
+
+  /// No description provided for @prayerAlertModeMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent'**
+  String get prayerAlertModeMute;
+
+  /// No description provided for @prayerAlertModeDing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ding'**
+  String get prayerAlertModeDing;
+
+  /// No description provided for @prayerAlertModeChime.
+  ///
+  /// In en, this message translates to:
+  /// **'Chime'**
+  String get prayerAlertModeChime;
+
+  /// No description provided for @prayerAlertModeAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan'**
+  String get prayerAlertModeAdhan;
+
+  /// No description provided for @prayerAlertMute.
+  ///
+  /// In en, this message translates to:
+  /// **'No sound'**
+  String get prayerAlertMute;
+
+  /// No description provided for @prayerAlertDing.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sound'**
+  String get prayerAlertDing;
+
+  /// No description provided for @prayerAlertDingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A single short \"ding\".'**
+  String get prayerAlertDingNote;
+
+  /// No description provided for @prayerAlertMedina.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan – Prophet\'s Mosque'**
+  String get prayerAlertMedina;
+
+  /// No description provided for @prayerAlertChime.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle chime'**
+  String get prayerAlertChime;
+
+  /// No description provided for @prayerAlertChimeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A soft melody, repeated until you stop it.'**
+  String get prayerAlertChimeNote;
+
+  /// No description provided for @prayerAlertShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short adhan, repeated until you stop it.'**
+  String get prayerAlertShort;
+
+  /// No description provided for @prayerAlertFullFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Fajr adhan · {length}'**
+  String prayerAlertFullFajr(String length);
+
+  /// No description provided for @prayerAlertFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full adhan · {length}'**
+  String prayerAlertFull(String length);
+
+  /// No description provided for @discoverLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get discoverLater;
+
+  /// No description provided for @prayerAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer alerts'**
+  String get prayerAlertTitle;
+
+  /// No description provided for @sunriseShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get sunriseShort;
+
+  /// No description provided for @prayerAlertSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get prayerAlertSunrise;
+
+  /// No description provided for @prayerAlertSunriseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The sun has risen'**
+  String get prayerAlertSunriseTitle;
+
+  /// No description provided for @prayerAlertSunriseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The time for Fajr has ended.'**
+  String get prayerAlertSunriseBody;
+
+  /// No description provided for @prayerAlertOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get prayerAlertOn;
+
+  /// No description provided for @prayerAlertOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get prayerAlertOff;
+
+  /// No description provided for @giftWheelWelcomeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome gift'**
+  String get giftWheelWelcomeHeading;
+
+  /// No description provided for @giftWheelWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You have 1 lucky spin} other{You have {count} lucky spins}}'**
+  String giftWheelWelcomeTitle(int count);
+
+  /// No description provided for @giftWheelWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every spin wins something: points, skins or tasbih beads. These spins are for today.'**
+  String get giftWheelWelcomeBody;
+
+  /// No description provided for @giftWheelDailyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s gift'**
+  String get giftWheelDailyHeading;
+
+  /// No description provided for @giftWheelDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You got 1 more spin} other{You got {count} more spins}}'**
+  String giftWheelDailyTitle(int count);
+
+  /// No description provided for @giftWheelDailyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app each day for a free spin.'**
+  String get giftWheelDailyBody;
+
+  /// No description provided for @giftWheelOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin now'**
+  String get giftWheelOpen;
+
+  /// No description provided for @giftWheelLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get giftWheelLater;
+
+  /// No description provided for @giftWheelSpinUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{spin} other{spins}}'**
+  String giftWheelSpinUnit(int count);
+
+  /// No description provided for @giftWheelMoreSpins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin again!'**
+  String get giftWheelMoreSpins;
+
+  /// No description provided for @giftWheelPrizePoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String giftWheelPrizePoints(int count);
+
+  /// No description provided for @giftWheelPrizeSpins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more spin} other{{count} more spins}}'**
+  String giftWheelPrizeSpins(int count);
+
+  /// No description provided for @giftWheelPrizeSkin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A premium skin, free for 1 day} other{A premium skin, free for {count} days}}'**
+  String giftWheelPrizeSkin(int count);
+
+  /// No description provided for @giftWheelPrizeBead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Premium beads, free for 1 day} other{Premium beads, free for {count} days}}'**
+  String giftWheelPrizeBead(int count);
+
+  /// No description provided for @giftWheelWonItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {count, plural, =1{free for 1 day} other{free for {count} days}}'**
+  String giftWheelWonItem(String name, int count);
+
+  /// No description provided for @giftWheelSkinWon.
+  ///
+  /// In en, this message translates to:
+  /// **'A new skin for your app'**
+  String get giftWheelSkinWon;
+
+  /// No description provided for @giftWheelBeadWon.
+  ///
+  /// In en, this message translates to:
+  /// **'New beads for your tasbih'**
+  String get giftWheelBeadWon;
+
+  /// No description provided for @giftWheelItemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now. You can also switch later in Skins.'**
+  String get giftWheelItemBody;
+
+  /// No description provided for @giftWheelUseNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Use now'**
+  String get giftWheelUseNow;
+
+  /// No description provided for @troubleshootTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Troubleshooting'**
+  String get troubleshootTitle;
+
+  /// No description provided for @troubleshootSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the adhan rings on time'**
+  String get troubleshootSubtitle;
+
+  /// No description provided for @troubleshootIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 problem to fix} other{{count} problems to fix}}'**
+  String troubleshootIssues(int count);
+
+  /// No description provided for @troubleshootIssuesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The adhan may come late or not show.'**
+  String get troubleshootIssuesBody;
+
+  /// No description provided for @troubleshootAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'All good'**
+  String get troubleshootAllGood;
+
+  /// No description provided for @troubleshootAllGoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this phone is holding the adhan back.'**
+  String get troubleshootAllGoodBody;
+
+  /// No description provided for @troubleshootTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get troubleshootTurnOn;
+
+  /// No description provided for @troubleshootFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix now'**
+  String get troubleshootFix;
+
+  /// No description provided for @troubleshootAdhanOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan alerts are on'**
+  String get troubleshootAdhanOk;
+
+  /// No description provided for @troubleshootAdhanIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan alerts are off'**
+  String get troubleshootAdhanIssue;
+
+  /// No description provided for @troubleshootAdhanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'All five prayers are turned off, so nothing will ring.'**
+  String get troubleshootAdhanWhy;
+
+  /// No description provided for @troubleshootTimesOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times are loaded'**
+  String get troubleshootTimesOk;
+
+  /// No description provided for @troubleshootTimesIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times are missing'**
+  String get troubleshootTimesIssue;
+
+  /// No description provided for @troubleshootTimesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The app needs your location to work out prayer times.'**
+  String get troubleshootTimesWhy;
+
+  /// No description provided for @troubleshootNotificationsOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are allowed'**
+  String get troubleshootNotificationsOk;
+
+  /// No description provided for @troubleshootNotificationsIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked'**
+  String get troubleshootNotificationsIssue;
+
+  /// No description provided for @troubleshootNotificationsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Without them you won\'t see adhan alerts and reminders.'**
+  String get troubleshootNotificationsWhy;
+
+  /// No description provided for @troubleshootExactOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings at the exact minute'**
+  String get troubleshootExactOk;
+
+  /// No description provided for @troubleshootExactIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms are off'**
+  String get troubleshootExactIssue;
+
+  /// No description provided for @troubleshootExactWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone may delay the adhan by up to an hour.'**
+  String get troubleshootExactWhy;
+
+  /// No description provided for @troubleshootFullScreenOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan shows full screen when locked'**
+  String get troubleshootFullScreenOk;
+
+  /// No description provided for @troubleshootFullScreenIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen adhan is off'**
+  String get troubleshootFullScreenIssue;
+
+  /// No description provided for @troubleshootFullScreenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'When the phone is locked, the adhan screen won\'t open by itself.'**
+  String get troubleshootFullScreenWhy;
+
+  /// No description provided for @troubleshootOverlayOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan shows over other apps'**
+  String get troubleshootOverlayOk;
+
+  /// No description provided for @troubleshootOverlayIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan can\'t show over other apps'**
+  String get troubleshootOverlayIssue;
+
+  /// No description provided for @troubleshootOverlayWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'While you use another app, the adhan screen won\'t open by itself.'**
+  String get troubleshootOverlayWhy;
+
+  /// No description provided for @troubleshootBatteryOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery saving won\'t stop the adhan'**
+  String get troubleshootBatteryOk;
+
+  /// No description provided for @troubleshootBatteryIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery saving may stop the adhan'**
+  String get troubleshootBatteryIssue;
+
+  /// No description provided for @troubleshootBatteryWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the app run in the background so the phone doesn\'t close it.'**
+  String get troubleshootBatteryWhy;
 }
 
 class _AppLocalizationsDelegate

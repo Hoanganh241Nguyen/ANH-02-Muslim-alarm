@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui show Image, PictureRecorder;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -47,10 +49,12 @@ class SkinBackdropView extends StatelessWidget {
           _image(assetFor(skin), painted)
         else
           // The artwork is detailed; soften it so cards and text read
-          // clearly on top.
-          ImageFiltered(
-            imageFilter: ImageFilter.blur(sigmaX: 2.2, sigmaY: 2.2),
-            child: _image(assetFor(skin), painted),
+          // clearly on top. Blurred once into a bitmap, not every frame.
+          _BlurredArtwork(
+            asset: assetFor(skin),
+            sigma: 2.2,
+            cacheWidth: cacheWidth,
+            fallback: painted,
           ),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -83,6 +87,160 @@ class SkinBackdropView extends StatelessWidget {
         ? null
         : (context, error, stackTrace) => fallback,
   );
+}
+
+/// Skin artwork with its softening blur baked into a bitmap once.
+///
+/// An [ImageFiltered] over the full screen is cheap to build but Impeller
+/// keeps no raster cache: it re-blurs the whole screen on every frame in
+/// which anything on screen changes (the countdown each second, an ad
+/// shimmer, a scroll). Baked, each frame only draws a bitmap. Until the
+/// bitmap is ready (the first frame or two), the live blur shows.
+class _BlurredArtwork extends StatefulWidget {
+  const _BlurredArtwork({
+    required this.asset,
+    required this.sigma,
+    required this.cacheWidth,
+    required this.fallback,
+  });
+
+  final String asset;
+
+  /// Blur radius in logical pixels, as [ImageFiltered] uses it.
+  final double sigma;
+  final int? cacheWidth;
+  final Widget fallback;
+
+  @override
+  State<_BlurredArtwork> createState() => _BlurredArtworkState();
+}
+
+class _BlurredArtworkState extends State<_BlurredArtwork> {
+  /// Baked bitmaps by asset, decode width and screen size; only the last
+  /// few are kept (one skin shows at a time).
+  static final Map<String, Future<ui.Image>> _baked = {};
+  static const _keep = 3;
+
+  String? _key;
+  ui.Image? _image;
+  bool _failed = false;
+
+  void _ensure(Size size) {
+    if (!size.isFinite || size.isEmpty) return;
+    final key =
+        '${widget.asset}|${widget.cacheWidth}|${widget.sigma}|'
+        '${size.width.round()}x${size.height.round()}';
+    if (key == _key) return;
+    _key = key;
+    _image = null;
+    _failed = false;
+    var future = _baked.remove(key);
+    future ??= _bake(widget.asset, widget.cacheWidth, size, widget.sigma);
+    // Most recent last; drop the oldest beyond [_keep].
+    _baked[key] = future;
+    while (_baked.length > _keep) {
+      _baked.remove(_baked.keys.first);
+    }
+    future.then(
+      (image) {
+        if (mounted && _key == key) setState(() => _image = image);
+      },
+      onError: (Object _) {
+        _baked.remove(key);
+        if (mounted && _key == key) setState(() => _failed = true);
+      },
+    );
+  }
+
+  static Future<ui.Image> _bake(
+    String asset,
+    int? cacheWidth,
+    Size size,
+    double sigma,
+  ) async {
+    final provider = ResizeImage.resizeIfNeeded(
+      cacheWidth,
+      null,
+      AssetImage(asset),
+    );
+    final loaded = Completer<ImageInfo>();
+    final stream = provider.resolve(ImageConfiguration.empty);
+    final listener = ImageStreamListener(
+      (info, _) {
+        if (!loaded.isCompleted) loaded.complete(info);
+      },
+      onError: (error, stack) {
+        if (!loaded.isCompleted) loaded.completeError(error, stack);
+      },
+    );
+    stream.addListener(listener);
+    final ImageInfo info;
+    try {
+      info = await loaded.future;
+    } finally {
+      stream.removeListener(listener);
+    }
+    final source = info.image;
+    try {
+      final w = source.width;
+      final h = source.height;
+      // Drawn with BoxFit.cover: one image pixel spans `cover` logical
+      // pixels, so the blur in image pixels is sigma / cover.
+      final cover = math.max(size.width / w, size.height / h);
+      final s = sigma / cover;
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawImage(
+        source,
+        Offset.zero,
+        Paint()
+          ..imageFilter = ImageFilter.blur(
+            sigmaX: s,
+            sigmaY: s,
+            tileMode: TileMode.clamp,
+          ),
+      );
+      final picture = recorder.endRecording();
+      try {
+        return await picture.toImage(w, h);
+      } finally {
+        picture.dispose();
+      }
+    } finally {
+      info.dispose();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_failed) return widget.fallback;
+    return LayoutBuilder(
+      builder: (context, box) {
+        _ensure(box.biggest);
+        final image = _image;
+        if (image != null) {
+          return RawImage(
+            image: image,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.low,
+          );
+        }
+        return ImageFiltered(
+          imageFilter: ImageFilter.blur(
+            sigmaX: widget.sigma,
+            sigmaY: widget.sigma,
+          ),
+          child: Image.asset(
+            widget.asset,
+            fit: BoxFit.cover,
+            cacheWidth: widget.cacheWidth,
+            filterQuality: FilterQuality.low,
+            gaplessPlayback: true,
+            errorBuilder: (context, error, stackTrace) => widget.fallback,
+          ),
+        );
+      },
+    );
+  }
 }
 
 class SkinBackdropPainter extends CustomPainter {

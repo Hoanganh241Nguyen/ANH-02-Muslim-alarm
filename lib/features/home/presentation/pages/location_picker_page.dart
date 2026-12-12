@@ -10,6 +10,8 @@ import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../providers/prayer_time_provider.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 class WorldCity {
   const WorldCity(this.name, this.region, this.country, this.lat, this.lng);
@@ -36,12 +38,12 @@ class WorldCities {
   static Future<WorldCities>? _cache;
 
   static Future<WorldCities> load() => _cache ??= () async {
-        final raw = await rootBundle.loadString(
-          'assets/json/world_cities.json',
-          cache: false,
-        );
-        return Isolate.run(() => _parse(raw));
-      }();
+    final raw = await rootBundle.loadString(
+      'assets/json/world_cities.json',
+      cache: false,
+    );
+    return Isolate.run(() => _parse(raw));
+  }();
 
   static WorldCities _parse(String raw) {
     final json = jsonDecode(raw) as Map<String, dynamic>;
@@ -66,8 +68,10 @@ class WorldCities {
   /// Lowercase without common Latin diacritics, so "sao paulo" finds
   /// "São Paulo" and "ha noi" finds "Hà Nội" when typed "ha noi".
   static String fold(String s) {
-    const from = 'àáâãäåāăąèéêëēĕėęěìíîïĩīĭįòóôõöøōŏőùúûüũūŭůűųýÿçćčđďğłñńňřśşšţťžźżạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹơư';
-    const to = 'aaaaaaaaaeeeeeeeeeiiiiiiiiooooooooouuuuuuuuuuyycccddglnnnrsssttzzzaaaaaaaaaaaaeeeeeeeeiioooooooooooouuuuuuuyyyyou';
+    const from =
+        'àáâãäåāăąèéêëēĕėęěìíîïĩīĭįòóôõöøōŏőùúûüũūŭůűųýÿçćčđďğłñńňřśşšţťžźżạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹơư';
+    const to =
+        'aaaaaaaaaeeeeeeeeeiiiiiiiiooooooooouuuuuuuuuuyycccddglnnnrsssttzzzaaaaaaaaaaaaeeeeeeeeiioooooooooooouuuuuuuyyyyou';
     final b = StringBuffer();
     for (final ch in s.toLowerCase().split('')) {
       final i = from.indexOf(ch);
@@ -82,9 +86,9 @@ class WorldCities {
 class LocationPickerPage extends StatefulWidget {
   const LocationPickerPage({super.key});
 
-  static Future<void> open(BuildContext context) => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const LocationPickerPage()),
-      );
+  static Future<void> open(BuildContext context) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => const LocationPickerPage()));
 
   @override
   State<LocationPickerPage> createState() => _LocationPickerPageState();
@@ -133,11 +137,11 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
       params: {'country': city.country},
     );
     await context.read<PrayerTimeProvider>().setManualLocation(
-          latitude: city.lat,
-          longitude: city.lng,
-          name: name,
-          countryCode: city.country,
-        );
+      latitude: city.lat,
+      longitude: city.lng,
+      name: name,
+      countryCode: city.country,
+    );
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -161,6 +165,8 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
       },
       child: Scaffold(
         appBar: AppBar(
+          leadingWidth: AppBackButton.barWidth,
+          leading: const AppBackButton(),
           title: Text(
             _country == null
                 ? l10n.locationPickerTitle
@@ -173,7 +179,10 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                 children: [
                   if (_country == null)
                     ListTile(
-                      leading: Icon(Icons.my_location_rounded, color: accent),
+                      leading: AppIcon(
+                        Icons.my_location_rounded,
+                        color: accent,
+                      ),
                       title: Text(
                         l10n.locationUseDevice,
                         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -185,7 +194,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                       ),
                       trailing: provider.isManualLocation
                           ? null
-                          : Icon(Icons.check_circle_rounded, color: accent),
+                          : AppIcon(Icons.check_circle_rounded, color: accent),
                       onTap: _useDevice,
                     ),
                   Padding(
@@ -194,7 +203,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                       controller: _search,
                       onChanged: _setQuery,
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search_rounded),
+                        prefixIcon: const AppIcon(Icons.search_rounded),
                         hintText: _country == null
                             ? l10n.locationSearchHint
                             : l10n.locationSearchCityHint,
@@ -235,7 +244,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
           (e) => ListTile(
             leading: Text(_flag(e.key), style: const TextStyle(fontSize: 22)),
             title: Text(e.value),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const AppIcon(Icons.chevron_right_rounded),
             onTap: () => _pickCountry(e.key),
           ),
         ),
@@ -264,9 +273,9 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
   }
 
   Widget _header(String text) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-        child: Text(text, style: AppTypography.caption(context)),
-      );
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+    child: Text(text, style: AppTypography.caption(context)),
+  );
 
   Widget _cityTile(WorldCity c, WorldCities data, {bool withCountry = false}) {
     final sub = [
@@ -276,7 +285,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
     return ListTile(
       leading: withCountry
           ? Text(_flag(c.country), style: const TextStyle(fontSize: 22))
-          : const Icon(Icons.location_city_rounded),
+          : const AppIcon(Icons.location_city_rounded),
       title: Text(c.name),
       subtitle: sub.isEmpty ? null : Text(sub),
       onTap: () => _pickCity(c),

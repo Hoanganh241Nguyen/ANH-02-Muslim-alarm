@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Volby soukromí",
   "privacyPolicy": "Zásady ochrany osobních údajů",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Odhadovaná poloha",
   "exploreMore": "Objevovat",
   "dailyToolkit": "Denní islámské nástroje",
+  "toolkitMore": "More",
   "namesOfAllah": "99 jmen Allaha",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Hledat jména nebo významy",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Všechna témata a korálky tasbíhu odemčeny",
   "iapChooseTheme": "Vyberte téma",
   "hifzGuide": "Klepnutím sem se učte nazpaměť: opakujte ájy a skryjte text, abyste se vyzkoušeli",
-  "gotIt": "Rozumím"
+  "gotIt": "Rozumím",
+  "alarmVibrateOnly": "Pouze vibrace pro tuto modlitbu",
+  "prayerAlertQuestion": "Jak vás mají časy modliteb upozorňovat?",
+  "prayerAlertAdhan": "Azán",
+  "prayerAlertChangeLater": "U každé modlitby to můžete změnit na domovské obrazovce.",
+  "inviteFriends": "Pozvat přátele",
+  "inviteFriendsSubtitle": "Získejte {points} bodů za každý den, kdy pozvete",
+  "inviteSheetTitle": "Pozvěte přátele, získejte body",
+  "inviteRewardYou": "Vy, jednou denně",
+  "inviteRewardFriend": "Váš přítel, po instalaci",
+  "inviteDoneToday": "Dnes získáno, vraťte se zítra",
+  "inviteSheetBody": "Sdílejte Quran Pro, aby vaši přátelé nezmeškali žádnou modlitbu. Body odemykají vzhledy a korálky na tasbíh.",
+  "inviteShareButton": "Sdílet odkaz s pozvánkou",
+  "inviteShareMessage": "Assalamu alajkum! Používám Quran Pro pro časy modliteb s adhánem, qiblou a Koránem. Nainstaluj si ho přes můj odkaz a získej {points} bodů zdarma: {link}",
+  "inviteWelcomeTitle": "Uvítací dárek od přítele",
+  "pointsTaskInvite": "Pozvat přítele",
+  "appNewsSetting": "Novinky v aplikaci",
+  "appNewsSettingSubtitle": "Aktualizace aplikace a občasná připomenutí"
 }

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "ជម្រើសឯកជនភាព",
   "privacyPolicy": "គោលការណ៍ឯកជនភាព",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ទីតាំងប៉ាន់ស្មាន",
   "exploreMore": "ស្វែងរក",
   "dailyToolkit": "ឧបករណ៍អ៊ីស្លាមប្រចាំថ្ងៃ",
+  "toolkitMore": "More",
   "namesOfAllah": "ព្រះនាមទាំង 99 របស់អល់ឡោះ",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "ស្វែងរកឈ្មោះ ឬអត្ថន័យ",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "បានដោះសោរាល់ស្បែក និងគ្រាប់តាស្ប៊ីហ៍ទាំងអស់",
   "iapChooseTheme": "ជ្រើសរើសស្បែក",
   "hifzGuide": "ចុចទីនេះដើម្បីទន្ទេញ៖ ធ្វើម្ដងទៀតនូវអាយ៉ាត់ ហើយលាក់អត្ថបទដើម្បីសាកល្បងខ្លួនឯង",
-  "gotIt": "យល់ហើយ"
+  "gotIt": "យល់ហើយ",
+  "alarmVibrateOnly": "ញ័រតែប៉ុណ្ណោះសម្រាប់ការបួងសួងនេះ",
+  "prayerAlertQuestion": "តើត្រូវជូនដំណឹងម៉ោងបួងសួងយ៉ាងដូចម្តេច?",
+  "prayerAlertAdhan": "អាហ្សាន",
+  "prayerAlertChangeLater": "អ្នកអាចប្តូរវាសម្រាប់ការបួងសួងនីមួយៗនៅលើទំព័រដើម។",
+  "inviteFriends": "អញ្ជើញមិត្តភក្តិ",
+  "inviteFriendsSubtitle": "ទទួលបាន {points} ពិន្ទុ រៀងរាល់ថ្ងៃដែលអ្នកអញ្ជើញ",
+  "inviteSheetTitle": "អញ្ជើញមិត្តភក្តិ ទទួលបានពិន្ទុ",
+  "inviteRewardYou": "អ្នក ម្ដងក្នុងមួយថ្ងៃ",
+  "inviteRewardFriend": "មិត្តរបស់អ្នក ពេលដំឡើង",
+  "inviteDoneToday": "បានទទួលហើយថ្ងៃនេះ សូមត្រឡប់មកវិញថ្ងៃស្អែក",
+  "inviteSheetBody": "ចែករំលែក Quran Pro ដើម្បីកុំឲ្យមិត្តភក្តិរបស់អ្នករំលងសឡាត់។ ពិន្ទុអាចដោះសោរូបរាង និងគ្រាប់តាស់ប៊ីះ។",
+  "inviteShareButton": "ចែករំលែកតំណអញ្ជើញ",
+  "inviteShareMessage": "អាស្សាឡាមូអាឡៃគុំ! ខ្ញុំប្រើ Quran Pro សម្រាប់ម៉ោងសឡាត់ ជាមួយអាហ្សាន គីបឡា និងគួរអាន។ ដំឡើងតាមតំណរបស់ខ្ញុំ ហើយទទួលបាន {points} ពិន្ទុឥតគិតថ្លៃ៖ {link}",
+  "inviteWelcomeTitle": "កាដូស្វាគមន៍ពីមិត្តរបស់អ្នក",
+  "pointsTaskInvite": "អញ្ជើញមិត្តម្នាក់",
+  "appNewsSetting": "ព័ត៌មានកម្មវិធី",
+  "appNewsSettingSubtitle": "បច្ចុប្បន្នភាពកម្មវិធី និងការរំលឹកម្ដងម្កាល"
 }

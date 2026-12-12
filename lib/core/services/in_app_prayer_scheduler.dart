@@ -100,7 +100,7 @@ class InAppPrayerScheduler {
           id: id,
           prayerName: prayerName,
           scheduledTime: scheduledTime,
-          quote: 'Hãy tạm dừng công việc và dành thời gian cho Allah.',
+          quote: '',
         ),
       ),
     );
@@ -112,7 +112,7 @@ class InAppPrayerScheduler {
       prayerName: payload,
       prayerNameLocalized: PrayerAlarmModel.localizedName(payload),
       scheduledTime: DateTime.now(),
-      quote: 'Hãy tạm dừng công việc và dành thời gian cho Allah.',
+      quote: '',
     );
   }
 }

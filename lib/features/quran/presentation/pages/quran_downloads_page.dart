@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ads_service.dart';
-import '../../../../core/ads/base_banner_ad.dart';
 import '../../../../core/ads/inline_native_slots.dart';
+import '../../../../core/ads/prayer_screen_ads.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +18,6 @@ import '../../../../core/services/remote_config_service.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../core/widgets/feature_scaffold.dart';
-import '../../../../injection_container.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../shop/presentation/pages/shop_page.dart';
 import '../../data/quran_audio_downloads.dart';
@@ -25,6 +25,7 @@ import '../../data/quran_translation_service.dart';
 import '../../domain/entities/surah.dart';
 import '../provider/quran_provider.dart';
 import '../widgets/reciter_picker_sheet.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Offline Quran: save the translation in the app language and the
 /// recitation audio, surah by surah (free up to a limit) or all at once
@@ -34,9 +35,15 @@ class QuranDownloadsPage extends StatefulWidget {
 
   static Future<void> open(BuildContext context) {
     AnalyticsService().trackEvent('offline_downloads_open');
-    return Navigator.of(
-      context,
-    ).push<void>(MaterialPageRoute(builder: (_) => const QuranDownloadsPage()));
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => const PrayerScreenAds(
+          nativeType: ScreenAds.offlineDownloadsCollap,
+          bannerType: ScreenAds.offlineDownloads,
+          child: QuranDownloadsPage(),
+        ),
+      ),
+    );
   }
 
   @override
@@ -44,13 +51,7 @@ class QuranDownloadsPage extends StatefulWidget {
 }
 
 /// How many surahs a free user may keep downloaded at once.
-int freeAudioSurahLimit() {
-  try {
-    return sl<RemoteConfigService>().audioFreeSurahDownloads;
-  } catch (_) {
-    return 3;
-  }
-}
+int freeAudioSurahLimit() => RemoteConfigService.audioFreeSurahDownloads;
 
 /// Whether one more surah may be downloaded; otherwise shows the limit
 /// dialog (with the way to Premium) and returns false.
@@ -202,6 +203,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
       messenger.showSnackBar(SnackBar(content: Text(l10n.skinAdNotReady)));
     }
   }
+
   bool _translationCancelled = false;
 
   @override
@@ -277,6 +279,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
     if (!mounted) return;
     setState(() => _translationBusy = false);
     await _refreshSizes();
+    if (ok) _noteDownloaded();
     if (!ok && !_translationCancelled) _showFailed();
   }
 
@@ -287,6 +290,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
       params: {'surah': surah.number},
     );
     final ok = await provider.downloadSurahAudio(surah.number);
+    if (ok) _noteDownloaded();
     if (!ok && !_audio.takeCancelled(surah.number)) _showFailed();
   }
 
@@ -297,8 +301,13 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
     }
     AnalyticsService().trackEvent('offline_audio_download_all');
     final ok = await _audio.downloadAll(provider.globalAyahsBySurah);
+    if (ok) _noteDownloaded();
     if (!ok && !_audio.takeCancelled()) _showFailed();
   }
+
+  /// A download finished: leaving Quran may show the interstitial.
+  static void _noteDownloaded() =>
+      AdsService.instance.noteBreak(InterBreak.downloadDone);
 
   @override
   Widget build(BuildContext context) {
@@ -319,10 +328,6 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
     return FeatureScaffold(
       title: l10n.offlineDownloads,
       subtitle: l10n.offlineDownloadsSubtitle,
-      bottom: const SafeArea(
-        top: false,
-        child: BaseBannerAd(type: ScreenAds.offlineDownloads),
-      ),
       body: ListView.builder(
         padding: EdgeInsets.fromLTRB(
           20,
@@ -410,12 +415,12 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
           if (hasTranslation) ...[
             const SizedBox(width: 10),
             if (complete)
-              Icon(AppIcons.offlinePin, color: AppColors.emerald)
+              AppIcon(AppIcons.offlinePin, color: AppColors.emerald)
             else if (_translationBusy)
               IconButton(
                 tooltip: MaterialLocalizations.of(context).cancelButtonLabel,
                 onPressed: () => setState(() => _translationCancelled = true),
-                icon: const Icon(AppIcons.close),
+                icon: const AppIcon(AppIcons.close),
               )
             else if (_translationAdLoading)
               const SizedBox(
@@ -427,7 +432,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
               FilledButton.tonalIcon(
                 onPressed: _onDownloadTranslationTap,
                 icon: _translationNeedsAd
-                    ? const Icon(Icons.ondemand_video_rounded, size: 18)
+                    ? const AppIcon(Icons.ondemand_video_rounded, size: 18)
                     : const SizedBox.shrink(),
                 label: Text(l10n.offlineDownloadAll),
               ),
@@ -505,7 +510,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(AppIcons.offlinePin, color: AppColors.emerald),
+                AppIcon(AppIcons.offlinePin, color: AppColors.emerald),
                 const SizedBox(width: 6),
                 Text(
                   l10n.offlineAvailable,
@@ -516,7 +521,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
           else if (_audio.downloadingAll)
             OutlinedButton.icon(
               onPressed: _audio.cancelAll,
-              icon: const Icon(AppIcons.close),
+              icon: const AppIcon(AppIcons.close),
               label: Text(
                 '${MaterialLocalizations.of(context).cancelButtonLabel} · '
                 '${surahsDone(provider)}/114',
@@ -532,7 +537,7 @@ class _QuranDownloadsPageState extends State<QuranDownloadsPage> {
                     : Colors.white,
                 minimumSize: const Size.fromHeight(46),
               ),
-              icon: Icon(premium ? AppIcons.download : AppIcons.lock),
+              icon: AppIcon(premium ? AppIcons.download : AppIcons.lock),
               label: Text(l10n.offlineAudioDownloadQuran),
             ),
         ],
@@ -628,7 +633,7 @@ class _SurahRow extends StatelessWidget {
                       context,
                     ).cancelButtonLabel,
                     onPressed: onCancel,
-                    icon: const Icon(AppIcons.close, size: 16),
+                    icon: const AppIcon(AppIcons.close, size: 16),
                   ),
                 ],
               ),
@@ -637,13 +642,13 @@ class _SurahRow extends StatelessWidget {
             IconButton(
               tooltip: l10n.offlineRemoveDownload,
               onPressed: onDelete,
-              icon: Icon(AppIcons.deleteOutline, color: muted),
+              icon: AppIcon(AppIcons.deleteOutline, color: muted),
             )
           else
             IconButton(
               tooltip: l10n.offlineDownloadAudio,
               onPressed: onDownload,
-              icon: Icon(AppIcons.download, color: accent),
+              icon: AppIcon(AppIcons.download, color: accent),
             ),
         ],
       ),

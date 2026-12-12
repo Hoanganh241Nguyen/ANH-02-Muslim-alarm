@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Գաղտնիության ընտրություններ",
   "privacyPolicy": "Գաղտնիության քաղաքականություն",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Մոտավոր տեղադրություն",
   "exploreMore": "Բացահայտել",
   "dailyToolkit": "Ամենօրյա իսլամական գործիքներ",
+  "toolkitMore": "More",
   "namesOfAllah": "Ալլահի 99 անունները",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Որոնել անուններ կամ իմաստներ",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Բոլոր թեմաներն ու թասբիհի հատիկները բացված են",
   "iapChooseTheme": "Ընտրեք թեմա",
   "hifzGuide": "Հպեք այստեղ՝ անգիր սովորելու համար. կրկնեք այաները և թաքցրեք տեքստը՝ ինքներդ ձեզ ստուգելու համար",
-  "gotIt": "Հասկանալի է"
+  "gotIt": "Հասկանալի է",
+  "alarmVibrateOnly": "Միայն թրթռոց այս աղոթքի համար",
+  "prayerAlertQuestion": "Ինչպե՞ս տեղեկացնել աղոթքի ժամերի մասին",
+  "prayerAlertAdhan": "Ազան",
+  "prayerAlertChangeLater": "Կարող եք փոխել սա յուրաքանչյուր աղոթքի համար գլխավոր էկրանին։",
+  "inviteFriends": "Հրավիրել ընկերների",
+  "inviteFriendsSubtitle": "Ստացեք {points} միավոր ամեն օր, երբ հրավիրում եք",
+  "inviteSheetTitle": "Հրավիրեք ընկերների, վաստակեք միավորներ",
+  "inviteRewardYou": "Դուք՝ օրը մեկ անգամ",
+  "inviteRewardFriend": "Ձեր ընկերը՝ տեղադրելիս",
+  "inviteDoneToday": "Այսօր ստացված է, վերադարձեք վաղը",
+  "inviteSheetBody": "Կիսվեք Quran Pro-ով, որ ձեր ընկերները երբեք բաց չթողնեն աղոթքը։ Միավորները բացում են թեմաներ և թասբիհի հատիկներ։",
+  "inviteShareButton": "Կիսվել հրավերի հղումով",
+  "inviteShareMessage": "Ասսալամու ալեյքում։ Ես օգտագործում եմ Quran Pro-ն աղոթքի ժամերի համար՝ ազանով, կիբլայով և Ղուրանով։ Տեղադրեք իմ հղումով և ստացեք {points} անվճար միավոր՝ {link}",
+  "inviteWelcomeTitle": "Ողջույնի նվեր ձեր ընկերոջից",
+  "pointsTaskInvite": "Հրավիրել ընկերոջ",
+  "appNewsSetting": "Հավելվածի նորություններ",
+  "appNewsSettingSubtitle": "Հավելվածի թարմացումներ և երբեմն հիշեցումներ"
 }

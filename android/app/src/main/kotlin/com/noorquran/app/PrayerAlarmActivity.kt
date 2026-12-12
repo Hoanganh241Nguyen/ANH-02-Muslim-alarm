@@ -1,5 +1,6 @@
 package com.noorquran.app
 
+import androidx.core.view.WindowCompat
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -20,16 +21,25 @@ class PrayerAlarmActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         showOverLockScreen()
+        WindowCompat.enableEdgeToEdge(window)
         super.onCreate(savedInstanceState)
         current = WeakReference(this)
+        shownAt = System.currentTimeMillis()
         // Opened over another app: the helper overlay window has done its job.
         AlarmOverlayLauncher.release(this)
         if (!openAlarm(intent)) return
         Log.d(TAG, "Flutter prayer alarm activity opened")
     }
 
+    // Also after a dialog, the keyboard or another app gave the focus back.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) SystemBars.hideNavigationBar(window)
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
+        shownAt = System.currentTimeMillis()
         val alarm = PrayerAlarmData.fromIntent(intent)
         if (ringing && alarm.id == currentAlarmId && alarm.scheduledTime == currentAlarmTime) {
             // Same athan re-delivered (alarm broadcast + full-screen intent both open us):
@@ -60,7 +70,9 @@ class PrayerAlarmActivity : FlutterActivity() {
             "&scheduledTime=${alarm.scheduledTime}" +
             "&quote=${encode(alarm.quote)}" +
             "&soundAsset=${encode(alarm.soundAsset)}" +
-            "&snoozeMinutes=${alarm.snoozeMinutes}"
+            "&snoozeMinutes=${alarm.snoozeMinutes}" +
+            "&vibrateOnly=${alarm.vibrateOnly}" +
+            "&vibrate=${alarm.vibrate}"
     }
 
     override fun getDartEntrypointFunctionName(): String = "alarmMain"
@@ -114,7 +126,7 @@ class PrayerAlarmActivity : FlutterActivity() {
         PrayerAlarmSoundService.start(this, alarm)
         try {
             androidx.core.app.NotificationManagerCompat.from(this)
-                .notify(alarm.id, PrayerAlarmReceiver.buildAlarmNotification(this, alarm))
+                .notify(PrayerAlarmReceiver.notificationId(alarm.id), PrayerAlarmReceiver.buildAlarmNotification(this, alarm))
         } catch (_: SecurityException) {
         }
         return true
@@ -153,6 +165,21 @@ class PrayerAlarmActivity : FlutterActivity() {
     companion object {
         private const val TAG = "PrayerAlarmActivity"
         private var current: WeakReference<PrayerAlarmActivity>? = null
+
+        /**
+         * When an athan screen last opened. MainActivity reads it so the app
+         * coming back after Stop / Snooze is not met by an app open ad.
+         */
+        @Volatile
+        var shownAt: Long = 0L
+            private set
+
+        /** Whether this screen is open for [alarm] and can stop it. */
+        fun isShowing(alarm: PrayerAlarmData): Boolean {
+            val activity = current?.get() ?: return false
+            return activity.ringing && !activity.isFinishing && !activity.isDestroyed &&
+                activity.currentAlarmId == alarm.id && activity.currentAlarmTime == alarm.scheduledTime
+        }
 
         /** Closes the alarm screen after the athan was stopped elsewhere (notification "Tắt"). */
         fun finishCurrent() {

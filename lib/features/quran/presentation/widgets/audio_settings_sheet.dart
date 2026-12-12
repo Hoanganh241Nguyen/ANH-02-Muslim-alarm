@@ -6,6 +6,7 @@ import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../provider/quran_provider.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Playback options for the Quran player: seek, speed and repeat.
 class AudioSettingsSheet extends StatelessWidget {
@@ -61,7 +62,7 @@ class AudioSettingsSheet extends StatelessWidget {
       padding: const EdgeInsets.only(top: 18, bottom: 10),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: accent),
+          AppIcon(icon, size: 18, color: accent),
           const SizedBox(width: 8),
           Text(
             text,
@@ -85,7 +86,7 @@ class AudioSettingsSheet extends StatelessWidget {
           );
           provider.seekBy(offset);
         },
-        icon: Icon(icon, size: 20),
+        icon: AppIcon(icon, size: 20),
         label: Text(label),
       ),
     );
@@ -136,7 +137,7 @@ class AudioSettingsSheet extends StatelessWidget {
             const SizedBox(height: 8),
             TextButton.icon(
               onPressed: () => provider.seek(Duration.zero),
-              icon: const Icon(Icons.restart_alt_rounded),
+              icon: const AppIcon(Icons.restart_alt_rounded),
               label: Text(l10n.audioRestartAyah),
             ),
             title(l10n.audioSpeed, Icons.speed_rounded),
@@ -174,7 +175,7 @@ class AudioSettingsSheet extends StatelessWidget {
               children: [
                 for (final loop in QuranLoop.values)
                   ChoiceChip(
-                    avatar: Icon(loopIcon(loop), size: 18),
+                    avatar: AppIcon(loopIcon(loop), size: 18),
                     label: Text(loopLabel(l10n, loop)),
                     selected: provider.loop == loop,
                     onSelected: inHifz

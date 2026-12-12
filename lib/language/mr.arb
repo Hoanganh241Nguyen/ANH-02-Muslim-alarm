@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "गोपनीयता पर्याय",
   "privacyPolicy": "गोपनीयता धोरण",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "अंदाजे स्थान",
   "exploreMore": "एक्सप्लोर",
   "dailyToolkit": "दैनिक इस्लामिक साधने",
+  "toolkitMore": "More",
   "namesOfAllah": "अल्लाहची 99 नावे",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "नावे किंवा अर्थ शोधा",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "सर्व थीम आणि तस्बीह मणी अनलॉक झाले",
   "iapChooseTheme": "थीम निवडा",
   "hifzGuide": "पाठ करण्यासाठी येथे टॅप करा: आयती पुन्हा ऐका आणि स्वतःची चाचणी घेण्यासाठी मजकूर लपवा",
-  "gotIt": "समजले"
+  "gotIt": "समजले",
+  "alarmVibrateOnly": "या नमाजसाठी फक्त व्हायब्रेट",
+  "prayerAlertQuestion": "नमाजच्या वेळा कशा कळवाव्यात?",
+  "prayerAlertAdhan": "अजान",
+  "prayerAlertChangeLater": "तुम्ही होमवर प्रत्येक नमाजसाठी हे बदलू शकता.",
+  "inviteFriends": "मित्रांना आमंत्रित करा",
+  "inviteFriendsSubtitle": "ज्या दिवशी आमंत्रित कराल, त्या दिवशी {points} पॉइंट मिळवा",
+  "inviteSheetTitle": "मित्रांना आमंत्रित करा, पॉइंट मिळवा",
+  "inviteRewardYou": "तुम्ही, दिवसातून एकदा",
+  "inviteRewardFriend": "तुमचा मित्र, इन्स्टॉल केल्यावर",
+  "inviteDoneToday": "आज मिळाले, उद्या पुन्हा या",
+  "inviteSheetBody": "Quran Pro शेअर करा जेणेकरून तुमच्या मित्रांची कोणतीही नमाज चुकणार नाही. पॉइंटने थीम आणि तस्बीहचे मणी अनलॉक होतात.",
+  "inviteShareButton": "आमंत्रण लिंक शेअर करा",
+  "inviteShareMessage": "अस्सलामु अलैकुम! अजान, किबला आणि कुराणसह नमाजच्या वेळांसाठी मी Quran Pro वापरतो. माझ्या लिंकने इन्स्टॉल करा आणि {points} मोफत पॉइंट मिळवा: {link}",
+  "inviteWelcomeTitle": "तुमच्या मित्राकडून स्वागत भेट",
+  "pointsTaskInvite": "एका मित्राला आमंत्रित करा",
+  "appNewsSetting": "अ‍ॅप बातम्या",
+  "appNewsSettingSubtitle": "अ‍ॅप अपडेट आणि अधूनमधून स्मरणपत्रे"
 }

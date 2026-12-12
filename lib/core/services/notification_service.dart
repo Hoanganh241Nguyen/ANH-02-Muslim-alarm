@@ -10,6 +10,7 @@ import 'package:timezone/data/latest.dart' as tz;
 import '../constants/app_colors.dart';
 import '../location/device_location_info.dart';
 import 'analytics_service.dart';
+import 'ua_events.dart';
 import '../prayer_alarm/prayer_alarm_model.dart';
 import '../prayer_alarm/prayer_alarm_schedule_policy.dart';
 
@@ -120,6 +121,9 @@ class NotificationService {
       _nativeAlarmChannel.setMethodCallHandler((call) async {
         if (call.method == 'onNativeAlarm') {
           _onNotificationTap?.call(call.arguments as String?);
+        } else if (call.method == 'onAlarmOpenTarget') {
+          final args = call.arguments;
+          if (args is Map) onAlarmOpenTarget?.call(args);
         }
       });
     }
@@ -287,8 +291,18 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin
         >();
     if (androidPlugin != null) {
-      await androidPlugin.requestNotificationsPermission();
-      if (includeAlarmSettings && !await canScheduleExactAlarms()) {
+      final granted =
+          await androidPlugin.requestNotificationsPermission() ??
+          await areNotificationsEnabled();
+      unawaited(
+        UaEvents.instance.notificationPermission(
+          granted: granted,
+          source: includeAlarmSettings ? 'with_alarms' : 'notifications',
+        ),
+      );
+      // Someone who just said no to notifications is not sent on to a
+      // system settings page.
+      if (includeAlarmSettings && granted && !await canScheduleExactAlarms()) {
         await openSettingsAndWait(
           () => _nativeAlarmChannel.invokeMethod<bool>(
             'requestExactAlarmPermission',
@@ -347,19 +361,18 @@ class NotificationService {
   /// Full-screen alarm, then "display over other apps", one at a time.
   Future<void> requestAlarmDisplayPermissions() async {
     AnalyticsService().trackEvent('alarm_display_permission_request');
-    if (!await canUseFullScreenIntent()) {
-      await openSettingsAndWait(
-        () => _nativeAlarmChannel.invokeMethod<bool>(
-          'openFullScreenIntentSettings',
-        ),
-      );
-    }
-    if (!await canDrawOverlays()) {
-      await openSettingsAndWait(
-        () => _nativeAlarmChannel.invokeMethod<bool>('openOverlaySettings'),
-      );
-    }
+    if (!await canUseFullScreenIntent()) await openFullScreenSettings();
+    if (!await canDrawOverlays()) await openOverlaySettings();
   }
+
+  Future<void> openFullScreenSettings() => openSettingsAndWait(
+    () =>
+        _nativeAlarmChannel.invokeMethod<bool>('openFullScreenIntentSettings'),
+  );
+
+  Future<void> openOverlaySettings() => openSettingsAndWait(
+    () => _nativeAlarmChannel.invokeMethod<bool>('openOverlaySettings'),
+  );
 
   /// Runs [open] (which starts a system screen) and completes once the user
   /// is back in the app, so the next screen never stacks on this one. If no
@@ -393,6 +406,35 @@ class NotificationService {
     }
   }
 
+  // One `prayer_alarms_scheduled` per scheduling run instead of one event
+  // per alarm (several days x 5 prayers on every reschedule).
+  int _batchCount = 0;
+  int _batchVibrate = 0;
+  int? _batchNextSeconds;
+  Timer? _batchTimer;
+
+  void _noteScheduled(DateTime at, {required bool vibrateOnly}) {
+    _batchCount++;
+    if (vibrateOnly) _batchVibrate++;
+    final seconds = at.difference(DateTime.now()).inSeconds;
+    final next = _batchNextSeconds;
+    if (next == null || seconds < next) _batchNextSeconds = seconds;
+    _batchTimer?.cancel();
+    _batchTimer = Timer(const Duration(seconds: 3), () {
+      AnalyticsService().trackEvent(
+        'prayer_alarms_scheduled',
+        params: {
+          'count': _batchCount,
+          'vibrate_count': _batchVibrate,
+          'next_in_s': _batchNextSeconds,
+        },
+      );
+      _batchCount = 0;
+      _batchVibrate = 0;
+      _batchNextSeconds = null;
+    });
+  }
+
   Future<void> scheduleNotification({
     required int id,
     required String title,
@@ -401,6 +443,18 @@ class NotificationService {
     String? payload,
     // The user set this prayer to vibrate: vibrate without the athan.
     bool vibrateOnly = false,
+    // False: no vibration, with or without the athan.
+    bool vibrate = true,
+    // The sound chosen for this prayer (see AdhanSound); null for the default.
+    String? soundAsset,
+    // The native alarm's texts in the app's language (Android). Null keeps
+    // native's fallback.
+    String? prayerNameLocalized,
+    String? alarmTitle,
+    String? dismissLabel,
+    String? snoozeLabel,
+    String? vibrateLabel,
+    String? quote,
   }) async {
     if (!_isInitialized) {
       await init((_) {});
@@ -414,39 +468,43 @@ class NotificationService {
     }
 
     final prayerName = payload ?? title;
-    final soundAsset = _soundAssetForPrayer();
+    final sound = soundAsset ?? _m27DefaultPrayerSound;
     final alarmPayload = _alarmPayload(
       id: id,
       prayerName: prayerName,
       scheduledDate: scheduledDate,
-      soundAsset: soundAsset,
+      soundAsset: sound,
     );
-    AnalyticsService().trackEvent(
-      'prayer_alarm_schedule',
-      params: {
-        'id': id,
-        'prayer': prayerName,
-        'sound_asset': soundAsset,
-        'vibrate_only': vibrateOnly,
-        'seconds_until_fire': scheduledDate
-            .difference(DateTime.now())
-            .inSeconds,
-      },
-    );
+    _noteScheduled(scheduledDate, vibrateOnly: vibrateOnly);
 
     if (defaultTargetPlatform == TargetPlatform.android) {
-      await _nativeAlarmChannel.invokeMethod<bool>('scheduleNativeAlarm', {
-        'id': id,
-        'title': title,
-        'body': body,
-        'payload': prayerName,
-        'prayerName': prayerName,
-        'soundAsset': soundAsset,
-        'triggerAtMillis': scheduledDate.millisecondsSinceEpoch,
-        'prayerNameLocalized': PrayerAlarmModel.localizedName(prayerName),
-        'vibrateOnly': vibrateOnly,
-      });
-      debugPrint('Scheduled native prayer alarm "$title" at $scheduledDate');
+      try {
+        await _nativeAlarmChannel.invokeMethod<bool>('scheduleNativeAlarm', {
+          'id': id,
+          'title': title,
+          'body': body,
+          'payload': prayerName,
+          'prayerName': prayerName,
+          'soundAsset': sound,
+          'triggerAtMillis': scheduledDate.millisecondsSinceEpoch,
+          'prayerNameLocalized':
+              prayerNameLocalized ?? PrayerAlarmModel.localizedName(prayerName),
+          'vibrateOnly': vibrateOnly,
+          'vibrate': vibrate,
+          'alarmTitle': ?alarmTitle,
+          'dismissLabel': ?dismissLabel,
+          'snoozeLabel': ?snoozeLabel,
+          'vibrateLabel': ?vibrateLabel,
+          'quote': ?quote,
+        });
+        debugPrint('Scheduled native prayer alarm "$title" at $scheduledDate');
+      } on MissingPluginException {
+        // No activity attached to this engine right now; alarms already set
+        // natively stay, and the next app start schedules the rest.
+        debugPrint('Native alarm channel not attached; "$title" skipped');
+      } on PlatformException catch (e) {
+        debugPrint('Failed to schedule native alarm "$title": $e');
+      }
       return;
     }
 
@@ -497,6 +555,21 @@ class NotificationService {
   }
 
   /// Removes the alarm scheduled under [id] (the user turned that prayer off).
+  /// Hands Android months of athan times ([AdhanPlan]), from which it keeps
+  /// setting alarms while the app is not opened.
+  Future<void> saveAdhanPlan(String Function(String soundAsset) build) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      await _nativeAlarmChannel.invokeMethod<bool>('saveAdhanPlan', {
+        'plan': build(_m27DefaultPrayerSound),
+      });
+    } catch (e) {
+      // No activity attached to this engine, or no times for this place: the
+      // plan saved before stays.
+      debugPrint('Could not save the athan plan: $e');
+    }
+  }
+
   Future<void> cancelPrayerAlarm(int id) async {
     try {
       if (defaultTargetPlatform == TargetPlatform.android) {
@@ -515,6 +588,10 @@ class NotificationService {
     await _notificationsPlugin.cancelAll();
   }
 
+  /// A button of the athan screen (alarm engine) opened the app on a tool
+  /// while the app was running: {target, prayerName, scheduledTime}.
+  static void Function(Map<dynamic, dynamic> target)? onAlarmOpenTarget;
+
   Future<String?> getNativeLaunchPayload() async {
     if (defaultTargetPlatform != TargetPlatform.android) return null;
     try {
@@ -527,10 +604,6 @@ class NotificationService {
     } on PlatformException {
       return null;
     }
-  }
-
-  String _soundAssetForPrayer() {
-    return _m27DefaultPrayerSound;
   }
 
   String _alarmPayload({

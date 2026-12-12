@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 /// Centralized icon set for the whole app.
 ///
-/// Every icon maps to the Material "rounded" family so the app shares one
-/// consistent visual style. To restyle app-wide, change the mappings here in
-/// a single place instead of touching every call site.
+/// Every icon maps to the Material "rounded" family. Show them with `AppIcon`
+/// (core/widgets/app_icon.dart), which draws the app's own glyph in place of
+/// the ones it has a design for.
 class AppIcons {
   AppIcons._();
 
@@ -13,6 +13,7 @@ class AppIcons {
   static const IconData arrowBack = Icons.arrow_back_rounded;
   static const IconData arrowBackIosNew = Icons.arrow_back_ios_new_rounded;
   static const IconData arrowForwardIos = Icons.arrow_forward_ios_rounded;
+  static const IconData asr = Icons.wb_sunny_outlined;
   static const IconData article = Icons.article_rounded;
   static const IconData autoAwesome = Icons.auto_awesome_rounded;
   static const IconData batteryFull = Icons.battery_full_rounded;
@@ -31,6 +32,7 @@ class AppIcons {
   static const IconData expandMore = Icons.expand_more_rounded;
   static const IconData explore = Icons.explore_rounded;
   static const IconData factCheck = Icons.fact_check_rounded;
+  static const IconData fajr = Icons.wb_twilight_outlined;
   static const IconData favorite = Icons.favorite_rounded;
   static const IconData fingerprint = Icons.fingerprint_rounded;
   static const IconData formatListBulleted = Icons.format_list_bulleted_rounded;
@@ -69,6 +71,7 @@ class AppIcons {
   static const IconData playCircleFill = Icons.play_circle_fill_rounded;
   static const IconData privacyTip = Icons.privacy_tip_rounded;
   static const IconData radioButtonOff = Icons.radio_button_off_rounded;
+  static const IconData ramadan = Icons.nights_stay_outlined;
   static const IconData refresh = Icons.refresh_rounded;
   static const IconData remove = Icons.remove_rounded;
   static const IconData rocketLaunch = Icons.rocket_launch_rounded;

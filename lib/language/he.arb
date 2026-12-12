@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "אפשרויות פרטיות",
   "privacyPolicy": "מדיניות פרטיות",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1290,6 +1291,7 @@
   "calibratingCompass": "מכיל… הזיזו את הטלפון בצורת 8",
   "exploreMore": "גלו",
   "dailyToolkit": "כלים איסלאמיים יומיים",
+  "toolkitMore": "עוד",
   "namesOfAllah": "99 שמות Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "חיפוש שמות או משמעויות",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "כל ערכות הנושא וחרוזי התסביח נפתחו",
   "iapChooseTheme": "בחר ערכת נושא",
   "hifzGuide": "הקישו כאן לשינון: חזרו על הפסוקים והסתירו את הטקסט כדי לבחון את עצמכם",
-  "gotIt": "הבנתי"
+  "gotIt": "הבנתי",
+  "alarmVibrateOnly": "רטט בלבד לתפילה זו",
+  "prayerAlertQuestion": "איך להתריע על זמני התפילה?",
+  "prayerAlertAdhan": "אזאן",
+  "prayerAlertChangeLater": "אפשר לשנות זאת לכל תפילה במסך הבית.",
+  "inviteFriends": "הזמנת חברים",
+  "inviteFriendsSubtitle": "קבלו {points} נקודות בכל יום שבו אתם מזמינים",
+  "inviteSheetTitle": "הזמינו חברים, צברו נקודות",
+  "inviteRewardYou": "אתם, פעם ביום",
+  "inviteRewardFriend": "החבר שלכם, כשהוא מתקין",
+  "inviteDoneToday": "התקבל היום, חזרו מחר",
+  "inviteSheetBody": "שתפו את Quran Pro כדי שהחברים שלכם לא יחמיצו אף תפילה. נקודות פותחות ערכות נושא וחרוזי תסביח.",
+  "inviteShareButton": "שיתוף קישור הזמנה",
+  "inviteShareMessage": "אסלאם עליכום! אני משתמש ב-Quran Pro לזמני תפילה עם אד'אן, קיבלה והקוראן. התקינו דרך הקישור שלי וקבלו {points} נקודות בחינם: {link}",
+  "inviteWelcomeTitle": "מתנת קבלת פנים מחבר",
+  "pointsTaskInvite": "הזמנת חבר",
+  "appNewsSetting": "חדשות האפליקציה",
+  "appNewsSettingSubtitle": "עדכוני אפליקציה ותזכורות מדי פעם"
 }

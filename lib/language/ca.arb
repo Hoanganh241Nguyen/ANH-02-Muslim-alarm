@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Opcions de privadesa",
   "privacyPolicy": "Política de privadesa",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Ubicació estimada",
   "exploreMore": "Explora",
   "dailyToolkit": "Eines islàmiques diàries",
+  "toolkitMore": "More",
   "namesOfAllah": "Els 99 noms d'Al·là",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Cerca noms o significats",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Tots els temes i les comptes de tasbih desbloquejats",
   "iapChooseTheme": "Tria un tema",
   "hifzGuide": "Toca aquí per memoritzar: repeteix les aleies i amaga el text per posar-te a prova",
-  "gotIt": "Entesos"
+  "gotIt": "Entesos",
+  "alarmVibrateOnly": "Només vibració per a aquesta pregària",
+  "prayerAlertQuestion": "Com vols que t'avisin les hores de pregària?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Pots canviar-ho per a cada pregària a l'inici.",
+  "inviteFriends": "Convida amics",
+  "inviteFriendsSubtitle": "Aconsegueix {points} punts cada dia que convidis",
+  "inviteSheetTitle": "Convida amics, guanya punts",
+  "inviteRewardYou": "Tu, un cop al dia",
+  "inviteRewardFriend": "El teu amic, quan l'instal·li",
+  "inviteDoneToday": "Rebut avui, torna demà",
+  "inviteSheetBody": "Comparteix Quran Pro perquè els teus amics no es perdin cap oració. Els punts desbloquegen temes i grans de tasbih.",
+  "inviteShareButton": "Comparteix l'enllaç d'invitació",
+  "inviteShareMessage": "Assalamu alaikum! Faig servir Quran Pro per als horaris d'oració amb l'adhan, l'alquibla i l'Alcorà. Instal·la'l amb el meu enllaç i aconsegueix {points} punts gratis: {link}",
+  "inviteWelcomeTitle": "Un regal de benvinguda del teu amic",
+  "pointsTaskInvite": "Convida un amic",
+  "appNewsSetting": "Novetats de l'aplicació",
+  "appNewsSettingSubtitle": "Actualitzacions i recordatoris ocasionals"
 }

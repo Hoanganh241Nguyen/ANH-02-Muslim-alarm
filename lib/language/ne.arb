@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "गोपनीयता विकल्पहरू",
   "privacyPolicy": "गोपनीयता नीति",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "अनुमानित स्थान",
   "exploreMore": "अन्वेषण",
   "dailyToolkit": "दैनिक इस्लामिक उपकरणहरू",
+  "toolkitMore": "More",
   "namesOfAllah": "अल्लाहका ९९ नाम",
   "asmaUlHusna": "असमाउल हुस्ना",
   "searchNames": "नाम वा अर्थ खोज्नुहोस्",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "सबै थिम र तस्बिह मणिहरू अनलक भए",
   "iapChooseTheme": "थिम छान्नुहोस्",
   "hifzGuide": "कण्ठ गर्न यहाँ ट्याप गर्नुहोस्: आयतहरू दोहोर्‍याउनुहोस् र आफैंलाई जाँच्न पाठ लुकाउनुहोस्",
-  "gotIt": "बुझें"
+  "gotIt": "बुझें",
+  "alarmVibrateOnly": "यो नमाजका लागि कम्पन मात्र",
+  "prayerAlertQuestion": "नमाजको समय कसरी सूचित गर्ने?",
+  "prayerAlertAdhan": "अजान",
+  "prayerAlertChangeLater": "तपाईं होममा प्रत्येक नमाजका लागि यो बदल्न सक्नुहुन्छ।",
+  "inviteFriends": "साथीहरूलाई निम्ता दिनुहोस्",
+  "inviteFriendsSubtitle": "निम्ता दिने हरेक दिन {points} पोइन्ट पाउनुहोस्",
+  "inviteSheetTitle": "साथीहरूलाई निम्ता दिनुहोस्, पोइन्ट कमाउनुहोस्",
+  "inviteRewardYou": "तपाईं, दिनमा एक पटक",
+  "inviteRewardFriend": "तपाईंको साथी, इन्स्टल गर्दा",
+  "inviteDoneToday": "आज प्राप्त भयो, भोलि फेरि आउनुहोस्",
+  "inviteSheetBody": "Quran Pro सेयर गर्नुहोस् ताकि तपाईंका साथीहरूको कुनै नमाज नछुटोस्। पोइन्टले थिम र तस्बिहका दाना अनलक गर्छ।",
+  "inviteShareButton": "निम्ता लिङ्क सेयर गर्नुहोस्",
+  "inviteShareMessage": "अस्सलामु अलैकुम! म अजान, किबला र कुरआनसहित नमाजको समयका लागि Quran Pro प्रयोग गर्छु। मेरो लिङ्कबाट इन्स्टल गर्नुहोस् र {points} निःशुल्क पोइन्ट पाउनुहोस्: {link}",
+  "inviteWelcomeTitle": "तपाईंको साथीबाट स्वागत उपहार",
+  "pointsTaskInvite": "एक साथीलाई निम्ता दिनुहोस्",
+  "appNewsSetting": "एप समाचार",
+  "appNewsSettingSubtitle": "एप अपडेट र कहिलेकाहीँ सम्झौटो"
 }

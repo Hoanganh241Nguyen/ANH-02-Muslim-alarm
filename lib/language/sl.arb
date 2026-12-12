@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Izbire zasebnosti",
   "privacyPolicy": "Politika zasebnosti",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Ocenjena lokacija",
   "exploreMore": "Razišči",
   "dailyToolkit": "Vsakodnevna islamska orodja",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Allahovih imen",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Išči imena ali pomene",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Vse teme in jagode tasbiha so odklenjene",
   "iapChooseTheme": "Izberite temo",
   "hifzGuide": "Tapnite tukaj za učenje na pamet: ponavljajte ajete in skrijte besedilo, da se preizkusite",
-  "gotIt": "Razumem"
+  "gotIt": "Razumem",
+  "alarmVibrateOnly": "Samo vibriranje za to molitev",
+  "prayerAlertQuestion": "Kako naj vas obveščajo časi molitve?",
+  "prayerAlertAdhan": "Ezan",
+  "prayerAlertChangeLater": "To lahko spremenite za vsako molitev na začetnem zaslonu.",
+  "inviteFriends": "Povabi prijatelje",
+  "inviteFriendsSubtitle": "Prejmi {points} točk vsak dan, ko povabiš",
+  "inviteSheetTitle": "Povabi prijatelje, zberi točke",
+  "inviteRewardYou": "Ti, enkrat na dan",
+  "inviteRewardFriend": "Tvoj prijatelj, ob namestitvi",
+  "inviteDoneToday": "Danes prejeto, vrni se jutri",
+  "inviteSheetBody": "Deli Quran Pro, da tvoji prijatelji ne zamudijo nobene molitve. Točke odklenejo teme in jagode za tasbih.",
+  "inviteShareButton": "Deli povezavo za povabilo",
+  "inviteShareMessage": "Esselamu alejkum! Quran Pro uporabljam za čase namaza z ezanom, kiblo in Koranom. Namesti ga prek moje povezave in prejmi {points} brezplačnih točk: {link}",
+  "inviteWelcomeTitle": "Darilo dobrodošlice od prijatelja",
+  "pointsTaskInvite": "Povabi prijatelja",
+  "appNewsSetting": "Novice o aplikaciji",
+  "appNewsSettingSubtitle": "Posodobitve aplikacije in občasni opomniki"
 }

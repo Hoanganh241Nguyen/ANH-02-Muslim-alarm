@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Postavke privatnosti",
   "privacyPolicy": "Politika privatnosti",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Procijenjena lokacija",
   "exploreMore": "Istraži",
   "dailyToolkit": "Dnevni islamski alati",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Allahovih imena",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Pretraži imena ili značenja",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Dan Arefata",
   "eventEidAlAdha": "Kurban-bajram",
   "hijriDateNote": "Hidžretski datumi su izračunati (Umm al-Qura) i mogu se razlikovati za jedan dan od lokalnog osmatranja mjeseca.",
+  "calendarHijri": "Hidžretski",
+  "calendarGregorian": "Gregorijanski",
   "holyMessageText1": "Najbolji među vama su oni koji imaju najljepši ahlak i narav. (Sahih Buhari)",
   "holyMessageText2": "Allah ne gleda u vaše likove i imetke, već gleda u vaša srca i vaša djela. (Muslim)",
   "holyMessageText3": "Allahu su najdraža ona djela koja su najstalnija, makar i mala. (Buhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Sve teme i perle tespiha otključane",
   "iapChooseTheme": "Odaberite temu",
   "hifzGuide": "Dodirnite ovdje za učenje napamet: ponavljajte ajete i sakrijte tekst da se provjerite",
-  "gotIt": "Razumijem"
+  "gotIt": "Razumijem",
+  "alarmVibrateOnly": "Samo vibracija za ovaj namaz",
+  "prayerAlertQuestion": "Kako da vas obavještavamo o vremenu namaza?",
+  "prayerAlertAdhan": "Ezan",
+  "prayerAlertChangeLater": "Ovo možete promijeniti za svaki namaz na početnom ekranu.",
+  "inviteFriends": "Pozovi prijatelje",
+  "inviteFriendsSubtitle": "Dobij {points} bodova svaki dan kad pozoveš",
+  "inviteSheetTitle": "Pozovi prijatelje, osvoji bodove",
+  "inviteRewardYou": "Ti, jednom dnevno",
+  "inviteRewardFriend": "Tvoj prijatelj, kad instalira",
+  "inviteDoneToday": "Primljeno danas, vrati se sutra",
+  "inviteSheetBody": "Podijeli Quran Pro da tvoji prijatelji nikad ne propuste namaz. Bodovi otključavaju teme i zrna za tesbih.",
+  "inviteShareButton": "Podijeli link pozivnice",
+  "inviteShareMessage": "Esselamu alejkum! Koristim Quran Pro za vaktove uz ezan, kiblu i Kur'an. Instaliraj ga preko mog linka i dobij {points} besplatnih bodova: {link}",
+  "inviteWelcomeTitle": "Poklon dobrodošlice od prijatelja",
+  "pointsTaskInvite": "Pozovi prijatelja",
+  "appNewsSetting": "Novosti o aplikaciji",
+  "appNewsSettingSubtitle": "Ažuriranja aplikacije i povremeni podsjetnici"
 }

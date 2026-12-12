@@ -47,7 +47,11 @@ extension _HomeSections on _HomePageState {
       ),
       child: Column(
         children: [
-          Icon(AppIcons.locationSearching, color: AppColors.emerald, size: 30),
+          AppIcon(
+            AppIcons.locationSearching,
+            color: AppColors.emerald,
+            size: 30,
+          ),
           const SizedBox(height: 10),
           Text(
             l10n.prayerTimesAreLoading,
@@ -72,7 +76,7 @@ extension _HomeSections on _HomePageState {
             onPressed: () {
               context.read<PrayerTimeProvider>().resolveLocationIssue();
             },
-            icon: const Icon(AppIcons.refresh, size: 18),
+            icon: const AppIcon(AppIcons.refresh, size: 18),
             label: Text(
               _locationActionLabel(context.read<PrayerTimeProvider>(), l10n),
             ),
@@ -89,180 +93,172 @@ extension _HomeSections on _HomePageState {
     );
   }
 
-  /// Pinned above the scrolling content so it can hide on scroll.
-  Widget _buildTopBar(BuildContext context) {
+  /// Pinned above the scrolling content so it can hide on scroll. The city
+  /// the prayer times are for stands where the other tabs have their title.
+  Widget _buildTopBar(BuildContext context, PrayerTimeProvider prayerProvider) {
     final textColor = AppColors.adaptiveInk(context);
     final l10n = AppLocalizations.of(context);
     return AppTopBar(
-      title: l10n.quranPro,
+      titleChild: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.15,
+        child: _buildLocation(context, prayerProvider),
+      ),
       actions: [
+        // Settings used to be a bottom-nav tab.
+        // The red number: what keeps the adhan from ringing on time.
+        AlarmHealthBuilder(
+          builder: (context, issues) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              AppTopBarIcon(
+                icon: Icons.settings_rounded,
+                color: textColor,
+                tooltip: l10n.settings,
+                onTap: () => AppSettingsSheet.show(context),
+              ),
+              PositionedDirectional(
+                top: -4,
+                end: -4,
+                child: IgnorePointer(child: IssueBadge(count: issues.length)),
+              ),
+            ],
+          ),
+        ),
         // New themes: pulses with a "NEW" tag until opened once.
         const SkinShortcutButton(),
-        // Settings used to be a bottom-nav tab.
-        AppTopBarIcon(
-          icon: Icons.settings_rounded,
-          color: textColor,
-          tooltip: l10n.settings,
-          onTap: () => AppSettingsSheet.show(context),
-        ),
+        // Premium last, where every tab has it.
         const AppSettingsButton(),
       ],
-      padding: EdgeInsets.zero,
+      padding: EdgeInsets.fromLTRB(
+        20,
+        MediaQuery.paddingOf(context).top + 10,
+        20,
+        12,
+      ),
       titleColor: textColor,
     );
   }
 
-  Widget _buildHeader(BuildContext context, PrayerTimeProvider prayerProvider) {
-    final textColor = AppColors.adaptiveInk(context);
-    final mutedColor = AppColors.adaptiveSecondaryText(context);
-    final l10n = AppLocalizations.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  /// The time and date, and the gift wheel under the bar's last button.
+  Widget _buildHeader() {
+    return const Row(
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(top: 2),
-              child: Icon(
-                AppIcons.locationOn,
-                color: AppColors.emerald,
-                size: 16,
-              ),
-            ),
-            const SizedBox(width: 4),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    switch (prayerProvider.locationSource) {
-                      LocationSource.estimated => l10n.estimatedLocation,
-                      LocationSource.manual => l10n.locationManual,
-                      _ => l10n.location,
-                    },
-                    style: TextStyle(fontSize: 10, color: mutedColor),
-                  ),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      AnalyticsService().trackButtonTap(
-                        'home',
-                        'location_change',
-                      );
-                      LocationPickerPage.open(context);
-                    },
-                    child: Text.rich(
-                      TextSpan(
-                        text: _locationLabel(prayerProvider, l10n),
-                        children: [
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 2),
-                              child: Icon(
-                                Icons.edit_location_alt_outlined,
-                                size: 13,
-                                color: AppColors.emerald,
+        Expanded(child: HomeClock()),
+        SizedBox(width: 12),
+        GiftWheelButton(),
+      ],
+    );
+  }
+
+  /// The city over its country (or why the place may be off); opens the
+  /// location picker. When a fix is on offer it takes the second line.
+  Widget _buildLocation(
+    BuildContext context,
+    PrayerTimeProvider prayerProvider,
+  ) {
+    final accent = AppColors.adaptiveAccent(context);
+    final l10n = AppLocalizations.of(context);
+    final place = _locationLabel(prayerProvider, l10n);
+    final comma = place.indexOf(', ');
+    final city = comma < 0 ? place : place.substring(0, comma);
+    final rest = comma < 0 ? null : place.substring(comma + 2);
+    final fix = _showLocationAction(prayerProvider);
+    // Three buttons leave little room: a long name gets two smaller lines,
+    // and the country makes way for them.
+    final long = city.length > 14;
+    final caption = switch (prayerProvider.locationSource) {
+      LocationSource.estimated => l10n.estimatedLocation,
+      _ when long => null,
+      LocationSource.manual => rest ?? l10n.locationManual,
+      _ => rest,
+    };
+
+    return Semantics(
+      button: true,
+      label: '${l10n.location}: $place',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () {
+          AnalyticsService().trackButtonTap('home', 'location_change');
+          LocationPickerPage.open(context);
+        },
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            children: [
+              AppIcon(AppIcons.locationOn, color: accent, size: 22),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: ExcludeSemantics(
+                            child: Text(
+                              city,
+                              maxLines: long ? 2 : 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: city.length > 9 ? 14.5 : 17,
+                                height: 1.25,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.adaptiveInk(context),
                               ),
                             ),
                           ),
-                        ],
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: textColor,
-                      ),
-                    ),
-                  ),
-                  if (_showLocationAction(prayerProvider))
-                    GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: prayerProvider.resolveLocationIssue,
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(
-                          _locationActionLabel(prayerProvider, l10n),
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.emerald,
-                            decoration: TextDecoration.underline,
-                            decorationColor: AppColors.emerald,
-                          ),
                         ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 16),
-            // The prayer streak (days with all five prayers marked), the same
-            // number as the Prayer Tracker; opens it.
-            ListenableBuilder(
-              listenable: PrayerTrackerStore.instance..ensureLoaded(),
-              builder: (context, _) {
-                final streak = PrayerTrackerStore.instance.currentStreak(
-                  DateTime.now(),
-                );
-                return Semantics(
-                  button: true,
-                  label: l10n.streakDays(streak),
-                  excludeSemantics: true,
-                  child: GestureDetector(
-                    onTap: () {
-                      AnalyticsService().trackButtonTap('home', 'streak_chip');
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const PrayerScreenAds(
-                            nativeType: ScreenAds.pray,
-                            bannerType: ScreenAds.pray,
-                            child: PrayerTrackerPage(),
-                          ),
+                        AppIcon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 20,
+                          color: accent,
                         ),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.streakBg,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            AppIcons.localFireDepartment,
-                            color: AppColors.amber,
-                            size: 14,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            l10n.daysCount(streak),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.amber,
+                      ],
+                    ),
+                    if (fix)
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: prayerProvider.resolveLocationIssue,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          child: Text(
+                            _locationActionLabel(prayerProvider, l10n),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: accent,
+                              decoration: TextDecoration.underline,
+                              decorationColor: accent,
                             ),
                           ),
-                        ],
+                        ),
+                      )
+                    else if (caption != null)
+                      ExcludeSemantics(
+                        child: Text(
+                          caption,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.25,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.adaptiveSecondaryText(context),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ],
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
 
@@ -323,16 +319,6 @@ extension _HomeSections on _HomePageState {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-              // Today's date (was on the removed prayer list's header).
-              Text(
-                DateFormat.MMMEd(l10n.localeName).format(DateTime.now()),
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: .85),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -381,107 +367,21 @@ extension _HomeSections on _HomePageState {
     );
   }
 
-  /// Today's prayers marked so far, with a hint that the banner's dots mark
-  /// them; opens the Prayer Tracker.
-  Widget _buildTrackerStrip() {
-    final l10n = AppLocalizations.of(context);
-    final accent = AppColors.adaptiveAccent(context);
-    final store = PrayerTrackerStore.instance..ensureLoaded();
-    return Material(
-      color: AppColors.adaptiveCard(context, lightAlpha: .72),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          AnalyticsService().trackButtonTap('home', 'open_prayer_tracker');
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => const PrayerScreenAds(
-                nativeType: ScreenAds.pray,
-                bannerType: ScreenAds.pray,
-                child: PrayerTrackerPage(),
-              ),
+  Widget _buildTrackerStrip() => PrayedTodayCard(
+    onTap: () {
+      AnalyticsService().trackButtonTap('home', 'open_prayer_tracker');
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => const ExitMessageScope(
+            screen: 'prayer_tracker',
+            child: PrayerScreenAds(
+              nativeType: ScreenAds.pray,
+              bannerType: ScreenAds.pray,
+              child: PrayerTrackerPage(),
             ),
-          );
-        },
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.adaptiveBorder(context)),
-          ),
-          child: ListenableBuilder(
-            listenable: store,
-            builder: (context, _) {
-              final now = DateTime.now();
-              final today = DateTime(now.year, now.month, now.day);
-              final excused = store.isExcused(today);
-              return Row(
-                children: [
-                  Icon(AppIcons.factCheck, color: accent, size: 20),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          excused
-                              ? l10n.periodExcusedDay
-                              : l10n.prayedToday(store.prayedCount(today)),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.body(
-                            context,
-                            size: 13,
-                            weight: FontWeight.w800,
-                          ),
-                        ),
-                        if (!excused && store.prayedCount(today) < 5) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.tapTimelineToMark,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.caption(context, size: 11),
-                          ),
-                        ],
-                        const SizedBox(height: 6),
-                        Row(
-                          children: [
-                            for (final prayer in PrayerType.values)
-                              Expanded(
-                                child: Container(
-                                  height: 5,
-                                  margin: const EdgeInsets.only(right: 4),
-                                  decoration: BoxDecoration(
-                                    color: store.isPrayed(today, prayer)
-                                        ? accent
-                                        : AppColors.adaptiveBorder(
-                                            context,
-                                            alpha: .3,
-                                          ),
-                                    borderRadius: BorderRadius.circular(3),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    AppIcons.chevronRight,
-                    color: accent,
-                    size: 22,
-                    semanticLabel: l10n.prayerTracker,
-                  ),
-                ],
-              );
-            },
           ),
         ),
-      ),
-    );
-  }
+      );
+    },
+  );
 }

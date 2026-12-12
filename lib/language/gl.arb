@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Opcións de privacidade",
   "privacyPolicy": "Política de privacidade",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1290,6 +1291,7 @@
   "calibratingCompass": "Calibrando… move o teu teléfono formando un 8",
   "exploreMore": "Explorar",
   "dailyToolkit": "Ferramentas islámicas diarias",
+  "toolkitMore": "More",
   "namesOfAllah": "Os 99 nomes de Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Buscar nomes ou significados",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Todos os temas e contas de tasbih desbloqueados",
   "iapChooseTheme": "Escolle un tema",
   "hifzGuide": "Toca aquí para memorizar: repite as aleas e oculta o texto para pórte a proba",
-  "gotIt": "Entendido"
+  "gotIt": "Entendido",
+  "alarmVibrateOnly": "Só vibración para esta oración",
+  "prayerAlertQuestion": "Como queres que te avisen as horas de oración?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Podes cambialo para cada oración no Inicio.",
+  "inviteFriends": "Convidar amigos",
+  "inviteFriendsSubtitle": "Consegue {points} puntos cada día que convides",
+  "inviteSheetTitle": "Convida amigos, gaña puntos",
+  "inviteRewardYou": "Ti, unha vez ao día",
+  "inviteRewardFriend": "O teu amigo, ao instalala",
+  "inviteDoneToday": "Recibido hoxe, volve mañá",
+  "inviteSheetBody": "Comparte Quran Pro para que os teus amigos nunca perdan unha oración. Os puntos desbloquean temas e contas de tasbih.",
+  "inviteShareButton": "Compartir ligazón de convite",
+  "inviteShareMessage": "Assalamu alaikum! Uso Quran Pro para os horarios de oración co adhan, a alquibla e o Corán. Instálaa coa miña ligazón e consegue {points} puntos de balde: {link}",
+  "inviteWelcomeTitle": "Un agasallo de benvida do teu amigo",
+  "pointsTaskInvite": "Convidar un amigo",
+  "appNewsSetting": "Novidades da aplicación",
+  "appNewsSettingSubtitle": "Actualizacións e recordatorios ocasionais"
 }

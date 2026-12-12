@@ -7,6 +7,7 @@ import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/inline_native_slots.dart';
+import '../../../../core/ads/prayer_screen_ads.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -18,6 +19,8 @@ import '../../data/azkar_repository.dart';
 import '../../../share_card/presentation/pages/verse_share_page.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../core/services/reward_points_service.dart';
+import '../../../../core/ads/base_native_ad.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Reads one category: tap a card to count it down; a finished card moves
 /// the list on to the next one. Today's counts are kept, so the reader picks
@@ -114,8 +117,15 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
   InlineNativeSlots get _adSlots =>
       InlineNativeSlots(itemCount: _items.length, interval: 5, first: 1);
 
+  /// Opened from several screens, so it brings its own ads.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PrayerScreenAds(
+    nativeType: ScreenAds.azkarReaderCollap,
+    bannerType: ScreenAds.feature,
+    child: Builder(builder: _buildPage),
+  );
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final accent = AppColors.adaptiveAccent(context);
     final allDone = _doneCount == _items.length;
@@ -125,7 +135,7 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
       actions: [
         IconButton(
           tooltip: l10n.azkarReset,
-          icon: Icon(
+          icon: AppIcon(
             Icons.restart_alt_rounded,
             color: AppColors.adaptiveText(context),
           ),
@@ -138,6 +148,7 @@ class _AzkarReaderPageState extends State<AzkarReaderPage> {
         children: [
           Expanded(
             child: ListView.builder(
+              scrollCacheExtent: kListAdPrefetchExtent,
               padding: EdgeInsets.fromLTRB(
                 16,
                 AppBaseAppBar.contentInset(context),
@@ -272,7 +283,7 @@ class _ZikrCard extends StatelessWidget {
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   tooltip: l10n.shareAsImage,
-                  icon: Icon(
+                  icon: AppIcon(
                     Icons.ios_share_rounded,
                     size: 20,
                     color: AppColors.adaptiveAccent(context),
@@ -305,7 +316,7 @@ class _ZikrCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: done
-                      ? Icon(
+                      ? AppIcon(
                           Icons.check_rounded,
                           size: 18,
                           color: AppColors.isDark(context)

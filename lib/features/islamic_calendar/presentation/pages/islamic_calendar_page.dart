@@ -8,10 +8,13 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/art_card.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../domain/calendar_month.dart';
 import '../../domain/islamic_events.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class IslamicCalendarPage extends StatefulWidget {
   const IslamicCalendarPage({super.key});
@@ -23,8 +26,13 @@ class IslamicCalendarPage extends StatefulWidget {
 class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
   late final DateTime _today;
   late final HijriCalendar _todayHijri;
-  late int _year;
-  late int _month;
+
+  /// Month shown, of the calendar the user chose.
+  late CalendarMonth _month;
+
+  /// A day of the month shown: switching calendars opens the month it falls
+  /// in, so the user stays at the same time of year.
+  late DateTime _anchor;
 
   @override
   void initState() {
@@ -32,23 +40,23 @@ class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
     AnalyticsService().trackScreenView('islamic_calendar', source: 'home');
     _today = dateOnly(DateTime.now());
     _todayHijri = HijriCalendar.fromDate(_today);
-    _year = _todayHijri.hYear;
-    _month = _todayHijri.hMonth;
+    _anchor = _today;
+    _month = CalendarMonth.of(_today, gregorian: false);
+  }
+
+  void _setGregorian(bool value) {
+    if (value == _month.gregorian) return;
+    AnalyticsService().trackButtonTap(
+      'islamic_calendar',
+      value ? 'show_gregorian' : 'show_hijri',
+    );
+    setState(() => _month = CalendarMonth.of(_anchor, gregorian: value));
   }
 
   void _changeMonth(int delta) {
     setState(() {
-      var month = _month + delta;
-      var year = _year;
-      if (month < 1) {
-        month = 12;
-        year--;
-      } else if (month > 12) {
-        month = 1;
-        year++;
-      }
-      _month = month;
-      _year = year;
+      _month = _month.shifted(delta);
+      _anchor = _month.contains(_today) ? _today : _month.dateOf(15);
     });
   }
 
@@ -56,7 +64,6 @@ class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isDark = AppColors.isDark(context);
-    final textColor = AppColors.adaptiveText(context);
 
     return AppBarScrollHide(
       child: Scaffold(
@@ -64,10 +71,7 @@ class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
         extendBodyBehindAppBar: true,
         appBar: AppBaseAppBar(
           backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-          leading: IconButton(
-            icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-            onPressed: () => Navigator.pop(context),
-          ),
+          leading: const AppBackButton(),
           title: l10n.islamicCalendar,
           subtitle: l10n.hijriCalendarSubtitle,
         ),
@@ -83,10 +87,18 @@ class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
             24,
           ),
           children: [
-            _TodayCard(today: _today, hijri: _todayHijri),
+            _TodayCard(
+              today: _today,
+              hijri: _todayHijri,
+              gregorian: _month.gregorian,
+            ),
             const SizedBox(height: 16),
+            _CalendarSwitch(
+              gregorian: _month.gregorian,
+              onChanged: _setGregorian,
+            ),
+            const SizedBox(height: 12),
             _MonthGrid(
-              year: _year,
               month: _month,
               today: _today,
               onPrevious: () => _changeMonth(-1),
@@ -122,25 +134,32 @@ BoxDecoration _cardDecoration(BuildContext context) {
 }
 
 class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.today, required this.hijri});
+  const _TodayCard({
+    required this.today,
+    required this.hijri,
+    required this.gregorian,
+  });
 
   final DateTime today;
   final HijriCalendar hijri;
+
+  /// The Gregorian date first, the Hijri one under it.
+  final bool gregorian;
 
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toString();
     final event = IslamicEvent.on(hijri.hMonth, hijri.hDay);
-    return Container(
+    final hijriDate = _hijriLabel(hijri.hDay, hijri.hMonth, hijri.hYear);
+    // Shorter as the title, to fit one line.
+    final gregorianDate =
+        (gregorian ? DateFormat.yMMMEd(locale) : DateFormat.yMMMMEEEEd(locale))
+            .format(today);
+    return ArtCard(
+      art: CardArt.calendarToday,
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.emerald, AppColors.deepEmerald],
-        ),
-      ),
+      radius: 22,
+      highlight: true,
       child: Row(
         children: [
           Container(
@@ -152,7 +171,7 @@ class _TodayCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
             ),
             child: Text(
-              '${hijri.hDay}',
+              '${gregorian ? today.day : hijri.hDay}',
               style: AppTypography.displayIslamic(
                 color: AppColors.softGold,
                 size: 32,
@@ -165,7 +184,7 @@ class _TodayCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _hijriLabel(hijri.hDay, hijri.hMonth, hijri.hYear),
+                  gregorian ? gregorianDate : hijriDate,
                   style: AppTypography.sectionTitle(
                     context,
                     color: Colors.white,
@@ -173,7 +192,7 @@ class _TodayCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  DateFormat.yMMMMEEEEd(locale).format(today),
+                  gregorian ? hijriDate : gregorianDate,
                   style: AppTypography.body(
                     context,
                     color: Colors.white.withValues(alpha: .78),
@@ -199,17 +218,79 @@ class _TodayCard extends StatelessWidget {
   }
 }
 
+/// Hijri | Gregorian: which months the grid follows.
+class _CalendarSwitch extends StatelessWidget {
+  const _CalendarSwitch({required this.gregorian, required this.onChanged});
+
+  final bool gregorian;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: _cardDecoration(context),
+      child: Row(
+        children: [
+          for (final (value, label) in [
+            (false, l10n.calendarHijri),
+            (true, l10n.calendarGregorian),
+          ])
+            Expanded(child: _segment(context, value, label)),
+        ],
+      ),
+    );
+  }
+
+  Widget _segment(BuildContext context, bool value, String label) {
+    final selected = value == gregorian;
+    final accent = AppColors.adaptiveAccent(context);
+    final radius = BorderRadius.circular(16);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? accent : Colors.transparent,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: () => onChanged(value),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.body(
+                context,
+                size: 14,
+                weight: FontWeight.w800,
+                color: selected
+                    ? (accent.computeLuminance() > .45
+                          ? const Color(0xFF10261F)
+                          : Colors.white)
+                    : AppColors.adaptiveSecondaryText(context),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _MonthGrid extends StatelessWidget {
   const _MonthGrid({
-    required this.year,
     required this.month,
     required this.today,
     required this.onPrevious,
     required this.onNext,
   });
 
-  final int year;
-  final int month;
+  final CalendarMonth month;
   final DateTime today;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
@@ -221,9 +302,17 @@ class _MonthGrid extends StatelessWidget {
     final textColor = AppColors.adaptiveText(context);
     final muted = AppColors.adaptiveSecondaryText(context);
 
-    final daysInMonth = HijriCalendar().getDaysInMonth(year, month);
-    final firstDay = hijriToGregorian(year, month, 1);
-    final lastDay = hijriToGregorian(year, month, daysInMonth);
+    final gregorian = month.gregorian;
+    final daysInMonth = month.dayCount;
+    final firstDay = month.dateOf(1);
+    final lastDay = month.dateOf(daysInMonth);
+    final title = gregorian
+        ? DateFormat.yMMMM(locale).format(firstDay)
+        : '${hijriMonthNames[month.month - 1]} ${month.year}';
+    final range = gregorian
+        ? _hijriRange(firstDay, lastDay)
+        : '${DateFormat.MMMd(locale).format(firstDay)} – '
+              '${DateFormat.yMMMd(locale).format(lastDay)}';
     // Weeks start on Monday, like DateTime.weekday (1 = Monday).
     final leadingBlanks = firstDay.weekday - 1;
     final weekdayNames = [
@@ -240,20 +329,19 @@ class _MonthGrid extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: onPrevious,
-                icon: Icon(AppIcons.chevronLeft, color: accent),
+                icon: AppIcon(AppIcons.chevronLeft, color: accent),
               ),
               Expanded(
                 child: Column(
                   children: [
                     Text(
-                      '${hijriMonthNames[month - 1]} $year',
+                      title,
                       textAlign: TextAlign.center,
                       style: AppTypography.sectionTitle(context, size: 16),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${DateFormat.MMMd(locale).format(firstDay)} – '
-                      '${DateFormat.yMMMd(locale).format(lastDay)}',
+                      range,
                       textAlign: TextAlign.center,
                       style: AppTypography.caption(context),
                     ),
@@ -262,7 +350,7 @@ class _MonthGrid extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onNext,
-                icon: Icon(AppIcons.chevronRight, color: accent),
+                icon: AppIcon(AppIcons.chevronRight, color: accent),
               ),
             ],
           ),
@@ -283,19 +371,16 @@ class _MonthGrid extends StatelessWidget {
           GridView.count(
             crossAxisCount: 7,
             shrinkWrap: true,
+            // Else it takes the app bar's height as its own top padding.
+            padding: EdgeInsets.zero,
             physics: const NeverScrollableScrollPhysics(),
             childAspectRatio: .82,
             children: [
               for (var i = 0; i < leadingBlanks; i++) const SizedBox.shrink(),
               for (var day = 1; day <= daysInMonth; day++)
-                _DayCell(
-                  hijriDay: day,
-                  date: firstDay.add(Duration(days: day - 1, hours: 12)),
-                  isToday: DateUtils.isSameDay(
-                    firstDay.add(Duration(days: day - 1, hours: 12)),
-                    today,
-                  ),
-                  event: IslamicEvent.on(month, day),
+                _dayCell(
+                  day,
+                  firstDay.add(Duration(days: day - 1, hours: 12)),
                   textColor: textColor,
                   muted: muted,
                   accent: accent,
@@ -306,12 +391,42 @@ class _MonthGrid extends StatelessWidget {
       ),
     );
   }
+
+  Widget _dayCell(
+    int day,
+    DateTime date, {
+    required Color textColor,
+    required Color muted,
+    required Color accent,
+  }) {
+    final hijri = month.gregorian ? HijriCalendar.fromDate(date) : null;
+    return _DayCell(
+      day: day,
+      otherDay: hijri?.hDay ?? date.day,
+      isToday: DateUtils.isSameDay(date, today),
+      event: IslamicEvent.on(hijri?.hMonth ?? month.month, hijri?.hDay ?? day),
+      textColor: textColor,
+      muted: muted,
+      accent: accent,
+    );
+  }
+
+  /// The Hijri months a Gregorian month spans: "Rajab – Sha'ban 1447 AH".
+  static String _hijriRange(DateTime first, DateTime last) {
+    final from = HijriCalendar.fromDate(first);
+    final to = HijriCalendar.fromDate(last);
+    final fromName = hijriMonthNames[from.hMonth - 1];
+    final toName = hijriMonthNames[to.hMonth - 1];
+    return from.hYear == to.hYear
+        ? '$fromName – $toName ${to.hYear} AH'
+        : '$fromName ${from.hYear} – $toName ${to.hYear} AH';
+  }
 }
 
 class _DayCell extends StatelessWidget {
   const _DayCell({
-    required this.hijriDay,
-    required this.date,
+    required this.day,
+    required this.otherDay,
     required this.isToday,
     required this.event,
     required this.textColor,
@@ -319,8 +434,10 @@ class _DayCell extends StatelessWidget {
     required this.accent,
   });
 
-  final int hijriDay;
-  final DateTime date;
+  final int day;
+
+  /// The same day in the other calendar, small under [day].
+  final int otherDay;
   final bool isToday;
   final IslamicEvent? event;
   final Color textColor;
@@ -338,27 +455,30 @@ class _DayCell extends StatelessWidget {
             ? Border.all(color: AppColors.softGold.withValues(alpha: .8))
             : null,
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            '$hijriDay',
-            style: AppTypography.body(
-              context,
-              color: isToday ? Colors.white : textColor,
-              size: 14,
-              weight: FontWeight.w800,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              '$day',
+              style: AppTypography.body(
+                context,
+                color: isToday ? Colors.white : textColor,
+                size: 14,
+                weight: FontWeight.w800,
+              ),
             ),
-          ),
-          Text(
-            '${date.day}',
-            style: AppTypography.caption(
-              context,
-              color: isToday ? Colors.white.withValues(alpha: .8) : muted,
-              size: 9,
+            Text(
+              '$otherDay',
+              style: AppTypography.caption(
+                context,
+                color: isToday ? Colors.white.withValues(alpha: .8) : muted,
+                size: 9,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     if (event == null) return cell;
@@ -382,56 +502,61 @@ class _EventTile extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final event = upcoming.event;
     final days = upcoming.daysFrom(today);
-    final accent = AppColors.adaptiveAccent(context);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: _cardDecoration(context),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: .12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(AppIcons.nightlightRound, color: accent, size: 20),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  event.label(l10n),
-                  style: AppTypography.body(
-                    context,
-                    size: 14,
-                    weight: FontWeight.w800,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: ArtCard(
+        art: _eventArt(event),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            const ArtIcon(AppIcons.nightlightRound, size: 40),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    event.label(l10n),
+                    style: AppTypography.body(
+                      context,
+                      size: 14,
+                      weight: FontWeight.w800,
+                      color: OnArt.title,
+                      shadows: OnArt.shadow,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${_hijriLabel(event.hijriDay, event.hijriMonth, upcoming.hijriYear)}'
-                  ' • ${DateFormat.yMMMd(locale).format(upcoming.date)}',
-                  style: AppTypography.caption(context),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    '${_hijriLabel(event.hijriDay, event.hijriMonth, upcoming.hijriYear)}'
+                    ' • ${DateFormat.yMMMd(locale).format(upcoming.date)}',
+                    style: AppTypography.caption(
+                      context,
+                      color: OnArt.caption,
+                      shadows: OnArt.shadow,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            l10n.inDays(days),
-            style: AppTypography.caption(
-              context,
-              color: days <= 7 ? AppColors.amber : accent,
-              size: 12,
-            ),
-          ),
-        ],
+            const SizedBox(width: 8),
+            ArtBadge(l10n.inDays(days)),
+          ],
+        ),
       ),
     );
   }
 }
+
+CardArt _eventArt(IslamicEvent event) => switch (event) {
+  IslamicEvent.islamicNewYear => CardArt.eventNewYear,
+  IslamicEvent.ashura => CardArt.eventAshura,
+  IslamicEvent.mawlid => CardArt.eventMawlid,
+  IslamicEvent.israMiraj => CardArt.eventIsraMiraj,
+  IslamicEvent.midShaban => CardArt.eventMidShaban,
+  IslamicEvent.ramadanStart => CardArt.eventRamadan,
+  IslamicEvent.laylatAlQadr => CardArt.eventLaylatAlQadr,
+  IslamicEvent.eidAlFitr => CardArt.eventEidAlFitr,
+  IslamicEvent.arafah => CardArt.eventArafah,
+  IslamicEvent.eidAlAdha => CardArt.eventEidAlAdha,
+};

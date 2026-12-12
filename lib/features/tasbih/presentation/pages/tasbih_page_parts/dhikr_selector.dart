@@ -93,7 +93,7 @@ class _DhikrSelector extends StatelessWidget {
                       onPressed: () {
                         Navigator.pop(context, '__custom__');
                       },
-                      icon: const Icon(AppIcons.add),
+                      icon: const AppIcon(AppIcons.add),
                       color: _tasbihAccent(context),
                       tooltip: AppLocalizations.of(context).addCustomDhikr,
                     ),
@@ -160,7 +160,7 @@ class _DhikrArrowButton extends StatelessWidget {
           child: SizedBox(
             width: 34,
             height: 34,
-            child: Icon(icon, color: _tasbihAccent(context), size: 24),
+            child: AppIcon(icon, color: _tasbihAccent(context), size: 24),
           ),
         ),
       ),
@@ -266,7 +266,7 @@ class _DhikrInfoCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Icon(
+              AppIcon(
                 selected ? AppIcons.checkCircle : AppIcons.chevronRight,
                 color: selected
                     ? _tasbihAccent(context)

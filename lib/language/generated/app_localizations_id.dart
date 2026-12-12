@@ -747,6 +747,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get previousDhikr => 'Zikir sebelumnya';
 
   @override
+  String get privacyChoices => 'Pilihan privasi';
+
+  @override
   String get privacyPolicy => 'Kebijakan Privasi';
 
   @override
@@ -1043,6 +1046,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get holyMessage => 'Pengingat Harian';
 
   @override
+  String get holyMessageTeaserTitle => 'Anda menerima pesan suci hari ini!';
+
+  @override
+  String get holyMessageTeaserSubtitle =>
+      'Ketuk di bawah untuk membuka pesan rahasia hari ini';
+
+  @override
+  String get holyMessageOpen => 'Buka sekarang';
+
+  @override
   String get allSettingsInOnePlace =>
       'Semua pengaturan aplikasi di satu tempat';
 
@@ -1100,6 +1113,65 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dailyToolkit => 'Perangkat Islami Harian';
+
+  @override
+  String get toolkitMore => 'Lainnya';
+
+  @override
+  String get toolDescQibla => 'Temukan arah kiblat yang tepat di mana saja';
+
+  @override
+  String get toolDescNames => 'Pelajari 99 nama indah Allah dan maknanya';
+
+  @override
+  String get toolDescQuran =>
+      'Baca, dengarkan, dan renungkan Al-Qur\'an setiap hari';
+
+  @override
+  String get toolDescCalendar => 'Tanggal Hijriah dan hari besar Islam';
+
+  @override
+  String get toolDescTasbih => 'Hitung zikir harian dengan mudah';
+
+  @override
+  String get toolDescMessage => 'Buka pesan dan pengingat suci hari ini';
+
+  @override
+  String get toolDescGallery =>
+      'Kartu Islami indah untuk disimpan dan dibagikan';
+
+  @override
+  String get toolDescAzkar => 'Zikir pagi dan petang';
+
+  @override
+  String get toolDescKhatm => 'Rencanakan dan khatamkan Al-Qur\'an';
+
+  @override
+  String get toolDescZakat => 'Hitung zakat Anda dalam hitungan detik';
+
+  @override
+  String get toolDescGuide => 'Panduan wudu dan salat langkah demi langkah';
+
+  @override
+  String get toolDescQada => 'Catat dan ganti salat yang terlewat';
+
+  @override
+  String get toolDescRamadan => 'Sahur, berbuka, dan hari-hari Ramadan';
+
+  @override
+  String get toolDescFasting => 'Catat puasa wajib dan sunah';
+
+  @override
+  String get toolGroupPrayer => 'Salat';
+
+  @override
+  String get toolGroupQuran => 'Al-Qur\'an';
+
+  @override
+  String get toolGroupDaily => 'Harian';
+
+  @override
+  String get toolGroupUtilities => 'Alat';
 
   @override
   String get namesOfAllah => '99 Nama Allah';
@@ -1167,6 +1239,12 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get hijriDateNote =>
       'Tanggal Hijri dihitung (Umm al-Qura) dan dapat berbeda satu hari dari rukyat hilal setempat.';
+
+  @override
+  String get calendarHijri => 'Hijriah';
+
+  @override
+  String get calendarGregorian => 'Masehi';
 
   @override
   String get holyMessageText1 =>
@@ -2010,6 +2088,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get alarmOpenApp => 'Buka aplikasi';
 
   @override
+  String get alarmPrayNow => 'Sholat sekarang';
+
+  @override
+  String get alarmReadQuran => 'Al-Qur\'an';
+
+  @override
+  String get alarmQiblaDirection => 'Arah Kiblat';
+
+  @override
+  String get alarmMute => 'Bisukan azan';
+
+  @override
+  String get alarmUnmute => 'Bunyikan azan';
+
+  @override
   String get splashAdsNotice => 'Tindakan ini mungkin berisi iklan';
 
   @override
@@ -2457,6 +2550,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha';
 
   @override
+  String get skinRamadanPremiumNote => 'Premium · Free during Ramadan';
+
+  @override
+  String get skinRamadanFreeBadge => 'Free in Ramadan';
+
+  @override
   String get skinPrayerTimeBadge => 'Auto';
 
   @override
@@ -2604,6 +2703,136 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get galleryEmpty => 'No cards here yet.';
+
+  @override
+  String get galleryPremiumHint =>
+      'Premium artwork · watch a short ad to download or share it';
+
+  @override
+  String get galleryAdSkipped => 'Watch the whole ad to unlock this artwork';
+
+  @override
+  String get toolkitKhatm => 'Khatm';
+
+  @override
+  String get toolkitZakat => 'Zakat';
+
+  @override
+  String get toolkitGuide => 'Wudu & Salah';
+
+  @override
+  String get toolkitQada => 'Qada prayers';
+
+  @override
+  String get toolkitFasting => 'Fasting';
+
+  @override
+  String get fastingTitle => 'Fasting tracker';
+
+  @override
+  String get fastingSubtitle => 'Sunnah fasts, make-up days and your log';
+
+  @override
+  String get fastingToday => 'Today';
+
+  @override
+  String get fastDayEid => 'Eid: fasting is not allowed';
+
+  @override
+  String get fastDayTashreeq => 'Days of Tashreeq: fasting is not allowed';
+
+  @override
+  String get fastDayRamadan => 'Ramadan: obligatory fast';
+
+  @override
+  String get fastDayArafah => 'Day of Arafah';
+
+  @override
+  String get fastDayAshura => 'Ashura (10 Muharram)';
+
+  @override
+  String get fastDayTasua => 'Tasu\'a (9 Muharram)';
+
+  @override
+  String get fastDayDhulHijjah => 'First days of Dhu al-Hijjah';
+
+  @override
+  String get fastDayWhiteDays => 'White days (13–15)';
+
+  @override
+  String get fastDayMonday => 'Monday fast';
+
+  @override
+  String get fastDayThursday => 'Thursday fast';
+
+  @override
+  String get fastDayShawwal => 'Six days of Shawwal';
+
+  @override
+  String get fastDayOrdinary => 'No special fast today';
+
+  @override
+  String get fastingSunnahTag => 'Sunnah';
+
+  @override
+  String get fastingMarkToday => 'I\'m fasting today';
+
+  @override
+  String get fastingMarkedToday => 'Fasting today';
+
+  @override
+  String get fastingQadaTitle => 'Ramadan days to make up';
+
+  @override
+  String fastingQadaOwed(int count) {
+    return '$count left';
+  }
+
+  @override
+  String fastingQadaDone(int count) {
+    return '$count made up';
+  }
+
+  @override
+  String get fastingLogAsSunnah => 'Sunnah or voluntary fast';
+
+  @override
+  String get fastingLogAsQada => 'Making up a Ramadan day';
+
+  @override
+  String get fastingClear => 'Not fasted';
+
+  @override
+  String fastingThisMonth(int count) {
+    return '$count days fasted this month';
+  }
+
+  @override
+  String get fastingUpcoming => 'Upcoming Sunnah fasts';
+
+  @override
+  String fastingInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fastingLegendFasted => 'Fasted';
+
+  @override
+  String get fastingLegendForbidden => 'No fasting';
+
+  @override
+  String get fastingFutureDay => 'You can log a day once it comes.';
+
+  @override
+  String get fastingForbiddenDay => 'Fasting is not allowed on this day.';
 
   @override
   String get galleryDownload => 'Download';
@@ -2864,4 +3093,575 @@ class AppLocalizationsId extends AppLocalizations {
   String paywallSavePercent(int percent) {
     return 'Save $percent%';
   }
+
+  @override
+  String pointsGainToast(int points, int total) {
+    return '+$points points · Total $total';
+  }
+
+  @override
+  String get pointsUnit => 'points';
+
+  @override
+  String get pointsCelebrateTitle => 'Points earned!';
+
+  @override
+  String pointsCelebrateTotal(int points) {
+    return 'Total: $points points';
+  }
+
+  @override
+  String get pointsCelebrateHint => 'Tap to continue';
+
+  @override
+  String get appUpdateTitle => 'A new version is available';
+
+  @override
+  String get appUpdateBody =>
+      'Update Quran Pro to get the latest features, better performance and a smoother experience.';
+
+  @override
+  String get appUpdateNow => 'Update now';
+
+  @override
+  String get appUpdateLater => 'Later';
+
+  @override
+  String get offlineTitle => 'You\'re offline';
+
+  @override
+  String get offlineBody =>
+      'This feature needs an internet connection. Turn on Wi-Fi or mobile data and it will open by itself.';
+
+  @override
+  String get offlineStillWorks => 'Still available offline';
+
+  @override
+  String get offlineDownloadedAudio => 'Downloaded audio';
+
+  @override
+  String get offlinePrayerTimes => 'Prayer times & adhan';
+
+  @override
+  String get offlineRetry => 'Try again';
+
+  @override
+  String get offlineStill => 'Still no connection';
+
+  @override
+  String get offlineBanner =>
+      'Offline · Only the Quran and prayer times work. Turn on internet for every feature';
+
+  @override
+  String get offlineDialogBody =>
+      'Without internet only the Quran, downloaded audio and prayer times with the adhan work. Turn on Wi-Fi or mobile data to use Qibla, Tasbih, Azkar and every other feature.';
+
+  @override
+  String get offlineContinue => 'Continue offline';
+
+  @override
+  String get offlineTurnOn => 'Turn on internet';
+
+  @override
+  String get skinsTabAdhan => 'Adhan';
+
+  @override
+  String get adOpening => 'Loading ad…';
+
+  @override
+  String get skinRamadanFreeLine => '🌙 Free all month during Ramadan';
+
+  @override
+  String get skinRamadanFreeNow => '🌙 Free now, all of Ramadan';
+
+  @override
+  String get alarmVibrateOnly => 'Getar saja untuk salat ini';
+
+  @override
+  String get prayerAlertQuestion => 'Bagaimana waktu salat mengingatkan Anda?';
+
+  @override
+  String get prayerAlertAdhan => 'Azan';
+
+  @override
+  String get prayerAlertChangeLater =>
+      'Anda bisa mengubahnya untuk tiap salat di Beranda.';
+
+  @override
+  String get inviteFriends => 'Undang teman';
+
+  @override
+  String inviteFriendsSubtitle(int points) {
+    return 'Dapatkan $points Poin setiap hari Anda mengundang';
+  }
+
+  @override
+  String get inviteSheetTitle => 'Undang teman, dapatkan Poin';
+
+  @override
+  String get inviteRewardYou => 'Anda, sekali sehari';
+
+  @override
+  String get inviteRewardFriend => 'Teman Anda, saat menginstal';
+
+  @override
+  String get inviteDoneToday => 'Sudah diterima hari ini, kembali besok';
+
+  @override
+  String get inviteSheetBody =>
+      'Bagikan Quran Pro agar teman Anda tidak pernah melewatkan salat. Poin membuka tema dan butir tasbih.';
+
+  @override
+  String get inviteShareButton => 'Bagikan tautan undangan';
+
+  @override
+  String inviteShareMessage(int points, String link) {
+    return 'Assalamu\'alaikum! Saya pakai Quran Pro untuk jadwal salat dengan adzan, Kiblat, dan Al-Qur\'an. Instal lewat tautan saya dan dapatkan $points Poin gratis: $link';
+  }
+
+  @override
+  String get inviteWelcomeTitle => 'Hadiah sambutan dari teman Anda';
+
+  @override
+  String get pointsTaskInvite => 'Undang teman';
+
+  @override
+  String get appNewsSetting => 'Kabar aplikasi';
+
+  @override
+  String get appNewsSettingSubtitle =>
+      'Pembaruan aplikasi dan pengingat sesekali';
+
+  @override
+  String get dailyGiftTitle => 'Daily gift';
+
+  @override
+  String get dailyGiftHint => 'Miss a day? You carry on where you left off.';
+
+  @override
+  String dailyGiftDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String dailyGiftClaim(int points) {
+    return 'Claim +$points';
+  }
+
+  @override
+  String get giftWheelTitle => 'Gift wheel';
+
+  @override
+  String giftWheelSubtitleSpins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spins ready',
+      one: '1 spin ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftWheelSubtitleAd => 'Watch an ad for another spin';
+
+  @override
+  String get giftWheelDone => 'No spins left today. Come back tomorrow!';
+
+  @override
+  String get giftWheelSpin => 'Spin';
+
+  @override
+  String giftWheelWatchAd(int points) {
+    return 'Watch an ad: +$points points, +1 spin';
+  }
+
+  @override
+  String giftWheelAdsLeft(int left, int total) {
+    return '$left of $total ads left today';
+  }
+
+  @override
+  String giftWheelAdEarned(int points) {
+    return '+$points points and 1 spin added';
+  }
+
+  @override
+  String giftWheelWon(int points) {
+    return 'You got $points points';
+  }
+
+  @override
+  String get giftWheelOdds => 'Chances on each spin';
+
+  @override
+  String giftWheelNote(int points) {
+    return 'Every spin wins. The slices look the same size, but the chances are the ones shown here. If every skin or bead is already open, you get $points points instead.';
+  }
+
+  @override
+  String get discoverMorning =>
+      'Start your morning with the remembrance of Allah';
+
+  @override
+  String get discoverEvening =>
+      'Close your day in peace with the evening azkar';
+
+  @override
+  String get discoverSleep => 'A few duas before you sleep';
+
+  @override
+  String get discoverLateNight =>
+      'The night is quiet: a few verses of the Quran before Fajr';
+
+  @override
+  String get discoverFriday => 'It is Friday: take a moment for Surah Al-Kahf';
+
+  @override
+  String discoverBeforePrayer(String prayer) {
+    return '$prayer is close. Find the Qibla and get ready';
+  }
+
+  @override
+  String discoverAfterPrayer(String prayer) {
+    return 'After $prayer, stay a moment for tasbih';
+  }
+
+  @override
+  String get discoverRamadan =>
+      'Suhoor, iftar and duas: everything for today\'s fast';
+
+  @override
+  String get discoverFastMonday =>
+      'Tomorrow is Monday, a day many choose to fast';
+
+  @override
+  String get discoverFastThursday =>
+      'Tomorrow is Thursday, a day many choose to fast';
+
+  @override
+  String get discoverQuran =>
+      'A page of the Quran a day, with translation and recitation';
+
+  @override
+  String get discoverNames => 'Learn the 99 Names of Allah, one at a time';
+
+  @override
+  String get discoverTasbih =>
+      'Count your dhikr anywhere with the digital tasbih';
+
+  @override
+  String get discoverKhatm =>
+      'Plan your Khatm and finish the Quran at your own pace';
+
+  @override
+  String get discoverGallery =>
+      'Beautiful Islamic cards to share with those you love';
+
+  @override
+  String get discoverCalendar =>
+      'See the Hijri date and the days that matter ahead';
+
+  @override
+  String get prayerAlertNotify => 'Notification';
+
+  @override
+  String prayerAlertAppliesTo(String prayer) {
+    return 'Applies every day at $prayer.';
+  }
+
+  @override
+  String get prayerAlertVibrate => 'Vibration';
+
+  @override
+  String get prayerAlertVibrateNote =>
+      'Your phone vibrates when the time comes.';
+
+  @override
+  String get prayerAlertModeMute => 'Silent';
+
+  @override
+  String get prayerAlertModeDing => 'Ding';
+
+  @override
+  String get prayerAlertModeChime => 'Chime';
+
+  @override
+  String get prayerAlertModeAdhan => 'Adhan';
+
+  @override
+  String get prayerAlertMute => 'No sound';
+
+  @override
+  String get prayerAlertDing => 'Default sound';
+
+  @override
+  String get prayerAlertDingNote => 'A single short \"ding\".';
+
+  @override
+  String get prayerAlertMedina => 'Adhan – Prophet\'s Mosque';
+
+  @override
+  String get prayerAlertChime => 'Gentle chime';
+
+  @override
+  String get prayerAlertChimeNote =>
+      'A soft melody, repeated until you stop it.';
+
+  @override
+  String get prayerAlertShort => 'Short adhan, repeated until you stop it.';
+
+  @override
+  String prayerAlertFullFajr(String length) {
+    return 'Full Fajr adhan · $length';
+  }
+
+  @override
+  String prayerAlertFull(String length) {
+    return 'Full adhan · $length';
+  }
+
+  @override
+  String get discoverLater => 'Later';
+
+  @override
+  String get prayerAlertTitle => 'Prayer alerts';
+
+  @override
+  String get sunriseShort => 'Sunrise';
+
+  @override
+  String get prayerAlertSunrise => 'Sunrise';
+
+  @override
+  String get prayerAlertSunriseTitle => 'The sun has risen';
+
+  @override
+  String get prayerAlertSunriseBody => 'The time for Fajr has ended.';
+
+  @override
+  String get prayerAlertOn => 'On';
+
+  @override
+  String get prayerAlertOff => 'Off';
+
+  @override
+  String get giftWheelWelcomeHeading => 'Welcome gift';
+
+  @override
+  String giftWheelWelcomeTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count lucky spins',
+      one: 'You have 1 lucky spin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftWheelWelcomeBody =>
+      'Every spin wins something: points, skins or tasbih beads. These spins are for today.';
+
+  @override
+  String get giftWheelDailyHeading => 'Today\'s gift';
+
+  @override
+  String giftWheelDailyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You got $count more spins',
+      one: 'You got 1 more spin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftWheelDailyBody => 'Open the app each day for a free spin.';
+
+  @override
+  String get giftWheelOpen => 'Spin now';
+
+  @override
+  String get giftWheelLater => 'Later';
+
+  @override
+  String giftWheelSpinUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'spins',
+      one: 'spin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftWheelMoreSpins => 'Spin again!';
+
+  @override
+  String giftWheelPrizePoints(int count) {
+    return '$count points';
+  }
+
+  @override
+  String giftWheelPrizeSpins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more spins',
+      one: '1 more spin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftWheelPrizeSkin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A premium skin, free for $count days',
+      one: 'A premium skin, free for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftWheelPrizeBead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Premium beads, free for $count days',
+      one: 'Premium beads, free for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftWheelWonItem(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'free for $count days',
+      one: 'free for 1 day',
+    );
+    return '$name: $_temp0';
+  }
+
+  @override
+  String get giftWheelSkinWon => 'A new skin for your app';
+
+  @override
+  String get giftWheelBeadWon => 'New beads for your tasbih';
+
+  @override
+  String get giftWheelItemBody =>
+      'Open now. You can also switch later in Skins.';
+
+  @override
+  String get giftWheelUseNow => 'Use now';
+
+  @override
+  String get troubleshootTitle => 'Troubleshooting';
+
+  @override
+  String get troubleshootSubtitle => 'Check that the adhan rings on time';
+
+  @override
+  String troubleshootIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count problems to fix',
+      one: '1 problem to fix',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get troubleshootIssuesBody => 'The adhan may come late or not show.';
+
+  @override
+  String get troubleshootAllGood => 'All good';
+
+  @override
+  String get troubleshootAllGoodBody =>
+      'Nothing on this phone is holding the adhan back.';
+
+  @override
+  String get troubleshootTurnOn => 'Turn on';
+
+  @override
+  String get troubleshootFix => 'Fix now';
+
+  @override
+  String get troubleshootAdhanOk => 'Adhan alerts are on';
+
+  @override
+  String get troubleshootAdhanIssue => 'Adhan alerts are off';
+
+  @override
+  String get troubleshootAdhanWhy =>
+      'All five prayers are turned off, so nothing will ring.';
+
+  @override
+  String get troubleshootTimesOk => 'Prayer times are loaded';
+
+  @override
+  String get troubleshootTimesIssue => 'Prayer times are missing';
+
+  @override
+  String get troubleshootTimesWhy =>
+      'The app needs your location to work out prayer times.';
+
+  @override
+  String get troubleshootNotificationsOk => 'Notifications are allowed';
+
+  @override
+  String get troubleshootNotificationsIssue => 'Notifications are blocked';
+
+  @override
+  String get troubleshootNotificationsWhy =>
+      'Without them you won\'t see adhan alerts and reminders.';
+
+  @override
+  String get troubleshootExactOk => 'Rings at the exact minute';
+
+  @override
+  String get troubleshootExactIssue => 'Exact alarms are off';
+
+  @override
+  String get troubleshootExactWhy =>
+      'The phone may delay the adhan by up to an hour.';
+
+  @override
+  String get troubleshootFullScreenOk => 'Adhan shows full screen when locked';
+
+  @override
+  String get troubleshootFullScreenIssue => 'Full-screen adhan is off';
+
+  @override
+  String get troubleshootFullScreenWhy =>
+      'When the phone is locked, the adhan screen won\'t open by itself.';
+
+  @override
+  String get troubleshootOverlayOk => 'Adhan shows over other apps';
+
+  @override
+  String get troubleshootOverlayIssue => 'Adhan can\'t show over other apps';
+
+  @override
+  String get troubleshootOverlayWhy =>
+      'While you use another app, the adhan screen won\'t open by itself.';
+
+  @override
+  String get troubleshootBatteryOk => 'Battery saving won\'t stop the adhan';
+
+  @override
+  String get troubleshootBatteryIssue => 'Battery saving may stop the adhan';
+
+  @override
+  String get troubleshootBatteryWhy =>
+      'Let the app run in the background so the phone doesn\'t close it.';
 }

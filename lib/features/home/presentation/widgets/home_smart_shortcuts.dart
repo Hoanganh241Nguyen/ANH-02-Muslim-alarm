@@ -2,7 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_icons.dart';
+import '../../../holy_message/exit_message_scope.dart';
 import '../../../../core/ads/ads_service.dart';
+import '../../../../core/ads/ad_unit_ids.dart';
+import '../../../../core/ads/ad_preloader.dart';
 import '../../../../core/widgets/feature_banner_scope.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
@@ -15,6 +19,9 @@ import '../../../khatm/presentation/khatm_page.dart';
 import '../../../ramadan/ramadan_page.dart';
 import '../../../ramadan/ramadan_service.dart';
 import '../../domain/entities/prayer_time.dart';
+import '../../../../core/offline/offline_gate.dart';
+import '../../../../core/offline/offline_guard.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Two shortcuts that fit the moment, under the prayer list: the azkar for
 /// this time of day, then Ramadan (when it is near) or today's Quran reading.
@@ -40,6 +47,9 @@ class HomeSmartShortcuts extends StatelessWidget {
 
   Future<void> _openAzkar(BuildContext context, String key) async {
     AnalyticsService().trackButtonTap('home', 'shortcut_azkar_$key');
+    // The reader's native starts loading now, while the azkar are read from
+    // disk, so it is up (or nearly) when the page opens.
+    AdPreloader.instance.warmPage(native: ScreenAds.azkarReaderCollap);
     final categories = await AzkarRepository.instance.load();
     final category = categories.where((c) => c.key == key).firstOrNull;
     if (category == null || !context.mounted) return;
@@ -47,11 +57,12 @@ class HomeSmartShortcuts extends StatelessWidget {
     AdsService.instance.warmInterstitial(InterTrigger.toolExit);
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) =>
-            FeatureBannerScope(child: AzkarReaderPage(category: category)),
+        builder: (_) => ExitMessageScope(
+          screen: 'shortcut_azkar',
+          child: AzkarReaderPage(category: category),
+        ),
       ),
     );
-    unawaited(AdsService.instance.onToolExit());
   }
 
   /// Interstitials only show when a page is closed, never when it opens.
@@ -59,10 +70,14 @@ class HomeSmartShortcuts extends StatelessWidget {
     AnalyticsService().trackButtonTap('home', id);
     // Have an interstitial ready by the time the page is closed.
     AdsService.instance.warmInterstitial(InterTrigger.toolExit);
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => FeatureBannerScope(child: page)));
-    unawaited(AdsService.instance.onToolExit());
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ExitMessageScope(
+          screen: id,
+          child: FeatureBannerScope(child: page),
+        ),
+      ),
+    );
   }
 
   @override
@@ -89,7 +104,8 @@ class HomeSmartShortcuts extends StatelessWidget {
         final Widget second;
         if (ramadan.inRamadan || ramadan.daysUntil <= 30) {
           second = _Shortcut(
-            icon: Icons.nights_stay_rounded,
+            feature: OfflineFeature.ramadan,
+            icon: AppIcons.ramadan,
             title: ramadan.inRamadan
                 ? l10n.ramadanDayOf(ramadan.day)
                 : l10n.ramadanDaysUntil(ramadan.daysUntil),
@@ -98,6 +114,7 @@ class HomeSmartShortcuts extends StatelessWidget {
           );
         } else {
           second = _Shortcut(
+            feature: OfflineFeature.khatm,
             icon: Icons.auto_stories_rounded,
             title: khatm.hasPlan
                 ? l10n.shortcutKhatmToday
@@ -114,9 +131,14 @@ class HomeSmartShortcuts extends StatelessWidget {
               children: [
                 Expanded(
                   child: _Shortcut(
+                    feature: OfflineFeature.azkar,
                     icon: azkarIcon,
                     title: azkarTitle,
-                    onTap: () => _openAzkar(context, key),
+                    onTap: () => runOrWaitOnline(
+                      context,
+                      OfflineFeature.azkar,
+                      () => _openAzkar(context, key),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -135,8 +157,11 @@ class _Shortcut extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.onTap,
+    required this.feature,
   });
 
+  /// The [OfflineFeature] it opens: dimmed while that is gated offline.
+  final String feature;
   final IconData icon;
   final String title;
   final VoidCallback onTap;
@@ -145,6 +170,13 @@ class _Shortcut extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = AppColors.adaptiveAccent(context);
     final isDark = AppColors.isDark(context);
+    return OfflineDim(
+      feature: feature,
+      child: _buildCard(context, accent, isDark),
+    );
+  }
+
+  Widget _buildCard(BuildContext context, Color accent, bool isDark) {
     return Material(
       // Near-opaque card so the text stays readable over busy skin art.
       color: isDark
@@ -166,7 +198,7 @@ class _Shortcut extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, color: accent, size: 22),
+              AppIcon(icon, color: accent, size: 22),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

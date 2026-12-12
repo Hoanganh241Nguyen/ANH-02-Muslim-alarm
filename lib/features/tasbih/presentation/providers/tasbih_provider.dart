@@ -1,4 +1,6 @@
 import 'dart:async';
+import '../../../../core/ads/ad_policy.dart';
+import '../../../../core/ads/ads_service.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -567,6 +569,10 @@ class TasbihProvider extends ChangeNotifier {
     _stats = _stats.increment();
     if (_stats.today >= 100) {
       RewardPointsService.instance.complete(DailyTask.tasbih);
+    }
+    // A goal reached: leaving Tasbih afterwards is a natural break.
+    if (hasGoal && _count % goal == 0) {
+      AdsService.instance.noteBreak(InterBreak.tasbihGoal);
     }
     unawaited(_playSound());
     _saveAndNotify();

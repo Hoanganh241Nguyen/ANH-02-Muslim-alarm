@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Купуялык тандоолору",
   "privacyPolicy": "Купуялык саясаты",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Калибрлөө… телефонду сегиз сан боюнча кыймылдатыңыз",
   "exploreMore": "Көбүрөөк",
   "dailyToolkit": "Күнүмдүк ислам куралдары",
+  "toolkitMore": "More",
   "namesOfAllah": "Алланын 99 ысымы",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Ысым же мааниси боюнча издөө",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Арафат күнү",
   "eventEidAlAdha": "Курман айт",
   "hijriDateNote": "Hijri күндөрү (Умм аль-Кура) эсептелет жана сиздин жериңиздеги айды байкоодон бир күнгө айырмалануусу мүмкүн.",
+  "calendarHijri": "Хижра",
+  "calendarGregorian": "Григориан",
   "holyMessageText1": "Араңыздагы эң жакшысы — адеби жана мүнөзү эң көркөм адам. (Сахих Бухари)",
   "holyMessageText2": "Алла силердин келбетиңерге жана мал-мүлкүңөргө карабайт, жүрөгүңөргө жана иштериңерге карайт. (Муслим)",
   "holyMessageText3": "Алла үчүн эң сүйкүмдүү иш — аз болсо да, эң туруктуусу. (Бухари)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Бардык темалар жана тасбих мончоктору ачылды",
   "iapChooseTheme": "Тема тандаңыз",
   "hifzGuide": "Жаттоо үчүн бул жерди басыңыз: аяттарды кайталап, өзүңүздү текшерүү үчүн текстти жашырыңыз",
-  "gotIt": "Түшүндүм"
+  "gotIt": "Түшүндүм",
+  "alarmVibrateOnly": "Бул намаз үчүн титирөө гана",
+  "prayerAlertQuestion": "Намаз убактысы кантип эскертсин?",
+  "prayerAlertAdhan": "Азан",
+  "prayerAlertChangeLater": "Муну башкы экранда ар бир намаз үчүн өзгөртө аласыз.",
+  "inviteFriends": "Досторду чакыруу",
+  "inviteFriendsSubtitle": "Чакырган ар бир күнү {points} упай алыңыз",
+  "inviteSheetTitle": "Досторду чакырып, упай топтоңуз",
+  "inviteRewardYou": "Сиз, күнүнө бир жолу",
+  "inviteRewardFriend": "Досуңуз, орноткондо",
+  "inviteDoneToday": "Бүгүн алынды, эртең кайра келиңиз",
+  "inviteSheetBody": "Досторуңуз намазды өткөрүп жибербеши үчүн Quran Pro менен бөлүшүңүз. Упайлар темаларды жана тасбих мончокторун ачат.",
+  "inviteShareButton": "Чакыруу шилтемесин бөлүшүү",
+  "inviteShareMessage": "Ассаламу алейкум! Мен намаз убактылары, азан, кыбыла жана Куран үчүн Quran Pro колдоном. Менин шилтемем аркылуу орнотуп, {points} акысыз упай алыңыз: {link}",
+  "inviteWelcomeTitle": "Досуңуздан куттуктоо белеги",
+  "pointsTaskInvite": "Досту чакыруу",
+  "appNewsSetting": "Колдонмо жаңылыктары",
+  "appNewsSettingSubtitle": "Колдонмо жаңыртуулары жана анда-санда эскертмелер"
 }

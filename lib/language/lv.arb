@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privātuma izvēles",
   "privacyPolicy": "Privātuma politika",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Aptuvenā atrašanās vieta",
   "exploreMore": "Izpētīt",
   "dailyToolkit": "Ikdienas islāma rīki",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Allah vārdi",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Meklēt vārdus vai nozīmes",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Visas tēmas un tasbih krelles atbloķētas",
   "iapChooseTheme": "Izvēlieties tēmu",
   "hifzGuide": "Pieskarieties šeit, lai iegaumētu: atkārtojiet ajas un paslēpiet tekstu, lai sevi pārbaudītu",
-  "gotIt": "Skaidrs"
+  "gotIt": "Skaidrs",
+  "alarmVibrateOnly": "Tikai vibrācija šai lūgšanai",
+  "prayerAlertQuestion": "Kā paziņot par lūgšanu laikiem?",
+  "prayerAlertAdhan": "Azāns",
+  "prayerAlertChangeLater": "To var mainīt katrai lūgšanai sākuma ekrānā.",
+  "inviteFriends": "Uzaicināt draugus",
+  "inviteFriendsSubtitle": "Saņem {points} punktus katru dienu, kad uzaicini",
+  "inviteSheetTitle": "Uzaicini draugus, nopelni punktus",
+  "inviteRewardYou": "Tu – reizi dienā",
+  "inviteRewardFriend": "Tavs draugs – pēc instalēšanas",
+  "inviteDoneToday": "Šodien saņemts, atgriezies rīt",
+  "inviteSheetBody": "Dalies ar Quran Pro, lai tavi draugi nekad nenokavētu lūgšanu. Punkti atbloķē tēmas un tasbiha krelles.",
+  "inviteShareButton": "Dalīties ar uzaicinājuma saiti",
+  "inviteShareMessage": "Assalamu alaikum! Es izmantoju Quran Pro lūgšanu laikiem ar adhānu, kiblu un Korānu. Instalē to ar manu saiti un saņem {points} bezmaksas punktus: {link}",
+  "inviteWelcomeTitle": "Sveiciena dāvana no drauga",
+  "pointsTaskInvite": "Uzaicināt draugu",
+  "appNewsSetting": "Lietotnes jaunumi",
+  "appNewsSettingSubtitle": "Lietotnes atjauninājumi un reizēm atgādinājumi"
 }

@@ -3,6 +3,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/skin_controller.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class ContinueReadingButton extends StatelessWidget {
   const ContinueReadingButton({super.key, required this.onPressed});
@@ -45,7 +46,7 @@ class ContinueReadingButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(AppIcons.menuBook, size: 17),
+              const AppIcon(AppIcons.menuBook, size: 17),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -59,7 +60,7 @@ class ContinueReadingButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 3),
-              const Icon(AppIcons.chevronRight, size: 17),
+              const AppIcon(AppIcons.chevronRight, size: 17),
             ],
           ),
         ),

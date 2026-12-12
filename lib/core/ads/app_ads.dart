@@ -21,9 +21,9 @@ class _AppAdsState extends State<AppAds> with WidgetsBindingObserver {
   // prompt, system alarm settings) are part of using the app, not a return
   // to it, so they should not trigger an app open ad. On Android
   // MainActivity reports those exactly; elsewhere a return counts only
-  // after `app_open_min_background_seconds` away.
-  Duration get _minBackgroundDuration =>
-      Duration(seconds: sl<RemoteConfigService>().appOpenMinBackgroundSeconds);
+  // after [_minBackgroundDuration] away.
+  static const _minBackgroundDuration =
+      RemoteConfigService.appOpenMinBackground;
 
   // A tap on a prayer notification resumes the app before the plugin
   // reports the tap. On Android MainActivity knows at once (the intent comes
@@ -92,10 +92,18 @@ class _AppAdsState extends State<AppAds> with WidgetsBindingObserver {
               'returnedFromOwnActivity',
             ) ??
             false;
-        if (fromNotification) {
-          debugPrint('[Ads] App open skipped: resumed from a notification');
-          AdPolicy.instance.markOpenedFromNotification();
+        if (AdPolicy.instance.skipNextAppOpen) {
+          AdPolicy.instance.skipNextAppOpen = false;
+          debugPrint('[Ads] App open skipped: on the way to the store');
           return;
+        }
+        if (fromNotification) {
+          AdPolicy.instance.markOpenedFromNotification();
+          // R3 is a Remote Config switch (off by default since 2026-12-10).
+          if (sl<RemoteConfigService>().fullscreenSkipFromNotification) {
+            debugPrint('[Ads] App open skipped: resumed from a notification');
+            return;
+          }
         }
         if (fromOwnScreen) {
           debugPrint(

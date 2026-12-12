@@ -40,7 +40,7 @@
 
 | Mã | Quy tắc | Remote key điều khiển |
 |---|---|---|
-| R1 | **Phiên đầu + 24h đầu sau cài: không ad full màn.** Chỉ banner và native nhỏ. | `fullscreen_free_hours_after_install`, `fullscreen_min_open_count` |
+| R1 | **Phiên đầu + 24h đầu sau cài: không ad full màn.** Chỉ banner và native nhỏ. *(Từ 2026-12-13 chỉ còn áp dụng cho app open, xem mục cuối.)* | `fullscreen_free_hours_after_install`, `fullscreen_min_open_count` |
 | R2 | **Chưa cấp xong quyền thì không ad full màn**: POST_NOTIFICATIONS + SCHEDULE_EXACT_ALARM (+ vị trí, nếu bật). User chưa cấp quyền nghĩa là báo thức chưa chạy, nên nếu thêm ad sẽ gỡ app trước khi kịp thấy giá trị. | `fullscreen_require_permissions` |
 | R3 | **Mở app từ báo thức/notification cầu nguyện** (adhan, nhắc nhở, snooze, widget) thì cả phiên đó không có App Open/Interstitial. | `fullscreen_skip_from_notification` |
 | R4 | **Vùng yên lặng quanh giờ cầu nguyện**: trong ±N phút quanh mỗi giờ cầu nguyện không có ad full màn (lúc đó user mở app để xem giờ, hướng Qibla, rồi đi cầu nguyện). | `fullscreen_quiet_minutes_around_prayer` |
@@ -101,7 +101,7 @@ Ký hiệu: ✅ có ad · ⛔ cấm ad · ➕ đề xuất mới.
 - Trigger: khi user **thoát** một màn công cụ/tính năng về Home (back), không phải lúc mở. User đã xong việc nên ít khó chịu hơn.
 - Đếm hành động: cứ mỗi `inter_inapp_every_n_actions` lần thoát (khuyên 3) mới xét show một lần.
 - Điều kiện: P2 + R3/R4/R7/R8 + không đang phát audio (R6).
-- Cap: `inter_inapp_max_per_session` (2), `inter_inapp_max_per_day` (6), cooldown `inter_inapp_cooldown_seconds` (90s).
+- Cap: `inter_inapp_max_per_session` (2), `inter_inapp_max_per_day` (6), gap `gap_inter_inter` (45s).
 - Ad chưa load xong thì **bỏ qua, không chờ**.
 
 | Màn | Banner | Native | Interstitial khi thoát | Cấm |
@@ -188,81 +188,39 @@ Quy ước tên key: `<format>_<màn>`. Cột *Release ID hiện tại* lấy t�
 
 ## 4. Danh sách Remote key (Firebase Remote Config)
 
-### 4.1 Key đã có trong code (giữ tên, chỉ đề xuất giá trị trên console)
+Rút gọn ngày 2026-12-12: từ 111 key còn **25 key**. Đây là danh sách duy nhất còn đúng; key nào không có ở đây thì code không đọc nữa, kể cả khi các mục khác trong tài liệu còn nhắc tới.
 
-Mặc định trong code đều `false`. Cột *Console khuyên* là giá trị đặt trên Firebase cho bản production.
-
-| Key | Kiểu | Default code | Console khuyên | Ý nghĩa |
-|---|---|---|---|---|
-| `ads_open_app` | bool | false | true | Bật App Open |
-| `native_fullscreen_on_off` | bool | false | true | Bật native fullscreen sau splash (thay `ads_inter_splash`, khoá cũ không còn dùng) |
-| `ads_inter_inapp` | bool | false | true (sau khi có trigger) | Bật interstitial in-app |
-| `ads_rewarded` | bool | true | true | Bật rewarded (mở thử skin/chuỗi hạt, x2 hasanat) |
-| `banner_splash_on_off` | bool | false | true | Banner splash |
-| `banner_home_on_off` | bool | false | true | Banner Home (+ ToolPage hiện tại) |
-| `banner_qibla_on_off` | bool | false | true | Banner Qibla |
-| `banner_tasbih_on_off` | bool | false | true | Banner Tasbih |
-| `banner_quran_collap_on_off` | bool | false | true | Banner Quran |
-| `banner_quran_detail_collap_on_off` | bool | false | true | Banner đọc Surah |
-| `banner_calendar_on_off` | bool | false | true | Banner Lịch |
-| `banner_pray_on_off` / `banner_message_on_off` / `banner_noti_on_off` | bool | false | false | Chưa gắn UI, để tắt |
-| `native_fullscreen_on_off` | bool | false | true | Native fullscreen sau splash |
-| `native_language_1_on_off` / `native_language_2_on_off` | bool | false | true | Native onboarding ngôn ngữ |
-| `native_quran_list_on_off` | bool | false | true | Native danh sách Surah |
-| `native_quran_detail_list_on_off` | bool | false | true | Native trong Surah |
-| `native_99_names_on_off` | bool | false | true | Native 99 Names |
-| `native_home_on_off` | bool | false | false → true khi gắn UI | Native giữa Home |
-| `native_noti_setting_on_off` | bool | false | true khi gắn UI | Native cài đặt báo thức |
-| `native_splash_on_off`, `native_noti_on_off`, `native_location_*`, `native_country_on_off`, `native_bookmark_on_off`, `native_quran_collap_on_off`, `native_quran_detail_collap_on_off`, `native_tasbih_on_off`, `native_qibla_on_off` | bool | false | false | Chưa gắn UI / dự phòng |
-
-### 4.2 Key mới đề xuất (tần suất, cooldown, chống churn)
-
-Default trong code phải là **giá trị an toàn** (ít ad), vì lần mở đầu tiên thường chưa fetch kịp Remote Config.
-
-| Key | Kiểu | Default | Ý nghĩa |
-|---|---|---|---|
-| `ads_global_on_off` | bool | true | Kill-switch tổng (R12). false thì tắt mọi ad |
-| `fullscreen_min_open_count` | int | 3 | Số lần mở app tối thiểu trước ad full màn đầu tiên (R1) |
-| `fullscreen_free_hours_after_install` | int | 24 | Số giờ sau cài đặt không có ad full màn (R1) |
-| `fullscreen_require_permissions` | bool | true | Chặn ad full màn khi thiếu quyền notification/exact alarm (R2, R10) |
-| `fullscreen_skip_from_notification` | bool | true | Phiên mở từ notification/alarm/widget thì không có App Open/Inter (R3) |
-| `fullscreen_quiet_minutes_around_prayer` | int | 10 | ±N phút quanh giờ cầu nguyện không ad full màn; 0 = tắt (R4) |
-| `fullscreen_max_per_day` | int | 8 | Tổng ad full màn/ngày, không tính rewarded (R7) |
-| `fullscreen_global_cooldown_seconds` | int | 60 | Khoảng cách tối thiểu giữa 2 ad full màn bất kỳ (R8) |
-| `comeback_grace_days` | int | 3 | Không mở app ≥ N ngày thì phiên quay lại miễn ad full màn; 0 = tắt (R9) |
-| `app_open_min_background_seconds` | int | 30 | Thời gian ở nền tối thiểu (đang cứng 30s trong `AppAds`) |
-| `app_open_cooldown_seconds` | int | 180 | Cooldown giữa 2 App Open |
-| `app_open_max_per_day` | int | 4 | Số App Open tối đa/ngày |
-| `native_fullscreen_min_open_count` | int | 2 | Lần mở thứ mấy bắt đầu native fullscreen sau splash (không bao giờ trong luồng onboarding) |
-| `native_fullscreen_max_per_day` | int | 2 | Native fullscreen sau splash tối đa/ngày |
-| `native_fullscreen_load_timeout_ms` | int | 4000 | Chờ tải tối đa; quá thì bỏ, không bật lên muộn đè Home |
-| `native_fullscreen_close_delay_ms` | int | 2000 | Nút đóng hiện sau bấy nhiêu ms kể từ khi ad lên |
-| `inter_inapp_every_n_actions` | int | 3 | Cứ N lần thoát công cụ thì xét show interstitial 1 lần |
-| `inter_inapp_cooldown_seconds` | int | 90 | Cooldown giữa 2 interstitial |
-| `inter_inapp_max_per_session` | int | 2 | Interstitial tối đa/phiên |
-| `inter_inapp_max_per_day` | int | 6 | Interstitial tối đa/ngày |
-| `inter_inapp_use_high_floor` | bool | true | Load `inter_inapp_high` trước, fail thì `inter_inapp` |
-| `splash_max_duration_ms` | int | 4000 | Thời gian giữ splash tối đa để chờ banner |
-| `native_fullscreen_close_delay_ms` | int | 2000 | Bao lâu mới hiện nút đóng trên native fullscreen |
-| `rewarded_skin_on_off` | bool | true | Bật rewarded mở skin (con của `ads_rewarded`) |
-| `rewarded_prayer_x2_on_off` | bool | true | Bật rewarded x2 hasanat |
-| `rewarded_skin_trial_hours` | int | 24 | Số giờ dùng thử skin sau khi xem rewarded |
-| `rewarded_max_per_day` | int | 10 | Giới hạn rewarded/ngày (chống spam, bảo vệ eCPM) |
-| `iap_offer_after_fullscreen_ads` | int | 5 | Sau N ad full màn trong ngày thì gợi ý mua `remove_ads`; 0 = tắt (R11) |
-| `iap_offer_cooldown_days` | int | 3 | Khoảng cách giữa 2 lần gợi ý `remove_ads` |
-| `banner_tool_on_off` | bool | true | Tách banner ToolPage khỏi `banner_home_on_off` |
-| `banner_feature_on_off` | bool | false | Banner cho Azkar/Ramadan/Khatm/Zakat/Guide/Qada |
-
-### 4.3 Gợi ý A/B test bằng Remote Config
-
-| Test | Biến thể | Đo |
+| Key | Default | Ý nghĩa |
 |---|---|---|
-| Ad full màn đầu tiên | `fullscreen_min_open_count` = 3 vs 5 | Retention D1/D7, uninstall D3, ARPDAU |
-| Mật độ interstitial | `inter_inapp_every_n_actions` = 2 vs 3 vs 4 | Session length, D7, ARPDAU |
-| Vùng yên lặng | `fullscreen_quiet_minutes_around_prayer` = 0 vs 10 vs 20 | Rating, D7 |
-| App Open | `app_open_max_per_day` = 2 vs 4 | D7, ARPDAU |
+| `ads_global_on_off` | true | Công tắc tổng: false thì tắt mọi ad |
+| `ads_banner_on_off` | true | **Mới.** Mọi banner |
+| `ads_native_on_off` | true | **Mới.** Mọi native |
+| `ads_inter_inapp` | false | Mọi inter trong app (về Home, natural break, sau cầu nguyện) |
+| `inter_splash_on_off` | true | Ad sau splash: lần đầu mở app là native toàn màn, các lần sau là inter |
+| `ads_open_app` | false | App Open |
+| `ads_rewarded` | true | Mọi rewarded (skin, x2, reciter, bản dịch, gallery) |
+| `splash_ad_format` | native | A/B ad sau splash: `native`, `app_open`, `app_open_then_native` |
+| `gap_inter_inter` | 45 | Gap (giây) giữa 2 inter |
+| `gap_inter_open` | 45 | Gap (giây) giữa inter và App Open, cả hai chiều |
+| `app_open_cooldown_seconds` | 180 | Gap (giây) giữa 2 App Open |
+| `fullscreen_max_per_day` | 10 | Tổng ad full màn mỗi ngày |
+| `app_open_max_per_day` | 4 | App Open mỗi ngày |
+| `rewarded_max_per_day` | 10 | Rewarded mỗi ngày |
+| `points_ads_per_day` | 0 | Rewarded đổi điểm mỗi ngày; 0 = 3 cho nhiệm vụ, 5 cho vòng quay |
+| `fullscreen_require_permissions` | false | Chặn ad full màn khi thiếu quyền |
+| `fullscreen_skip_from_notification` | false | Không ad full màn khi mở từ notification |
+| `fullscreen_quiet_minutes_around_prayer` | 0 | Vùng yên lặng quanh giờ cầu nguyện (phút) |
+| `comeback_grace_days` | 0 | Miễn ad cho phiên quay lại sau N ngày |
+| `paywall_home_on_off` | true | Paywall khi mở app |
+| `paywall_home_every_n_opens` | 3 | Cứ N lần mở app thì hiện paywall |
+| `offline_gate_on_off` | true | Khoá công cụ phụ khi không có mạng |
+| `latest_version` | (rỗng) | Bản mới nhất trên Play; rỗng = không nhắc cập nhật |
 
-Ngưỡng dừng: một biến thể làm **D7 retention giảm > 2 điểm** hoặc **uninstall D3 tăng > 10%** thì rollback dù ARPDAU cao hơn.
+Các giá trị khác (timeout, every-N, số giờ dùng thử...) nằm cố định ở mục "fixed values" trong `remote_config_service.dart`; muốn đổi phải ra bản app mới.
+
+Không còn công tắc riêng từng màn. Những vị trí trước giờ chưa từng bật vẫn được giữ tắt trong code (`_nativesOff`, `_bannersOff`): native ở màn cầu nguyện (pray), native và banner ghim ở Prayer guide, banner ở Qada (native thu gọn ở Qada đã bật từ 2026-12-13). Riêng native giữa các bước Wudu / Salah (`prayerGuideList`: sau bước 1 và bước 6 mỗi tab, dùng chung unit `native_quran_list`) bật theo `ads_native_on_off`. Bản debug vẫn hiện tất cả.
+
+Bản app cũ vẫn đọc key cũ: chỉ xoá key cũ trên console khi không còn ai dùng các bản đó.
 
 ---
 
@@ -285,3 +243,197 @@ Show rate = impressions / matched requests: every ad that loads and is never sho
 - After-prayer interstitial: loaded as the prayer is marked, only if this mark is the every-N one and caps allow; shown when the popup closes.
 - App open: loaded when the app goes to the background, only if AdPolicy may still show one this session. Not loaded at launch.
 - Rewarded: skin/bead ad loads when the unlock sheet opens (the button waits for it); x2 hasanat loads when the prayer popup opens and the button appears once ready. Nothing loaded "for next time".
+
+---
+## Bỏ các luật chặn (2026-12-10, quyết định của chủ app)
+
+Mặc định trong code (`remote_config_service.dart`) đã đổi:
+
+| Khoá | Cũ | Mới |
+|---|---|---|
+| `fullscreen_min_open_count` | 3 | 0 |
+| `fullscreen_free_hours_after_install` | 24 | 0 |
+| `fullscreen_require_permissions` | true | false |
+| `fullscreen_skip_from_notification` | true | false |
+| `fullscreen_quiet_minutes_around_prayer` | 10 | 0 |
+| `comeback_grace_days` | 3 | 0 |
+
+Những gì vẫn giữ:
+- Gap giữa các ad full màn (`fullscreen_global_cooldown_seconds` đã bỏ, 2026-12-11; đổi param 2026-12-12): inter và inter cách nhau `gap_inter_inter` (45s); inter và app open, cả hai chiều, cách nhau `gap_inter_open` (45s); app open và app open cách nhau `app_open_cooldown_seconds` (180s).
+- Cap mỗi ngày và mỗi phiên.
+- Vùng cấm cứng R5.
+
+Thay đổi trong code:
+- Khi quay lại app từ notification, app open giờ theo công tắc `fullscreen_skip_from_notification`. Trước đây luôn bị bỏ qua.
+- Chốt cứng mới: đang có màn adhan (`PrayerAlarmScreen.openCount > 0`) thì không ad full màn nào hiện, bất kể Remote Config. `ad_opportunity` ghi `result=adhan_screen`.
+
+**Lưu ý:** giá trị publish trên Firebase console ghi đè mặc định trong code. Phải sửa 6 khoá trên ở console thì máy user mới đổi theo.
+
+---
+## App Open lúc mở app (cold start), A/B với native toàn màn (2026-12-10)
+
+Hai khoá Remote Config mới:
+
+| Khoá | Mặc định | Ý nghĩa |
+|---|---|---|
+| `splash_ad_format` | `native` | `native`: native toàn màn sau splash, giữ như cũ. `app_open`: chỉ App Open. `app_open_then_native`: App Open, nếu không có kịp thì hiện native. |
+| `splash_app_open_wait_ms` | 3000 | Thời gian chờ App Open tải xong lúc splash kết thúc |
+
+Điều kiện hiện:
+- Giống native splash: đã xong onboarding và mở app từ lần thứ `native_fullscreen_min_open_count` (2) trở đi.
+- Phải qua đủ AdPolicy của App Open: cap mỗi ngày, cooldown, khoảng cách với ad toàn màn khác.
+
+Cách hiện: App Open hiện đè lên màn kế tiếp, đóng là vào Home. Mỗi lần mở app chỉ có 1 ad toàn màn: App Open đã hiện thì không hiện native nữa. Event `ad_opportunity` ghi `placement=app_open_splash`.
+
+**Chạy A/B:** Firebase → A/B Testing → Remote Config experiment, nhóm gốc `native`, nhóm thử `app_open_then_native`, 50/50. So các chỉ số:
+- doanh thu mỗi user: `ad_revenue` / user (ARPDAU);
+- retention D1, D7;
+- số lần hiển thị mỗi user.
+
+Lưu ý:
+- `inter_splash_min_open_count` / `inter_splash_max_per_day` là khoá cũ, code không còn đọc.
+- Paywall `paywall_home_on_off` vẫn hiện sau ad mỗi lần mở app, nên user gặp 2 lần chặn liên tiếp. Nên cân nhắc thưa paywall lại.
+
+Đã thử trên emulator: App Open hiện sau splash, Home bên dưới. Đóng ad thì sang paywall, không bị App Open thứ hai lúc resume.
+
+---
+## Show rate và match rate thấp: native_quran_list, native_quran_detail, native_99_names (2026-12-10)
+
+Nguyên nhân tìm được trong code:
+1. Mỗi lần một ô native trong danh sách được dựng, `AdPreloader.takeNative` xếp hàng tải thêm một quảng cáo cho "ô kế tiếp" (`_repeating`). Việc này xảy ra cả khi ô đó không lấy được quảng cáo tải sẵn nào và tự gửi request riêng. Kết quả là mỗi ô thành 2 request, phần dư phần lớn không bao giờ được xem, nên show rate thấp. Các request dồn dập vào cùng một unit thì làm match rate thấp.
+2. Mở danh sách surah thì tải sẵn luôn native của trang chi tiết (`_leadsTo`). Nhưng native đầu tiên của trang chi tiết chỉ nằm sau ayah thứ 8, còn surah ngắn (loại được đọc nhiều nhất) thì không có native nào.
+3. Ô quảng cáo bị cuộn khỏi màn hình thì bị huỷ cùng quảng cáo, cuộn lại thì gửi request mới.
+4. Azkar dùng chung unit Quran list/detail nên bị cùng các vấn đề trên.
+
+Đã sửa:
+- `_repeating` chỉ còn `offlineDownloads`; `_leadsTo` để rỗng.
+- Chỉ xếp hàng tải tiếp khi thực sự lấy được một quảng cáo tải sẵn.
+- `BaseNativeAd` giữ ô đã có quảng cáo khi cuộn (keep-alive).
+
+Chưa thử trên emulator vì emulator đang bị session khác dùng.
+Theo dõi trên AdMob 3–5 ngày sau khi phát hành:
+- số request phải giảm rõ;
+- show rate và match rate phải tăng;
+- số lần hiển thị không được giảm nhiều.
+
+---
+## Show rate toàn tài khoản 48% (2026-12-11)
+
+Các chỗ tải quảng cáo mà phần lớn không bao giờ hiện, đã sửa:
+1. **Rewarded "x2 sau cầu nguyện" được tải sẵn ở Home, sau 3 giây, và mỗi lần quay lại app**, miễn còn giờ cầu nguyện chưa đánh dấu. Rewarded hết hạn sau 1 giờ nên bị tải đi tải lại, và hầu như không ai xem. Đã bỏ hẳn. Popup cầu nguyện vẫn tự tải khi mở ra, như thiết kế ban đầu.
+2. **Native toàn màn sau splash bị tải sẵn ở mọi lần mở app** khi đủ số lần mở, kể cả khi đã hết cap `native_fullscreen_max_per_day` hoặc bị AdPolicy chặn. Giờ thêm điều kiện `AdPolicy.mayShowThisSession(interSplash)`.
+3. **Onboarding tải sẵn 5 native ngay lúc splash.** Giờ chỉ tải 2 native của bước chọn ngôn ngữ. Mỗi bước sau được tải trước đúng một bước (bước giới thiệu tính năng bắt đầu tải khi user chọn ngôn ngữ).
+4. **Native "sau mỗi lần nhập" ở bước setup bị tải trước một cái.** Giờ chỉ request khi user thực sự nhập.
+5. (Sửa ngày 2026-12-10) **Native trong danh sách Quran, 99 tên, Azkar:** bỏ tải dư, giữ ô quảng cáo khi cuộn.
+
+Những chỗ còn cố ý tải trước, vì không tải trước thì không hiện kịp:
+- App open: tải lúc app vào nền.
+- Interstitial: tải khi mở công cụ.
+- Native Home: tải từ lúc splash.
+- Native màn cầu nguyện: tải khi rời sang trang con.
+
+---
+## Hiện nhanh mà vẫn giữ show rate cao (2026-12-11)
+
+1. **Nhóm native dùng chung** (`ScreenAds.nativePool`): native tải sẵn cho màn này có thể hiện ở màn khác cùng nhóm.
+   - `collapse`: Home, pray, Qibla, Tasbih, Qada, Guide, vòng quay (`giftWheel`).
+   - `small_list`: Quran list/detail, Azkar list/reader, Offline downloads.
+   - Những placement khác (99 tên, onboarding, language, full screen, follow) vẫn chỉ dùng quảng cáo của chính mình.
+   - Báo cáo AdMob tính theo unit đã dùng để tải quảng cáo. Muốn xem theo màn thực tế đã hiện thì xem `ad_revenue.placement` trong Firebase.
+2. **Tải lúc chạm** (`AdPreloader.warmPage`): áp dụng cho Azkar từ Home, vì màn này đọc dữ liệu xong mới mở. Các màn khác đã bắt đầu tải ngay ở khung hình đầu tiên khi mở, nên không cần.
+3. **Ô quảng cáo trong danh sách tải sớm khoảng nửa màn hình** (`kListAdPrefetchExtent` = 500px, mặc định của Flutter là 250px). Áp dụng cho Quran list, trang surah, 99 tên, Azkar, Azkar reader.
+4. **Ngưỡng thói quen** `_habitShare` tăng từ 15% lên 40%. Khi chưa học được thói quen của user thì chỉ tải sẵn native màn cầu nguyện.
+
+---
+## Tỉ lệ gỡ app: kiểm tra từng nghi vấn (2026-12-11)
+
+1. **Tiếng Việt cứng trên màn adhan: XÁC NHẬN, đã sửa.**
+   - Dart không bao giờ gửi `quote` sang native. Native tự điền câu tiếng Việt "Hãy tạm dừng công việc và dành thời gian cho Allah.", và màn adhan toàn màn hình hiện câu đó cho mọi user. Lỗi này vẫn còn cả sau bản sửa 2026-12-10.
+   - Bản sửa:
+     - Dart gửi `quote` và `body` theo ngôn ngữ app (`prayerAlarmDefaultQuote`).
+     - Màn adhan thay câu tiếng Việt cũ trong các báo thức đã lưu (`PrayerAlarmModel.legacyQuote`).
+     - Bỏ hết fallback tiếng Việt ở Kotlin và Dart (tên giờ cầu nguyện "Bình minh/Giữa trưa…", "Đã đến giờ…").
+   - Bản đã phát hành còn lỗi nặng hơn: tiêu đề thông báo và các nút "Tắt" / "Nhắc lại 10 phút" cũng là tiếng Việt. Đã sửa ngày 2026-12-10.
+2. **Báo thức không chính xác: XÁC NHẬN một phần.**
+   - Quyền báo thức chính xác chỉ được hỏi ở onboarding (mở trang cài đặt hệ thống) và trong Cài đặt. User bấm back ở trang đó sẽ không bao giờ được nhắc lại.
+   - Khi không có quyền, app dùng `setAndAllowWhileIdle` (báo thức không chính xác), có thể kêu trễ.
+   - Đã thêm user property `exact_alarm` để so sánh retention giữa hai nhóm có và không có quyền.
+3. **Paywall ở mọi lần mở app: XÁC NHẬN, đã giới hạn.** Thêm 2 key Remote Config:
+   - `paywall_home_every_n_opens` = 3
+   - `paywall_home_max_per_day` = 1
+4. **Onboarding dày quảng cáo:** cả 4 bước đều có native, bước setup đổi native sau mỗi lần nhập. Chưa sửa, cần chủ app quyết định.
+5. **Native toàn màn sau splash:** từ lần mở thứ 2, tối đa 2 lần/ngày. Chưa sửa.
+6. **Dung lượng: KHÔNG phải vấn đề lớn.** APK universal 101 MB chứa 3 bộ thư viện cho 3 kiến trúc CPU. Bản tải từ Play (AAB) chỉ khoảng 40 MB mỗi máy.
+7. **Crash:** đã sửa 3 lỗi ngày 2026-12-10.
+
+### Test trên emulator Pixel_7_API37 (2026-12-11)
+- App đặt tiếng Indonesia, kích hoạt adhan Subuh, Isya, Magrib bằng cách chỉnh đồng hồ. Màn adhan, câu trích dẫn, tiêu đề thông báo và các nút đều hiện tiếng Indonesia.
+- Phát hiện và đã sửa thêm 3 lỗi:
+  1. **Bản dịch chỉ được nạp khi user bật "nhắc trước giờ cầu nguyện"** (mặc định tắt), nên hầu hết user không nhận được chữ đã dịch. Giờ luôn nạp `appLocalizations()`.
+  2. **Crash `ForegroundServiceDidNotStartInTimeException` với Fajr ngày 0**: id báo thức là 0, mà `startForeground(0)` bị Android từ chối. Thông báo giờ dùng id `70000 + alarmId` (`PrayerAlarmReceiver.notificationId`).
+  3. **Khi màn Flutter khởi động âm thanh hoặc bấm nhắc lại / chỉ rung, nó gửi dữ liệu báo thức thiếu nhãn**, nên thông báo bị dựng lại bằng tiếng Anh. Đã thêm `PrayerAlarmData.withTextsFrom` để gộp nhãn từ intent của activity, từ alarm service đang phát, và từ báo thức đã lưu.
+- Đã xác nhận: không còn crash; thông báo vẫn giữ tiếng Indonesia sau khi Dart khởi động âm thanh; báo thức nhắc lại giữ đủ nhãn; luồng "chỉ rung" chuyển Subuh sang rung trên Home.
+
+## Inter khi về Home, inter sau splash, gap trên Remote Config, native Home sau inter (2026-12-11)
+
+### Luật
+1. **Inter khi rời màn tool về Home** (Qibla, Tasbih, Quran, 99 Names, Calendar, Zakat... mọi màn mở từ Home, `AdsService.onToolExit`). Công tắc: `ads_inter_inapp` (master) + `inter_tool_exit_on_off`. Vẫn giữ `inter_inapp_every_n_actions`, cap `inter_inapp_*`, R5 (không hiện khi màn adhan mở), R6 (Quran dừng audio trước). Tool có "natural break" (Tasbih đạt mục tiêu, lưu thẻ gallery...) thì break đó quyết định thay cho đếm every-N, như trước.
+2. **Ad sau splash** (`FullscreenAd.interAfterSplash`). Từ 2026-12-13: **lần mở đầu tiên** là native toàn màn (`ScreenAds.firstOpen`, unit `…/7402389312`; unit này không trả ad thì thử `…/9729344762`), hiện trước onboarding, splash chờ tối đa 3 giây, tới trễ thì bỏ, nút đóng hiện sau 2 giây. Onboarding chỉ mở sau khi đóng ad, để native ngôn ngữ không bị tính hiển thị khi còn bị che. Log `ad_opportunity` với `placement = native_first_open`. **Các lần sau** là inter như cũ (`AdsService.showSplashInter`). Không hiện nếu app open lúc launch đã hiện, và không load khi `splash_ad_format = app_open`. Load từ lúc launch (`AdPreloader.preloadStartupAds`), splash chờ thêm tối đa `inter_splash_wait_ms`. Không hiện được thì ad đã load chuyển sang làm inter cho lần thoát tool kế tiếp (không bỏ phí, giữ show rate). Đã hiện thì không hiện native toàn màn.
+3. **Gap giữa các ad full màn** (`AdGaps`, kiểm trong `AdPolicy.blockReason`). Không còn cooldown chung `fullscreen_global_cooldown_seconds`:
+   - inter → inter: `gap_inter_inter`; app open → inter: `gap_inter_open` (áp cho inter thoát tool, sau prayer, natural break; inter sau splash được miễn);
+   - inter → app open: `gap_inter_open`; app open → app open: `app_open_cooldown_seconds`.
+   Đặt 0 để tắt. Lý do bị chặn log `ad_opportunity` với `result = gap`.
+4. **Native Home phụ thuộc inter** (`HomeNativeInterGate` trong `HomeNativeOverlay.interGate`):
+   - Về Home mà CÓ inter (thoát tool, hoặc inter sau splash): không load native, chỉ banner. User đứng yên ở Home đủ `home_native_after_inter_seconds` thì native load lại (banner nhường chỗ khi native load xong). App đang ở nền khi hết giờ thì native load khi user quay lại (sau app open nếu có).
+   - Rời Home trong lúc chờ: huỷ đếm. Về Home KHÔNG có inter: native như bình thường.
+   - Vẫn giữ luật cũ: user tự đóng native thì `minGapAfterClose` 50 s mới hiện lại.
+
+### Remote Config mới (mặc định trong `remote_config_service.dart`)
+| Key | Mặc định | Ý nghĩa |
+|---|---|---|
+| `gap_inter_inter` | 45 | Gap tối thiểu (giây) giữa 2 inter bất kỳ |
+| `gap_inter_open` | 45 | Gap tối thiểu (giây) giữa inter và app open, cả hai chiều |
+| `inter_tool_exit_on_off` | true | Inter khi từ tool về Home (cần thêm `ads_inter_inapp`) |
+| `inter_splash_on_off` | false | Inter sau splash (debug luôn bật như các công tắc format khác). **Bật trên console khi muốn chạy** |
+| `inter_splash_max_per_day` | 2 | Cap/ngày của inter sau splash (riêng, không tính vào cap in-app) |
+| `inter_splash_wait_ms` | 3000 | Splash chờ inter load tối đa bao lâu |
+| `inter_splash_unit_id` | '' | Unit riêng khi tạo trên AdMob; rỗng = dùng unit `inter_inapp` |
+| `home_native_after_inter_seconds` | 60 | Native Home quay lại sau N s đứng ở Home kể từ inter (0 = hiện ngay) |
+
+### Kiểm tra
+- Unit test: `test/core/ads/ad_gaps_test.dart` (gap 3 chiều, tắt bằng 0, native sau inter: chờ đủ 60 s, rời Home huỷ, về không inter thì native ngay).
+- Bản debug bỏ qua luật tần suất (cap, lần mở đầu, vùng yên lặng...) nhưng VẪN giữ các gap, để lúc test thấy đúng như Remote Config; build với `--dart-define=ADS_NO_GAPS=true` để tắt cả gap.
+
+## Bỏ luật chặn theo giờ sau cài (2026-12-11, quyết định của chủ app)
+- `AdPolicy` không còn đọc `fullscreen_free_hours_after_install` và `fullscreen_min_open_count`. Không còn khoá Hive `ads_install_at`.
+- Luật R1 mới, cứng trong code: **chỉ lần mở app đầu tiên sau khi cài** (`app_open_count == 0` lúc `AdPolicy.init`, trước khi splash đếm lần mở) không có ad full màn nào (app open, inter, inter sau splash, prayer done). Từ lần mở thứ 2 trở đi, kể cả cùng ngày cài, ad full màn chạy theo các luật còn lại (quyền, notification, comeback, giờ cầu nguyện, cap, cooldown, gap).
+- `ad_opportunity` ghi `result=min_opens` cho lần mở đầu; `free_hours` không còn xuất hiện ở bản mới.
+- Lý do: trên máy thật (release 1.1.9, 2026-12-11) Remote Config đang đặt free hours > 0 nên mọi inter bị chặn tới 24h sau cài.
+- (cập nhật cùng ngày) **Inter sau splash hiện ở mọi lần mở app lạnh trừ lần đầu.** `FullscreenAd.interAfterSplash` không còn bị comeback, quiet window quanh giờ cầu nguyện, cap/ngày (`inter_splash_max_per_day`, `fullscreen_max_per_day`), cooldown hay gap chặn. Vẫn chặn khi: Premium/remove ads, màn adhan đang mở, `ads_global_on_off` tắt, lần mở đầu tiên, chưa xong onboarding, `fullscreen_require_permissions` (đang bật trên console) khi thiếu quyền, `fullscreen_skip_from_notification`, App Open đã hiện lúc launch (`splash_ad_format`), và ad chưa load kịp trong `inter_splash_wait_ms`.
+
+## Native hiện ngay, mẫu item mới, lời nhắc khi back (2026-12-12)
+- **Native cls có sẵn khi mở màn:** `AdPreloader.keepPinnedSpare()` luôn giữ 1 native dùng chung (pool `collapse` trừ Home) ngay khi native của Home xong, và nạp lại sau mỗi lần dùng. Đổi lại mỗi phiên có thể dư 1 native đã tải mà không hiện (show rate giảm nhẹ).
+- Request cho lần sau đợi `AdPreloader.afterScreenOpens` (2 s) để không giành luồng chính lúc màn đang mở.
+- Khung chờ nằm phía sau quảng cáo tới 8 s, nên không còn thẻ trắng lúc platform view chưa vẽ (trừ mẫu `language`, nền trong suốt).
+- **Ad item trong list** (`layout_native_template_small.xml`, cao 144): ảnh 128dp bo góc, hàng icon + "Ad" + nhà quảng cáo, tiêu đề 1 dòng, mô tả, CTA. Ad không có icon thì dùng ảnh của ad.
+- **Lời nhắc khi back** (`ExitMessageScope`): hiện ở **mọi** lần back (nút trên thanh tiêu đề và back của máy), có quảng cáo hay không; có interstitial thì phải bấm Tiếp tục rồi quảng cáo mới hiện (chủ app chốt 2026-12-13). Nút back trên thanh tiêu đề dùng chung `AppBackButton` (`maybePop`), không gọi thẳng `Navigator.pop`. Áp dụng cho các màn mở ở Home (Quran, Qibla, Tasbih, 99 Names, Lịch, Gallery, Azkar, Khatm, Zakat, Hướng dẫn, Qada, Ramadan, Nhịn chay, Theo dõi cầu nguyện). Không áp dụng: user Premium, "Xem thêm", màn mở từ adhan. Sự kiện: `exit_message_show` và nút `exit_message` / `continue`, `premium`.
+
+| Key | Mặc định | Ý nghĩa |
+|---|---|---|
+| `exit_message_on_off` | true | Lời nhắc khi back, có nút Tiếp tục và Premium |
+
+## Inter chỉ chặn theo gap (2026-12-13)
+
+Quyết định của chủ app: đủ gap là hiện.
+- Áp cho inter khi về Home, "More", natural break, sau cầu nguyện: chỉ xét `gap_inter_inter` và `gap_inter_open`. Bỏ: lần mở đầu tiên, `fullscreen_require_permissions`, `fullscreen_skip_from_notification`, `comeback_grace_days`, vùng yên lặng quanh giờ cầu nguyện, mọi cap/ngày và cap/phiên.
+- Inter sau splash: hiện ở mọi lần mở lạnh từ lần 2, không gap, không cap (lần đầu là native toàn màn).
+- App không còn đọc `inter_inapp_max_per_day`, `inter_inapp_max_per_session`, `inter_splash_max_per_day`.
+- Vẫn giữ: Premium, `ads_global_on_off`, công tắc format, không đè màn adhan, không hiện trong 60 giây sau rewarded.
+- Tần suất *gọi* giữ nguyên: mỗi 3 lần đánh dấu cầu nguyện, mỗi 2 lần rời surah (đọc từ 2 phút).
+- App open vẫn theo các luật cũ (quyền, cap, lần mở đầu...).
+
+## Inter khi nhấn công cụ (2026-12-13)
+
+- Nhấn một công cụ (lưới trên Home hoặc trang "Xem thêm"): inter in-app hiện trước, đóng xong thì mở công cụ (`AdsService.beforeTool`, `ad_opportunity` placement `inter_tool_open`; nút "Xem thêm" vẫn là `inter_tool_more`).
+- Chỉ xét `gap_inter_inter` và `gap_inter_open`, như mọi inter in-app. Chưa đủ gap hoặc inter chưa tải xong: mở công cụ ngay, không chờ.
+- Không áp dụng khi công cụ mở từ thông báo, màn adhan, gợi ý trong ngày hay màn Giao diện.

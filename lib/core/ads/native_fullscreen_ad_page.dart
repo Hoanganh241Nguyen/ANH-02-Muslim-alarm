@@ -3,16 +3,30 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../constants/app_icons.dart';
-import '../../injection_container.dart';
 import '../services/remote_config_service.dart';
 import 'ad_policy.dart';
 import 'base_native_ad.dart';
 import 'ad_unit_ids.dart';
+import '../widgets/app_icon.dart';
 
 class NativeFullscreenAdPage extends StatefulWidget {
-  final Widget nextScreen;
+  const NativeFullscreenAdPage({
+    super.key,
+    required this.nextScreen,
+    this.type = ScreenAds.nativeFullscreen,
+    this.countedAs = FullscreenAd.interSplash,
+    this.buildBehind = true,
+  });
 
-  const NativeFullscreenAdPage({super.key, required this.nextScreen});
+  final Widget nextScreen;
+  final ScreenAds type;
+
+  /// Which of AdPolicy's counts it adds to.
+  final FullscreenAd countedAs;
+
+  /// Whether [nextScreen] gets ready under the ad. Not when it has natives of
+  /// its own that would show unseen (onboarding): it then opens on closing.
+  final bool buildBehind;
 
   @override
   State<NativeFullscreenAdPage> createState() => _NativeFullscreenAdPageState();
@@ -28,25 +42,20 @@ class _NativeFullscreenAdPageState extends State<NativeFullscreenAdPage> {
   @override
   void initState() {
     super.initState();
-    // `native_fullscreen_load_timeout_ms`: an ad that has not loaded by then
-    // is dropped, so it never pops up late over the screen being used.
-    final timeout = sl<RemoteConfigService>().nativeFullscreenLoadTimeoutMs;
-    if (timeout > 0) {
-      _loadTimer = Timer(Duration(milliseconds: timeout), () {
-        if (!_adLoaded) _closeAd();
-      });
-    }
+    // An ad that has not loaded by then is dropped, so it never pops up late
+    // over the screen being used.
+    _loadTimer = Timer(RemoteConfigService.nativeFullscreenLoadTimeout, () {
+      if (!_adLoaded) _closeAd();
+    });
   }
 
   void _onLoaded() {
     if (!mounted || _adLoaded || _adClosed) return;
     _loadTimer?.cancel();
-    AdPolicy.instance.record(FullscreenAd.interSplash);
+    AdPolicy.instance.record(widget.countedAs);
     setState(() => _adLoaded = true);
-    // The close button appears `native_fullscreen_close_delay_ms` after the
-    // ad is on screen.
-    final delay = sl<RemoteConfigService>().nativeFullscreenCloseDelayMs;
-    _closeTimer = Timer(Duration(milliseconds: delay), () {
+    // The close button appears a little after the ad is on screen.
+    _closeTimer = Timer(RemoteConfigService.nativeFullscreenCloseDelay, () {
       if (mounted) setState(() => _canClose = true);
     });
   }
@@ -68,16 +77,19 @@ class _NativeFullscreenAdPageState extends State<NativeFullscreenAdPage> {
     return Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(child: widget.nextScreen),
+          if (widget.buildBehind || _adClosed)
+            Positioned.fill(child: widget.nextScreen),
           if (!_adClosed)
             Positioned.fill(
               child: BaseNativeAd(
-                type: ScreenAds.nativeFullscreen,
+                type: widget.type,
                 height: double.infinity,
                 decoration: const BoxDecoration(color: Color(0xFF111827)),
                 showPlaceholder: false,
                 onLoaded: _onLoaded,
-                onUnavailable: _closeAd,
+                // Can be called while the slot is being built (gone offline).
+                onUnavailable: () => WidgetsBinding.instance
+                    .addPostFrameCallback((_) => _closeAd()),
               ),
             ),
           if (!_adClosed && _adLoaded && _canClose)
@@ -95,7 +107,7 @@ class _NativeFullscreenAdPageState extends State<NativeFullscreenAdPage> {
                       child: const SizedBox(
                         width: 28,
                         height: 28,
-                        child: Icon(
+                        child: AppIcon(
                           AppIcons.close,
                           color: Colors.white,
                           size: 18,

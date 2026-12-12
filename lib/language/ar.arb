@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "خيارات الخصوصية",
   "privacyPolicy": "سياسة الخصوصية",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1297,6 +1298,7 @@
   "calibratingCompass": "جارٍ المعايرة… حرّك هاتفك على شكل الرقم 8",
   "exploreMore": "استكشف",
   "dailyToolkit": "أدواتك الإسلامية اليومية",
+  "toolkitMore": "المزيد",
   "namesOfAllah": "أسماء الله الـ99",
   "asmaUlHusna": "أسماء الله الحسنى",
   "searchNames": "ابحث عن الأسماء أو المعاني",
@@ -1315,6 +1317,8 @@
   "eventArafah": "يوم عرفة",
   "eventEidAlAdha": "عيد الأضحى",
   "hijriDateNote": "التواريخ الهجرية محسوبة (أم القرى) وقد تختلف بيوم واحد عن رؤية الهلال في بلدك.",
+  "calendarHijri": "هجري",
+  "calendarGregorian": "ميلادي",
   "holyMessageText1": "خيركم أحسنكم أخلاقاً. (صحيح البخاري)",
   "holyMessageText2": "إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم. (مسلم)",
   "holyMessageText3": "أحب الأعمال إلى الله أدومها وإن قلّ. (البخاري)",
@@ -1617,5 +1621,22 @@
   "iapUnlockSkins": "تم فتح جميع السمات وخرز المسبحة",
   "iapChooseTheme": "اختر سمة",
   "hifzGuide": "اضغط هنا للحفظ: كرّر الآيات وأخفِ النص لتختبر نفسك",
-  "gotIt": "فهمت"
+  "gotIt": "فهمت",
+  "alarmVibrateOnly": "اهتزاز فقط لهذه الصلاة",
+  "prayerAlertQuestion": "كيف تريد التنبيه بأوقات الصلاة؟",
+  "prayerAlertAdhan": "الأذان",
+  "prayerAlertChangeLater": "يمكنك تغيير ذلك لكل صلاة من الشاشة الرئيسية.",
+  "inviteFriends": "ادعُ أصدقاءك",
+  "inviteFriendsSubtitle": "احصل على {points} نقطة كل يوم تدعو فيه",
+  "inviteSheetTitle": "ادعُ أصدقاءك واكسب النقاط",
+  "inviteRewardYou": "أنت، مرة واحدة يوميًا",
+  "inviteRewardFriend": "صديقك، عند التثبيت",
+  "inviteDoneToday": "تم الاستلام اليوم، عُد غدًا",
+  "inviteSheetBody": "شارك Quran Pro حتى لا تفوت أصدقاءك أي صلاة. النقاط تفتح السمات وحبات التسبيح.",
+  "inviteShareButton": "شارك رابط الدعوة",
+  "inviteShareMessage": "السلام عليكم! أستخدم Quran Pro لمواقيت الصلاة مع الأذان والقبلة والقرآن. ثبّته عبر رابطي واحصل على {points} نقطة مجانًا: {link}",
+  "inviteWelcomeTitle": "هدية ترحيب من صديقك",
+  "pointsTaskInvite": "ادعُ صديقًا",
+  "appNewsSetting": "أخبار التطبيق",
+  "appNewsSettingSubtitle": "تحديثات التطبيق وتذكيرات من حين لآخر"
 }

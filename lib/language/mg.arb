@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Safidy momba ny fiainana manokana",
   "privacyPolicy": "Politikam-piarovana ny fiainana manokana",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Toerana tombanana",
   "exploreMore": "Hizaha",
   "dailyToolkit": "Fitaovana silamo isan'andro",
+  "toolkitMore": "More",
   "namesOfAllah": "Anaran'i Allah 99",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Mikaroka anarana na dikany",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Misokatra ny lohahevitra rehetra sy ny voan'ny tasbih",
   "iapChooseTheme": "Mifidiana lohahevitra",
   "hifzGuide": "Tsindrio eto mba hianatra am-po: avereno ny andininy ary afeno ny soratra hitsapana ny tenanao",
-  "gotIt": "Azoko"
+  "gotIt": "Azoko",
+  "alarmVibrateOnly": "Mihozongozona ihany ho an'ity vavaka ity",
+  "prayerAlertQuestion": "Ahoana no hampahafantarana anao ny ora fivavahana?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Azonao ovaina ho an'ny vavaka tsirairay eo amin'ny pejy fandraisana izany.",
+  "inviteFriends": "Manasa namana",
+  "inviteFriendsSubtitle": "Mahazoa Isa {points} isan'andro manasa ianao",
+  "inviteSheetTitle": "Manasà namana, mahazoa Isa",
+  "inviteRewardYou": "Ianao, indray mandeha isan'andro",
+  "inviteRewardFriend": "Ny namanao, rehefa mametraka",
+  "inviteDoneToday": "Voaray androany, miverena rahampitso",
+  "inviteSheetBody": "Zarao ny Quran Pro mba tsy hahavery salat mihitsy ny namanao. Manokatra endrika sy voan-tasbih ny Isa.",
+  "inviteShareButton": "Zarao ny rohy fanasana",
+  "inviteShareMessage": "Assalamu alaikum! Mampiasa Quran Pro aho ho an'ny fotoan'ny salat miaraka amin'ny adhan, Qibla ary ny Korana. Apetraho amin'ny rohiko ary mahazoa Isa maimaimpoana {points}: {link}",
+  "inviteWelcomeTitle": "Fanomezana fandraisana avy amin'ny namanao",
+  "pointsTaskInvite": "Manasa namana iray",
+  "appNewsSetting": "Vaovaon'ny app",
+  "appNewsSettingSubtitle": "Fanavaozana ny app sy fampahatsiahivana indraindray"
 }

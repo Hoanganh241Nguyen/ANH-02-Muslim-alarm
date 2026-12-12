@@ -74,7 +74,7 @@ class _FeatureItem extends StatelessWidget {
               border: Border.all(color: gold, width: 1.5),
               color: Colors.white.withValues(alpha: .06),
             ),
-            child: Icon(icon, color: gold, size: 21),
+            child: AppIcon(icon, color: gold, size: 21),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -166,7 +166,7 @@ class _SelectableRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            AppIcon(
               selected ? AppIcons.checkCircle : AppIcons.radioButtonOff,
               color: selected
                   ? AppColors.softGold

@@ -2,11 +2,14 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+
+import '../../../../core/widgets/invite_friends_sheet.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/widgets/points_celebration.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/premium_service.dart';
@@ -22,7 +25,20 @@ import '../../../../language/generated/app_localizations.dart';
 import '../../../shop/presentation/pages/shop_page.dart';
 import '../../../qibla/presentation/widgets/compass_effects.dart';
 import '../../../tasbih/presentation/providers/tasbih_provider.dart';
+import '../../../../core/ads/prayer_screen_ads.dart';
+import '../../../azkar/presentation/pages/azkar_page.dart';
+import '../../../home/presentation/widgets/home_daily_toolkit.dart';
+import '../../../prayer_tracker/presentation/pages/prayer_tracker_page.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../widgets/daily_gift_card.dart';
+import '../widgets/prayer_periods_preview.dart';
+import '../widgets/skin_home_preview.dart';
+import '../../../../core/offline/offline_gate.dart';
+import '../../../../core/offline/offline_guard.dart';
+import '../../../../core/prayer_alarm/adhan_background.dart';
+import '../../../../core/prayer_alarm/prayer_alarm_model.dart';
+import '../../../../core/prayer_alarm/prayer_alarm_screen.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Pick an app skin or a tasbih bead. Unlocked items apply on tap; locked
 /// ones open a sheet with the ways to unlock them (progress, rewarded ad,
@@ -35,6 +51,9 @@ class SkinPage extends StatefulWidget {
   final int initialTab;
 
   static const int compassTab = 3;
+
+  /// The adhan screen pictures: last, after the compasses when offered.
+  static int get adhanTab => SkinController.compassSkinsEnabled ? 4 : 3;
 
   static Future<void> open(BuildContext context, {int initialTab = 0}) {
     AnalyticsService().trackButtonTap('skins', 'open_tab_$initialTab');
@@ -58,11 +77,14 @@ class _SkinPageState extends State<SkinPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      OfflineGuard(feature: OfflineFeature.skins, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final accent = AppColors.softGold;
     final compasses = SkinController.compassSkinsEnabled;
-    final tabCount = compasses ? 4 : 3;
+    final tabCount = compasses ? 5 : 4;
     return DefaultTabController(
       length: tabCount,
       initialIndex: widget.initialTab.clamp(0, tabCount - 1),
@@ -81,11 +103,7 @@ class _SkinPageState extends State<SkinPage> {
                         title: l10n.skinsTitle,
                         titleColor: AppColors.darkText,
                         padding: EdgeInsets.zero,
-                        leading: AppTopBarIcon(
-                          icon: AppIcons.arrowBack,
-                          color: AppColors.darkText,
-                          onTap: () => Navigator.pop(context),
-                        ),
+                        leading: const AppBackButton(),
                       ),
                     ),
                     Container(
@@ -105,6 +123,7 @@ class _SkinPageState extends State<SkinPage> {
                             l10n.skinsTabBeads,
                             l10n.skinsTabFrames,
                             if (compasses) l10n.skinsTabCompass,
+                            l10n.skinsTabAdhan,
                           ];
                           final fontSize = _sharedTabFontSize(
                             context,
@@ -143,6 +162,7 @@ class _SkinPageState extends State<SkinPage> {
                           const _BeadsTab(),
                           const _FramesTab(),
                           if (compasses) const _CompassTab(),
+                          const _AdhanTab(),
                         ],
                       ),
                     ),
@@ -263,12 +283,13 @@ class _SkinsTab extends StatelessWidget {
     _showUnlockSheet(
       context,
       title: skinName(l10n, skin),
-      preview: SizedBox(
-        width: 100,
-        height: 182,
-        child: _SkinPreview(skin: _previewSkin(skin)),
-      ),
+      preview: SizedBox(width: 100, height: 182, child: _skinPreview(skin)),
       analyticsId: 'skin_${skin.id}',
+      // Premium-only skins open with Premium alone (no ad trial).
+      allowAd: !skin.premiumOnly,
+      note: skin.id == SkinController.ramadanId
+          ? l10n.skinRamadanPremiumNote
+          : null,
       onUnlocked: () {
         controller.startTrial(skin.id);
         controller.select(skin);
@@ -282,14 +303,11 @@ class _SkinsTab extends StatelessWidget {
   }
 }
 
-/// What a skin's preview paints: for the prayer-time skin, the skin of the
-/// prayer period now.
-AppSkin _previewSkin(AppSkin skin) => skin.followsPrayerTimes
-    ? SkinController.periodSkinAt(
-        DateTime.now(),
-        SkinController.prayerTimes?.call(),
-      )
-    : skin;
+/// A skin's preview: the prayer-time skin shows its four periods side by
+/// side, so it reads as a theme that changes through the day.
+Widget _skinPreview(AppSkin skin) => skin.followsPrayerTimes
+    ? const PrayerPeriodsPreview()
+    : _SkinPreview(skin: skin);
 
 String skinName(AppLocalizations l10n, AppSkin skin) => switch (skin.id) {
   'desert' => l10n.skinDesert,
@@ -302,6 +320,12 @@ String skinName(AppLocalizations l10n, AppSkin skin) => switch (skin.id) {
   'prayer_time' => l10n.skinPrayerTime,
   _ => l10n.skinEmerald,
 };
+
+/// "Free now" during Ramadan, "free all month of Ramadan" the rest of the
+/// year.
+String _ramadanFreeText(AppLocalizations l10n) => SkinController.isRamadanNow
+    ? l10n.skinRamadanFreeNow
+    : l10n.skinRamadanFreeLine;
 
 String _skinDescription(AppLocalizations l10n, AppSkin skin) =>
     switch (skin.id) {
@@ -357,7 +381,7 @@ class _SkinCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    _SkinPreview(skin: _previewSkin(skin)),
+                    _skinPreview(skin),
                     if (!unlocked)
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
@@ -369,7 +393,7 @@ class _SkinCard extends StatelessWidget {
                               backgroundColor: Colors.black.withValues(
                                 alpha: .55,
                               ),
-                              child: Icon(
+                              child: AppIcon(
                                 skin.premiumOnly
                                     ? Icons.workspace_premium_rounded
                                     : Icons.lock_rounded,
@@ -385,6 +409,32 @@ class _SkinCard extends StatelessWidget {
                       top: 8,
                       left: 8,
                       child: _TierBadge(tier: skin.tier),
+                    ),
+                    Positioned(
+                      bottom: 8,
+                      right: 8,
+                      child: _PreviewButton(
+                        onTap: () => _showItemPreview(
+                          context,
+                          title: skinName(l10n, skin),
+                          note: skin.id == SkinController.ramadanId
+                              ? _ramadanFreeText(l10n)
+                              : null,
+                          unlocked: unlocked,
+                          onUse: onTap,
+                          // The Home screen in this skin's colors.
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(24),
+                            child: SizedBox(
+                              width: 320,
+                              height: 640,
+                              child: FittedBox(
+                                child: SkinHomePreview(skin: skin),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                     if (skin.followsPrayerTimes)
                       Positioned(
@@ -407,16 +457,30 @@ class _SkinCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              Text(
-                _skinDescription(l10n, skin),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppColors.darkSecondaryText,
-                  fontSize: 11.5,
-                  height: 1.3,
+              // The Ramadan skin says plainly that it is free all month.
+              if (skin.id == SkinController.ramadanId)
+                Text(
+                  _ramadanFreeText(l10n),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.hasanatGold,
+                    fontSize: 11.5,
+                    height: 1.3,
+                    fontWeight: FontWeight.w800,
+                  ),
+                )
+              else
+                Text(
+                  _skinDescription(l10n, skin),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.darkSecondaryText,
+                    fontSize: 11.5,
+                    height: 1.3,
+                  ),
                 ),
-              ),
               const SizedBox(height: 8),
               _StatusPill(
                 selected: selected,
@@ -735,8 +799,32 @@ class _BeadCard extends StatelessWidget {
                       opacity: AlwaysStoppedAnimation(unlocked ? 1 : .45),
                       filterQuality: FilterQuality.medium,
                     ),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: _PreviewButton(
+                        small: true,
+                        onTap: () => _showItemPreview(
+                          context,
+                          title: shape.localizedName(l10n),
+                          unlocked: unlocked,
+                          onUse: onTap,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Image.asset(
+                                shape.imageAsset,
+                                width: 220,
+                                height: 220,
+                              ),
+                              _BeadShowcase(shape: shape),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                     if (!unlocked)
-                      Icon(
+                      AppIcon(
                         shape.premiumOnly
                             ? Icons.workspace_premium_rounded
                             : Icons.lock_rounded,
@@ -798,7 +886,7 @@ class _ProgressChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: AppColors.softGold),
+            AppIcon(icon, size: 16, color: AppColors.softGold),
             const SizedBox(width: 6),
             Text(
               text,
@@ -910,7 +998,7 @@ class _StatusPill extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: compact ? 12 : 14, color: fg),
+            AppIcon(icon, size: compact ? 12 : 14, color: fg),
             const SizedBox(width: 4),
           ],
           Flexible(
@@ -988,15 +1076,20 @@ void _showUnlockSheet(
   required VoidCallback onUnlocked,
   int? pointsCost,
   Future<void> Function()? onRedeemed,
+  bool allowAd = true,
+  String? note,
 }) {
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final navigator = Navigator.of(context);
+  // Inner builders below shadow `context` with the sheet's own.
+  final pageContext = context;
   final points = RewardPointsService.instance;
   // The rewarded ad loads when someone opens a locked item, not when the
   // page opens: most visits never watch one, and an ad loaded and not
   // shown lowers the show rate. It is usually ready by the time they tap.
-  if (AdsService.instance.rewardedSkinEnabled) {
+  final adShown = allowAd && AdsService.instance.rewardedSkinEnabled;
+  if (adShown) {
     unawaited(AdsService.instance.loadRewarded(RewardedPlacement.skin));
   }
   showModalBottomSheet<void>(
@@ -1023,8 +1116,12 @@ void _showUnlockSheet(
                   fontWeight: FontWeight.w900,
                 ),
               ),
+              if (note != null) ...[
+                const SizedBox(height: 6),
+                _NoteChip(text: note),
+              ],
               const SizedBox(height: 16),
-              if (AdsService.instance.rewardedSkinEnabled) ...[
+              if (adShown) ...[
                 StatefulBuilder(
                   builder: (context, setButtonState) => FilledButton.icon(
                     style: FilledButton.styleFrom(
@@ -1038,7 +1135,7 @@ void _showUnlockSheet(
                             dimension: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(AppIcons.playCircleFill),
+                        : const AppIcon(AppIcons.playCircleFill),
                     label: Text(_watchAdLabel(l10n)),
                     onPressed: waitingForAd
                         ? null
@@ -1084,7 +1181,7 @@ void _showUnlockSheet(
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      icon: Icon(
+                      icon: AppIcon(
                         enough ? Icons.stars_rounded : Icons.checklist_rounded,
                       ),
                       label: Text(
@@ -1099,7 +1196,10 @@ void _showUnlockSheet(
                             'skins',
                             'points_tasks_$analyticsId',
                           );
-                          _showTasksSheet(sheetContext);
+                          // One sheet at a time: tasks replace this one
+                          // rather than stacking over it.
+                          Navigator.of(sheetContext).pop();
+                          if (pageContext.mounted) _showTasksSheet(pageContext);
                           return;
                         }
                         if (!points.spend(pointsCost, item: analyticsId)) {
@@ -1129,7 +1229,7 @@ void _showUnlockSheet(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                icon: const Icon(Icons.workspace_premium_rounded),
+                icon: const AppIcon(Icons.workspace_premium_rounded),
                 label: Text(l10n.skinGetPremium),
                 onPressed: () {
                   AnalyticsService().trackButtonTap(
@@ -1168,10 +1268,12 @@ class _PointsBar extends StatelessWidget {
       builder: (context, _) {
         // Premium already owns everything: no points to earn for.
         if (SkinController.instance.isPremium) return const SizedBox.shrink();
-        final left = [
-          for (final t in DailyTask.values)
-            if (_taskVisible(t) && !points.isDone(t)) t,
-        ].length;
+        final left =
+            (points.dailyGiftReady ? 1 : 0) +
+            [
+              for (final t in DailyTask.values)
+                if (_taskVisible(t) && !points.isDone(t)) t,
+            ].length;
         return Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
           child: Material(
@@ -1193,14 +1295,20 @@ class _PointsBar extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.stars_rounded, color: AppColors.softGold),
+                    AppIcon(Icons.stars_rounded, color: AppColors.softGold),
                     const SizedBox(width: 8),
-                    Text(
-                      l10n.pointsBalance(points.balance),
-                      style: TextStyle(
-                        color: AppColors.softGold,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w900,
+                    // Counts up to a new balance so a gain is seen.
+                    TweenAnimationBuilder<int>(
+                      tween: IntTween(end: points.balance),
+                      duration: const Duration(milliseconds: 900),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, value, _) => Text(
+                        l10n.pointsBalance(value),
+                        style: TextStyle(
+                          color: AppColors.softGold,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -1250,18 +1358,15 @@ class _PointsBar extends StatelessWidget {
   }
 }
 
-/// The ad task shows only while rewarded skin ads are on and Remote Config
-/// allows some a day.
-bool _taskVisible(DailyTask task) =>
-    task != DailyTask.watchAd ||
-    (AdsService.instance.rewardedSkinEnabled &&
-        RewardPointsService.adTasksPerDay > 0);
+/// The gift wheel takes the place of the ad task.
+bool _taskVisible(DailyTask task) => task != DailyTask.watchAd;
 
 String _taskLabel(AppLocalizations l10n, DailyTask task) => switch (task) {
   DailyTask.prayers => l10n.pointsTaskPrayers,
   DailyTask.quran => l10n.pointsTaskQuran,
   DailyTask.tasbih => l10n.pointsTaskTasbih,
   DailyTask.azkar => l10n.pointsTaskAzkar,
+  DailyTask.invite => l10n.pointsTaskInvite,
   DailyTask.watchAd => l10n.pointsTaskWatchAd(
     RewardPointsService.instance.adsToday.clamp(
       0,
@@ -1276,6 +1381,7 @@ String _taskLabel(AppLocalizations l10n, DailyTask task) => switch (task) {
 void _showTasksSheet(BuildContext context) {
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
   final points = RewardPointsService.instance;
   if (_taskVisible(DailyTask.watchAd) && points.adsLeftToday > 0) {
     unawaited(AdsService.instance.loadRewarded(RewardedPlacement.skin));
@@ -1288,139 +1394,153 @@ void _showTasksSheet(BuildContext context) {
       var waitingForAd = false;
       // A toast would sit behind this sheet: say it in the sheet instead.
       var adNotReady = false;
+      late StateSetter setSheetState;
+      Future<void> watchAd() async {
+        AnalyticsService().trackButtonTap('skins', 'points_ad');
+        setSheetState(() => adNotReady = false);
+        final shown = await _showRewardedAd(
+          messenger,
+          l10n,
+          toastIfNotShown: false,
+          onWaiting: (waiting) {
+            if (sheetContext.mounted) {
+              setSheetState(() => waitingForAd = waiting);
+            }
+          },
+          onEarned: () {
+            if (points.complete(DailyTask.watchAd)) {
+              showPointsCelebration(
+                sheetContext.mounted ? sheetContext : navigator.context,
+                points: DailyTask.watchAd.points,
+                balance: points.balance,
+              );
+            }
+            // Next one ready for the
+            // next tap.
+            if (points.adsLeftToday > 0) {
+              unawaited(
+                AdsService.instance.loadRewarded(RewardedPlacement.skin),
+              );
+            }
+          },
+        );
+        if (!shown && sheetContext.mounted) {
+          setSheetState(() => adNotReady = true);
+        }
+      }
+
       return SafeArea(
         child: StatefulBuilder(
-          builder: (context, setSheetState) => ListenableBuilder(
-            listenable: points,
-            builder: (context, _) => SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.pointsTasksTitle,
-                          style: TextStyle(
-                            color: AppColors.darkText,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
+          builder: (context, setState) {
+            setSheetState = setState;
+            return ListenableBuilder(
+              listenable: points,
+              builder: (context, _) => SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.pointsTasksTitle,
+                            style: TextStyle(
+                              color: AppColors.darkText,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                            ),
                           ),
                         ),
-                      ),
-                      Icon(Icons.stars_rounded, color: AppColors.softGold),
-                      const SizedBox(width: 4),
-                      Text(
-                        l10n.pointsBalance(points.balance),
-                        style: TextStyle(
-                          color: AppColors.softGold,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w900,
+                        AppIcon(Icons.stars_rounded, color: AppColors.softGold),
+                        const SizedBox(width: 4),
+                        // Counts up to a new balance so a gain is seen.
+                        TweenAnimationBuilder<int>(
+                          tween: IntTween(end: points.balance),
+                          duration: const Duration(milliseconds: 900),
+                          curve: Curves.easeOutCubic,
+                          builder: (context, value, _) => Text(
+                            l10n.pointsBalance(value),
+                            style: TextStyle(
+                              color: AppColors.softGold,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.pointsTasksSubtitle,
-                    style: TextStyle(
-                      color: AppColors.darkSecondaryText,
-                      fontSize: 13,
+                      ],
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  for (final task in DailyTask.values)
-                    if (_taskVisible(task))
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: _TaskRow(
-                          label: _taskLabel(l10n, task),
-                          points: task.points,
-                          done: points.isDone(task),
-                          action:
-                              task == DailyTask.watchAd && !points.isDone(task)
-                              ? IconButton.filled(
-                                  onPressed: waitingForAd
-                                      ? null
-                                      : () async {
-                                          AnalyticsService().trackButtonTap(
-                                            'skins',
-                                            'points_ad',
-                                          );
-                                          setSheetState(
-                                            () => adNotReady = false,
-                                          );
-                                          final shown = await _showRewardedAd(
-                                            messenger,
-                                            l10n,
-                                            toastIfNotShown: false,
-                                            onWaiting: (waiting) {
-                                              if (sheetContext.mounted) {
-                                                setSheetState(
-                                                  () => waitingForAd = waiting,
-                                                );
-                                              }
-                                            },
-                                            onEarned: () {
-                                              if (points.complete(
-                                                DailyTask.watchAd,
-                                              )) {
-                                                messenger.showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      l10n.pointsEarnedToast(
-                                                        DailyTask
-                                                            .watchAd
-                                                            .points,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                );
-                                              }
-                                              // Next one ready for the
-                                              // next tap.
-                                              if (points.adsLeftToday > 0) {
-                                                unawaited(
-                                                  AdsService.instance
-                                                      .loadRewarded(
-                                                        RewardedPlacement.skin,
-                                                      ),
-                                                );
-                                              }
-                                            },
-                                          );
-                                          if (!shown && sheetContext.mounted) {
-                                            setSheetState(
-                                              () => adNotReady = true,
-                                            );
-                                          }
-                                        },
-                                  icon: waitingForAd
-                                      ? const SizedBox.square(
-                                          dimension: 18,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                          ),
-                                        )
-                                      : const Icon(AppIcons.playCircleFill),
-                                )
-                              : null,
-                        ),
-                      ),
-                  if (adNotReady)
+                    const SizedBox(height: 4),
                     Text(
-                      l10n.skinAdNotReady,
+                      l10n.pointsTasksSubtitle,
                       style: TextStyle(
                         color: AppColors.darkSecondaryText,
                         fontSize: 13,
                       ),
                     ),
-                ],
+                    const SizedBox(height: 12),
+                    DailyGiftCard(
+                      onClaim: () {
+                        AnalyticsService().trackButtonTap(
+                          'skins',
+                          'daily_gift',
+                        );
+                        final gift = points.claimDailyGift();
+                        if (gift == 0) return;
+                        showPointsCelebration(
+                          sheetContext,
+                          points: gift,
+                          balance: points.balance,
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    for (final task in DailyTask.values)
+                      if (_taskVisible(task))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: _TaskRow(
+                            label: _taskLabel(l10n, task),
+                            points: task.points,
+                            done: points.isDone(task),
+                            onTap: points.isDone(task)
+                                ? null
+                                : task == DailyTask.watchAd
+                                ? (waitingForAd ? null : watchAd)
+                                : () {
+                                    AnalyticsService().trackButtonTap(
+                                      'skins',
+                                      'points_task_${task.name}',
+                                    );
+                                    Navigator.of(sheetContext).pop();
+                                    unawaited(
+                                      _openTask(navigator.context, task),
+                                    );
+                                  },
+                            highlight:
+                                task == DailyTask.watchAd &&
+                                !points.isDone(task),
+                            action:
+                                task == DailyTask.watchAd &&
+                                    !points.isDone(task)
+                                ? _AdPlayBadge(waiting: waitingForAd)
+                                : null,
+                          ),
+                        ),
+                    if (adNotReady)
+                      Text(
+                        l10n.skinAdNotReady,
+                        style: TextStyle(
+                          color: AppColors.darkSecondaryText,
+                          fontSize: 13,
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       );
     },
@@ -1433,6 +1553,8 @@ class _TaskRow extends StatelessWidget {
     required this.points,
     required this.done,
     this.action,
+    this.onTap,
+    this.highlight = false,
   });
 
   final String label;
@@ -1440,25 +1562,68 @@ class _TaskRow extends StatelessWidget {
   final bool done;
   final Widget? action;
 
+  /// The ad task, done right here: gold card with a glow so it stands out.
+  final bool highlight;
+
+  /// Opens the screen where this task is done; null when it can't be.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final accent = AppColors.softGold;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+    final row = Ink(
+      padding: EdgeInsets.fromLTRB(
+        12,
+        highlight ? 12 : 10,
+        10,
+        highlight ? 12 : 10,
+      ),
       decoration: BoxDecoration(
-        color: AppColors.darkCard.withValues(alpha: .86),
+        color: highlight ? null : AppColors.darkCard.withValues(alpha: .86),
+        gradient: highlight
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.alphaBlend(
+                    accent.withValues(alpha: .32),
+                    AppColors.darkCard,
+                  ),
+                  Color.alphaBlend(
+                    accent.withValues(alpha: .1),
+                    AppColors.darkCard,
+                  ),
+                ],
+              )
+            : null,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: done
+          width: highlight ? 1.5 : 1,
+          color: highlight
+              ? accent.withValues(alpha: .9)
+              : done
               ? accent.withValues(alpha: .5)
               : accent.withValues(alpha: .15),
         ),
+        boxShadow: highlight
+            ? [
+                BoxShadow(
+                  color: accent.withValues(alpha: .35),
+                  blurRadius: 16,
+                  spreadRadius: -2,
+                ),
+              ]
+            : null,
       ),
       child: Row(
         children: [
-          Icon(
-            done ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
-            color: done ? accent : AppColors.darkSecondaryText,
+          AppIcon(
+            highlight
+                ? Icons.ondemand_video_rounded
+                : done
+                ? Icons.check_circle_rounded
+                : Icons.radio_button_unchecked,
+            color: done || highlight ? accent : AppColors.darkSecondaryText,
             size: 22,
           ),
           const SizedBox(width: 10),
@@ -1484,6 +1649,134 @@ class _TaskRow extends StatelessWidget {
             ),
           ),
           if (action != null) ...[const SizedBox(width: 6), action!],
+          if (onTap != null && action == null) ...[
+            const SizedBox(width: 2),
+            AppIcon(
+              Icons.chevron_right_rounded,
+              color: AppColors.darkSecondaryText,
+              size: 22,
+            ),
+          ],
+        ],
+      ),
+    );
+    if (onTap == null) return row;
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: row,
+      ),
+    );
+  }
+}
+
+/// Opens the screen where [task] is done, the same way home opens it.
+Future<void> _openTask(BuildContext context, DailyTask task) async {
+  switch (task) {
+    case DailyTask.quran:
+      await HomeDailyToolkit.openQuran(context, from: 'skins');
+    case DailyTask.tasbih:
+      await HomeDailyToolkit.openTasbih(context, from: 'skins');
+    case DailyTask.prayers:
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const PrayerScreenAds(
+            nativeType: ScreenAds.pray,
+            bannerType: ScreenAds.pray,
+            child: PrayerTrackerPage(),
+          ),
+        ),
+      );
+    case DailyTask.azkar:
+      AdsService.instance.warmInterstitial(InterTrigger.toolExit);
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const PrayerScreenAds(
+            nativeType: ScreenAds.azkarListCollap,
+            bannerType: ScreenAds.feature,
+            child: AzkarPage(),
+          ),
+        ),
+      );
+    case DailyTask.invite:
+      await showInviteFriendsSheet(context, from: 'skins');
+    case DailyTask.watchAd:
+      break;
+  }
+}
+
+/// Gold play disc on the ad task (the whole row is the button).
+class _AdPlayBadge extends StatelessWidget {
+  const _AdPlayBadge({required this.waiting});
+
+  final bool waiting;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = AppColors.softGold;
+    return Container(
+      width: 40,
+      height: 40,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: accent,
+        boxShadow: [
+          BoxShadow(color: accent.withValues(alpha: .5), blurRadius: 10),
+        ],
+      ),
+      child: waiting
+          ? SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColors.darkBackground,
+              ),
+            )
+          : AppIcon(
+              Icons.play_arrow_rounded,
+              color: AppColors.darkBackground,
+              size: 26,
+            ),
+    );
+  }
+}
+
+/// One line under the title of the unlock sheet, e.g. how a Premium-only
+/// skin can also be had for free.
+class _NoteChip extends StatelessWidget {
+  const _NoteChip({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final gold = AppColors.hasanatGold;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: gold.withValues(alpha: .14),
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: gold.withValues(alpha: .5)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppIcon(Icons.workspace_premium_rounded, size: 16, color: gold),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.darkText,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -1507,7 +1800,7 @@ class _LiveBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
+          AppIcon(
             Icons.schedule_rounded,
             size: 11,
             color: AppColors.darkBackground,
@@ -1623,7 +1916,7 @@ class _FramesTab extends StatelessWidget {
                               ),
                             ),
                             if (i == selected)
-                              Icon(
+                              AppIcon(
                                 Icons.check_circle_rounded,
                                 color: accent,
                                 size: 20,
@@ -1642,8 +1935,7 @@ class _FramesTab extends StatelessWidget {
   }
 }
 
-// The rewarded trial length follows Remote Config (rewarded_skin_trial_hours),
-// so the labels say it in days when it is whole days, else in hours.
+// The labels say the rewarded trial length in days when it is whole days, else in hours.
 String _watchAdLabel(AppLocalizations l10n) {
   final hours = SkinController.trialDuration.inHours;
   return hours > 0 && hours % 24 == 0
@@ -1854,7 +2146,7 @@ class _CompassCard extends StatelessWidget {
               Align(
                 alignment: Alignment.topLeft,
                 child: tier == null
-                    ? Icon(
+                    ? AppIcon(
                         Icons.palette_outlined,
                         size: 18,
                         color: accent.withValues(alpha: .8),
@@ -1873,11 +2165,29 @@ class _CompassCard extends StatelessWidget {
                           child: CompassFace(theme: theme, size: size),
                         ),
                         if (!unlocked)
-                          const Icon(
+                          const AppIcon(
                             Icons.lock_rounded,
                             color: Colors.white,
                             size: 28,
                           ),
+                        Positioned(
+                          bottom: 0,
+                          right: 0,
+                          child: _PreviewButton(
+                            small: true,
+                            onTap: () => _showItemPreview(
+                              context,
+                              title: name,
+                              unlocked: unlocked,
+                              onUse: onTap,
+                              child: CompassFace(
+                                theme: theme,
+                                size: 280,
+                                animate: true,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     );
                   },
@@ -1907,4 +2217,367 @@ class _CompassCard extends StatelessWidget {
       ),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// Adhan screen pictures
+
+/// Opens the locked adhan picture [asset] (ad trial, points or Premium) and
+/// picks it, for [prayer] only when given.
+void showAdhanUnlockSheet(
+  BuildContext context,
+  String asset, {
+  String? prayer,
+  required VoidCallback onOpened,
+}) {
+  final controller = SkinController.instance;
+  final name = asset.split('/').last.split('.').first;
+  _showUnlockSheet(
+    context,
+    title: AppLocalizations.of(context).adhanBackgroundTitle,
+    preview: ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: Image(
+        image: ResizeImage(AssetImage(asset), width: 300),
+        width: 120,
+        height: 213,
+        fit: BoxFit.cover,
+      ),
+    ),
+    analyticsId: 'adhan_$name',
+    onUnlocked: () async {
+      await controller.trialAdhan(asset, prayer: prayer);
+      onOpened();
+    },
+    pointsCost: AdhanBackground.locked[asset]?.points,
+    onRedeemed: () async {
+      await controller.ownAdhan(asset, prayer: prayer);
+      onOpened();
+    },
+  );
+}
+
+class _AdhanTab extends StatefulWidget {
+  const _AdhanTab();
+
+  @override
+  State<_AdhanTab> createState() => _AdhanTabState();
+}
+
+class _AdhanTabState extends State<_AdhanTab> {
+  late String _selected = AdhanBackground.current();
+
+  Future<void> _onTap(String asset) async {
+    final controller = SkinController.instance;
+    final name = asset.split('/').last.split('.').first;
+    if (controller.isAdhanUnlocked(asset)) {
+      AnalyticsService().trackButtonTap('skins', 'adhan_$name');
+      setState(() => _selected = asset);
+      await AdhanBackground.select(asset);
+      return;
+    }
+    showAdhanUnlockSheet(
+      context,
+      asset,
+      onOpened: () {
+        if (mounted) setState(() => _selected = asset);
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = SkinController.instance;
+    final l10n = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: Listenable.merge([controller, RewardPointsService.instance]),
+      builder: (context, _) {
+        // A trial that ran out falls back to the default picture.
+        final selected = AdhanBackground.isUnlocked(_selected)
+            ? _selected
+            : AdhanBackground.current();
+        return Stack(
+          children: [
+            CustomScrollView(
+              slivers: [
+                const SliverToBoxAdapter(child: _PointsBar()),
+                SliverToBoxAdapter(
+                  child: _ProgressChip(
+                    icon: Icons.wallpaper_rounded,
+                    text: l10n.adhanBackgroundSubtitle,
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverGrid(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 10,
+                          childAspectRatio: .5,
+                        ),
+                    delegate: SliverChildBuilderDelegate((context, i) {
+                      final asset = AdhanBackground.options[i];
+                      return _AdhanCard(
+                        asset: asset,
+                        tier: AdhanBackground.locked[asset]?.tier,
+                        unlocked: controller.isAdhanUnlocked(asset),
+                        selected: asset == selected,
+                        trialLeft: controller.isAdhanOwned(asset)
+                            ? null
+                            : controller.trialLeft(
+                                AdhanBackground.trialKey(asset),
+                              ),
+                        onTap: () => _onTap(asset),
+                      );
+                    }, childCount: AdhanBackground.options.length),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _AdhanCard extends StatelessWidget {
+  const _AdhanCard({
+    required this.asset,
+    required this.unlocked,
+    required this.selected,
+    required this.onTap,
+    this.tier,
+    this.trialLeft,
+  });
+
+  final String asset;
+  final bool unlocked;
+  final bool selected;
+  final VoidCallback onTap;
+
+  /// Null for free pictures.
+  final int? tier;
+  final Duration? trialLeft;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = AppColors.softGold;
+    return Material(
+      color: AppColors.darkCard.withValues(alpha: .86),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: selected ? accent : accent.withValues(alpha: .14),
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: Column(
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(11),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Opacity(
+                        opacity: unlocked ? 1 : .55,
+                        child: Image(
+                          image: ResizeImage(AssetImage(asset), width: 300),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      if (tier != null)
+                        Positioned(
+                          top: 6,
+                          left: 6,
+                          child: _TierBadge(tier: tier!, small: true),
+                        ),
+                      if (!unlocked)
+                        const Center(
+                          child: AppIcon(
+                            Icons.lock_rounded,
+                            color: Colors.white,
+                            size: 28,
+                          ),
+                        ),
+                      Positioned(
+                        bottom: 6,
+                        right: 6,
+                        child: _PreviewButton(
+                          small: true,
+                          onTap: () => previewAdhan(context, asset),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 5),
+              _StatusPill(
+                selected: selected,
+                unlocked: unlocked,
+                compact: true,
+                trialLeft: trialLeft,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The adhan screen as it will look with [asset] (the chosen picture when
+/// null): silent, every button just closes it. Works for locked pictures.
+/// The adhan screen as [prayer] shows it, without sound or ads.
+void previewAdhan(
+  BuildContext context,
+  String? asset, {
+  String prayer = 'Maghrib',
+  String? prayerLocalized,
+  DateTime? at,
+}) {
+  final name = asset?.split('/').last.split('.').first ?? 'selected';
+  AnalyticsService().trackButtonTap('skins', 'adhan_preview_$name');
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => PrayerAlarmScreen(
+        preview: true,
+        background: asset,
+        alarm: PrayerAlarmModel(
+          id: 0,
+          prayerName: prayer,
+          prayerNameLocalized:
+              prayerLocalized ?? PrayerAlarmModel.localizedName(prayer),
+          scheduledTime: at ?? DateTime.now(),
+          quote: AppLocalizations.of(context).adhanPreviewQuote,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Eye button on a theme item: a look at it, locked or not.
+class _PreviewButton extends StatelessWidget {
+  const _PreviewButton({required this.onTap, this.small = false});
+
+  final VoidCallback onTap;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = small ? 30.0 : 36.0;
+    return Material(
+      color: Colors.black.withValues(alpha: .55),
+      shape: CircleBorder(
+        side: BorderSide(color: AppColors.softGold.withValues(alpha: .5)),
+      ),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: size,
+          child: AppIcon(
+            Icons.visibility_rounded,
+            size: small ? 16 : 19,
+            color: AppColors.softGold,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A large look at a theme item, with the way to use it (or unlock it).
+void _showItemPreview(
+  BuildContext context, {
+  required String title,
+  required Widget child,
+  required bool unlocked,
+  required VoidCallback onUse,
+  String? note,
+}) {
+  AnalyticsService().trackButtonTap('skins', 'preview_item');
+  final l10n = AppLocalizations.of(context);
+  showDialog<void>(
+    context: context,
+    barrierColor: Colors.black.withValues(alpha: .8),
+    builder: (dialogContext) => Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              icon: const AppIcon(Icons.close_rounded, color: Colors.white),
+            ),
+          ),
+          Flexible(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * .6,
+              ),
+              child: FittedBox(child: SizedBox(width: 320, child: child)),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.darkText,
+              fontSize: 20,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          if (note != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              note,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.hasanatGold,
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(50),
+                backgroundColor: AppColors.softGold,
+                foregroundColor: AppColors.darkBackground,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: AppIcon(
+                unlocked ? Icons.check_rounded : Icons.lock_open_rounded,
+              ),
+              label: Text(unlocked ? l10n.skinApply : l10n.skinUnlockButton),
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                onUse();
+              },
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

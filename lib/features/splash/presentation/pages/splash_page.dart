@@ -6,11 +6,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:just_audio/just_audio.dart';
+import '../../../../core/ads/ad_events.dart';
 import '../../../../core/ads/ad_policy.dart';
+import '../../../../core/ads/ad_preloader.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/base_banner_ad.dart';
 import '../../../../core/ads/native_fullscreen_ad_page.dart';
 import '../../../../core/ads/ads_service.dart';
+import '../../../../core/ads/home_native_overlay.dart';
 import '../../../../core/prayer_alarm/alarm_launch_gate.dart';
 import '../../../../core/services/onboarding_funnel.dart';
 import '../../../../language/generated/app_localizations.dart';
@@ -39,9 +42,7 @@ class _SplashPageState extends State<SplashPage>
   static const _minimumSplashDuration = Duration(milliseconds: 2200);
   // With the splash banner on, the splash stays until the banner has been on
   // screen for [_bannerVisibleDuration], but never past this.
-  // Remote Config `splash_max_duration_ms` (default 4 s).
-  static Duration get _maximumSplashDuration =>
-      Duration(milliseconds: sl<RemoteConfigService>().splashMaxDurationMs);
+  static const _maximumSplashDuration = RemoteConfigService.splashMaxDuration;
   static const _bannerVisibleDuration = Duration(seconds: 2);
   static const _fadeOutDuration = Duration(milliseconds: 420);
   static const _fadeOutSteps = 10;
@@ -234,11 +235,66 @@ class _SplashPageState extends State<SplashPage>
     if (mounted) {
       Widget nextScreen = const OnboardingGate();
 
-      // AdPolicy: `native_fullscreen_min_open_count` / `_max_per_day`, global
+      // AdPolicy: the native full screen's open count and daily cap, global
       // daily caps, no ad when
       // opened from a prayer notification, quiet window around prayers.
       // Never in the first-run flow: only once onboarding is done.
-      if (OnboardingGate.isCompleted(box) &&
+      // `splash_ad_format`: an app open ad instead of (or before) the
+      // native page. Shown over the next screen, so closing it lands there.
+      final rc = sl<RemoteConfigService>();
+      final format = rc.splashAdFormat;
+      final tryAppOpen =
+          OnboardingGate.isCompleted(box) &&
+          openCount >= RemoteConfigService.nativeFullscreenMinOpenCount &&
+          (format == 'app_open' || format == 'app_open_then_native');
+      var appOpenShown = false;
+      if (tryAppOpen) {
+        appOpenShown = await AdsService.instance.showAppOpenAtLaunch(
+          RemoteConfigService.splashAppOpenWait,
+        );
+        if (!mounted) return;
+      }
+
+      // After the splash (`inter_splash_on_off`): a full screen native on the
+      // very first launch, before onboarding; the interstitial on every
+      // later one, but not right after an app open ad.
+      final firstLaunch = openCount == 1;
+      if (firstLaunch) nextScreen = await _withFirstOpenNative(nextScreen);
+      if (!mounted) return;
+      var interShown = false;
+      if (!firstLaunch && !appOpenShown && format != 'app_open') {
+        interShown = await AdsService.instance.showSplashInter(
+          RemoteConfigService.interSplashWait,
+        );
+        if (!mounted) return;
+        // Home opens under it: its banner only, and the native once the
+        // user has stayed on Home `homeNativeAfterInter`, as
+        // after an interstitial on the way back from a tool.
+        if (interShown && OnboardingGate.isCompleted(box)) {
+          final gate = HomeNativeOverlay.interGate..holdWhileAdUp();
+          final showing = AdsService.instance.fullScreenShowing;
+          void onClosed() {
+            if (showing.value) return;
+            showing.removeListener(onClosed);
+            if (gate.skipNative && !gate.waiting) {
+              gate.onReturn(
+                interShown: true,
+                hold: RemoteConfigService.homeNativeAfterInter,
+              );
+            }
+          }
+
+          showing.addListener(onClosed);
+          onClosed();
+        }
+      } else {
+        AdsService.instance.releaseSplashInter();
+      }
+
+      if (!appOpenShown &&
+          !interShown &&
+          format != 'app_open' &&
+          OnboardingGate.isCompleted(box) &&
           AdsService.instance.interstitialSplashEnabled &&
           AdPolicy.instance.canShow(FullscreenAd.interSplash) &&
           sl<RemoteConfigService>().isNativeAdEnabled(
@@ -270,6 +326,36 @@ class _SplashPageState extends State<SplashPage>
       // top of the first screen, not under the splash's replacement.
       AlarmLaunchGate.instance.splashDone();
     }
+  }
+
+  /// [next] behind the first launch's full screen native, or [next] alone
+  /// when there is none to show.
+  Future<Widget> _withFirstOpenNative(Widget next) async {
+    const placement = 'native_first_open';
+    const kind = FullscreenAd.interAfterSplash;
+    final ads = AdsService.instance;
+    if (!ads.splashInterEnabled) return next;
+    final type = await AdPreloader.instance.firstOpenNative(
+      RemoteConfigService.interSplashWait,
+    );
+    // Asked after the wait: the adhan screen may have opened meanwhile.
+    final blocked = AdPolicy.instance.blockReason(kind);
+    AdEvents.opportunity(
+      format: 'native',
+      placement: placement,
+      result: type == null
+          ? 'not_loaded'
+          : blocked == null
+          ? 'shown'
+          : AdEvents.reasonCode(blocked),
+    );
+    if (type == null || blocked != null) return next;
+    return NativeFullscreenAdPage(
+      nextScreen: next,
+      type: type,
+      countedAs: kind,
+      buildBehind: false,
+    );
   }
 
   @override

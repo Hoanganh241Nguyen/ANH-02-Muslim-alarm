@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../language/generated/app_localizations.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 enum PurchaseResultKind { success, restored, failed }
 
@@ -219,7 +220,7 @@ class _PurchaseResultDialogState extends State<_PurchaseResultDialog>
               const SizedBox(height: 22),
               FilledButton.icon(
                 onPressed: () => _pop(PurchaseResultAction.primary),
-                icon: Icon(
+                icon: AppIcon(
                   _failed ? AppIcons.refresh : AppIcons.checkCircle,
                   size: 20,
                 ),
@@ -321,7 +322,7 @@ class _ResultBadge extends StatelessWidget {
                       ],
                     ),
                     child: failed
-                        ? Icon(
+                        ? AppIcon(
                             Icons.priority_high_rounded,
                             color: color,
                             size: 48,
@@ -475,7 +476,7 @@ class _PerksCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: color.withValues(alpha: .14),
                       ),
-                      child: Icon(perks[i].$1, color: color, size: 17),
+                      child: AppIcon(perks[i].$1, color: color, size: 17),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -490,7 +491,7 @@ class _PerksCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Icon(AppIcons.checkCircle, color: color, size: 19),
+                    AppIcon(AppIcons.checkCircle, color: color, size: 19),
                   ],
                 ),
               ),

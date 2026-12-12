@@ -53,7 +53,10 @@ object PrayerAlarmStore {
     fun wasRecentlyOpened(context: Context, id: Int, windowMillis: Long = 30_000L): Boolean {
         val openedAt = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getLong(openedKey(id), 0L)
-        return openedAt > 0L && System.currentTimeMillis() - openedAt <= windowMillis
+        // A time ahead of now (the clock was moved back) is not "recent": it would skip
+        // this alarm's broadcast, and with it the athan, until the clock catches up.
+        val age = System.currentTimeMillis() - openedAt
+        return openedAt > 0L && age in 0L..windowMillis
     }
 
     // ---- Handled / fired state -------------------------------------------------
@@ -65,6 +68,7 @@ object PrayerAlarmStore {
     private const val HANDLED_PREFIX = "handled_"
     private const val FIRED_PREFIX = "fired_"
     private const val VIBRATE_PREFIX = "vibrate_"
+    private const val KEY_PENDING_VIBRATE = "pending_vibrate_prayers"
     private const val STATE_TTL_MS = 3L * 24 * 60 * 60 * 1000
 
     /** An alarm counts as the same athan when it is for the same minute. */
@@ -92,6 +96,26 @@ object PrayerAlarmStore {
         } else {
             state(context).edit().remove(key).apply()
         }
+    }
+
+    /**
+     * "Vibrate only" was chosen from an athan for [prayerName]: remembered
+     * until the app reads it (takePendingVibrate) and saves it as that
+     * prayer's setting. Hive is the app's store, and it is not safe to write
+     * from here or from the alarm screen's own engine.
+     */
+    fun addPendingVibrate(context: Context, prayerName: String) {
+        val prefs = state(context)
+        val set = prefs.getStringSet(KEY_PENDING_VIBRATE, emptySet()).orEmpty().toMutableSet()
+        set.add(prayerName.lowercase())
+        prefs.edit().putStringSet(KEY_PENDING_VIBRATE, set).apply()
+    }
+
+    fun takePendingVibrate(context: Context): List<String> {
+        val prefs = state(context)
+        val set = prefs.getStringSet(KEY_PENDING_VIBRATE, emptySet()).orEmpty().toList()
+        if (set.isNotEmpty()) prefs.edit().remove(KEY_PENDING_VIBRATE).apply()
+        return set
     }
 
     fun isVibrateOnly(context: Context, scheduledTime: Long): Boolean =
@@ -161,18 +185,29 @@ object PrayerAlarmStore {
             .put("enabled", alarm.enabled)
             .put("body", alarm.body)
             .put("vibrateOnly", alarm.vibrateOnly)
+            .put("vibrate", alarm.vibrate)
+            .put("title", alarm.title)
+            .put("dismissLabel", alarm.dismissLabel)
+            .put("snoozeLabel", alarm.snoozeLabel)
+            .put("vibrateLabel", alarm.vibrateLabel)
 
     private fun fromJson(json: JSONObject): PrayerAlarmData =
         PrayerAlarmData(
             id = json.optInt("id", PrayerAlarmReceiver.DEFAULT_ID),
             prayerName = json.optString("prayerName", "Prayer"),
-            prayerNameLocalized = json.optString("prayerNameLocalized", "Giờ cầu nguyện"),
+            prayerNameLocalized = json.optString("prayerNameLocalized", "")
+                .ifEmpty { json.optString("prayerName", "Prayer") },
             scheduledTime = json.optLong("scheduledTime", System.currentTimeMillis()),
-            quote = json.optString("quote", "Hãy tạm dừng công việc và dành thời gian cho Allah."),
+            quote = json.optString("quote", ""),
             soundAsset = json.optString("soundAsset", "noti_adhan_al_afassi.mp3"),
             snoozeMinutes = json.optInt("snoozeMinutes", 10),
             enabled = json.optBoolean("enabled", true),
-            body = json.optString("body", "Đã đến giờ cầu nguyện"),
+            body = json.optString("body", ""),
             vibrateOnly = json.optBoolean("vibrateOnly", false),
+            vibrate = json.optBoolean("vibrate", true),
+            title = json.optString("title", ""),
+            dismissLabel = json.optString("dismissLabel", ""),
+            snoozeLabel = json.optString("snoozeLabel", ""),
+            vibrateLabel = json.optString("vibrateLabel", ""),
         )
 }

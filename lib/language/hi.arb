@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "गोपनीयता विकल्प",
   "privacyPolicy": "प्राइवेसी पॉलिसी",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "कैलिब्रेट हो रहा है… अपने फ़ोन को 8 के आकार में घुमाएँ",
   "exploreMore": "खोजें",
   "dailyToolkit": "दैनिक इस्लामी टूलकिट",
+  "toolkitMore": "और देखें",
   "namesOfAllah": "अल्लाह के 99 नाम",
   "asmaUlHusna": "अस्मा उल-हुस्ना",
   "searchNames": "नाम या अर्थ खोजें",
@@ -1309,6 +1311,8 @@
   "eventArafah": "अरफ़ा का दिन",
   "eventEidAlAdha": "ईद-उल-अज़हा",
   "hijriDateNote": "हिजरी तिथियाँ गणना से (उम्म अल-क़ुरा) निकाली जाती हैं और आपके स्थानीय चाँद दिखने से एक दिन का अंतर हो सकता है।",
+  "calendarHijri": "हिजरी",
+  "calendarGregorian": "ग्रेगोरियन",
   "holyMessageText1": "तुम में सबसे अच्छे वे हैं जिनका आचरण और चरित्र सबसे अच्छा है। (सहीह बुख़ारी)",
   "holyMessageText2": "अल्लाह तुम्हारी सूरतों और धन-संपत्ति को नहीं देखता, बल्कि वह तुम्हारे दिलों और तुम्हारे कर्मों को देखता है। (मुस्लिम)",
   "holyMessageText3": "अल्लाह को सबसे प्रिय कर्म वे हैं जो सबसे निरंतर हों, चाहे छोटे ही क्यों न हों। (बुख़ारी)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "सभी थीम और तस्बीह के मनके अनलॉक हो गए",
   "iapChooseTheme": "थीम चुनें",
   "hifzGuide": "याद करने के लिए यहाँ टैप करें: आयतें दोहराएँ और खुद को जाँचने के लिए टेक्स्ट छिपाएँ",
-  "gotIt": "समझ गया"
+  "gotIt": "समझ गया",
+  "alarmVibrateOnly": "इस नमाज़ के लिए सिर्फ़ वाइब्रेट",
+  "prayerAlertQuestion": "नमाज़ के समय की सूचना कैसे दें?",
+  "prayerAlertAdhan": "अज़ान",
+  "prayerAlertChangeLater": "आप होम पर हर नमाज़ के लिए इसे बदल सकते हैं।",
+  "inviteFriends": "दोस्तों को बुलाएँ",
+  "inviteFriendsSubtitle": "जिस दिन बुलाएँ, उस दिन {points} पॉइंट पाएँ",
+  "inviteSheetTitle": "दोस्तों को बुलाएँ, पॉइंट कमाएँ",
+  "inviteRewardYou": "आप, दिन में एक बार",
+  "inviteRewardFriend": "आपका दोस्त, इंस्टॉल करने पर",
+  "inviteDoneToday": "आज मिल गया, कल फिर आएँ",
+  "inviteSheetBody": "Quran Pro शेयर करें ताकि आपके दोस्तों की कोई नमाज़ न छूटे। पॉइंट से थीम और तस्बीह के दाने अनलॉक होते हैं।",
+  "inviteShareButton": "न्योता लिंक शेयर करें",
+  "inviteShareMessage": "अस्सलामु अलैकुम! मैं अज़ान, क़िबला और क़ुरआन के साथ नमाज़ के वक़्त के लिए Quran Pro इस्तेमाल करता हूँ। मेरे लिंक से इंस्टॉल करें और {points} मुफ़्त पॉइंट पाएँ: {link}",
+  "inviteWelcomeTitle": "आपके दोस्त की ओर से स्वागत तोहफ़ा",
+  "pointsTaskInvite": "एक दोस्त को बुलाएँ",
+  "appNewsSetting": "ऐप समाचार",
+  "appNewsSettingSubtitle": "ऐप अपडेट और कभी-कभार रिमाइंडर"
 }

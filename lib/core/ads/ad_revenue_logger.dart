@@ -4,8 +4,8 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '../../injection_container.dart';
 import '../services/remote_config_service.dart';
+import '../services/ua_events.dart';
 
 /// Impression-level ad revenue (AdMob paid events) sent to Firebase, so ad
 /// LTV can be measured per user / country / install cohort and imported into
@@ -13,8 +13,8 @@ import '../services/remote_config_service.dart';
 ///
 /// Always logs the custom event `ad_revenue`. It never collides with the
 /// `ad_impression` event Firebase logs on its own once AdMob is linked to
-/// the Firebase project. If AdMob is NOT linked, turn on the Remote Config
-/// switch `log_ad_impression_manual` to also send the standard
+/// the Firebase project. If AdMob is NOT linked, set
+/// [RemoteConfigService.logAdImpressionManual] to also send the standard
 /// `ad_impression` (do not turn it on with linking, or revenue doubles).
 class AdRevenueLogger {
   AdRevenueLogger._();
@@ -71,6 +71,7 @@ class AdRevenueLogger {
           )
           .catchError((Object _) {}),
     );
+    unawaited(UaEvents.instance.addAdRevenue(value, _tiers));
     if (_manualAdImpression) {
       unawaited(
         analytics
@@ -87,11 +88,7 @@ class AdRevenueLogger {
     }
   }
 
-  static bool get _manualAdImpression {
-    try {
-      return sl<RemoteConfigService>().logAdImpressionManual;
-    } catch (_) {
-      return false;
-    }
-  }
+  static const _tiers = RemoteConfigService.adRevenueTiers;
+
+  static const _manualAdImpression = RemoteConfigService.logAdImpressionManual;
 }

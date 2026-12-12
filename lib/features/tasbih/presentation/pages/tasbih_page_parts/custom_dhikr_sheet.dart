@@ -58,7 +58,7 @@ class _CustomDhikrSheetState extends State<_CustomDhikrSheet> {
           const SizedBox(height: 14),
           FilledButton.icon(
             onPressed: _submit,
-            icon: const Icon(AppIcons.add),
+            icon: const AppIcon(AppIcons.add),
             label: Text(l10n.addCustomDhikr2),
           ),
         ],

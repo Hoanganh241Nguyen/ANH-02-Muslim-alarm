@@ -17,6 +17,7 @@ import '../widgets/compass_effects.dart';
 import '../widgets/tilt_glare.dart';
 import '../../../skins/presentation/pages/skin_page.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 part 'qibla_page_parts/qibla_painters.dart';
 part 'qibla_page_parts/qibla_compass.dart';
@@ -249,7 +250,7 @@ class _QiblaPageState extends State<QiblaPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(AppIcons.locationOff, size: 64, color: mutedColor),
+            AppIcon(AppIcons.locationOff, size: 64, color: mutedColor),
             const SizedBox(height: 16),
             Text(
               provider.errorMessage.isEmpty
@@ -388,7 +389,7 @@ class _QiblaPageState extends State<QiblaPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
+          AppIcon(
             isAligned ? AppIcons.checkCircle : AppIcons.nearMe,
             color: isAligned
                 ? (isDark ? AppColors.darkBackground : Colors.white)
@@ -480,7 +481,7 @@ class _QiblaPageState extends State<QiblaPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(AppIcons.info, color: accent, size: 20),
+          AppIcon(AppIcons.info, color: accent, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

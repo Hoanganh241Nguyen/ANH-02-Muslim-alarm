@@ -533,12 +533,12 @@
     "description": "Extracted visible text from lib/features/home/presentation/pages/home_page.dart."
   },
   "enableNotifications": "Enable Notifications",
+  "@enableNotifications": {
+    "description": "Extracted visible text from lib/features/onboarding/presentation/pages/onboarding_page.dart."
+  },
   "notificationsEnabled": "Notifications enabled",
   "@notificationsEnabled": {
     "description": "Onboarding button label once notification permission is granted."
-  },
-  "@enableNotifications": {
-    "description": "Extracted visible text from lib/features/onboarding/presentation/pages/onboarding_page.dart."
   },
   "enableReminders": "Enable Reminders",
   "@enableReminders": {
@@ -944,6 +944,10 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Privacy choices",
+  "@privacyChoices": {
+    "description": "Settings row that reopens the GDPR ad consent form (EEA/UK only)."
+  },
   "privacyPolicy": "Privacy Policy",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1316,6 +1320,9 @@
   "@holyMessage": {
     "description": "App UI text."
   },
+  "holyMessageTeaserTitle": "You received a sacred message today!",
+  "holyMessageTeaserSubtitle": "Tap below to open today's secret message",
+  "holyMessageOpen": "Open now",
   "allSettingsInOnePlace": "All app settings in one place",
   "@allSettingsInOnePlace": {
     "description": "App UI text."
@@ -1385,6 +1392,25 @@
   "@dailyToolkit": {
     "description": "Home section title for the grid of everyday tools (Qibla, Quran, Tasbih...)."
   },
+  "toolkitMore": "More",
+  "toolDescQibla": "Find the exact Qibla direction anywhere",
+  "toolDescNames": "Learn the 99 beautiful names and their meanings",
+  "toolDescQuran": "Read, listen and reflect on the Quran every day",
+  "toolDescCalendar": "Hijri dates and Islamic events at a glance",
+  "toolDescTasbih": "Count your daily dhikr with ease",
+  "toolDescMessage": "Open today's sacred message and reminder",
+  "toolDescGallery": "Beautiful Islamic cards to save and share",
+  "toolDescAzkar": "Morning and evening remembrance",
+  "toolDescKhatm": "Plan and finish a complete Quran reading",
+  "toolDescZakat": "Calculate the zakat you owe in seconds",
+  "toolDescGuide": "Step-by-step wudu and prayer guide",
+  "toolDescQada": "Track and make up missed prayers",
+  "toolDescRamadan": "Suhoor, iftar and your Ramadan days",
+  "toolDescFasting": "Track voluntary and obligatory fasts",
+  "toolGroupPrayer": "Prayer",
+  "toolGroupQuran": "Quran",
+  "toolGroupDaily": "Daily",
+  "toolGroupUtilities": "Utilities",
   "namesOfAllah": "99 Names of Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Search names or meanings",
@@ -1411,6 +1437,8 @@
   "eventArafah": "Day of Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Hijri dates are calculated (Umm al-Qura) and may differ by a day from your local moon sighting.",
+  "calendarHijri": "Hijri",
+  "calendarGregorian": "Gregorian",
   "holyMessageText1": "The best among you are those who have the best manners and character. (Sahih Bukhari)",
   "@holyMessageText1": {
     "description": "Daily reminder hadith shown in the Daily Reminder dialog."
@@ -1506,16 +1534,16 @@
     }
   },
   "prayerNotYetTime": "{prayer} has not started yet",
-  "tapTimelineToMark": "Tap a prayer time above to mark it",
-  "@tapTimelineToMark": {
-    "description": "Home hint under today's prayer progress: tapping a prayer dot on the banner timeline marks it as prayed."
-  },
   "@prayerNotYetTime": {
     "placeholders": {
       "prayer": {
         "type": "String"
       }
     }
+  },
+  "tapTimelineToMark": "Tap a prayer time above to mark it",
+  "@tapTimelineToMark": {
+    "description": "Home hint under today's prayer progress: tapping a prayer dot on the banner timeline marks it as prayed."
   },
   "prayedHasanat": "{prayer} marked as prayed (+10 hasanat)",
   "@prayedHasanat": {
@@ -1961,6 +1989,11 @@
   "alarmStop": "STOP",
   "alarmSwipeHint": "Swipe up or down to stop",
   "alarmOpenApp": "Open app",
+  "alarmPrayNow": "Pray now",
+  "alarmReadQuran": "Quran",
+  "alarmQiblaDirection": "Qibla direction",
+  "alarmMute": "Mute athan",
+  "alarmUnmute": "Unmute athan",
   "splashAdsNotice": "This action may contain ads",
   "azkarReminderAfterPrayers": "After {fajr} and after {asr}",
   "@azkarReminderAfterPrayers": {
@@ -2261,6 +2294,8 @@
   "paywallMonthlyNote": "Renews every month. Cancel anytime in Google Play.",
   "skinPrayerTime": "Prayer Times",
   "skinPrayerTimeDesc": "Changes with each prayer: Fajr, Dhuhr, Asr, Maghrib, Isha",
+  "skinRamadanPremiumNote": "Premium · Free during Ramadan",
+  "skinRamadanFreeBadge": "Free in Ramadan",
   "skinPrayerTimeBadge": "Auto",
   "pointsBalance": "{points} pts",
   "@pointsBalance": {
@@ -2398,6 +2433,72 @@
   "galleryEidFitr": "Eid Al Fitr",
   "galleryLoadError": "Couldn't load cards. Check your connection and try again.",
   "galleryEmpty": "No cards here yet.",
+  "galleryPremiumHint": "Premium artwork · watch a short ad to download or share it",
+  "galleryAdSkipped": "Watch the whole ad to unlock this artwork",
+  "toolkitKhatm": "Khatm",
+  "toolkitZakat": "Zakat",
+  "toolkitGuide": "Wudu & Salah",
+  "toolkitQada": "Qada prayers",
+  "toolkitFasting": "Fasting",
+  "fastingTitle": "Fasting tracker",
+  "fastingSubtitle": "Sunnah fasts, make-up days and your log",
+  "fastingToday": "Today",
+  "fastDayEid": "Eid: fasting is not allowed",
+  "fastDayTashreeq": "Days of Tashreeq: fasting is not allowed",
+  "fastDayRamadan": "Ramadan: obligatory fast",
+  "fastDayArafah": "Day of Arafah",
+  "fastDayAshura": "Ashura (10 Muharram)",
+  "fastDayTasua": "Tasu'a (9 Muharram)",
+  "fastDayDhulHijjah": "First days of Dhu al-Hijjah",
+  "fastDayWhiteDays": "White days (13–15)",
+  "fastDayMonday": "Monday fast",
+  "fastDayThursday": "Thursday fast",
+  "fastDayShawwal": "Six days of Shawwal",
+  "fastDayOrdinary": "No special fast today",
+  "fastingSunnahTag": "Sunnah",
+  "fastingMarkToday": "I'm fasting today",
+  "fastingMarkedToday": "Fasting today",
+  "fastingQadaTitle": "Ramadan days to make up",
+  "fastingQadaOwed": "{count} left",
+  "@fastingQadaOwed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingQadaDone": "{count} made up",
+  "@fastingQadaDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingLogAsSunnah": "Sunnah or voluntary fast",
+  "fastingLogAsQada": "Making up a Ramadan day",
+  "fastingClear": "Not fasted",
+  "fastingThisMonth": "{count} days fasted this month",
+  "@fastingThisMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingUpcoming": "Upcoming Sunnah fasts",
+  "fastingInDays": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",
+  "@fastingInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingLegendFasted": "Fasted",
+  "fastingLegendForbidden": "No fasting",
+  "fastingFutureDay": "You can log a day once it comes.",
+  "fastingForbiddenDay": "Fasting is not allowed on this day.",
   "galleryDownload": "Download",
   "galleryShare": "Share",
   "galleryDownloading": "Downloading {percent}%",
@@ -2579,7 +2680,6 @@
     }
   },
   "paywallPerMonth": "{price}/month",
-  "paywallSavePercent": "Save {percent}%",
   "@paywallPerMonth": {
     "placeholders": {
       "price": {
@@ -2587,11 +2687,351 @@
       }
     }
   },
+  "paywallSavePercent": "Save {percent}%",
   "@paywallSavePercent": {
     "placeholders": {
       "percent": {
         "type": "int"
       }
     }
-  }
+  },
+  "pointsGainToast": "+{points} points · Total {total}",
+  "@pointsGainToast": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsUnit": "points",
+  "pointsCelebrateTitle": "Points earned!",
+  "pointsCelebrateTotal": "Total: {points} points",
+  "@pointsCelebrateTotal": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsCelebrateHint": "Tap to continue",
+  "appUpdateTitle": "A new version is available",
+  "appUpdateBody": "Update Quran Pro to get the latest features, better performance and a smoother experience.",
+  "appUpdateNow": "Update now",
+  "appUpdateLater": "Later",
+  "offlineTitle": "You're offline",
+  "offlineBody": "This feature needs an internet connection. Turn on Wi-Fi or mobile data and it will open by itself.",
+  "offlineStillWorks": "Still available offline",
+  "offlineDownloadedAudio": "Downloaded audio",
+  "offlinePrayerTimes": "Prayer times & adhan",
+  "offlineRetry": "Try again",
+  "offlineStill": "Still no connection",
+  "offlineBanner": "Offline · Only the Quran and prayer times work. Turn on internet for every feature",
+  "offlineDialogBody": "Without internet only the Quran, downloaded audio and prayer times with the adhan work. Turn on Wi-Fi or mobile data to use Qibla, Tasbih, Azkar and every other feature.",
+  "offlineContinue": "Continue offline",
+  "offlineTurnOn": "Turn on internet",
+  "skinsTabAdhan": "Adhan",
+  "adOpening": "Loading ad…",
+  "skinRamadanFreeLine": "🌙 Free all month during Ramadan",
+  "skinRamadanFreeNow": "🌙 Free now, all of Ramadan",
+  "alarmVibrateOnly": "Vibrate only for this prayer",
+  "prayerAlertQuestion": "How should prayer times alert you?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "You can change this for each prayer on Home.",
+  "inviteFriends": "Invite friends",
+  "inviteFriendsSubtitle": "Get {points} Points each day you invite",
+  "@inviteFriendsSubtitle": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteSheetTitle": "Invite friends, earn Points",
+  "inviteRewardYou": "You, once a day",
+  "inviteRewardFriend": "Your friend, when they install",
+  "inviteDoneToday": "Received today, come back tomorrow",
+  "inviteSheetBody": "Share Quran Pro so your friends never miss a prayer. Points unlock skins and tasbih beads.",
+  "inviteShareButton": "Share invite link",
+  "inviteShareMessage": "Assalamu alaikum! I use Quran Pro for prayer times with adhan, Qibla and the Quran. Install it with my link and get {points} free Points: {link}",
+  "@inviteShareMessage": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteWelcomeTitle": "A welcome gift from your friend",
+  "pointsTaskInvite": "Invite a friend",
+  "appNewsSetting": "App news",
+  "appNewsSettingSubtitle": "App updates and occasional reminders",
+  "dailyGiftTitle": "Daily gift",
+  "dailyGiftHint": "Miss a day? You carry on where you left off.",
+  "dailyGiftDay": "Day {day}",
+  "@dailyGiftDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGiftClaim": "Claim +{points}",
+  "@dailyGiftClaim": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelTitle": "Gift wheel",
+  "giftWheelSubtitleSpins": "{count, plural, =1{1 spin ready} other{{count} spins ready}}",
+  "@giftWheelSubtitleSpins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelSubtitleAd": "Watch an ad for another spin",
+  "giftWheelDone": "No spins left today. Come back tomorrow!",
+  "giftWheelSpin": "Spin",
+  "giftWheelWatchAd": "Watch an ad: +{points} points, +1 spin",
+  "@giftWheelWatchAd": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelAdsLeft": "{left} of {total} ads left today",
+  "@giftWheelAdsLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelAdEarned": "+{points} points and 1 spin added",
+  "@giftWheelAdEarned": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelWon": "You got {points} points",
+  "@giftWheelWon": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelOdds": "Chances on each spin",
+  "giftWheelNote": "Every spin wins. The slices look the same size, but the chances are the ones shown here. If every skin or bead is already open, you get {points} points instead.",
+  "@giftWheelNote": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverMorning": "Start your morning with the remembrance of Allah",
+  "discoverEvening": "Close your day in peace with the evening azkar",
+  "discoverSleep": "A few duas before you sleep",
+  "discoverLateNight": "The night is quiet: a few verses of the Quran before Fajr",
+  "discoverFriday": "It is Friday: take a moment for Surah Al-Kahf",
+  "discoverBeforePrayer": "{prayer} is close. Find the Qibla and get ready",
+  "@discoverBeforePrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverAfterPrayer": "After {prayer}, stay a moment for tasbih",
+  "@discoverAfterPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverRamadan": "Suhoor, iftar and duas: everything for today's fast",
+  "discoverFastMonday": "Tomorrow is Monday, a day many choose to fast",
+  "discoverFastThursday": "Tomorrow is Thursday, a day many choose to fast",
+  "discoverQuran": "A page of the Quran a day, with translation and recitation",
+  "discoverNames": "Learn the 99 Names of Allah, one at a time",
+  "discoverTasbih": "Count your dhikr anywhere with the digital tasbih",
+  "discoverKhatm": "Plan your Khatm and finish the Quran at your own pace",
+  "discoverGallery": "Beautiful Islamic cards to share with those you love",
+  "discoverCalendar": "See the Hijri date and the days that matter ahead",
+  "prayerAlertNotify": "Notification",
+  "prayerAlertAppliesTo": "Applies every day at {prayer}.",
+  "@prayerAlertAppliesTo": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAlertVibrate": "Vibration",
+  "prayerAlertVibrateNote": "Your phone vibrates when the time comes.",
+  "prayerAlertModeMute": "Silent",
+  "prayerAlertModeDing": "Ding",
+  "prayerAlertModeChime": "Chime",
+  "prayerAlertModeAdhan": "Adhan",
+  "prayerAlertMute": "No sound",
+  "prayerAlertDing": "Default sound",
+  "prayerAlertDingNote": "A single short \"ding\".",
+  "prayerAlertMedina": "Adhan – Prophet's Mosque",
+  "prayerAlertChime": "Gentle chime",
+  "prayerAlertChimeNote": "A soft melody, repeated until you stop it.",
+  "prayerAlertShort": "Short adhan, repeated until you stop it.",
+  "prayerAlertFullFajr": "Full Fajr adhan · {length}",
+  "@prayerAlertFullFajr": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAlertFull": "Full adhan · {length}",
+  "@prayerAlertFull": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverLater": "Later",
+  "prayerAlertTitle": "Prayer alerts",
+  "sunriseShort": "Sunrise",
+  "prayerAlertSunrise": "Sunrise",
+  "prayerAlertSunriseTitle": "The sun has risen",
+  "prayerAlertSunriseBody": "The time for Fajr has ended.",
+  "prayerAlertOn": "On",
+  "prayerAlertOff": "Off",
+  "giftWheelWelcomeHeading": "Welcome gift",
+  "giftWheelWelcomeTitle": "{count, plural, =1{You have 1 lucky spin} other{You have {count} lucky spins}}",
+  "@giftWheelWelcomeTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelWelcomeBody": "Every spin wins something: points, skins or tasbih beads. These spins are for today.",
+  "giftWheelDailyHeading": "Today's gift",
+  "giftWheelDailyTitle": "{count, plural, =1{You got 1 more spin} other{You got {count} more spins}}",
+  "@giftWheelDailyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelDailyBody": "Open the app each day for a free spin.",
+  "giftWheelOpen": "Spin now",
+  "giftWheelLater": "Later",
+  "giftWheelSpinUnit": "{count, plural, =1{spin} other{spins}}",
+  "@giftWheelSpinUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelMoreSpins": "Spin again!",
+  "giftWheelPrizePoints": "{count} points",
+  "@giftWheelPrizePoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelPrizeSpins": "{count, plural, =1{1 more spin} other{{count} more spins}}",
+  "@giftWheelPrizeSpins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelPrizeSkin": "{count, plural, =1{A premium skin, free for 1 day} other{A premium skin, free for {count} days}}",
+  "@giftWheelPrizeSkin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelPrizeBead": "{count, plural, =1{Premium beads, free for 1 day} other{Premium beads, free for {count} days}}",
+  "@giftWheelPrizeBead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelWonItem": "{name}: {count, plural, =1{free for 1 day} other{free for {count} days}}",
+  "@giftWheelWonItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelSkinWon": "A new skin for your app",
+  "giftWheelBeadWon": "New beads for your tasbih",
+  "giftWheelItemBody": "Open now. You can also switch later in Skins.",
+  "giftWheelUseNow": "Use now",
+  "troubleshootTitle": "Troubleshooting",
+  "troubleshootSubtitle": "Check that the adhan rings on time",
+  "troubleshootIssues": "{count, plural, =1{1 problem to fix} other{{count} problems to fix}}",
+  "@troubleshootIssues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "troubleshootIssuesBody": "The adhan may come late or not show.",
+  "troubleshootAllGood": "All good",
+  "troubleshootAllGoodBody": "Nothing on this phone is holding the adhan back.",
+  "troubleshootTurnOn": "Turn on",
+  "troubleshootFix": "Fix now",
+  "troubleshootAdhanOk": "Adhan alerts are on",
+  "troubleshootAdhanIssue": "Adhan alerts are off",
+  "troubleshootAdhanWhy": "All five prayers are turned off, so nothing will ring.",
+  "troubleshootTimesOk": "Prayer times are loaded",
+  "troubleshootTimesIssue": "Prayer times are missing",
+  "troubleshootTimesWhy": "The app needs your location to work out prayer times.",
+  "troubleshootNotificationsOk": "Notifications are allowed",
+  "troubleshootNotificationsIssue": "Notifications are blocked",
+  "troubleshootNotificationsWhy": "Without them you won't see adhan alerts and reminders.",
+  "troubleshootExactOk": "Rings at the exact minute",
+  "troubleshootExactIssue": "Exact alarms are off",
+  "troubleshootExactWhy": "The phone may delay the adhan by up to an hour.",
+  "troubleshootFullScreenOk": "Adhan shows full screen when locked",
+  "troubleshootFullScreenIssue": "Full-screen adhan is off",
+  "troubleshootFullScreenWhy": "When the phone is locked, the adhan screen won't open by itself.",
+  "troubleshootOverlayOk": "Adhan shows over other apps",
+  "troubleshootOverlayIssue": "Adhan can't show over other apps",
+  "troubleshootOverlayWhy": "While you use another app, the adhan screen won't open by itself.",
+  "troubleshootBatteryOk": "Battery saving won't stop the adhan",
+  "troubleshootBatteryIssue": "Battery saving may stop the adhan",
+  "troubleshootBatteryWhy": "Let the app run in the background so the phone doesn't close it."
 }

@@ -22,6 +22,7 @@
                 android:id="@+id/ad_app_icon"
                 android:layout_width="54dp"
                 android:layout_height="54dp"
+                android:background="@drawable/native_icon_bg"
                 android:contentDescription="@null"
                 android:scaleType="centerCrop" />
 

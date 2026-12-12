@@ -745,6 +745,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get previousDhikr => 'Dhikr trước';
 
   @override
+  String get privacyChoices => 'Lựa chọn quyền riêng tư';
+
+  @override
   String get privacyPolicy => 'Chính sách quyền riêng tư';
 
   @override
@@ -1040,6 +1043,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get holyMessage => 'Lời nhắc hôm nay';
 
   @override
+  String get holyMessageTeaserTitle =>
+      'Bạn đã nhận được một thông điệp thiêng liêng hôm nay!';
+
+  @override
+  String get holyMessageTeaserSubtitle =>
+      'Nhấn nút bên dưới để mở thông điệp bí mật';
+
+  @override
+  String get holyMessageOpen => 'Mở ngay';
+
+  @override
   String get allSettingsInOnePlace => 'Mọi cài đặt của ứng dụng ở một nơi';
 
   @override
@@ -1096,6 +1110,65 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dailyToolkit => 'Công cụ Hồi giáo hằng ngày';
+
+  @override
+  String get toolkitMore => 'Xem thêm';
+
+  @override
+  String get toolDescQibla => 'Tìm hướng Qibla chính xác ở bất cứ đâu';
+
+  @override
+  String get toolDescNames => 'Học 99 tên đẹp của Allah và ý nghĩa';
+
+  @override
+  String get toolDescQuran => 'Đọc, nghe và suy ngẫm Kinh Qur\'an mỗi ngày';
+
+  @override
+  String get toolDescCalendar => 'Lịch Hijri và các sự kiện Hồi giáo';
+
+  @override
+  String get toolDescTasbih => 'Đếm dhikr hằng ngày thật dễ dàng';
+
+  @override
+  String get toolDescMessage =>
+      'Mở thông điệp và lời nhắc thiêng liêng hôm nay';
+
+  @override
+  String get toolDescGallery => 'Thiệp Hồi giáo đẹp để lưu và chia sẻ';
+
+  @override
+  String get toolDescAzkar => 'Tưởng nhớ buổi sáng và buổi tối';
+
+  @override
+  String get toolDescKhatm => 'Lên kế hoạch và đọc trọn Kinh Qur\'an';
+
+  @override
+  String get toolDescZakat => 'Tính zakat phải nộp chỉ trong vài giây';
+
+  @override
+  String get toolDescGuide => 'Hướng dẫn wudu và cầu nguyện từng bước';
+
+  @override
+  String get toolDescQada => 'Theo dõi và bù các lần cầu nguyện đã lỡ';
+
+  @override
+  String get toolDescRamadan => 'Suhoor, iftar và những ngày Ramadan';
+
+  @override
+  String get toolDescFasting =>
+      'Theo dõi các ngày nhịn ăn bắt buộc và tự nguyện';
+
+  @override
+  String get toolGroupPrayer => 'Cầu nguyện';
+
+  @override
+  String get toolGroupQuran => 'Kinh Qur\'an';
+
+  @override
+  String get toolGroupDaily => 'Hằng ngày';
+
+  @override
+  String get toolGroupUtilities => 'Tiện ích';
 
   @override
   String get namesOfAllah => '99 Danh xưng của Allah';
@@ -1163,6 +1236,12 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get hijriDateNote =>
       'Ngày Hijri được tính theo lịch Umm al-Qura và có thể lệch một ngày so với việc ngắm trăng tại địa phương.';
+
+  @override
+  String get calendarHijri => 'Lịch Hijri';
+
+  @override
+  String get calendarGregorian => 'Lịch dương';
 
   @override
   String get holyMessageText1 =>
@@ -2000,6 +2079,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get alarmOpenApp => 'Mở ứng dụng';
 
   @override
+  String get alarmPrayNow => 'Cầu nguyện ngay bây giờ';
+
+  @override
+  String get alarmReadQuran => 'Kinh Quran';
+
+  @override
+  String get alarmQiblaDirection => 'Hướng Qibla';
+
+  @override
+  String get alarmMute => 'Tắt tiếng athan';
+
+  @override
+  String get alarmUnmute => 'Bật tiếng athan';
+
+  @override
   String get splashAdsNotice => 'Hành động này có thể chứa quảng cáo';
 
   @override
@@ -2441,6 +2535,12 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tự đổi màu theo từng giờ: Fajr, Dhuhr, Asr, Maghrib, Isha';
 
   @override
+  String get skinRamadanPremiumNote => 'Premium · Miễn phí trong tháng Ramadan';
+
+  @override
+  String get skinRamadanFreeBadge => 'Miễn phí Ramadan';
+
+  @override
   String get skinPrayerTimeBadge => 'Tự đổi';
 
   @override
@@ -2589,6 +2689,136 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get galleryEmpty => 'Chưa có thiệp nào.';
+
+  @override
+  String get galleryPremiumHint =>
+      'Ảnh cao cấp · xem một quảng cáo ngắn để tải xuống hoặc chia sẻ';
+
+  @override
+  String get galleryAdSkipped => 'Xem hết quảng cáo để mở ảnh này';
+
+  @override
+  String get toolkitKhatm => 'Khatm';
+
+  @override
+  String get toolkitZakat => 'Zakat';
+
+  @override
+  String get toolkitGuide => 'Wudu & Salah';
+
+  @override
+  String get toolkitQada => 'Cầu nguyện bù';
+
+  @override
+  String get toolkitFasting => 'Nhịn ăn';
+
+  @override
+  String get fastingTitle => 'Theo dõi nhịn ăn';
+
+  @override
+  String get fastingSubtitle => 'Ngày Sunnah, ngày nhịn bù và nhật ký';
+
+  @override
+  String get fastingToday => 'Hôm nay';
+
+  @override
+  String get fastDayEid => 'Ngày Eid: không được nhịn ăn';
+
+  @override
+  String get fastDayTashreeq => 'Ngày Tashreeq: không được nhịn ăn';
+
+  @override
+  String get fastDayRamadan => 'Ramadan: nhịn ăn bắt buộc';
+
+  @override
+  String get fastDayArafah => 'Ngày Arafah';
+
+  @override
+  String get fastDayAshura => 'Ashura (10 Muharram)';
+
+  @override
+  String get fastDayTasua => 'Tasu\'a (9 Muharram)';
+
+  @override
+  String get fastDayDhulHijjah => 'Những ngày đầu Dhu al-Hijjah';
+
+  @override
+  String get fastDayWhiteDays => 'Ngày trắng (13–15)';
+
+  @override
+  String get fastDayMonday => 'Nhịn ăn thứ Hai';
+
+  @override
+  String get fastDayThursday => 'Nhịn ăn thứ Năm';
+
+  @override
+  String get fastDayShawwal => 'Sáu ngày Shawwal';
+
+  @override
+  String get fastDayOrdinary => 'Hôm nay không phải ngày nhịn đặc biệt';
+
+  @override
+  String get fastingSunnahTag => 'Sunnah';
+
+  @override
+  String get fastingMarkToday => 'Hôm nay tôi nhịn ăn';
+
+  @override
+  String get fastingMarkedToday => 'Đã nhịn hôm nay';
+
+  @override
+  String get fastingQadaTitle => 'Ngày Ramadan cần nhịn bù';
+
+  @override
+  String fastingQadaOwed(int count) {
+    return 'Còn $count ngày';
+  }
+
+  @override
+  String fastingQadaDone(int count) {
+    return 'đã bù $count';
+  }
+
+  @override
+  String get fastingLogAsSunnah => 'Nhịn Sunnah hoặc tự nguyện';
+
+  @override
+  String get fastingLogAsQada => 'Nhịn bù ngày Ramadan';
+
+  @override
+  String get fastingClear => 'Không nhịn';
+
+  @override
+  String fastingThisMonth(int count) {
+    return 'Đã nhịn $count ngày trong tháng';
+  }
+
+  @override
+  String get fastingUpcoming => 'Ngày nhịn Sunnah sắp tới';
+
+  @override
+  String fastingInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Còn $days ngày',
+      one: 'Ngày mai',
+      zero: 'Hôm nay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fastingLegendFasted => 'Đã nhịn';
+
+  @override
+  String get fastingLegendForbidden => 'Không được nhịn';
+
+  @override
+  String get fastingFutureDay => 'Chỉ đánh dấu được khi đến ngày đó.';
+
+  @override
+  String get fastingForbiddenDay => 'Không được nhịn ăn vào ngày này.';
 
   @override
   String get galleryDownload => 'Tải xuống';
@@ -2842,4 +3072,529 @@ class AppLocalizationsVi extends AppLocalizations {
   String paywallSavePercent(int percent) {
     return 'Tiết kiệm $percent%';
   }
+
+  @override
+  String pointsGainToast(int points, int total) {
+    return '+$points điểm · Tổng $total';
+  }
+
+  @override
+  String get pointsUnit => 'điểm';
+
+  @override
+  String get pointsCelebrateTitle => 'Nhận điểm thành công!';
+
+  @override
+  String pointsCelebrateTotal(int points) {
+    return 'Tổng: $points điểm';
+  }
+
+  @override
+  String get pointsCelebrateHint => 'Chạm để tiếp tục';
+
+  @override
+  String get appUpdateTitle => 'Đã có phiên bản mới';
+
+  @override
+  String get appUpdateBody =>
+      'Cập nhật Quran Pro để dùng các tính năng mới nhất, chạy mượt và ổn định hơn.';
+
+  @override
+  String get appUpdateNow => 'Cập nhật ngay';
+
+  @override
+  String get appUpdateLater => 'Để sau';
+
+  @override
+  String get offlineTitle => 'Bạn đang offline';
+
+  @override
+  String get offlineBody =>
+      'Tính năng này cần kết nối mạng. Bật Wi-Fi hoặc dữ liệu di động, tính năng sẽ tự mở.';
+
+  @override
+  String get offlineStillWorks => 'Vẫn dùng được khi offline';
+
+  @override
+  String get offlineDownloadedAudio => 'Audio đã tải';
+
+  @override
+  String get offlinePrayerTimes => 'Giờ cầu nguyện & adhan';
+
+  @override
+  String get offlineRetry => 'Thử lại';
+
+  @override
+  String get offlineStill => 'Vẫn chưa có mạng';
+
+  @override
+  String get offlineBanner =>
+      'Đang offline · Chỉ dùng được Quran và giờ cầu nguyện. Bật mạng để dùng mọi tính năng';
+
+  @override
+  String get offlineDialogBody =>
+      'Khi không có mạng chỉ dùng được Quran, audio đã tải và giờ cầu nguyện kèm adhan. Bật Wi-Fi hoặc dữ liệu di động để dùng Qibla, Tasbih, Azkar và mọi tính năng khác.';
+
+  @override
+  String get offlineContinue => 'Dùng offline';
+
+  @override
+  String get offlineTurnOn => 'Bật kết nối mạng';
+
+  @override
+  String get skinsTabAdhan => 'Adhan';
+
+  @override
+  String get adOpening => 'Đang tải quảng cáo…';
+
+  @override
+  String get skinRamadanFreeLine => '🌙 Miễn phí cả tháng Ramadan';
+
+  @override
+  String get skinRamadanFreeNow => '🌙 Đang miễn phí suốt tháng Ramadan';
+
+  @override
+  String get alarmVibrateOnly => 'Chỉ rung cho giờ này';
+
+  @override
+  String get prayerAlertQuestion => 'Báo giờ cầu nguyện bằng cách nào?';
+
+  @override
+  String get prayerAlertAdhan => 'Tiếng Adhan';
+
+  @override
+  String get prayerAlertChangeLater =>
+      'Bạn có thể đổi cho từng giờ ở màn hình chính.';
+
+  @override
+  String get inviteFriends => 'Mời bạn bè';
+
+  @override
+  String inviteFriendsSubtitle(int points) {
+    return 'Nhận $points Điểm mỗi ngày khi mời bạn';
+  }
+
+  @override
+  String get inviteSheetTitle => 'Mời bạn bè, nhận Điểm';
+
+  @override
+  String get inviteRewardYou => 'Bạn, mỗi ngày một lần';
+
+  @override
+  String get inviteRewardFriend => 'Bạn bè, khi cài app';
+
+  @override
+  String get inviteDoneToday => 'Hôm nay đã nhận, mai quay lại nhé';
+
+  @override
+  String get inviteSheetBody =>
+      'Chia sẻ Quran Pro để bạn bè không bỏ lỡ giờ cầu nguyện. Điểm dùng để mở giao diện và hạt tasbih.';
+
+  @override
+  String get inviteShareButton => 'Chia sẻ link mời';
+
+  @override
+  String inviteShareMessage(int points, String link) {
+    return 'Assalamu alaikum! Mình dùng Quran Pro để xem giờ cầu nguyện có adhan, hướng Qibla và đọc Quran. Cài qua link của mình để nhận $points Điểm miễn phí: $link';
+  }
+
+  @override
+  String get inviteWelcomeTitle => 'Quà chào mừng từ bạn của bạn';
+
+  @override
+  String get pointsTaskInvite => 'Mời một người bạn';
+
+  @override
+  String get appNewsSetting => 'Tin từ ứng dụng';
+
+  @override
+  String get appNewsSettingSubtitle =>
+      'Bản cập nhật mới và đôi khi là lời nhắc';
+
+  @override
+  String get dailyGiftTitle => 'Quà mỗi ngày';
+
+  @override
+  String get dailyGiftHint => 'Lỡ một ngày? Bạn vẫn đi tiếp từ chỗ cũ.';
+
+  @override
+  String dailyGiftDay(int day) {
+    return 'Ngày $day';
+  }
+
+  @override
+  String dailyGiftClaim(int points) {
+    return 'Nhận +$points';
+  }
+
+  @override
+  String get giftWheelTitle => 'Vòng quay quà tặng';
+
+  @override
+  String giftWheelSubtitleSpins(int count) {
+    return 'Bạn có $count lượt quay';
+  }
+
+  @override
+  String get giftWheelSubtitleAd => 'Xem quảng cáo để quay thêm';
+
+  @override
+  String get giftWheelDone => 'Hết lượt hôm nay, hẹn bạn ngày mai!';
+
+  @override
+  String get giftWheelSpin => 'Quay';
+
+  @override
+  String giftWheelWatchAd(int points) {
+    return 'Xem quảng cáo: +$points điểm, +1 lượt';
+  }
+
+  @override
+  String giftWheelAdsLeft(int left, int total) {
+    return 'Hôm nay còn $left/$total quảng cáo';
+  }
+
+  @override
+  String giftWheelAdEarned(int points) {
+    return 'Đã nhận +$points điểm và 1 lượt quay';
+  }
+
+  @override
+  String giftWheelWon(int points) {
+    return 'Bạn nhận được $points điểm';
+  }
+
+  @override
+  String get giftWheelOdds => 'Tỉ lệ mỗi lượt quay';
+
+  @override
+  String giftWheelNote(int points) {
+    return 'Lượt nào cũng có quà. Các ô trông bằng nhau, nhưng tỉ lệ đúng như bảng này. Nếu bạn đã mở hết giao diện hoặc hạt, quà đổi thành $points điểm.';
+  }
+
+  @override
+  String get discoverMorning => 'Bắt đầu buổi sáng bằng việc tưởng nhớ Allah';
+
+  @override
+  String get discoverEvening =>
+      'Khép lại một ngày trong bình an với azkar buổi tối';
+
+  @override
+  String get discoverSleep => 'Vài lời dua trước khi bạn chìm vào giấc ngủ';
+
+  @override
+  String get discoverLateNight =>
+      'Đêm đang yên tĩnh, đọc vài câu Quran trước Fajr';
+
+  @override
+  String get discoverFriday =>
+      'Hôm nay là thứ Sáu, dành chút thời gian cho Surah Al-Kahf';
+
+  @override
+  String discoverBeforePrayer(String prayer) {
+    return 'Sắp đến giờ $prayer. Xác định hướng Qibla để sẵn sàng';
+  }
+
+  @override
+  String discoverAfterPrayer(String prayer) {
+    return 'Sau giờ $prayer, nán lại một chút cùng tasbih';
+  }
+
+  @override
+  String get discoverRamadan =>
+      'Suhoor, iftar và dua: mọi thứ cho ngày nhịn chay hôm nay';
+
+  @override
+  String get discoverFastMonday =>
+      'Mai là thứ Hai, ngày nhiều người chọn nhịn chay sunnah';
+
+  @override
+  String get discoverFastThursday =>
+      'Mai là thứ Năm, ngày nhiều người chọn nhịn chay sunnah';
+
+  @override
+  String get discoverQuran =>
+      'Mỗi ngày một trang Quran, có bản dịch và giọng đọc';
+
+  @override
+  String get discoverNames => 'Tìm hiểu 99 danh xưng của Allah, từng tên một';
+
+  @override
+  String get discoverTasbih => 'Đếm dhikr ở bất cứ đâu với tasbih điện tử';
+
+  @override
+  String get discoverKhatm =>
+      'Lên kế hoạch Khatm, đọc trọn Quran theo nhịp của bạn';
+
+  @override
+  String get discoverGallery =>
+      'Những tấm thiệp Hồi giáo đẹp để gửi người thân yêu';
+
+  @override
+  String get discoverCalendar =>
+      'Xem ngày Hijri và những ngày quan trọng sắp tới';
+
+  @override
+  String get prayerAlertNotify => 'Thông báo';
+
+  @override
+  String prayerAlertAppliesTo(String prayer) {
+    return 'Áp dụng cho $prayer mỗi ngày.';
+  }
+
+  @override
+  String get prayerAlertVibrate => 'Rung';
+
+  @override
+  String get prayerAlertVibrateNote => 'Điện thoại sẽ rung khi đến giờ này.';
+
+  @override
+  String get prayerAlertModeMute => 'Im lặng';
+
+  @override
+  String get prayerAlertModeDing => 'Ding';
+
+  @override
+  String get prayerAlertModeChime => 'Chuông';
+
+  @override
+  String get prayerAlertModeAdhan => 'Adhan';
+
+  @override
+  String get prayerAlertMute => 'Không có âm thanh';
+
+  @override
+  String get prayerAlertDing => 'Âm thanh mặc định';
+
+  @override
+  String get prayerAlertDingNote => 'Chỉ một tiếng \"ding\" ngắn.';
+
+  @override
+  String get prayerAlertMedina => 'Adhan – Thánh đường Nhà Tiên tri';
+
+  @override
+  String get prayerAlertChime => 'Chuông nhẹ';
+
+  @override
+  String get prayerAlertChimeNote => 'Giai điệu nhẹ, lặp lại đến khi bạn tắt.';
+
+  @override
+  String get prayerAlertShort => 'Adhan ngắn, lặp lại đến khi bạn tắt.';
+
+  @override
+  String prayerAlertFullFajr(String length) {
+    return 'Adhan Fajr đầy đủ · $length';
+  }
+
+  @override
+  String prayerAlertFull(String length) {
+    return 'Adhan đầy đủ · $length';
+  }
+
+  @override
+  String get discoverLater => 'Để sau';
+
+  @override
+  String get prayerAlertTitle => 'Thông báo cầu nguyện';
+
+  @override
+  String get sunriseShort => 'Bình minh';
+
+  @override
+  String get prayerAlertSunrise => 'Mặt trời mọc';
+
+  @override
+  String get prayerAlertSunriseTitle => 'Mặt trời đã mọc';
+
+  @override
+  String get prayerAlertSunriseBody => 'Giờ Fajr đã kết thúc.';
+
+  @override
+  String get prayerAlertOn => 'Bật';
+
+  @override
+  String get prayerAlertOff => 'Tắt';
+
+  @override
+  String get giftWheelWelcomeHeading => 'Quà chào mừng';
+
+  @override
+  String giftWheelWelcomeTitle(int count) {
+    return 'Bạn có $count lượt quay may mắn';
+  }
+
+  @override
+  String get giftWheelWelcomeBody =>
+      'Lượt nào cũng có quà: điểm, giao diện, hạt tasbih. Dùng trong hôm nay nhé!';
+
+  @override
+  String get giftWheelDailyHeading => 'Quà hôm nay';
+
+  @override
+  String giftWheelDailyTitle(int count) {
+    return 'Bạn được cộng $count lượt quay';
+  }
+
+  @override
+  String get giftWheelDailyBody =>
+      'Mỗi ngày mở app, bạn có 1 lượt quay miễn phí.';
+
+  @override
+  String get giftWheelOpen => 'Quay ngay';
+
+  @override
+  String get giftWheelLater => 'Để sau';
+
+  @override
+  String giftWheelSpinUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'lượt quay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftWheelMoreSpins => 'Được quay thêm!';
+
+  @override
+  String giftWheelPrizePoints(int count) {
+    return '$count điểm';
+  }
+
+  @override
+  String giftWheelPrizeSpins(int count) {
+    return 'Thêm $count lượt quay';
+  }
+
+  @override
+  String giftWheelPrizeSkin(int count) {
+    return 'Giao diện cao cấp, miễn phí $count ngày';
+  }
+
+  @override
+  String giftWheelPrizeBead(int count) {
+    return 'Hạt tasbih cao cấp, miễn phí $count ngày';
+  }
+
+  @override
+  String giftWheelWonItem(String name, int count) {
+    return '$name: miễn phí $count ngày';
+  }
+
+  @override
+  String get giftWheelSkinWon => 'Giao diện mới cho ứng dụng của bạn';
+
+  @override
+  String get giftWheelBeadWon => 'Hạt mới cho chuỗi tasbih của bạn';
+
+  @override
+  String get giftWheelItemBody =>
+      'Đã mở khóa. Bạn cũng có thể đổi sau trong mục Giao diện.';
+
+  @override
+  String get giftWheelUseNow => 'Dùng ngay';
+
+  @override
+  String get troubleshootTitle => 'Khắc phục sự cố';
+
+  @override
+  String get troubleshootSubtitle => 'Kiểm tra để adhan báo đúng giờ';
+
+  @override
+  String troubleshootIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sự cố cần khắc phục',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get troubleshootIssuesBody => 'Adhan có thể báo trễ hoặc không hiện.';
+
+  @override
+  String get troubleshootAllGood => 'Mọi thứ đều ổn';
+
+  @override
+  String get troubleshootAllGoodBody => 'Không thấy gì cản adhan trên máy này.';
+
+  @override
+  String get troubleshootTurnOn => 'Bật';
+
+  @override
+  String get troubleshootFix => 'Khắc phục ngay';
+
+  @override
+  String get troubleshootAdhanOk => 'Thông báo adhan đang bật';
+
+  @override
+  String get troubleshootAdhanIssue => 'Thông báo adhan đang tắt';
+
+  @override
+  String get troubleshootAdhanWhy =>
+      'Cả 5 giờ cầu nguyện đều đang tắt nên sẽ không có gì báo.';
+
+  @override
+  String get troubleshootTimesOk => 'Đã có giờ cầu nguyện';
+
+  @override
+  String get troubleshootTimesIssue => 'Chưa có giờ cầu nguyện';
+
+  @override
+  String get troubleshootTimesWhy =>
+      'App cần vị trí của bạn để tính giờ cầu nguyện.';
+
+  @override
+  String get troubleshootNotificationsOk => 'Đã cho phép thông báo';
+
+  @override
+  String get troubleshootNotificationsIssue => 'Thông báo đang bị chặn';
+
+  @override
+  String get troubleshootNotificationsWhy =>
+      'Bạn sẽ không thấy thông báo adhan và lời nhắc.';
+
+  @override
+  String get troubleshootExactOk => 'Báo đúng từng phút';
+
+  @override
+  String get troubleshootExactIssue => 'Báo thức chính xác đang tắt';
+
+  @override
+  String get troubleshootExactWhy => 'Máy có thể báo adhan trễ tới 1 giờ.';
+
+  @override
+  String get troubleshootFullScreenOk =>
+      'Hiện adhan toàn màn hình khi khoá máy';
+
+  @override
+  String get troubleshootFullScreenIssue => 'Adhan toàn màn hình đang tắt';
+
+  @override
+  String get troubleshootFullScreenWhy =>
+      'Khi khoá máy, màn adhan sẽ không tự mở.';
+
+  @override
+  String get troubleshootOverlayOk => 'Hiện adhan trên ứng dụng khác';
+
+  @override
+  String get troubleshootOverlayIssue =>
+      'Adhan chưa hiện được trên ứng dụng khác';
+
+  @override
+  String get troubleshootOverlayWhy =>
+      'Khi bạn đang dùng ứng dụng khác, màn adhan sẽ không tự mở.';
+
+  @override
+  String get troubleshootBatteryOk => 'Tiết kiệm pin không chặn adhan';
+
+  @override
+  String get troubleshootBatteryIssue => 'Tiết kiệm pin có thể chặn adhan';
+
+  @override
+  String get troubleshootBatteryWhy =>
+      'Cho phép app chạy nền để máy không tự đóng app.';
 }

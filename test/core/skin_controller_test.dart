@@ -93,6 +93,26 @@ void main() {
     expect(controller.trialLeft(desert.id), const Duration(hours: 24));
   });
 
+  test('a skin won on the wheel keeps its 3 days after a restart', () async {
+    var now = afterRamadan;
+    SkinController.clock = () => now;
+    await controller.load();
+    controller.startTrial(desert.id, giftFor: const Duration(days: 3));
+    await controller.load();
+    expect(controller.trialLeft(desert.id), const Duration(days: 3));
+
+    // An ad's one day never shortens it.
+    controller.startTrial(desert.id);
+    expect(controller.trialLeft(desert.id), const Duration(days: 3));
+
+    // Near its end, an ad gives a full day again.
+    now = now.add(const Duration(days: 2, hours: 20));
+    controller.startTrial(desert.id);
+    expect(controller.trialLeft(desert.id), const Duration(days: 1));
+    now = now.add(const Duration(days: 1, minutes: 1));
+    expect(controller.isUnlocked(desert), isFalse);
+  });
+
   test(
     'Ramadan unlocks and applies Ramadan Night once, then restores',
     () async {

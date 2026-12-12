@@ -9,14 +9,17 @@ import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/widgets/points_celebration.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../home/domain/entities/prayer_time.dart';
+import '../../data/prayer_hasanat_ledger.dart';
 import '../../data/prayer_tracker_store.dart';
 import 'prayer_check_button.dart' show prayerLabel;
+import '../../../../core/widgets/app_icon.dart';
 
 /// Celebration shown after a prayer is marked as prayed: today's progress,
 /// the hasanat earned and the streak. Closes itself after a few seconds.
@@ -66,6 +69,10 @@ class _PrayerDonePopup extends StatefulWidget {
 class _PrayerDonePopupState extends State<_PrayerDonePopup>
     with SingleTickerProviderStateMixin {
   static const _autoClose = Duration(milliseconds: 3200);
+
+  /// The x2 ad was closed without a reward (skipped): the popup stays this
+  /// long before closing itself.
+  static const _closeAfterAd = Duration(seconds: 1);
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -135,8 +142,15 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
       granted = true;
       AnalyticsService().trackEvent('prayer_x2_rewarded');
       await gamification.addHasanat(widget.hasanat);
+      // Held with the mark, so unmarking takes the bonus back too.
+      await PrayerHasanatLedger.instance.addHeld(
+        widget.day,
+        widget.prayer,
+        widget.hasanat,
+      );
       HapticFeedback.mediumImpact();
-      if (mounted && closed) setState(() => _doubled = true);
+      // A reward reported after the close: celebrate now.
+      if (closed) _celebrateDoubled();
     }
 
     final shown = await AdsService.instance.showRewarded(
@@ -149,17 +163,47 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
         closed = true;
         if (!mounted) return;
         await grant();
-        setState(() {
-          _doubled = granted;
-          _watching = false;
-        });
-        _timer = Timer(_autoClose, _close);
+        if (granted) {
+          _celebrateDoubled();
+          return;
+        }
+        setState(() => _watching = false);
+        _timer = Timer(_closeAfterAd, _close);
       },
     );
     if (!shown && mounted) {
       setState(() => _watching = false);
       _timer = Timer(_autoClose, _close);
     }
+  }
+
+  /// The x2 reward is in: the popup gives way to the same celebration as
+  /// points earned with a rewarded ad (skins page), showing the bonus.
+  void _celebrateDoubled() {
+    if (_doubled || !mounted) return;
+    _doubled = true;
+    _timer?.cancel();
+    final l10n = AppLocalizations.of(context);
+    final navigator = Navigator.of(context);
+    _close();
+    unawaited(
+      showPointsCelebration(
+        navigator.context,
+        points: widget.hasanat,
+        unit: _hasanatUnit(l10n),
+        title: l10n.prayerDoneDoubled,
+        total: l10n.prayerDoneHasanat(widget.hasanat * 2),
+      ),
+    );
+  }
+
+  /// "hasanat" in the app language, taken from "+{count} hasanat".
+  static String _hasanatUnit(AppLocalizations l10n) {
+    final unit = l10n
+        .prayerDoneHasanat(0)
+        .replaceAll(RegExp(r'[+\u2212-]?\s*0\s*'), '')
+        .trim();
+    return unit.isEmpty ? 'hasanat' : unit;
   }
 
   void _close() {
@@ -282,7 +326,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(
+                              AppIcon(
                                 Icons.check_circle_rounded,
                                 color: gold,
                                 size: 20,
@@ -316,7 +360,7 @@ class _PrayerDonePopupState extends State<_PrayerDonePopup>
                                     color: AppColors.darkBackground,
                                   ),
                                 )
-                              : const Icon(Icons.play_circle_fill_rounded),
+                              : const AppIcon(Icons.play_circle_fill_rounded),
                           label: Text(
                             l10n.prayerDoneDouble,
                             style: const TextStyle(fontWeight: FontWeight.w900),
@@ -385,7 +429,7 @@ class _Badge extends StatelessWidget {
                     ),
                     child: Opacity(
                       opacity: (1 - ring).clamp(0, 1),
-                      child: Icon(Icons.star_rounded, color: gold, size: 12),
+                      child: AppIcon(Icons.star_rounded, color: gold, size: 12),
                     ),
                   ),
               Transform.scale(
@@ -407,7 +451,7 @@ class _Badge extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Icon(
+                  child: AppIcon(
                     Icons.check_rounded,
                     color: AppColors.darkBackground,
                     size: 44,
@@ -492,7 +536,7 @@ class _Pill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: gold, size: 15),
+          AppIcon(icon, color: gold, size: 15),
           const SizedBox(width: 6),
           Text(
             text,

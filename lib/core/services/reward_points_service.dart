@@ -1,7 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import '../../injection_container.dart';
 import 'analytics_service.dart';
 import 'remote_config_service.dart';
 
@@ -19,6 +20,9 @@ enum DailyTask {
 
   /// One azkar category read to the end.
   azkar(20),
+
+  /// Invite a friend (Settings > Invite friends: the share sheet opened).
+  invite(50),
 
   /// A short rewarded ad.
   watchAd(15);
@@ -39,6 +43,13 @@ class RewardPointsService extends ChangeNotifier {
   static const String _kDay = 'day';
   static const String _kDone = 'done';
   static const String _kAds = 'ads';
+  static const String _kGiftDay = 'gift_day';
+  static const String _kGiftsClaimed = 'gifts_claimed';
+
+  /// The daily gift: one a day, the same fixed amounts for everyone and all
+  /// shown up front (no chance involved). Starts over after the last one; a
+  /// missed day does not go back to the first.
+  static const dailyGifts = [10, 10, 15, 15, 20, 20, 60];
 
   /// Clock for the day boundary (replaceable in tests).
   @visibleForTesting
@@ -49,18 +60,27 @@ class RewardPointsService extends ChangeNotifier {
   String _day = '';
   final Set<DailyTask> _done = {};
   int _adsToday = 0;
+  String _giftDay = '';
+  int _giftsClaimed = 0;
 
   int get balance => _balance;
 
-  /// Rewarded ads that still earn points today (Remote Config
-  /// `points_ad_task_per_day`, 0 turns the ad task off).
+  final StreamController<DailyTask> _earned =
+      StreamController<DailyTask>.broadcast();
+
+  /// Each task just completed (its points already added), so the app can
+  /// say so wherever the user is.
+  Stream<DailyTask> get earned => _earned.stream;
+
+  /// Rewarded ads a day that earn points.
   static int get adTasksPerDay {
-    try {
-      return sl<RemoteConfigService>().pointsAdTaskPerDay;
-    } catch (_) {
-      return 3;
-    }
+    final remote = adsPerDayOverride();
+    return remote > 0 ? remote : RemoteConfigService.pointsAdTaskPerDay;
   }
+
+  /// `points_ads_per_day` from Remote Config, 0 = the built-in number (set
+  /// in main; shared with the gift wheel).
+  static int Function() adsPerDayOverride = () => 0;
 
   int get adsLeftToday => (adTasksPerDay - _adsToday).clamp(0, 99);
 
@@ -82,6 +102,8 @@ class RewardPointsService extends ChangeNotifier {
               .whereType<DailyTask>(),
         );
       _adsToday = (_box!.get(_kAds) as int?) ?? 0;
+      _giftDay = (_box!.get(_kGiftDay) as String?) ?? '';
+      _giftsClaimed = (_box!.get(_kGiftsClaimed) as int?) ?? 0;
       _rollDay();
     } catch (e) {
       debugPrint('[Points] load failed: $e');
@@ -92,10 +114,14 @@ class RewardPointsService extends ChangeNotifier {
       '${d.year}-${d.month.toString().padLeft(2, '0')}-'
       '${d.day.toString().padLeft(2, '0')}';
 
-  /// New day: today's tasks start over.
+  /// Today as yyyy-mm-dd, so days compare as text.
+  static String todayKey() => _key(clock());
+
+  /// New day: today's tasks start over. Only a later day counts, so moving
+  /// the phone's clock back and forth does not pay the same day twice.
   void _rollDay() {
-    final today = _key(clock());
-    if (_day == today) return;
+    final today = todayKey();
+    if (_day.compareTo(today) >= 0) return;
     _day = today;
     _done.clear();
     _adsToday = 0;
@@ -126,7 +152,43 @@ class RewardPointsService extends ChangeNotifier {
       'balance': _balance,
     });
     notifyListeners();
+    _earned.add(task);
     return true;
+  }
+
+  /// Today's gift has not been claimed yet.
+  bool get dailyGiftReady => _giftDay.compareTo(todayKey()) < 0;
+
+  /// Gifts claimed in the current round of [dailyGifts]; the full round
+  /// stays shown until the next day starts a new one.
+  int get dailyGiftsClaimed {
+    final inRound = _giftsClaimed % dailyGifts.length;
+    return inRound == 0 && _giftsClaimed > 0 && !dailyGiftReady
+        ? dailyGifts.length
+        : inRound;
+  }
+
+  /// Claims today's gift; the points added, 0 if already claimed today.
+  int claimDailyGift() {
+    if (!dailyGiftReady) return 0;
+    final index = _giftsClaimed % dailyGifts.length;
+    _giftDay = todayKey();
+    _giftsClaimed++;
+    grantBonus(dailyGifts[index], reason: 'daily_gift_${index + 1}');
+    return dailyGifts[index];
+  }
+
+  /// Points not tied to a daily task (a friend's invite welcome gift).
+  void grantBonus(int points, {required String reason}) {
+    if (points <= 0) return;
+    _balance += points;
+    _save();
+    _track('points_earned', {
+      'task': reason,
+      'points': points,
+      'balance': _balance,
+    });
+    notifyListeners();
   }
 
   /// Spends [cost] points; false if there are not enough.
@@ -161,5 +223,7 @@ class RewardPointsService extends ChangeNotifier {
     box.put(_kDay, _day);
     box.put(_kDone, [for (final t in _done) t.name]);
     box.put(_kAds, _adsToday);
+    box.put(_kGiftDay, _giftDay);
+    box.put(_kGiftsClaimed, _giftsClaimed);
   }
 }

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Postavke privatnosti",
   "privacyPolicy": "Pravila privatnosti",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Procijenjena lokacija",
   "exploreMore": "Istraži",
   "dailyToolkit": "Dnevni islamski alati",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Allahovih imena",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Traži imena ili značenja",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Sve teme i perle tespiha otključane",
   "iapChooseTheme": "Odaberite temu",
   "hifzGuide": "Dodirnite ovdje za učenje napamet: ponavljajte ajete i sakrijte tekst da se provjerite",
-  "gotIt": "Razumijem"
+  "gotIt": "Razumijem",
+  "alarmVibrateOnly": "Samo vibracija za ovu molitvu",
+  "prayerAlertQuestion": "Kako vas obavještavati o vremenima molitve?",
+  "prayerAlertAdhan": "Ezan",
+  "prayerAlertChangeLater": "To možete promijeniti za svaku molitvu na početnom zaslonu.",
+  "inviteFriends": "Pozovi prijatelje",
+  "inviteFriendsSubtitle": "Dobij {points} bodova svaki dan kad pozoveš",
+  "inviteSheetTitle": "Pozovi prijatelje, osvoji bodove",
+  "inviteRewardYou": "Ti, jednom dnevno",
+  "inviteRewardFriend": "Tvoj prijatelj, kad instalira",
+  "inviteDoneToday": "Primljeno danas, vrati se sutra",
+  "inviteSheetBody": "Podijeli Quran Pro da tvoji prijatelji nikad ne propuste namaz. Bodovi otključavaju teme i zrna za tesbih.",
+  "inviteShareButton": "Podijeli poveznicu pozivnice",
+  "inviteShareMessage": "Esselamu alejkum! Koristim Quran Pro za vaktove uz ezan, kiblu i Kur'an. Instaliraj ga preko moje poveznice i dobij {points} besplatnih bodova: {link}",
+  "inviteWelcomeTitle": "Poklon dobrodošlice od prijatelja",
+  "pointsTaskInvite": "Pozovi prijatelja",
+  "appNewsSetting": "Novosti o aplikaciji",
+  "appNewsSettingSubtitle": "Ažuriranja aplikacije i povremeni podsjetnici"
 }

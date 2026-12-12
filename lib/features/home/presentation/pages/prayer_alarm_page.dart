@@ -9,7 +9,7 @@ class PrayerAlarmPage extends StatelessWidget {
     required this.prayerName,
     this.id = 9900,
     this.scheduledTime,
-    this.quote = 'Hãy tạm dừng công việc và dành thời gian cho Allah.',
+    this.quote = '',
     this.soundAsset = 'noti_adhan_al_afassi.mp3',
   });
 

@@ -48,6 +48,7 @@ class AppTypography {
     Color? color,
     double size = 13,
     FontWeight weight = FontWeight.w600,
+    List<Shadow>? shadows,
   }) {
     return Theme.of(context).textTheme.bodyMedium!.copyWith(
       color: color ?? AppColors.adaptiveText(context),
@@ -55,6 +56,7 @@ class AppTypography {
       fontWeight: weight,
       height: 1.35,
       letterSpacing: 0,
+      shadows: shadows,
     );
   }
 
@@ -63,6 +65,7 @@ class AppTypography {
     Color? color,
     double size = 11,
     FontWeight weight = FontWeight.w700,
+    List<Shadow>? shadows,
   }) {
     return Theme.of(context).textTheme.labelSmall!.copyWith(
       color: color ?? AppColors.adaptiveSecondaryText(context),
@@ -70,6 +73,7 @@ class AppTypography {
       fontWeight: weight,
       height: 1.25,
       letterSpacing: 0,
+      shadows: shadows,
     );
   }
 

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "தனியுரிமைத் தேர்வுகள்",
   "privacyPolicy": "தனியுரிமைக் கொள்கை",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "மதிப்பிடப்பட்ட இருப்பிடம்",
   "exploreMore": "ஆராயுங்கள்",
   "dailyToolkit": "தினசரி இஸ்லாமிய கருவிகள்",
+  "toolkitMore": "More",
   "namesOfAllah": "அல்லாஹ்வின் 99 திருநாமங்கள்",
   "asmaUlHusna": "அஸ்மாஉல் ஹுஸ்னா",
   "searchNames": "பெயர்கள் அல்லது பொருள்களைத் தேடு",
@@ -1309,6 +1311,8 @@
   "eventArafah": "அரஃபா நாள்",
   "eventEidAlAdha": "ஈதுல் அள்ஹா",
   "hijriDateNote": "ஹிஜ்ரி தேதிகள் கணக்கிடப்பட்டவை (உம்முல் குரா); உங்கள் பகுதியின் பிறை பார்வையிலிருந்து ஒரு நாள் வேறுபடலாம்.",
+  "calendarHijri": "ஹிஜ்ரி",
+  "calendarGregorian": "கிரிகோரியன்",
   "holyMessageText1": "உங்களில் மிகச் சிறந்தவர்கள் நற்பண்பும் நல்ல குணமும் உடையவர்களே. (ஸஹீஹ் புகாரி)",
   "holyMessageText2": "அல்லாஹ் உங்கள் தோற்றங்களையும் செல்வங்களையும் பார்ப்பதில்லை; மாறாக உங்கள் உள்ளங்களையும் செயல்களையும் பார்க்கிறான். (முஸ்லிம்)",
   "holyMessageText3": "அல்லாஹ்விற்கு மிகவும் விருப்பமான செயல்கள், சிறியதாயினும் தொடர்ந்து செய்யப்படுபவையே. (புகாரி)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "அனைத்து தீம்களும் தஸ்பீஹ் மணிகளும் திறக்கப்பட்டன",
   "iapChooseTheme": "தீமைத் தேர்ந்தெடுக்கவும்",
   "hifzGuide": "மனப்பாடம் செய்ய இங்கே தட்டவும்: ஆயத்துகளை மீண்டும் கேட்டு, உங்களைச் சோதிக்க உரையை மறைக்கவும்",
-  "gotIt": "புரிந்தது"
+  "gotIt": "புரிந்தது",
+  "alarmVibrateOnly": "இந்தத் தொழுகைக்கு அதிர்வு மட்டும்",
+  "prayerAlertQuestion": "தொழுகை நேரங்களை எப்படி அறிவிக்க வேண்டும்?",
+  "prayerAlertAdhan": "அதான்",
+  "prayerAlertChangeLater": "முகப்பில் ஒவ்வொரு தொழுகைக்கும் இதை மாற்றலாம்.",
+  "inviteFriends": "நண்பர்களை அழையுங்கள்",
+  "inviteFriendsSubtitle": "அழைக்கும் ஒவ்வொரு நாளும் {points} புள்ளிகள் பெறுங்கள்",
+  "inviteSheetTitle": "நண்பர்களை அழைத்து புள்ளிகள் பெறுங்கள்",
+  "inviteRewardYou": "நீங்கள், நாளுக்கு ஒருமுறை",
+  "inviteRewardFriend": "உங்கள் நண்பர், நிறுவும்போது",
+  "inviteDoneToday": "இன்று பெற்றுவிட்டீர்கள், நாளை மீண்டும் வாருங்கள்",
+  "inviteSheetBody": "உங்கள் நண்பர்கள் எந்தத் தொழுகையையும் தவறவிடாமல் இருக்க Quran Pro-வைப் பகிருங்கள். புள்ளிகள் தீம்களையும் தஸ்பீஹ் மணிகளையும் திறக்கும்.",
+  "inviteShareButton": "அழைப்பு இணைப்பைப் பகிருங்கள்",
+  "inviteShareMessage": "அஸ்ஸலாமு அலைக்கும்! அதான், கிப்லா, குர்ஆனுடன் தொழுகை நேரங்களுக்கு நான் Quran Pro பயன்படுத்துகிறேன். என் இணைப்பின் மூலம் நிறுவி {points} இலவசப் புள்ளிகளைப் பெறுங்கள்: {link}",
+  "inviteWelcomeTitle": "உங்கள் நண்பரிடமிருந்து வரவேற்புப் பரிசு",
+  "pointsTaskInvite": "ஒரு நண்பரை அழையுங்கள்",
+  "appNewsSetting": "ஆப் செய்திகள்",
+  "appNewsSettingSubtitle": "ஆப் புதுப்பிப்புகள் மற்றும் அவ்வப்போது நினைவூட்டல்கள்"
 }

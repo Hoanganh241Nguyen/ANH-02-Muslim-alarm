@@ -149,6 +149,9 @@ extension _OnboardingPages on _OnboardingPageState {
       _language = code;
       _hasSelectedLanguage = true;
     });
+    // A language picked: the user is about to go on, so the next step's
+    // native starts loading (not at launch, for users who never get here).
+    _preloadStepAfter(0);
   }
 
   // At most two ad requests on this screen: "language 1" when it opens, and
@@ -207,7 +210,20 @@ extension _OnboardingPages on _OnboardingPageState {
                       text: l10n.specialOccasionsAndMore,
                       gold: _gold,
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 18),
+                    _AlertStyleChoice(
+                      title: l10n.prayerAlertQuestion,
+                      hint: l10n.prayerAlertChangeLater,
+                      adhanLabel: l10n.prayerAlertAdhan,
+                      vibrateLabel: l10n.reminderVibrate,
+                      value: _prayerAlert,
+                      gold: _gold,
+                      onChanged: (value) {
+                        if (value == _prayerAlert) return;
+                        _rebuild(() => _prayerAlert = value);
+                      },
+                    ),
+                    const SizedBox(height: 18),
                     _PrimaryButton(
                       label: _notificationsEnabled
                           ? l10n.notificationsEnabled
@@ -259,7 +275,7 @@ extension _OnboardingPages on _OnboardingPageState {
                       style: AppTypography.body(context, color: Colors.white),
                       decoration: InputDecoration(
                         hintText: l10n.enterYourName,
-                        suffixIcon: const Icon(AppIcons.personOutline),
+                        suffixIcon: const AppIcon(AppIcons.personOutline),
                       ),
                     ),
                   ),
@@ -290,7 +306,7 @@ extension _OnboardingPages on _OnboardingPageState {
                             ),
                           ),
                         ),
-                        const Icon(
+                        const AppIcon(
                           AppIcons.accessTime,
                           color: Colors.white70,
                           size: 20,
@@ -302,10 +318,7 @@ extension _OnboardingPages on _OnboardingPageState {
               ),
             ),
           ),
-          Offstage(
-            offstage: typing,
-            child: _onboardingNativeAd(_setupAdType),
-          ),
+          Offstage(offstage: typing, child: _onboardingNativeAd(_setupAdType)),
           const SizedBox(height: 4),
         ],
       ),

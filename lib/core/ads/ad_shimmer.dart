@@ -4,6 +4,12 @@ import 'package:flutter/material.dart';
 /// shimmer (the native templates in res/layout use the same #F1F3F5).
 const Color kAdBackground = Color(0xFFF1F3F5);
 
+/// The large native pinned to the bottom (Home, PrayerScreenAds): flush with
+/// the left, right and bottom edges, so only its top corners are round.
+const BorderRadius kPinnedAdRadius = BorderRadius.vertical(
+  top: Radius.circular(18),
+);
+
 /// Which ad the shimmer stands in for; each draws the blocks where that
 /// layout puts its views, so the ad replaces it without a jump.
 enum AdShimmerLayout {
@@ -11,11 +17,12 @@ enum AdShimmerLayout {
   /// body), media, full-width call to action.
   high,
 
-  /// layout_native_template_small.xml: icon, then "Ad" + headline, body
-  /// and the call to action in one column.
+  /// layout_native_template_small.xml: the picture, then the brand row
+  /// (icon, "Ad", advertiser), texts and the call to action in one column.
   small,
 
-  /// layout_native_template_language.xml: like small, on a dark card.
+  /// layout_native_template_language.xml: icon, then the texts and the
+  /// call to action in one column, on a dark card.
   language,
 
   /// layout_native_template_row.xml: icon, "Ad" + headline over one body
@@ -201,17 +208,52 @@ class _AdSkeleton extends StatelessWidget {
           ),
         );
       case AdShimmerLayout.small:
-      case AdShimmerLayout.language:
-        final language = layout == AdShimmerLayout.language;
-        final icon = language ? 56.0 : 64.0;
         return Padding(
-          padding: language
-              ? const EdgeInsets.symmetric(horizontal: 14, vertical: 12)
-              : const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _Block(width: 128, radius: 14),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Row(
+                      children: [
+                        _Block(width: 24, height: 24),
+                        SizedBox(width: 6),
+                        _Block(width: 22, height: 14, radius: 4),
+                        SizedBox(width: 6),
+                        Expanded(child: _Block(height: 11, radius: 4)),
+                        SizedBox(width: 18),
+                      ],
+                    ),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const _Block(height: 14, radius: 4),
+                          const SizedBox(height: 6),
+                          _body(),
+                        ],
+                      ),
+                    ),
+                    const _Block(height: 34, radius: 10),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      case AdShimmerLayout.language:
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             children: [
-              _Block(width: icon, height: icon, radius: language ? 12 : 8),
-              SizedBox(width: language ? 12 : 10),
+              const _Block(width: 56, height: 56, radius: 12),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -221,10 +263,7 @@ class _AdSkeleton extends StatelessWidget {
                     const SizedBox(height: 5),
                     _body(),
                     const SizedBox(height: 8),
-                    _Block(
-                      height: language ? 32 : 34,
-                      radius: language ? 12 : 10,
-                    ),
+                    const _Block(height: 32, radius: 12),
                   ],
                 ),
               ),

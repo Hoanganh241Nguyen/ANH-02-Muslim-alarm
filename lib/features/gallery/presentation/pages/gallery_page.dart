@@ -6,6 +6,10 @@ import '../../data/gallery_repository.dart';
 import '../gallery_feed.dart';
 import '../widgets/gallery_widgets.dart';
 import 'card_detail_page.dart';
+import '../../../../core/offline/offline_gate.dart';
+import '../../../../core/offline/offline_guard.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 /// Islamic Gallery: greeting cards by occasion, in a 3-column grid with a
 /// tab per category ("All" first).
@@ -63,7 +67,10 @@ class _GalleryPageState extends State<GalleryPage>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      OfflineGuard(feature: OfflineFeature.gallery, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final categories = _categories;
     final tabs = <GalleryCategory?>[null, ...?categories];
@@ -76,11 +83,8 @@ class _GalleryPageState extends State<GalleryPage>
         foregroundColor: colors.text,
         centerTitle: true,
         systemOverlayStyle: colors.statusBar,
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
+        leadingWidth: AppBackButton.barWidth,
+        leading: AppBackButton(color: colors.text),
         title: Text(
           l10n.galleryTitle,
           style: TextStyle(
@@ -281,7 +285,7 @@ class _GalleryGridState extends State<_GalleryGrid>
       return Center(
         child: TextButton.icon(
           onPressed: feed.loadMore,
-          icon: Icon(
+          icon: AppIcon(
             Icons.refresh_rounded,
             color: GalleryColors.of(context).accent,
           ),

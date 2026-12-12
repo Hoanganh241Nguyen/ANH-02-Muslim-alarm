@@ -25,7 +25,7 @@ class _BellHalo extends StatelessWidget {
             shape: BoxShape.circle,
             color: gold.withValues(alpha: .14),
           ),
-          child: Icon(AppIcons.notifications, color: gold, size: 46),
+          child: AppIcon(AppIcons.notifications, color: gold, size: 46),
         ),
       ),
     );
@@ -45,7 +45,7 @@ class _PermissionPoint extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(AppIcons.notificationsActive, color: gold, size: 17),
+          AppIcon(AppIcons.notificationsActive, color: gold, size: 17),
           const SizedBox(width: 8),
           Text(
             text,
@@ -176,7 +176,7 @@ class _GoalDropdown extends StatelessWidget {
               color: Colors.white.withValues(alpha: .08),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
+            child: AppIcon(
               AppIcons.expandMore,
               color: Colors.white.withValues(alpha: .78),
               size: 20,
@@ -271,7 +271,7 @@ class _PrimaryButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            AppIcon(
               Icons.check_circle_rounded,
               color: AppColors.softGold,
               size: 20,
@@ -315,6 +315,110 @@ class _PrimaryButton extends StatelessWidget {
         ),
         child: Text(label),
       ),
+    );
+  }
+}
+
+/// Adhan or vibrate only, for all five prayers (onboarding).
+class _AlertStyleChoice extends StatelessWidget {
+  const _AlertStyleChoice({
+    required this.title,
+    required this.hint,
+    required this.adhanLabel,
+    required this.vibrateLabel,
+    required this.value,
+    required this.gold,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String hint;
+  final String adhanLabel;
+  final String vibrateLabel;
+  final SoundStatus value;
+  final Color gold;
+  final ValueChanged<SoundStatus> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget option(SoundStatus status, IconData icon, String label) {
+      final selected = value == status;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: selected,
+          child: GestureDetector(
+            onTap: () => onChanged(status),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+              decoration: BoxDecoration(
+                color: selected
+                    ? gold.withValues(alpha: .18)
+                    : Colors.white.withValues(alpha: .06),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: selected ? gold : Colors.white.withValues(alpha: .14),
+                  width: selected ? 1.6 : 1,
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppIcon(
+                    icon,
+                    size: 18,
+                    color: selected ? gold : Colors.white70,
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.body(
+                        context,
+                        color: Colors.white,
+                        size: 13,
+                        weight: selected ? FontWeight.w800 : FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: AppTypography.body(
+            context,
+            color: Colors.white,
+            size: 14,
+            weight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            option(SoundStatus.ring, AppIcons.notifications, adhanLabel),
+            const SizedBox(width: 10),
+            option(SoundStatus.vibrate, AppIcons.vibration, vibrateLabel),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          hint,
+          textAlign: TextAlign.center,
+          style: AppTypography.body(context, color: Colors.white60, size: 12),
+        ),
+      ],
     );
   }
 }

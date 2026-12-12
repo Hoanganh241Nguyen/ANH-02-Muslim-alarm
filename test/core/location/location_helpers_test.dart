@@ -65,7 +65,10 @@ void main() {
         CalculationMethod.singapore,
       );
       expect(prayerParametersFor(mecca, 'TR').method, CalculationMethod.turkey);
-      expect(prayerParametersFor(mecca, 'tr').madhab, Madhab.hanafi);
+      expect(
+        prayerParametersFor(mecca, 'tr').madhab,
+        Madhab.shafi,
+      ); // Diyanet: asr-i evvel
       expect(prayerParametersFor(mecca, 'PK').madhab, Madhab.hanafi);
       expect(prayerParametersFor(mecca, 'ID').madhab, Madhab.shafi);
     });

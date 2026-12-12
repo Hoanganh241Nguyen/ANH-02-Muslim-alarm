@@ -6,6 +6,7 @@ import '../../language/generated/app_localizations.dart';
 import '../constants/app_colors.dart';
 import '../services/analytics_service.dart';
 import '../services/notification_service.dart';
+import '../widgets/app_icon.dart';
 
 /// Explains, then asks for, what the adhan screen needs to show by itself:
 /// full-screen alarms and "display over other apps". Never in the first
@@ -45,7 +46,7 @@ class AlarmDisplayPrompt {
       context: context,
       barrierColor: Colors.black.withValues(alpha: .6),
       builder: (context) => AlertDialog(
-        icon: Icon(Icons.mosque_rounded, color: accent, size: 36),
+        icon: AppIcon(Icons.mosque_rounded, color: accent, size: 36),
         title: Text(l10n.alarmDisplayPromptTitle, textAlign: TextAlign.center),
         content: Text(l10n.alarmDisplayPromptBody, textAlign: TextAlign.center),
         actionsAlignment: MainAxisAlignment.center,

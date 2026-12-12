@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Zaɓuɓɓukan sirri",
   "privacyPolicy": "Manufar Sirri",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Ana daidaitawa… juya wayarka kamar lamba 8",
   "exploreMore": "Bincika",
   "dailyToolkit": "Kayan aikin Musulunci na yau da kullum",
+  "toolkitMore": "Ƙari",
   "namesOfAllah": "Sunayen Allah 99",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Nemo sunaye ko ma'ana",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "An buɗe duk jigogi da dutsen tasbihi",
   "iapChooseTheme": "Zaɓi jigo",
   "hifzGuide": "Danna nan don haddacewa: maimaita ayoyi kuma ɓoye rubutun don gwada kanka",
-  "gotIt": "Na gane"
+  "gotIt": "Na gane",
+  "alarmVibrateOnly": "Girgiza kawai don wannan sallar",
+  "prayerAlertQuestion": "Yaya lokutan sallah za su sanar da kai?",
+  "prayerAlertAdhan": "Kiran Sallah",
+  "prayerAlertChangeLater": "Za ka iya canza wannan ga kowace sallah a shafin farko.",
+  "inviteFriends": "Gayyaci abokai",
+  "inviteFriendsSubtitle": "Sami maki {points} kowace rana da ka gayyata",
+  "inviteSheetTitle": "Gayyaci abokai, sami maki",
+  "inviteRewardYou": "Kai, sau ɗaya a rana",
+  "inviteRewardFriend": "Abokinka, idan ya saukar da ita",
+  "inviteDoneToday": "An karɓa yau, dawo gobe",
+  "inviteSheetBody": "Raba Quran Pro domin abokanka kada su rasa wata sallah. Maki na buɗe jigogi da ƙwayoyin Tasbihi.",
+  "inviteShareButton": "Raba hanyar gayyata",
+  "inviteShareMessage": "Assalamu alaikum! Ina amfani da Quran Pro don lokutan sallah tare da azan, Alƙibla da Alƙur'ani. Saukar da ita ta hanyar link ɗina ka sami maki {points} kyauta: {link}",
+  "inviteWelcomeTitle": "Kyautar maraba daga abokinka",
+  "pointsTaskInvite": "Gayyaci aboki",
+  "appNewsSetting": "Labaran manhaja",
+  "appNewsSettingSubtitle": "Sabuntawar manhaja da tunatarwa lokaci-lokaci"
 }

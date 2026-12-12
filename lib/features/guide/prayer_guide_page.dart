@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/ads/ad_unit_ids.dart';
+import '../../core/ads/base_native_ad.dart';
+import '../../core/ads/inline_native_slots.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/analytics_service.dart';
 import '../../core/theme/app_typography.dart';
@@ -140,7 +143,7 @@ class _PrayerGuidePageState extends State<PrayerGuidePage> {
   }
 }
 
-class _StepList extends StatelessWidget {
+class _StepList extends StatefulWidget {
   const _StepList({
     required this.steps,
     required this.recitations,
@@ -152,10 +155,31 @@ class _StepList extends StatelessWidget {
   final String? footer;
 
   @override
+  State<_StepList> createState() => _StepListState();
+}
+
+/// Kept when the user switches between Wudu and Salah: the place in the list
+/// stays, and its natives are not requested again.
+class _StepListState extends State<_StepList>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
+    final steps = widget.steps;
+    final footer = widget.footer;
+    // Like Azkar: a native after the 1st step, then every 5.
+    final ads = InlineNativeSlots(
+      itemCount: steps.length,
+      interval: 5,
+      first: 1,
+    );
     final l10n = AppLocalizations.of(context);
     final accent = AppColors.adaptiveAccent(context);
     return ListView(
+      scrollCacheExtent: kListAdPrefetchExtent,
       padding: EdgeInsets.fromLTRB(
         20,
         16,
@@ -165,58 +189,14 @@ class _StepList extends StatelessWidget {
       children: [
         Text(l10n.guideNote, style: AppTypography.caption(context, size: 12)),
         const SizedBox(height: 14),
-        for (var i = 0; i < steps.length; i++) ...[
-          FeatureCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 30,
-                      height: 30,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: accent.withValues(alpha: .16),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        '${i + 1}',
-                        style: AppTypography.body(
-                          context,
-                          size: 13,
-                          weight: FontWeight.w900,
-                          color: accent,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        steps[i].title,
-                        style: AppTypography.body(
-                          context,
-                          size: 15,
-                          weight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(steps[i].body, style: AppTypography.body(context)),
-                for (final key in steps[i].recitations)
-                  _RecitationView(
-                    recitation: recitations[key] ?? _Recitation(key, const {}),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
+        for (var row = 0; row < ads.rowCount; row++)
+          if (ads.isAd(row))
+            const InlineNativeCard(type: ScreenAds.prayerGuideList)
+          else
+            _stepCard(context, ads.itemAt(row)),
         if (footer != null)
           Text(
-            footer!,
+            footer,
             textAlign: TextAlign.center,
             style: AppTypography.caption(context, size: 12, color: accent),
           ),
@@ -227,6 +207,61 @@ class _StepList extends StatelessWidget {
           style: AppTypography.caption(context, size: 10),
         ),
       ],
+    );
+  }
+
+  Widget _stepCard(BuildContext context, int i) {
+    final step = widget.steps[i];
+    final accent = AppColors.adaptiveAccent(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: FeatureCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 30,
+                  height: 30,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: .16),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '${i + 1}',
+                    style: AppTypography.body(
+                      context,
+                      size: 13,
+                      weight: FontWeight.w900,
+                      color: accent,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    step.title,
+                    style: AppTypography.body(
+                      context,
+                      size: 15,
+                      weight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(step.body, style: AppTypography.body(context)),
+            for (final key in step.recitations)
+              _RecitationView(
+                recitation:
+                    widget.recitations[key] ?? _Recitation(key, const {}),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

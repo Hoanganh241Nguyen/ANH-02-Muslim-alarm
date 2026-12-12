@@ -4,6 +4,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/surah.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class SurahPickerSheet extends StatefulWidget {
   const SurahPickerSheet({
@@ -85,7 +86,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(AppIcons.close, color: text),
+                      icon: AppIcon(AppIcons.close, color: text),
                     ),
                   ],
                 ),
@@ -101,7 +102,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                       context,
                     ).searchSurahNumberArabic,
                     hintStyle: TextStyle(color: text.withValues(alpha: .5)),
-                    prefixIcon: Icon(
+                    prefixIcon: AppIcon(
                       AppIcons.search,
                       color: text.withValues(alpha: .5),
                     ),
@@ -204,7 +205,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                               ),
                               if (selected) ...[
                                 const SizedBox(width: 8),
-                                Icon(
+                                AppIcon(
                                   AppIcons.checkCircle,
                                   color: AppColors.emerald,
                                   size: 20,

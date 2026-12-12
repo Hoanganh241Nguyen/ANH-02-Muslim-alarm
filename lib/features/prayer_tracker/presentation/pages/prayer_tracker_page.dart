@@ -10,8 +10,8 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/art_card.dart';
 import '../../../../core/widgets/base_app_bar.dart';
-import '../../../../core/widgets/feature_scaffold.dart';
 import '../../../qada/data/qada_store.dart';
 import '../../../qada/presentation/qada_page.dart';
 import '../../../../language/generated/app_localizations.dart';
@@ -20,6 +20,8 @@ import '../../../home/presentation/providers/prayer_time_provider.dart';
 import '../../data/prayer_tracker_store.dart';
 import '../widgets/prayer_check_button.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../widgets/period_scene.dart';
 
 class PrayerTrackerPage extends StatefulWidget {
   const PrayerTrackerPage({super.key});
@@ -40,7 +42,6 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isDark = AppColors.isDark(context);
-    final textColor = AppColors.adaptiveText(context);
     final store = PrayerTrackerStore.instance;
     final prayerTimes = {
       for (final prayer in context.watch<PrayerTimeProvider>().prayerTimes)
@@ -53,10 +54,7 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
         extendBodyBehindAppBar: true,
         appBar: AppBaseAppBar(
           backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-          leading: IconButton(
-            icon: Icon(AppIcons.arrowBackIosNew, color: textColor, size: 20),
-            onPressed: () => Navigator.pop(context),
-          ),
+          leading: const AppBackButton(),
           title: l10n.prayerTracker,
           subtitle: l10n.prayerTrackerSubtitle,
         ),
@@ -119,7 +117,8 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                FeatureCard(
+                ArtCard(
+                  art: CardArt.qadaEntry,
                   padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
@@ -134,7 +133,7 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
                     listenable: QadaStore.instance..ensureLoaded(),
                     builder: (context, _) => Row(
                       children: [
-                        const FeatureIcon(Icons.history_rounded),
+                        const ArtIcon(Icons.history_rounded),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -146,21 +145,25 @@ class _PrayerTrackerPageState extends State<PrayerTrackerPage> {
                                   context,
                                   size: 14,
                                   weight: FontWeight.w800,
+                                  color: OnArt.title,
+                                  shadows: OnArt.shadow,
                                 ),
                               ),
                               Text(
                                 l10n.qadaOwedTotal(
                                   QadaStore.instance.totalOwed,
                                 ),
-                                style: AppTypography.caption(context, size: 11),
+                                style: AppTypography.caption(
+                                  context,
+                                  size: 11,
+                                  color: OnArt.caption,
+                                  shadows: OnArt.shadow,
+                                ),
                               ),
                             ],
                           ),
                         ),
-                        Icon(
-                          AppIcons.chevronRight,
-                          color: AppColors.adaptiveSecondaryText(context),
-                        ),
+                        const ArtChevron(),
                       ],
                     ),
                   ),
@@ -257,7 +260,7 @@ class _StatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: accent, size: 20),
+          AppIcon(icon, color: accent, size: 20),
           const Spacer(),
           Text(value, style: AppTypography.screenTitle(context, size: 22)),
           const SizedBox(height: 2),
@@ -445,82 +448,114 @@ class _PeriodModeCard extends StatelessWidget {
     final start = store.periodStart;
     final active = start != null;
     return Container(
-      decoration: _cardDecoration(context),
-      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-      child: Row(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: OnArt.base,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: _excusedColor.withValues(alpha: active ? .7 : .35),
+        ),
+      ),
+      child: Stack(
         children: [
+          Positioned.fill(child: PeriodScene(base: OnArt.base)),
           Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: _excusedColor.withValues(alpha: .15),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.water_drop_rounded,
-              color: _excusedColor,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            constraints: const BoxConstraints(minHeight: 82),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
+            child: Row(
               children: [
-                Text(
-                  l10n.periodModeTitle,
-                  style: AppTypography.body(
-                    context,
-                    size: 14,
-                    weight: FontWeight.w800,
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: AppColors.darkBackground.withValues(alpha: .7),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const AppIcon(
+                    Icons.water_drop_rounded,
+                    color: _excusedColor,
+                    size: 20,
                   ),
                 ),
-                const SizedBox(height: 2),
-                // The on/off text can differ by a line in some languages:
-                // the card eases to its new height and the text cross-fades,
-                // instead of jumping.
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 340),
-                  curve: Curves.easeOutCubic,
-                  alignment: AlignmentDirectional.topStart,
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 240),
-                    switchInCurve: Curves.easeOut,
-                    switchOutCurve: Curves.easeIn,
-                    // Only the new text sizes the card; the old one fades
-                    // out on top of it.
-                    layoutBuilder: (current, previous) => Stack(
-                      clipBehavior: Clip.none,
-                      alignment: AlignmentDirectional.topStart,
-                      children: [
-                        for (final old in previous)
-                          PositionedDirectional(
-                            top: 0,
-                            start: 0,
-                            end: 0,
-                            child: old,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.periodModeTitle,
+                        style: AppTypography.body(
+                          context,
+                          size: 14,
+                          weight: FontWeight.w800,
+                          color: OnArt.title,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      // The on/off text can differ by a line in some languages:
+                      // the card eases to its new height and the text cross-fades,
+                      // instead of jumping.
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 340),
+                        curve: Curves.easeOutCubic,
+                        alignment: AlignmentDirectional.topStart,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 240),
+                          switchInCurve: Curves.easeOut,
+                          switchOutCurve: Curves.easeIn,
+                          // Only the new text sizes the card; the old one fades
+                          // out on top of it.
+                          layoutBuilder: (current, previous) => Stack(
+                            clipBehavior: Clip.none,
+                            alignment: AlignmentDirectional.topStart,
+                            children: [
+                              for (final old in previous)
+                                PositionedDirectional(
+                                  top: 0,
+                                  start: 0,
+                                  end: 0,
+                                  child: old,
+                                ),
+                              ?current,
+                            ],
                           ),
-                        ?current,
-                      ],
-                    ),
-                    child: Text(
-                      active
-                          ? l10n.periodModeOn(
-                              DateFormat.MMMd(l10n.localeName).format(start),
-                            )
-                          : l10n.periodModeOff,
-                      key: ValueKey(active),
-                      style: AppTypography.caption(context, size: 11),
-                    ),
+                          child: Text(
+                            active
+                                ? l10n.periodModeOn(
+                                    DateFormat.MMMd(
+                                      l10n.localeName,
+                                    ).format(start),
+                                  )
+                                : l10n.periodModeOff,
+                            key: ValueKey(active),
+                            style: AppTypography.caption(
+                              context,
+                              size: 11,
+                              color: OnArt.caption,
+                            ).copyWith(shadows: OnArt.shadow),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+                // Keeps the words off the moon.
+                const SizedBox(width: 26),
+                Switch(
+                  value: active,
+                  activeThumbColor: _excusedColor,
+                  activeTrackColor: AppColors.darkBackground,
+                  inactiveTrackColor: AppColors.darkBackground.withValues(
+                    alpha: .8,
+                  ),
+                  onChanged: (on) =>
+                      on ? store.startPeriod() : store.endPeriod(),
                 ),
               ],
             ),
-          ),
-          Switch(
-            value: active,
-            activeThumbColor: _excusedColor,
-            onChanged: (on) => on ? store.startPeriod() : store.endPeriod(),
           ),
         ],
       ),

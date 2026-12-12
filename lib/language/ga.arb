@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Roghanna príobháideachais",
   "privacyPolicy": "Polasaí Príobháideachais",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1290,6 +1291,7 @@
   "calibratingCompass": "Á chalabrú… bog do ghuthán i bhfigiúr 8",
   "exploreMore": "Féach thart",
   "dailyToolkit": "Uirlisí Ioslamacha laethúla",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Ainm Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Cuardaigh ainmneacha nó bríonna",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Gach téama agus coirníní tasbih díghlasáilte",
   "iapChooseTheme": "Roghnaigh téama",
   "hifzGuide": "Tapáil anseo le foghlaim de ghlanmheabhair: athdhéan na véarsaí agus folaigh an téacs chun tú féin a thástáil",
-  "gotIt": "Tuigim"
+  "gotIt": "Tuigim",
+  "alarmVibrateOnly": "Crith amháin don phaidir seo",
+  "prayerAlertQuestion": "Conas ar chóir amanna urnaí a chur in iúl duit?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Is féidir é seo a athrú do gach paidir ar an scáileán baile.",
+  "inviteFriends": "Tabhair cuireadh do chairde",
+  "inviteFriendsSubtitle": "Faigh {points} pointe gach lá a dtugann tú cuireadh",
+  "inviteSheetTitle": "Tabhair cuireadh do chairde, tuill pointí",
+  "inviteRewardYou": "Tusa, uair sa lá",
+  "inviteRewardFriend": "Do chara, nuair a shuiteálann siad é",
+  "inviteDoneToday": "Faighte inniu, fill ar ais amárach",
+  "inviteSheetBody": "Roinn Quran Pro ionas nach gcailleann do chairde paidir riamh. Díghlasálann pointí téamaí agus coirníní tasbih.",
+  "inviteShareButton": "Roinn nasc cuiridh",
+  "inviteShareMessage": "Assalamu alaikum! Úsáidim Quran Pro le haghaidh amanna urnaí le adhan, Qibla agus an Quran. Suiteáil é le mo nasc agus faigh {points} pointe saor in aisce: {link}",
+  "inviteWelcomeTitle": "Bronntanas fáilte ó do chara",
+  "pointsTaskInvite": "Tabhair cuireadh do chara",
+  "appNewsSetting": "Nuacht na haipe",
+  "appNewsSettingSubtitle": "Nuashonruithe agus meabhrúcháin ó am go ham"
 }

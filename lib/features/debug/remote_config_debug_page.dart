@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/services/remote_config_service.dart';
 import '../../injection_container.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/base_app_bar.dart';
 
 /// Debug builds only (opened from Settings): every Remote Config key the app
 /// reads, the value it gets and where it comes from, to check that what is
@@ -92,6 +94,8 @@ class _RemoteConfigDebugPageState extends State<RemoteConfigDebugPage> {
 
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: AppBackButton.barWidth,
+        leading: const AppBackButton(),
         title: const Text('Remote Config (debug)'),
         actions: [
           IconButton(
@@ -103,7 +107,7 @@ class _RemoteConfigDebugPageState extends State<RemoteConfigDebugPage> {
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Icon(Icons.refresh),
+                : const AppIcon(Icons.refresh),
           ),
         ],
       ),
@@ -139,7 +143,7 @@ class _RemoteConfigDebugPageState extends State<RemoteConfigDebugPage> {
               child: TextField(
                 decoration: const InputDecoration(
                   isDense: true,
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: AppIcon(Icons.search),
                   hintText: 'Filter keys',
                 ),
                 onChanged: (v) => setState(() => _query = v),

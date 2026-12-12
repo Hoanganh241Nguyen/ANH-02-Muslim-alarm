@@ -13,6 +13,8 @@ import '../../domain/entities/ayah.dart';
 import '../../domain/entities/surah.dart';
 import '../provider/quran_provider.dart';
 import 'surah_detail_page.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/base_app_bar.dart';
 
 /// Folds Arabic so a query typed without harakat still matches: strips
 /// diacritics and tatweel, and merges alef/ya/ta-marbuta variants.
@@ -66,11 +68,11 @@ class _Index {
   final List<String> local;
 
   static _Index build(List<List<String>> raw) => _Index(
-        [for (final s in raw[0]) normalizeArabic(s)],
-        [for (final s in raw[1]) normalizeLatin(s)],
-        [for (final s in raw[2]) s.toLowerCase()],
-        [for (final s in raw[3]) s.toLowerCase()],
-      );
+    [for (final s in raw[0]) normalizeArabic(s)],
+    [for (final s in raw[1]) normalizeLatin(s)],
+    [for (final s in raw[2]) s.toLowerCase()],
+    [for (final s in raw[3]) s.toLowerCase()],
+  );
 }
 
 /// Searches every ayah by Arabic text, transliteration, the bundled English
@@ -88,8 +90,9 @@ class AyahSearchPage extends StatefulWidget {
 class _AyahSearchPageState extends State<AyahSearchPage> {
   static const _maxShown = 300;
 
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initialQuery);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialQuery,
+  );
   Timer? _debounce;
   _Index? _index;
   List<Ayah> _ayahs = const [];
@@ -141,8 +144,10 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
   String? _localTranslation(Ayah a) {
     final lang = Localizations.localeOf(context).languageCode;
     if (QuranTranslationService.keyFor(lang) == null) return null;
-    return QuranTranslationService.instance
-        .cachedSurah(lang, a.surahNumber)?[a.number];
+    return QuranTranslationService.instance.cachedSurah(
+      lang,
+      a.surahNumber,
+    )?[a.number];
   }
 
   void _run(String raw) {
@@ -246,6 +251,8 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
     final muted = AppColors.adaptiveSecondaryText(context);
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: AppBackButton.barWidth,
+        leading: const AppBackButton(),
         titleSpacing: 0,
         title: TextField(
           controller: _controller,
@@ -261,7 +268,7 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
         actions: [
           if (_controller.text.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.close_rounded),
+              icon: const AppIcon(Icons.close_rounded),
               onPressed: () {
                 _controller.clear();
                 _run('');
@@ -286,7 +293,10 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
                         ),
                       ),
                       FilterChip(
-                        avatar: const Icon(Icons.filter_list_rounded, size: 18),
+                        avatar: const AppIcon(
+                          Icons.filter_list_rounded,
+                          size: 18,
+                        ),
                         label: Text(
                           _juz == null ? l10n.juz2 : '${l10n.juz2} $_juz',
                         ),
@@ -313,7 +323,8 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
                               ScrollViewKeyboardDismissBehavior.onDrag,
                           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                           itemCount: _hits.length.clamp(0, _maxShown),
-                          separatorBuilder: (_, _) => const SizedBox(height: 10),
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 10),
                           itemBuilder: (context, i) => _tile(_hits[i]),
                         ),
                 ),
@@ -369,9 +380,7 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
                 Text.rich(
                   _highlight(
                     snippet,
-                    hit.field == _Field.translit
-                        ? null
-                        : _query.toLowerCase(),
+                    hit.field == _Field.translit ? null : _query.toLowerCase(),
                     text.withValues(alpha: .8),
                     accent,
                   ),

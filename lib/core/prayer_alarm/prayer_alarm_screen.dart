@@ -1,50 +1,82 @@
 import 'dart:async';
 
+import 'dart:ui' show FontFeature, ImageFilter;
+
 import 'package:flutter/material.dart';
-import '../constants/app_icons.dart';
+
+import '../ads/ads_service.dart';
 import 'package:intl/intl.dart';
 
-import '../constants/app_colors.dart';
+import '../ads/ad_unit_ids.dart';
+import '../ads/base_banner_ad.dart';
+import '../theme/app_skin.dart';
+import '../theme/skin_controller.dart';
 import '../services/analytics_service.dart';
+import '../../features/home/domain/entities/alert_time.dart';
 import '../../language/generated/app_localizations.dart';
 import 'adhan_background.dart';
 import 'prayer_alarm_controller.dart';
 import 'prayer_alarm_model.dart';
+import '../widgets/app_icon.dart';
+
+/// What the alarm screen's buttons open in the app once the athan stopped.
+abstract final class PrayerAlarmTarget {
+  /// Marks the prayer as prayed (prayer tracker).
+  static const pray = 'pray';
+  static const quran = 'quran';
+  static const qibla = 'qibla';
+}
 
 class PrayerAlarmScreen extends StatefulWidget {
   const PrayerAlarmScreen({
     super.key,
     required this.alarm,
     this.preview = false,
+    this.background,
   });
 
   final PrayerAlarmModel alarm;
+
+  /// Preview only: the picture to show instead of the chosen one (a locked
+  /// one can be tried before it is unlocked).
+  final String? background;
 
   /// Shown from Settings to try a background: silent, and every button just
   /// closes it.
   final bool preview;
 
+  /// How many adhan screens are open now. No full screen ad ever shows over
+  /// one (docs/ads_plan.md R5), whatever Remote Config says.
+  static int openCount = 0;
+
+  /// Set by the app's own engine: saves a "vibrate only" choice at once
+  /// when the athan screen is shown inside the app. The separate alarm
+  /// engine leaves it null; the app picks the choice up on its next resume.
+  static Future<void> Function()? onVibrateOnlyChosen;
+
+  /// Set by the app's own engine: opens [target] (see [PrayerAlarmTarget])
+  /// for [alarm] once the in-app athan screen has closed. The separate
+  /// alarm engine leaves it null and asks native to open the app on it.
+  static void Function(String target, PrayerAlarmModel alarm)? onOpenTarget;
+
+  /// Completes once the bottom banner may load (the alarm engine sets up
+  /// Remote Config and the ads SDK itself, see alarmMain).
+  static Future<void> adsReady = Future.value();
+
   @override
   State<PrayerAlarmScreen> createState() => _PrayerAlarmScreenState();
 }
 
-class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
-    with SingleTickerProviderStateMixin {
+class _PrayerAlarmScreenState extends State<PrayerAlarmScreen> {
   late final PrayerAlarmController _controller;
-  late final AnimationController _pulseController;
-  late final Animation<double> _pulse;
 
   @override
   void initState() {
     super.initState();
+    PrayerAlarmScreen.openCount++;
+    // Closing the athan back to Home is no page exit: no interstitial.
+    if (!widget.preview) AdsService.instance.claimNextExit();
     _controller = PrayerAlarmController(alarm: widget.alarm);
-    _pulseController = AnimationController(
-      duration: const Duration(seconds: 2),
-      vsync: this,
-    )..repeat(reverse: true);
-    _pulse = Tween<double>(begin: .95, end: 1.08).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
     if (widget.preview) return;
     AnalyticsService().trackScreenView(
       'prayer_alarm',
@@ -75,12 +107,12 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
 
   @override
   void dispose() {
-    _pulseController.dispose();
+    PrayerAlarmScreen.openCount--;
     _controller.dispose();
     super.dispose();
   }
 
-  // Set once the athan was stopped or snoozed, so the screen may close.
+  // Set once the athan was stopped, so the screen may close.
   bool _allowPop = false;
 
   void _leave() {
@@ -102,398 +134,396 @@ class _PrayerAlarmScreenState extends State<PrayerAlarmScreen>
     _leave();
   }
 
-  Future<void> _dismissBySwipe() async {
+  Future<void> _toggleMuted() async {
+    if (widget.preview) return;
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
-      'dismiss_swipe',
+      _controller.muted ? 'unmute' : 'mute',
       params: {'prayer': _controller.alarm.prayerName},
     );
-    await _dismiss();
+    await _controller.toggleMuted();
   }
 
-  Future<void> _openApp() async {
+  /// Stops the athan and opens [target] in the app.
+  Future<void> _open(String target) async {
     if (widget.preview) return _leave();
+    final alarm = _controller.alarm;
     AnalyticsService().trackButtonTap(
       'prayer_alarm',
-      'open_app',
-      params: {'prayer': _controller.alarm.prayerName},
+      'open_$target',
+      params: {'prayer': alarm.prayerName},
     );
-    await _controller.openApp();
+    final inApp = PrayerAlarmScreen.onOpenTarget;
+    // Inside the app this only stops the athan; the alarm engine has native
+    // open the app on the target.
+    await _controller.openApp(target: inApp == null ? target : null);
     _leave();
-  }
-
-  Future<void> _snooze() async {
-    if (widget.preview) return _leave();
-    AnalyticsService().trackButtonTap(
-      'prayer_alarm',
-      'snooze',
-      params: {'prayer': _controller.alarm.prayerName},
-    );
-    await _controller.snooze();
-    _leave();
+    if (inApp != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => inApp(target, alarm));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
+    final skin = SkinController.current;
+    final l10n = AppLocalizations.of(context);
 
-    // Back stops the athan like "Tắt": leaving the screen must not leave it
-    // ringing with no way to stop it.
+    // Back stops the athan like the close button: leaving the screen must
+    // not leave it ringing with no way to stop it.
     return PopScope(
       canPop: _allowPop,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && !_allowPop) _dismiss();
       },
       child: Scaffold(
-        backgroundColor: AppColors.midnight,
+        backgroundColor: skin.background,
         body: AnimatedBuilder(
           animation: _controller,
           builder: (context, _) {
             final alarm = _controller.alarm;
-            return GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onVerticalDragEnd: (details) {
-                final velocity = details.primaryVelocity ?? 0;
-                if (velocity.abs() > 220) {
-                  _dismissBySwipe();
-                }
-              },
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(AdhanBackground.current(), fit: BoxFit.cover),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.darkOverlay,
-                          AppColors.shadowBlack,
-                          AppColors.deepOverlay,
-                        ],
+            return Column(
+              children: [
+                Expanded(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _Backdrop(
+                        picture:
+                            widget.background ??
+                            AdhanBackground.current(alarm.prayerName),
                       ),
-                    ),
-                  ),
-                  SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(34, 18, 34, 10),
-                      child: Column(
-                        children: [
-                          _StatusRow(now: now),
-                          const SizedBox(height: 34),
-                          ScaleTransition(
-                            scale: _pulse,
-                            child: const _PrayerIcon(),
-                          ),
-                          const SizedBox(height: 22),
-                          Text(
-                            AppLocalizations.of(
-                              context,
-                            ).prayerTimeArrived(alarm.prayerNameLocalized),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Spacer(flex: 5),
-                          _QuoteCard(quote: alarm.quote),
-                          const SizedBox(height: 16),
-                          Text(
-                            DateFormat('HH:mm').format(now),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 43,
-                              height: .95,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            '${_gregorianDateText(now)}\n(${_hijriDateText(now)})',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: .7),
-                              fontSize: 11,
-                              height: 1.35,
-                            ),
-                          ),
-                          const SizedBox(height: 18),
-                          _ActionButton(
-                            label: AppLocalizations.of(context).alarmStop,
-                            icon: Icons.alarm_off_rounded,
-                            filled: true,
-                            onPressed: _dismiss,
-                          ),
-                          const SizedBox(height: 12),
-                          _ActionButton(
-                            label: AppLocalizations.of(
-                              context,
-                            ).snoozeMinutes(alarm.snoozeMinutes),
-                            icon: AppIcons.notificationsNone,
-                            onPressed: _snooze,
-                          ),
-                          const SizedBox(height: 8),
-                          TextButton.icon(
-                            onPressed: _openApp,
-                            style: TextButton.styleFrom(
-                              foregroundColor: Colors.white.withValues(
-                                alpha: .85,
+                      SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  _RoundButton(
+                                    icon: Icons.close_rounded,
+                                    tooltip: MaterialLocalizations.of(
+                                      context,
+                                    ).closeButtonTooltip,
+                                    onPressed: _dismiss,
+                                  ),
+                                  const Spacer(),
+                                  if (!widget.preview && !alarm.vibrateOnly)
+                                    _RoundButton(
+                                      icon: _controller.muted
+                                          ? Icons.volume_off_rounded
+                                          : Icons.volume_up_rounded,
+                                      tooltip: _controller.muted
+                                          ? l10n.alarmUnmute
+                                          : l10n.alarmMute,
+                                      onPressed: _toggleMuted,
+                                    ),
+                                ],
                               ),
-                            ),
-                            icon: const Icon(
-                              Icons.open_in_new_rounded,
-                              size: 18,
-                            ),
-                            label: Text(
-                              AppLocalizations.of(context).alarmOpenApp,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
+                              const Spacer(flex: 2),
+                              _PrayerHeading(
+                                name: alarm.prayerNameLocalized,
+                                time: DateFormat(
+                                  'HH:mm',
+                                ).format(alarm.scheduledTime),
                               ),
-                            ),
+                              const Spacer(flex: 7),
+                              // Nobody prays at sunrise itself.
+                              if (!AlertTime.isSunrise(alarm.prayerName)) ...[
+                                _PrimaryButton(
+                                  label: l10n.alarmPrayNow,
+                                  icon: Icons.self_improvement_rounded,
+                                  skin: skin,
+                                  onPressed: () =>
+                                      _open(PrayerAlarmTarget.pray),
+                                ),
+                                const SizedBox(height: 12),
+                              ],
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: _GlassButton(
+                                      label: l10n.alarmReadQuran,
+                                      icon: Icons.menu_book_rounded,
+                                      onPressed: () =>
+                                          _open(PrayerAlarmTarget.quran),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: _GlassButton(
+                                      label: l10n.alarmQiblaDirection,
+                                      icon: Icons.explore_outlined,
+                                      onPressed: () =>
+                                          _open(PrayerAlarmTarget.qibla),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            AppLocalizations.of(context).alarmSwipeHint,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: .55),
-                              fontSize: 13,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                if (!widget.preview) const _AlarmBanner(),
+              ],
             );
           },
         ),
       ),
     );
   }
-
-  String _hijriDateText(DateTime date) {
-    final jd = _julianDay(date.year, date.month, date.day);
-    final islamicYear = ((30 * (jd - 1948439.5) + 10646) / 10631).floor();
-    final firstDayOfYear = _islamicToJulian(islamicYear, 1, 1);
-    final islamicMonth = (((jd - 29 - firstDayOfYear) / 29.5).ceil() + 1).clamp(
-      1,
-      12,
-    );
-    final firstDayOfMonth = _islamicToJulian(islamicYear, islamicMonth, 1);
-    final islamicDay = (jd - firstDayOfMonth + 1).floor().clamp(1, 30);
-    final months = [
-      'Muharram',
-      'Safar',
-      AppLocalizations.of(context).rabiAlAwwal,
-      AppLocalizations.of(context).rabiAlThani,
-      AppLocalizations.of(context).jumadaAlAwwal,
-      AppLocalizations.of(context).jumadaAlThani,
-      'Rajab',
-      'Sha\'ban',
-      'Ramadan',
-      'Shawwal',
-      AppLocalizations.of(context).dhuAlQadah,
-      AppLocalizations.of(context).dhuAlHijjah,
-    ];
-    return '$islamicDay ${months[islamicMonth - 1]} $islamicYear';
-  }
-
-  String _gregorianDateText(DateTime date) {
-    return DateFormat.yMMMMEEEEd(
-      Localizations.localeOf(context).toString(),
-    ).format(date);
-  }
-
-  double _julianDay(int year, int month, int day) {
-    final adjustedYear = month <= 2 ? year - 1 : year;
-    final adjustedMonth = month <= 2 ? month + 12 : month;
-    final a = adjustedYear ~/ 100;
-    final b = 2 - a + (a ~/ 4);
-    return (365.25 * (adjustedYear + 4716)).floor() +
-        (30.6001 * (adjustedMonth + 1)).floor() +
-        day +
-        b -
-        1524.5;
-  }
-
-  double _islamicToJulian(int year, int month, int day) {
-    return day +
-        (29.5 * (month - 1)).ceil() +
-        (year - 1) * 354 +
-        ((3 + 11 * year) / 30).floor() +
-        1948439.5 -
-        1;
-  }
 }
 
-class _StatusRow extends StatelessWidget {
-  const _StatusRow({required this.now});
-
-  final DateTime now;
+/// The banner under the buttons, once the ads setup allows it.
+class _AlarmBanner extends StatelessWidget {
+  const _AlarmBanner();
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return SafeArea(
+      top: false,
+      child: FutureBuilder<void>(
+        future: PrayerAlarmScreen.adsReady,
+        builder: (context, snapshot) =>
+            snapshot.connectionState == ConnectionState.done
+            ? const BaseBannerAd(type: ScreenAds.prayerAlarm)
+            : const SizedBox.shrink(),
+      ),
+    );
+  }
+}
+
+/// The chosen picture, darkened a little
+/// at the top and bottom so the texts and buttons read clearly.
+class _Backdrop extends StatelessWidget {
+  const _Backdrop({required this.picture});
+
+  final String picture;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Text(
-          DateFormat('H:mm').format(now),
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-            fontWeight: FontWeight.w800,
+        Image.asset(picture, fit: BoxFit.cover),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.black.withValues(alpha: .35),
+                Colors.black.withValues(alpha: .05),
+                Colors.black.withValues(alpha: .1),
+                Colors.black.withValues(alpha: .45),
+              ],
+              stops: const [0, .3, .65, 1],
+            ),
           ),
         ),
-        const Spacer(),
-        const Icon(AppIcons.signalCellularAlt, color: Colors.white, size: 15),
-        const SizedBox(width: 4),
-        const Icon(AppIcons.wifi, color: Colors.white, size: 15),
-        const SizedBox(width: 4),
-        const Icon(AppIcons.batteryFull, color: Colors.white, size: 18),
       ],
     );
   }
 }
 
-class _PrayerIcon extends StatelessWidget {
-  const _PrayerIcon();
+/// Prayer name over its time, in white with a soft shadow.
+class _PrayerHeading extends StatelessWidget {
+  const _PrayerHeading({required this.name, required this.time});
+
+  final String name;
+  final String time;
+
+  static const _shadow = [
+    Shadow(color: Color(0x99000000), blurRadius: 14, offset: Offset(0, 2)),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 70,
-      height: 70,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.forestGreen,
-            AppColors.brightGreen,
-            AppColors.darkForest,
+    return Column(
+      children: [
+        Text(
+          name,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 30,
+            height: 1.1,
+            fontWeight: FontWeight.w700,
+            shadows: _shadow,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          time,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 60,
+            height: 1,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
+            fontFeatures: [FontFeature.tabularFigures()],
+            shadows: _shadow,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Round translucent button of the top corners (close, speaker).
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipOval(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Material(
+          color: Colors.black.withValues(alpha: .28),
+          child: IconButton(
+            tooltip: tooltip,
+            onPressed: onPressed,
+            icon: AppIcon(icon, color: Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Pray now": the main, filled button in the skin's brand color.
+class _PrimaryButton extends StatelessWidget {
+  const _PrimaryButton({
+    required this.label,
+    required this.icon,
+    required this.skin,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final AppSkin skin;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(14);
+    return SizedBox(
+      width: double.infinity,
+      height: 56,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.lerp(skin.primary, Colors.white, .12)!,
+              skin.primaryDeep,
+            ],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: .25),
+              blurRadius: 14,
+              offset: const Offset(0, 5),
+            ),
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.lime.withValues(alpha: .35),
-            blurRadius: 24,
-            spreadRadius: 8,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: radius,
+            onTap: onPressed,
+            child: _ButtonLabel(label: label, icon: icon, fontSize: 17),
           ),
-        ],
-      ),
-      child: const Icon(AppIcons.mosque, color: Colors.white, size: 34),
-    );
-  }
-}
-
-class _QuoteCard extends StatelessWidget {
-  const _QuoteCard({required this.quote});
-
-  final String quote;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 124,
-      margin: const EdgeInsets.symmetric(horizontal: 30),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.deepTeal,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.borderGreen),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            '❝',
-            style: TextStyle(
-              color: AppColors.lime,
-              fontSize: 24,
-              height: .8,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          Text(
-            quote,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              height: 1.35,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            AppLocalizations.of(context).surahAlBaqarah2238,
-            style: const TextStyle(color: AppColors.lime, fontSize: 11),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _ActionButton extends StatelessWidget {
-  const _ActionButton({
+/// Quran / Qibla: translucent grey buttons side by side.
+class _GlassButton extends StatelessWidget {
+  const _GlassButton({
     required this.label,
     required this.icon,
     required this.onPressed,
-    this.filled = false,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
-  final bool filled;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: filled ? 58 : 48,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(29),
-          gradient: filled
-              ? const LinearGradient(
-                  colors: [AppColors.limeGreen, AppColors.leafGreen],
-                )
-              : null,
-          color: filled ? null : AppColors.darkTeal,
-          border: filled ? null : Border.all(color: AppColors.mutedTeal),
-          boxShadow: filled
-              ? [
-                  BoxShadow(
-                    color: AppColors.lime.withValues(alpha: .35),
-                    blurRadius: 16,
-                    offset: const Offset(0, 7),
-                  ),
-                ]
-              : null,
-        ),
-        child: TextButton.icon(
-          onPressed: onPressed,
-          icon: Icon(icon, color: filled ? Colors.white : AppColors.lime),
-          label: Text(
-            label,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
+    final radius = BorderRadius.circular(14);
+    return ClipRRect(
+      borderRadius: radius,
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Material(
+          color: Colors.black.withValues(alpha: .32),
+          child: InkWell(
+            onTap: onPressed,
+            child: SizedBox(
+              height: 50,
+              child: _ButtonLabel(label: label, icon: icon, fontSize: 14.5),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ButtonLabel extends StatelessWidget {
+  const _ButtonLabel({
+    required this.label,
+    required this.icon,
+    required this.fontSize,
+  });
+
+  final String label;
+  final IconData icon;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AppIcon(icon, color: Colors.white, size: fontSize + 5),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: fontSize,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

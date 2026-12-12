@@ -506,10 +506,10 @@
     "description": "Extracted visible text from lib/features/home/presentation/pages/home_page.dart."
   },
   "enableNotifications": "Bật thông báo",
-  "notificationsEnabled": "Đã bật thông báo",
   "@enableNotifications": {
     "description": "Extracted visible text from lib/features/onboarding/presentation/pages/onboarding_page.dart."
   },
+  "notificationsEnabled": "Đã bật thông báo",
   "enableReminders": "Bật nhắc nhở",
   "@enableReminders": {
     "description": "Extracted visible text from lib/features/onboarding/presentation/pages/onboarding_page.dart."
@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Lựa chọn quyền riêng tư",
   "privacyPolicy": "Chính sách quyền riêng tư",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1275,6 +1276,9 @@
     "description": "Notification settings subtitle."
   },
   "holyMessage": "Lời nhắc hôm nay",
+  "holyMessageTeaserTitle": "Bạn đã nhận được một thông điệp thiêng liêng hôm nay!",
+  "holyMessageTeaserSubtitle": "Nhấn nút bên dưới để mở thông điệp bí mật",
+  "holyMessageOpen": "Mở ngay",
   "allSettingsInOnePlace": "Mọi cài đặt của ứng dụng ở một nơi",
   "aboutQuranProDescription": "Giờ cầu nguyện, Qibla, đọc Quran và Tasbih trong một ứng dụng.",
   "feedbackDescription": "Gửi góp ý tới support@quranpro.app. Ý kiến của bạn giúp cải thiện Giờ cầu nguyện, Quran, Qibla và Tasbih.",
@@ -1300,6 +1304,25 @@
   "estimatedLocation": "Vị trí ước tính",
   "exploreMore": "Khám phá",
   "dailyToolkit": "Công cụ Hồi giáo hằng ngày",
+  "toolkitMore": "Xem thêm",
+  "toolDescQibla": "Tìm hướng Qibla chính xác ở bất cứ đâu",
+  "toolDescNames": "Học 99 tên đẹp của Allah và ý nghĩa",
+  "toolDescQuran": "Đọc, nghe và suy ngẫm Kinh Qur'an mỗi ngày",
+  "toolDescCalendar": "Lịch Hijri và các sự kiện Hồi giáo",
+  "toolDescTasbih": "Đếm dhikr hằng ngày thật dễ dàng",
+  "toolDescMessage": "Mở thông điệp và lời nhắc thiêng liêng hôm nay",
+  "toolDescGallery": "Thiệp Hồi giáo đẹp để lưu và chia sẻ",
+  "toolDescAzkar": "Tưởng nhớ buổi sáng và buổi tối",
+  "toolDescKhatm": "Lên kế hoạch và đọc trọn Kinh Qur'an",
+  "toolDescZakat": "Tính zakat phải nộp chỉ trong vài giây",
+  "toolDescGuide": "Hướng dẫn wudu và cầu nguyện từng bước",
+  "toolDescQada": "Theo dõi và bù các lần cầu nguyện đã lỡ",
+  "toolDescRamadan": "Suhoor, iftar và những ngày Ramadan",
+  "toolDescFasting": "Theo dõi các ngày nhịn ăn bắt buộc và tự nguyện",
+  "toolGroupPrayer": "Cầu nguyện",
+  "toolGroupQuran": "Kinh Qur'an",
+  "toolGroupDaily": "Hằng ngày",
+  "toolGroupUtilities": "Tiện ích",
   "namesOfAllah": "99 Danh xưng của Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Tìm danh xưng hoặc ý nghĩa",
@@ -1319,6 +1342,8 @@
   "eventArafah": "Ngày Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Ngày Hijri được tính theo lịch Umm al-Qura và có thể lệch một ngày so với việc ngắm trăng tại địa phương.",
+  "calendarHijri": "Lịch Hijri",
+  "calendarGregorian": "Lịch dương",
   "holyMessageText1": "Người tốt nhất trong các bạn là người có đạo đức và tính cách tốt nhất. (Sahih Bukhari)",
   "holyMessageText2": "Allah không nhìn vào hình dáng và của cải của các bạn, mà Ngài nhìn vào trái tim và việc làm của các bạn. (Muslim)",
   "holyMessageText3": "Việc làm được Allah yêu thích nhất là việc làm bền bỉ nhất, dù chỉ là việc nhỏ. (Bukhari)",
@@ -1560,6 +1585,11 @@
   "alarmStop": "TẮT",
   "alarmSwipeHint": "Vuốt lên hoặc xuống để tắt",
   "alarmOpenApp": "Mở ứng dụng",
+  "alarmPrayNow": "Cầu nguyện ngay bây giờ",
+  "alarmReadQuran": "Kinh Quran",
+  "alarmQiblaDirection": "Hướng Qibla",
+  "alarmMute": "Tắt tiếng athan",
+  "alarmUnmute": "Bật tiếng athan",
   "splashAdsNotice": "Hành động này có thể chứa quảng cáo",
   "azkarReminderAfterPrayers": "Sau {fajr} và sau {asr}",
   "azkarDoneToday": "Đã đọc hôm nay",
@@ -1681,6 +1711,8 @@
   "paywallMonthlyNote": "Tự gia hạn mỗi tháng. Huỷ bất cứ lúc nào trong Google Play.",
   "skinPrayerTime": "Theo Giờ Cầu Nguyện",
   "skinPrayerTimeDesc": "Tự đổi màu theo từng giờ: Fajr, Dhuhr, Asr, Maghrib, Isha",
+  "skinRamadanPremiumNote": "Premium · Miễn phí trong tháng Ramadan",
+  "skinRamadanFreeBadge": "Miễn phí Ramadan",
   "skinPrayerTimeBadge": "Tự đổi",
   "pointsBalance": "{points} điểm",
   "pointsTasksTitle": "Nhiệm vụ hôm nay",
@@ -1721,6 +1753,44 @@
   "galleryEidFitr": "Eid Al Fitr",
   "galleryLoadError": "Không tải được thiệp. Kiểm tra kết nối mạng rồi thử lại.",
   "galleryEmpty": "Chưa có thiệp nào.",
+  "galleryPremiumHint": "Ảnh cao cấp · xem một quảng cáo ngắn để tải xuống hoặc chia sẻ",
+  "galleryAdSkipped": "Xem hết quảng cáo để mở ảnh này",
+  "toolkitKhatm": "Khatm",
+  "toolkitZakat": "Zakat",
+  "toolkitGuide": "Wudu & Salah",
+  "toolkitQada": "Cầu nguyện bù",
+  "toolkitFasting": "Nhịn ăn",
+  "fastingTitle": "Theo dõi nhịn ăn",
+  "fastingSubtitle": "Ngày Sunnah, ngày nhịn bù và nhật ký",
+  "fastingToday": "Hôm nay",
+  "fastDayEid": "Ngày Eid: không được nhịn ăn",
+  "fastDayTashreeq": "Ngày Tashreeq: không được nhịn ăn",
+  "fastDayRamadan": "Ramadan: nhịn ăn bắt buộc",
+  "fastDayArafah": "Ngày Arafah",
+  "fastDayAshura": "Ashura (10 Muharram)",
+  "fastDayTasua": "Tasu'a (9 Muharram)",
+  "fastDayDhulHijjah": "Những ngày đầu Dhu al-Hijjah",
+  "fastDayWhiteDays": "Ngày trắng (13–15)",
+  "fastDayMonday": "Nhịn ăn thứ Hai",
+  "fastDayThursday": "Nhịn ăn thứ Năm",
+  "fastDayShawwal": "Sáu ngày Shawwal",
+  "fastDayOrdinary": "Hôm nay không phải ngày nhịn đặc biệt",
+  "fastingSunnahTag": "Sunnah",
+  "fastingMarkToday": "Hôm nay tôi nhịn ăn",
+  "fastingMarkedToday": "Đã nhịn hôm nay",
+  "fastingQadaTitle": "Ngày Ramadan cần nhịn bù",
+  "fastingQadaOwed": "Còn {count} ngày",
+  "fastingQadaDone": "đã bù {count}",
+  "fastingLogAsSunnah": "Nhịn Sunnah hoặc tự nguyện",
+  "fastingLogAsQada": "Nhịn bù ngày Ramadan",
+  "fastingClear": "Không nhịn",
+  "fastingThisMonth": "Đã nhịn {count} ngày trong tháng",
+  "fastingUpcoming": "Ngày nhịn Sunnah sắp tới",
+  "fastingInDays": "{days, plural, =0{Hôm nay} =1{Ngày mai} other{Còn {days} ngày}}",
+  "fastingLegendFasted": "Đã nhịn",
+  "fastingLegendForbidden": "Không được nhịn",
+  "fastingFutureDay": "Chỉ đánh dấu được khi đến ngày đó.",
+  "fastingForbiddenDay": "Không được nhịn ăn vào ngày này.",
   "galleryDownload": "Tải xuống",
   "galleryShare": "Chia sẻ",
   "galleryDownloading": "Đang tải {percent}%",
@@ -1788,5 +1858,282 @@
   "ramadanDayNotYet": "Chưa đến ngày {day} của Ramadan.",
   "ramadanLastYear": "Ramadan {year} AH: bạn đã nhịn {count}/{total} ngày",
   "paywallPerMonth": "{price}/tháng",
-  "paywallSavePercent": "Tiết kiệm {percent}%"
+  "paywallSavePercent": "Tiết kiệm {percent}%",
+  "pointsGainToast": "+{points} điểm · Tổng {total}",
+  "pointsUnit": "điểm",
+  "pointsCelebrateTitle": "Nhận điểm thành công!",
+  "pointsCelebrateTotal": "Tổng: {points} điểm",
+  "pointsCelebrateHint": "Chạm để tiếp tục",
+  "appUpdateTitle": "Đã có phiên bản mới",
+  "appUpdateBody": "Cập nhật Quran Pro để dùng các tính năng mới nhất, chạy mượt và ổn định hơn.",
+  "appUpdateNow": "Cập nhật ngay",
+  "appUpdateLater": "Để sau",
+  "offlineTitle": "Bạn đang offline",
+  "offlineBody": "Tính năng này cần kết nối mạng. Bật Wi-Fi hoặc dữ liệu di động, tính năng sẽ tự mở.",
+  "offlineStillWorks": "Vẫn dùng được khi offline",
+  "offlineDownloadedAudio": "Audio đã tải",
+  "offlinePrayerTimes": "Giờ cầu nguyện & adhan",
+  "offlineRetry": "Thử lại",
+  "offlineStill": "Vẫn chưa có mạng",
+  "offlineBanner": "Đang offline · Chỉ dùng được Quran và giờ cầu nguyện. Bật mạng để dùng mọi tính năng",
+  "offlineDialogBody": "Khi không có mạng chỉ dùng được Quran, audio đã tải và giờ cầu nguyện kèm adhan. Bật Wi-Fi hoặc dữ liệu di động để dùng Qibla, Tasbih, Azkar và mọi tính năng khác.",
+  "offlineContinue": "Dùng offline",
+  "offlineTurnOn": "Bật kết nối mạng",
+  "skinsTabAdhan": "Adhan",
+  "adOpening": "Đang tải quảng cáo…",
+  "skinRamadanFreeLine": "🌙 Miễn phí cả tháng Ramadan",
+  "skinRamadanFreeNow": "🌙 Đang miễn phí suốt tháng Ramadan",
+  "alarmVibrateOnly": "Chỉ rung cho giờ này",
+  "prayerAlertQuestion": "Báo giờ cầu nguyện bằng cách nào?",
+  "prayerAlertAdhan": "Tiếng Adhan",
+  "prayerAlertChangeLater": "Bạn có thể đổi cho từng giờ ở màn hình chính.",
+  "inviteFriends": "Mời bạn bè",
+  "inviteFriendsSubtitle": "Nhận {points} Điểm mỗi ngày khi mời bạn",
+  "inviteSheetTitle": "Mời bạn bè, nhận Điểm",
+  "inviteRewardYou": "Bạn, mỗi ngày một lần",
+  "inviteRewardFriend": "Bạn bè, khi cài app",
+  "inviteDoneToday": "Hôm nay đã nhận, mai quay lại nhé",
+  "inviteSheetBody": "Chia sẻ Quran Pro để bạn bè không bỏ lỡ giờ cầu nguyện. Điểm dùng để mở giao diện và hạt tasbih.",
+  "inviteShareButton": "Chia sẻ link mời",
+  "inviteShareMessage": "Assalamu alaikum! Mình dùng Quran Pro để xem giờ cầu nguyện có adhan, hướng Qibla và đọc Quran. Cài qua link của mình để nhận {points} Điểm miễn phí: {link}",
+  "inviteWelcomeTitle": "Quà chào mừng từ bạn của bạn",
+  "pointsTaskInvite": "Mời một người bạn",
+  "appNewsSetting": "Tin từ ứng dụng",
+  "appNewsSettingSubtitle": "Bản cập nhật mới và đôi khi là lời nhắc",
+  "dailyGiftTitle": "Quà mỗi ngày",
+  "dailyGiftHint": "Lỡ một ngày? Bạn vẫn đi tiếp từ chỗ cũ.",
+  "dailyGiftDay": "Ngày {day}",
+  "@dailyGiftDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGiftClaim": "Nhận +{points}",
+  "@dailyGiftClaim": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelTitle": "Vòng quay quà tặng",
+  "giftWheelSubtitleSpins": "Bạn có {count} lượt quay",
+  "@giftWheelSubtitleSpins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelSubtitleAd": "Xem quảng cáo để quay thêm",
+  "giftWheelDone": "Hết lượt hôm nay, hẹn bạn ngày mai!",
+  "giftWheelSpin": "Quay",
+  "giftWheelWatchAd": "Xem quảng cáo: +{points} điểm, +1 lượt",
+  "@giftWheelWatchAd": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelAdsLeft": "Hôm nay còn {left}/{total} quảng cáo",
+  "@giftWheelAdsLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelAdEarned": "Đã nhận +{points} điểm và 1 lượt quay",
+  "@giftWheelAdEarned": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelWon": "Bạn nhận được {points} điểm",
+  "@giftWheelWon": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelOdds": "Tỉ lệ mỗi lượt quay",
+  "giftWheelNote": "Lượt nào cũng có quà. Các ô trông bằng nhau, nhưng tỉ lệ đúng như bảng này. Nếu bạn đã mở hết giao diện hoặc hạt, quà đổi thành {points} điểm.",
+  "@giftWheelNote": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverMorning": "Bắt đầu buổi sáng bằng việc tưởng nhớ Allah",
+  "discoverEvening": "Khép lại một ngày trong bình an với azkar buổi tối",
+  "discoverSleep": "Vài lời dua trước khi bạn chìm vào giấc ngủ",
+  "discoverLateNight": "Đêm đang yên tĩnh, đọc vài câu Quran trước Fajr",
+  "discoverFriday": "Hôm nay là thứ Sáu, dành chút thời gian cho Surah Al-Kahf",
+  "discoverBeforePrayer": "Sắp đến giờ {prayer}. Xác định hướng Qibla để sẵn sàng",
+  "@discoverBeforePrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverAfterPrayer": "Sau giờ {prayer}, nán lại một chút cùng tasbih",
+  "@discoverAfterPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverRamadan": "Suhoor, iftar và dua: mọi thứ cho ngày nhịn chay hôm nay",
+  "discoverFastMonday": "Mai là thứ Hai, ngày nhiều người chọn nhịn chay sunnah",
+  "discoverFastThursday": "Mai là thứ Năm, ngày nhiều người chọn nhịn chay sunnah",
+  "discoverQuran": "Mỗi ngày một trang Quran, có bản dịch và giọng đọc",
+  "discoverNames": "Tìm hiểu 99 danh xưng của Allah, từng tên một",
+  "discoverTasbih": "Đếm dhikr ở bất cứ đâu với tasbih điện tử",
+  "discoverKhatm": "Lên kế hoạch Khatm, đọc trọn Quran theo nhịp của bạn",
+  "discoverGallery": "Những tấm thiệp Hồi giáo đẹp để gửi người thân yêu",
+  "discoverCalendar": "Xem ngày Hijri và những ngày quan trọng sắp tới",
+  "prayerAlertNotify": "Thông báo",
+  "prayerAlertAppliesTo": "Áp dụng cho {prayer} mỗi ngày.",
+  "prayerAlertVibrate": "Rung",
+  "prayerAlertVibrateNote": "Điện thoại sẽ rung khi đến giờ này.",
+  "prayerAlertModeMute": "Im lặng",
+  "prayerAlertModeDing": "Ding",
+  "prayerAlertModeChime": "Chuông",
+  "prayerAlertModeAdhan": "Adhan",
+  "prayerAlertMute": "Không có âm thanh",
+  "prayerAlertDing": "Âm thanh mặc định",
+  "prayerAlertDingNote": "Chỉ một tiếng \"ding\" ngắn.",
+  "prayerAlertMedina": "Adhan – Thánh đường Nhà Tiên tri",
+  "prayerAlertChime": "Chuông nhẹ",
+  "prayerAlertChimeNote": "Giai điệu nhẹ, lặp lại đến khi bạn tắt.",
+  "prayerAlertShort": "Adhan ngắn, lặp lại đến khi bạn tắt.",
+  "prayerAlertFullFajr": "Adhan Fajr đầy đủ · {length}",
+  "prayerAlertFull": "Adhan đầy đủ · {length}",
+  "discoverLater": "Để sau",
+  "prayerAlertTitle": "Thông báo cầu nguyện",
+  "sunriseShort": "Bình minh",
+  "prayerAlertSunrise": "Mặt trời mọc",
+  "prayerAlertSunriseTitle": "Mặt trời đã mọc",
+  "prayerAlertSunriseBody": "Giờ Fajr đã kết thúc.",
+  "prayerAlertOn": "Bật",
+  "prayerAlertOff": "Tắt",
+  "giftWheelWelcomeHeading": "Quà chào mừng",
+  "giftWheelWelcomeTitle": "Bạn có {count} lượt quay may mắn",
+  "@giftWheelWelcomeTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelWelcomeBody": "Lượt nào cũng có quà: điểm, giao diện, hạt tasbih. Dùng trong hôm nay nhé!",
+  "giftWheelDailyHeading": "Quà hôm nay",
+  "giftWheelDailyTitle": "Bạn được cộng {count} lượt quay",
+  "@giftWheelDailyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelDailyBody": "Mỗi ngày mở app, bạn có 1 lượt quay miễn phí.",
+  "giftWheelOpen": "Quay ngay",
+  "giftWheelLater": "Để sau",
+  "giftWheelSpinUnit": "{count, plural, other{lượt quay}}",
+  "@giftWheelSpinUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelMoreSpins": "Được quay thêm!",
+  "giftWheelPrizePoints": "{count} điểm",
+  "@giftWheelPrizePoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelPrizeSpins": "Thêm {count} lượt quay",
+  "@giftWheelPrizeSpins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelPrizeSkin": "Giao diện cao cấp, miễn phí {count} ngày",
+  "@giftWheelPrizeSkin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelPrizeBead": "Hạt tasbih cao cấp, miễn phí {count} ngày",
+  "@giftWheelPrizeBead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelWonItem": "{name}: miễn phí {count} ngày",
+  "@giftWheelWonItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftWheelSkinWon": "Giao diện mới cho ứng dụng của bạn",
+  "giftWheelBeadWon": "Hạt mới cho chuỗi tasbih của bạn",
+  "giftWheelItemBody": "Đã mở khóa. Bạn cũng có thể đổi sau trong mục Giao diện.",
+  "giftWheelUseNow": "Dùng ngay",
+  "troubleshootTitle": "Khắc phục sự cố",
+  "troubleshootSubtitle": "Kiểm tra để adhan báo đúng giờ",
+  "troubleshootIssues": "{count, plural, other{{count} sự cố cần khắc phục}}",
+  "troubleshootIssuesBody": "Adhan có thể báo trễ hoặc không hiện.",
+  "troubleshootAllGood": "Mọi thứ đều ổn",
+  "troubleshootAllGoodBody": "Không thấy gì cản adhan trên máy này.",
+  "troubleshootTurnOn": "Bật",
+  "troubleshootFix": "Khắc phục ngay",
+  "troubleshootAdhanOk": "Thông báo adhan đang bật",
+  "troubleshootAdhanIssue": "Thông báo adhan đang tắt",
+  "troubleshootAdhanWhy": "Cả 5 giờ cầu nguyện đều đang tắt nên sẽ không có gì báo.",
+  "troubleshootTimesOk": "Đã có giờ cầu nguyện",
+  "troubleshootTimesIssue": "Chưa có giờ cầu nguyện",
+  "troubleshootTimesWhy": "App cần vị trí của bạn để tính giờ cầu nguyện.",
+  "troubleshootNotificationsOk": "Đã cho phép thông báo",
+  "troubleshootNotificationsIssue": "Thông báo đang bị chặn",
+  "troubleshootNotificationsWhy": "Bạn sẽ không thấy thông báo adhan và lời nhắc.",
+  "troubleshootExactOk": "Báo đúng từng phút",
+  "troubleshootExactIssue": "Báo thức chính xác đang tắt",
+  "troubleshootExactWhy": "Máy có thể báo adhan trễ tới 1 giờ.",
+  "troubleshootFullScreenOk": "Hiện adhan toàn màn hình khi khoá máy",
+  "troubleshootFullScreenIssue": "Adhan toàn màn hình đang tắt",
+  "troubleshootFullScreenWhy": "Khi khoá máy, màn adhan sẽ không tự mở.",
+  "troubleshootOverlayOk": "Hiện adhan trên ứng dụng khác",
+  "troubleshootOverlayIssue": "Adhan chưa hiện được trên ứng dụng khác",
+  "troubleshootOverlayWhy": "Khi bạn đang dùng ứng dụng khác, màn adhan sẽ không tự mở.",
+  "troubleshootBatteryOk": "Tiết kiệm pin không chặn adhan",
+  "troubleshootBatteryIssue": "Tiết kiệm pin có thể chặn adhan",
+  "troubleshootBatteryWhy": "Cho phép app chạy nền để máy không tự đóng app."
 }

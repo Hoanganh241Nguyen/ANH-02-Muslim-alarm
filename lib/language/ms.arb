@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Pilihan privasi",
   "privacyPolicy": "Dasar Privasi",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Menentukur… gerakkan telefon anda membentuk angka 8",
   "exploreMore": "Terokai",
   "dailyToolkit": "Alatan Islam Harian",
+  "toolkitMore": "Lagi",
   "namesOfAllah": "99 Nama Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Cari nama atau maksud",
@@ -1310,6 +1312,8 @@
   "eventArafah": "Hari Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Tarikh Hijri dikira (Umm al-Qura) dan mungkin berbeza sehari daripada pencerapan anak bulan tempatan anda.",
+  "calendarHijri": "Hijrah",
+  "calendarGregorian": "Masihi",
   "holyMessageText1": "Yang terbaik antara kamu ialah mereka yang paling baik akhlak dan budi pekertinya. (Sahih Bukhari)",
   "holyMessageText2": "Allah tidak melihat rupa dan harta kamu, tetapi Dia melihat hati dan amalan kamu. (Muslim)",
   "holyMessageText3": "Amalan yang paling dicintai Allah ialah yang paling berterusan, walaupun kecil. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Semua tema dan manik tasbih dibuka kunci",
   "iapChooseTheme": "Pilih tema",
   "hifzGuide": "Ketik di sini untuk menghafal: ulang ayat dan sembunyikan teks untuk menguji diri",
-  "gotIt": "Faham"
+  "gotIt": "Faham",
+  "alarmVibrateOnly": "Getar sahaja untuk solat ini",
+  "prayerAlertQuestion": "Bagaimana waktu solat memaklumkan anda?",
+  "prayerAlertAdhan": "Azan",
+  "prayerAlertChangeLater": "Anda boleh menukarnya untuk setiap solat di Laman Utama.",
+  "inviteFriends": "Jemput rakan",
+  "inviteFriendsSubtitle": "Dapatkan {points} Mata setiap hari anda menjemput",
+  "inviteSheetTitle": "Jemput rakan, kumpul Mata",
+  "inviteRewardYou": "Anda, sekali sehari",
+  "inviteRewardFriend": "Rakan anda, apabila memasang",
+  "inviteDoneToday": "Sudah diterima hari ini, kembali esok",
+  "inviteSheetBody": "Kongsi Quran Pro supaya rakan anda tidak terlepas solat. Mata membuka tema dan biji tasbih.",
+  "inviteShareButton": "Kongsi pautan jemputan",
+  "inviteShareMessage": "Assalamualaikum! Saya guna Quran Pro untuk waktu solat dengan azan, Kiblat dan Al-Quran. Pasang melalui pautan saya dan dapatkan {points} Mata percuma: {link}",
+  "inviteWelcomeTitle": "Hadiah alu-aluan daripada rakan anda",
+  "pointsTaskInvite": "Jemput seorang rakan",
+  "appNewsSetting": "Berita aplikasi",
+  "appNewsSettingSubtitle": "Kemas kini aplikasi dan peringatan sekali-sekala"
 }

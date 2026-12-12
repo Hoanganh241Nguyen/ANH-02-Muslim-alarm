@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/base_app_bar.dart';
 import '../providers/gamification_provider.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class GamificationPage extends StatelessWidget {
   const GamificationPage({super.key});
@@ -69,6 +70,8 @@ class GamificationPage extends StatelessWidget {
 
   Widget _buildSliverHeader(BuildContext context) {
     return SliverAppBar(
+      leadingWidth: AppBackButton.barWidth,
+      leading: Navigator.canPop(context) ? const AppBackButton() : null,
       expandedHeight: 120,
       backgroundColor: Colors.transparent,
       // Scrolls away with the content and comes back on any scroll up.
@@ -124,7 +127,7 @@ class GamificationPage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(AppIcons.stars, color: Colors.white, size: 40),
+              const AppIcon(AppIcons.stars, color: Colors.white, size: 40),
               const SizedBox(width: 12),
               Text(
                 '$amount',
@@ -182,7 +185,7 @@ class GamificationPage extends StatelessWidget {
                         : AppColors.streakBg,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
+                  child: AppIcon(
                     AppIcons.localFireDepartment,
                     color: isDark ? AppColors.softGold : AppColors.amber,
                     size: 30,
@@ -276,7 +279,7 @@ class GamificationPage extends StatelessWidget {
                   : AppColors.adaptiveMutedSurface(context),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(
+            child: AppIcon(
               isDone ? AppIcons.checkCircle : AppIcons.radioButtonOff,
               color: isDone ? AppColors.emerald : secondaryTextColor,
             ),

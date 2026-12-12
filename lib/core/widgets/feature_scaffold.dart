@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
-import '../constants/app_icons.dart';
 import 'base_app_bar.dart';
 import 'app_bar_scroll_hide.dart';
+import 'app_icon.dart';
 
 /// Page frame shared by the secondary feature screens (tracker style).
 class FeatureScaffold extends StatelessWidget {
@@ -33,14 +33,7 @@ class FeatureScaffold extends StatelessWidget {
         extendBodyBehindAppBar: true,
         appBar: AppBaseAppBar(
           backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-          leading: IconButton(
-            icon: Icon(
-              AppIcons.arrowBackIosNew,
-              color: AppColors.adaptiveText(context),
-              size: 20,
-            ),
-            onPressed: () => Navigator.pop(context),
-          ),
+          leading: const AppBackButton(),
           title: title,
           subtitle: subtitle,
           actions: actions,
@@ -111,7 +104,7 @@ class FeatureIcon extends StatelessWidget {
         color: c.withValues(alpha: AppColors.isDark(context) ? .18 : .12),
         shape: BoxShape.circle,
       ),
-      child: Icon(icon, color: c, size: size * .52),
+      child: AppIcon(icon, color: c, size: size * .52),
     );
   }
 }

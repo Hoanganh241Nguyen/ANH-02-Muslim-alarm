@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Hilbijartinên nepeniyê",
   "privacyPolicy": "Polîtîkaya Nepenîtiyê",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Cihê texmînî",
   "exploreMore": "Keşif bike",
   "dailyToolkit": "Amûrên îslamî yên rojane",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Navên Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Nav an wateyan bigere",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Hemû tema û dendikên tesbîhê hatin vekirin",
   "iapChooseTheme": "Temayekê hilbijêre",
   "hifzGuide": "Ji bo jiberkirinê li vir bitikîne: ayetan dubare bike û nivîsê veşêre da ku xwe biceribînî",
-  "gotIt": "Fêm kir"
+  "gotIt": "Fêm kir",
+  "alarmVibrateOnly": "Tenê lerizîn ji bo vê nimêjê",
+  "prayerAlertQuestion": "Demên nimêjê çawa agahdar bikin?",
+  "prayerAlertAdhan": "Ezan",
+  "prayerAlertChangeLater": "Hûn dikarin vê ji bo her nimêjê li rûpela sereke biguherînin.",
+  "inviteFriends": "Hevalan vexwîne",
+  "inviteFriendsSubtitle": "Her roja ku tu vedixwînî {points} xal bistîne",
+  "inviteSheetTitle": "Hevalan vexwîne, xalan qezenc bike",
+  "inviteRewardYou": "Tu, rojê carekê",
+  "inviteRewardFriend": "Hevalê te, dema ku saz bike",
+  "inviteDoneToday": "Îro hat wergirtin, sibê dîsa were",
+  "inviteSheetBody": "Quran Pro parve bike da ku hevalên te tu carî nimêjekê ji dest nedin. Xal tema û libên tizbiyê vedikin.",
+  "inviteShareButton": "Girêdana vexwendinê parve bike",
+  "inviteShareMessage": "Esselamu eleykum! Ez Quran Pro ji bo wextên nimêjê bi bang, qible û Qur'anê bi kar tînim. Bi girêdana min saz bike û {points} xalên belaş bistîne: {link}",
+  "inviteWelcomeTitle": "Diyariya bixêrhatinê ji hevalê te",
+  "pointsTaskInvite": "Hevalekî vexwîne",
+  "appNewsSetting": "Nûçeyên sepanê",
+  "appNewsSettingSubtitle": "Nûvekirinên sepanê û bîranînên carinan"
 }

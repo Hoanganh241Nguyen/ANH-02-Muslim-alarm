@@ -27,6 +27,7 @@ class PrayerAlarmBootReceiver : BroadcastReceiver() {
                     Log.e(TAG, "Failed to reschedule prayer alarm: id=${it.id}", e)
                 }
             }
+        AdhanPlan.topUp(context)
     }
 
     companion object {

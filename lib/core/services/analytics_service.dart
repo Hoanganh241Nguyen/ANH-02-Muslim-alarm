@@ -32,6 +32,10 @@ class AnalyticsService {
     await init();
     final count = _increment('screen:$screen');
     _record('screen_view', {
+      // screen_name / screen_class fill Firebase's "Pages and screens"
+      // report; `screen` is kept for explorations built on it.
+      'screen_name': screen,
+      'screen_class': screen,
       'screen': screen,
       'source': source,
       'visit_count': count,

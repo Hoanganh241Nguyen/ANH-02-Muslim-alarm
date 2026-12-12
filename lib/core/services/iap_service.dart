@@ -258,6 +258,43 @@ class IAPService {
     };
   }
 
+  /// Debug builds only: runs [productId] through the same success path as
+  /// a real Google Play purchase (unlock, then the purchase stream that
+  /// shows the result dialog), without charging anything.
+  Future<void> debugSimulatePurchase(String productId) async {
+    assert(kDebugMode);
+    if (!kDebugMode) return;
+    await _listenToPurchaseUpdated([
+      PurchaseDetails(
+        productID: productId,
+        verificationData: PurchaseVerificationData(
+          localVerificationData: '',
+          serverVerificationData: '',
+          source: 'debug',
+        ),
+        transactionDate: DateTime.now().millisecondsSinceEpoch.toString(),
+        status: PurchaseStatus.purchased,
+      ),
+    ]);
+    // A fake subscription is not on Play, so the store check at the next
+    // launch would take it back: keep it as a lasting debug Premium instead.
+    if (PremiumService.grantsPremium(productId)) {
+      await PremiumService.instance.debugSet(true);
+    }
+  }
+
+  /// Debug builds only: undoes [debugSimulatePurchase] so it can be tried
+  /// again (Premium, remove ads and skins back to free).
+  Future<void> debugResetPurchases() async {
+    assert(kDebugMode);
+    if (!kDebugMode) return;
+    await PremiumService.instance.debugSet(false);
+    final box = await Hive.openBox(_kIAPBox);
+    await box.put(_kRemoveAdsKey, false);
+    await SkinController.instance.setPremium(false);
+    AdsService.instance.enabled = true;
+  }
+
   Future<void> restorePurchases() async {
     if (!_isAvailable) return;
     await _iap.restorePurchases();

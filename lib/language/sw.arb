@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Chaguo za faragha",
   "privacyPolicy": "Sera ya Faragha",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "Inasawazisha… sogeza simu yako kwa umbo la 8",
   "exploreMore": "Gundua",
   "dailyToolkit": "Zana za Kiislamu za kila siku",
+  "toolkitMore": "Zaidi",
   "namesOfAllah": "Majina 99 ya Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Tafuta majina au maana",
@@ -1309,6 +1311,8 @@
   "eventArafah": "Siku ya Arafah",
   "eventEidAlAdha": "Eid al-Adha",
   "hijriDateNote": "Tarehe za Hijri zimekokotolewa (Umm al-Qura) na zinaweza kutofautiana kwa siku moja na uonaji wa mwezi wa eneo lako.",
+  "calendarHijri": "Hijria",
+  "calendarGregorian": "Gregori",
   "holyMessageText1": "Walio bora miongoni mwenu ni wale wenye tabia na maadili mema zaidi. (Sahih Bukhari)",
   "holyMessageText2": "Allah haangalii maumbo yenu wala mali zenu, bali anaangalia nyoyo zenu na vitendo vyenu. (Muslim)",
   "holyMessageText3": "Vitendo vipendwavyo zaidi na Allah ni vile vinavyodumu, hata vikiwa vidogo. (Bukhari)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "Mandhari yote na shanga za tasbihi zimefunguliwa",
   "iapChooseTheme": "Chagua mandhari",
   "hifzGuide": "Gusa hapa ili kuhifadhi: rudia aya na ficha maandishi ili ujipime",
-  "gotIt": "Nimeelewa"
+  "gotIt": "Nimeelewa",
+  "alarmVibrateOnly": "Mtetemo tu kwa sala hii",
+  "prayerAlertQuestion": "Nyakati za sala zikujulishe vipi?",
+  "prayerAlertAdhan": "Adhana",
+  "prayerAlertChangeLater": "Unaweza kubadilisha hili kwa kila sala kwenye ukurasa wa mwanzo.",
+  "inviteFriends": "Alika marafiki",
+  "inviteFriendsSubtitle": "Pata Pointi {points} kila siku unapoalika",
+  "inviteSheetTitle": "Alika marafiki, pata Pointi",
+  "inviteRewardYou": "Wewe, mara moja kwa siku",
+  "inviteRewardFriend": "Rafiki yako, anaposakinisha",
+  "inviteDoneToday": "Umepokea leo, rudi kesho",
+  "inviteSheetBody": "Shiriki Quran Pro ili marafiki zako wasikose swala yoyote. Pointi hufungua mandhari na shanga za tasbihi.",
+  "inviteShareButton": "Shiriki kiungo cha mwaliko",
+  "inviteShareMessage": "Assalamu alaikum! Ninatumia Quran Pro kwa nyakati za swala pamoja na adhana, Kibla na Qur'ani. Isakinishe kupitia kiungo changu upate Pointi {points} bure: {link}",
+  "inviteWelcomeTitle": "Zawadi ya ukaribisho kutoka kwa rafiki yako",
+  "pointsTaskInvite": "Alika rafiki",
+  "appNewsSetting": "Habari za programu",
+  "appNewsSettingSubtitle": "Masasisho ya programu na vikumbusho vya mara kwa mara"
 }

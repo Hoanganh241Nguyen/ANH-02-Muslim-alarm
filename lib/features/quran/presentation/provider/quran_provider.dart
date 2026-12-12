@@ -60,9 +60,10 @@ class QuranProvider extends ChangeNotifier {
       }),
     );
 
-    _audioSubscriptions.add(
-      audioHandler.player.positionStream.listen((pos) => _notifyPlaybackSoon()),
-    );
+    // No listener on the position: it ticks many times a second, and a
+    // notify here rebuilt every page listening to this provider (the whole
+    // reader, the surah list below it). The player bar and the recited word
+    // listen to the player's position themselves.
     _audioSubscriptions.add(
       audioHandler.player.durationStream.listen((dur) => _notifyPlaybackSoon()),
     );
@@ -509,9 +510,9 @@ class QuranProvider extends ChangeNotifier {
     _playbackSpeed = speed;
     audioHandler.setSpeed(speed);
     notifyListeners();
-    Hive.openBox(_prefsBox)
-        .then((box) => box.put('speed', speed))
-        .catchError((Object e) {
+    Hive.openBox(_prefsBox).then((box) => box.put('speed', speed)).catchError((
+      Object e,
+    ) {
       debugPrint('Could not save Quran audio speed: $e');
       return null;
     });
@@ -528,10 +529,10 @@ class QuranProvider extends ChangeNotifier {
   }
 
   Future<void> _applyLoop() => audioHandler.setRepeatMode(
-        _loop == QuranLoop.ayah && _hifz == null
-            ? AudioServiceRepeatMode.one
-            : AudioServiceRepeatMode.none,
-      );
+    _loop == QuranLoop.ayah && _hifz == null
+        ? AudioServiceRepeatMode.one
+        : AudioServiceRepeatMode.none,
+  );
 
   /// The last ayah of the surah finished: start it over while the loop
   /// asks for more.
@@ -539,8 +540,9 @@ class QuranProvider extends ChangeNotifier {
     if (_isDisposed || _hifz != null || _ayahs.isEmpty) return;
     final again = switch (_loop) {
       QuranLoop.infinite => true,
-      QuranLoop.surah1 || QuranLoop.surah2 || QuranLoop.surah3 =>
-        _surahLoopsLeft > 0,
+      QuranLoop.surah1 ||
+      QuranLoop.surah2 ||
+      QuranLoop.surah3 => _surahLoopsLeft > 0,
       _ => false,
     };
     if (!again) return;
@@ -602,9 +604,9 @@ enum QuranLoop {
 
   /// Extra times the whole surah plays after the first.
   int get surahReplays => switch (this) {
-        QuranLoop.surah1 => 1,
-        QuranLoop.surah2 => 2,
-        QuranLoop.surah3 => 3,
-        _ => 0,
-      };
+    QuranLoop.surah1 => 1,
+    QuranLoop.surah2 => 2,
+    QuranLoop.surah3 => 3,
+    _ => 0,
+  };
 }

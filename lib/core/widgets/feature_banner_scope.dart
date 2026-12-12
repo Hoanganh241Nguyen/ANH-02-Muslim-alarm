@@ -6,9 +6,9 @@ import '../ads/ads_service.dart';
 import '../ads/base_banner_ad.dart';
 import '../services/remote_config_service.dart';
 
-/// Puts the shared feature banner (`banner_feature_on_off`) under one of
+/// Puts the shared feature banner under one of
 /// the occasional features: Azkar, Ramadan, Khatm, Zakat, Guide, Qada.
-/// With the switch off the page is shown as it is.
+/// With banners off (`ads_banner_on_off`) the page is shown as it is.
 class FeatureBannerScope extends StatelessWidget {
   const FeatureBannerScope({super.key, required this.child});
 

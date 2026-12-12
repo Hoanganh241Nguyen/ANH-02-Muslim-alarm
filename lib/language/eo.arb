@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Elektoj pri privateco",
   "privacyPolicy": "Privateca politiko",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Taksita loko",
   "exploreMore": "Esplori",
   "dailyToolkit": "Ĉiutagaj islamaj iloj",
+  "toolkitMore": "More",
   "namesOfAllah": "99 Nomoj de Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Serĉi nomojn aŭ signifojn",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Ĉiuj temoj kaj tasbihaj bidoj malŝlositaj",
   "iapChooseTheme": "Elektu temon",
   "hifzGuide": "Tuŝu ĉi tie por parkerigi: ripetu ajatojn kaj kaŝu la tekston por testi vin",
-  "gotIt": "Komprenite"
+  "gotIt": "Komprenite",
+  "alarmVibrateOnly": "Nur vibri por ĉi tiu preĝo",
+  "prayerAlertQuestion": "Kiel la preĝotempoj sciigu vin?",
+  "prayerAlertAdhan": "Azano",
+  "prayerAlertChangeLater": "Vi povas ŝanĝi tion por ĉiu preĝo en la ĉefa ekrano.",
+  "inviteFriends": "Inviti amikojn",
+  "inviteFriendsSubtitle": "Ricevu {points} poentojn ĉiun tagon, kiam vi invitas",
+  "inviteSheetTitle": "Invitu amikojn, gajnu poentojn",
+  "inviteRewardYou": "Vi, unufoje tage",
+  "inviteRewardFriend": "Via amiko, post instalo",
+  "inviteDoneToday": "Ricevita hodiaŭ, revenu morgaŭ",
+  "inviteSheetBody": "Kunhavigu Quran Pro, por ke viaj amikoj neniam maltrafu preĝon. Poentoj malŝlosas etosojn kaj tasbih-perlojn.",
+  "inviteShareButton": "Kunhavigi invitligilon",
+  "inviteShareMessage": "Assalamu alaikum! Mi uzas Quran Pro por preĝtempoj kun adhan, kiblo kaj la Korano. Instalu ĝin per mia ligilo kaj ricevu {points} senpagajn poentojn: {link}",
+  "inviteWelcomeTitle": "Bonvena donaco de via amiko",
+  "pointsTaskInvite": "Inviti amikon",
+  "appNewsSetting": "Novaĵoj pri la aplikaĵo",
+  "appNewsSettingSubtitle": "Ĝisdatigoj kaj fojaj memorigiloj"
 }

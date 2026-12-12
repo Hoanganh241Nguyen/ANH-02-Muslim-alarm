@@ -941,6 +941,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "গোপনীয়তার পছন্দ",
   "privacyPolicy": "গোপনীয়তা নীতি",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1328,6 +1329,7 @@
   "calibratingCompass": "ক্যালিব্রেট হচ্ছে… আপনার ফোনটি ৮ আকৃতিতে ঘোরান",
   "exploreMore": "এক্সপ্লোর",
   "dailyToolkit": "দৈনিক ইসলামিক টুলকিট",
+  "toolkitMore": "আরও",
   "namesOfAllah": "আল্লাহর ৯৯টি নাম",
   "asmaUlHusna": "আসমাউল হুসনা",
   "searchNames": "নাম বা অর্থ খুঁজুন",
@@ -1346,6 +1348,8 @@
   "eventArafah": "আরাফার দিন",
   "eventEidAlAdha": "ঈদুল আযহা",
   "hijriDateNote": "হিজরি তারিখ গণনা করা (উম্মুল কুরা) এবং আপনার স্থানীয় চাঁদ দেখার থেকে এক দিন আলাদা হতে পারে।",
+  "calendarHijri": "হিজরি",
+  "calendarGregorian": "ইংরেজি",
   "holyMessageText1": "তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যার আচরণ ও চরিত্র সবচেয়ে সুন্দর। (সহীহ বুখারী)",
   "holyMessageText2": "আল্লাহ তোমাদের চেহারা ও সম্পদের দিকে তাকান না, বরং তিনি তোমাদের অন্তর ও আমলের দিকে তাকান। (মুসলিম)",
   "holyMessageText3": "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, তা ছোট হলেও। (বুখারী)",
@@ -1648,5 +1652,22 @@
   "iapUnlockSkins": "সব থিম ও তাসবিহ পুঁতি আনলক হয়েছে",
   "iapChooseTheme": "একটি থিম বেছে নিন",
   "hifzGuide": "মুখস্থ করতে এখানে চাপুন: আয়াত বারবার শুনুন এবং নিজেকে যাচাই করতে লেখা লুকান",
-  "gotIt": "বুঝেছি"
+  "gotIt": "বুঝেছি",
+  "alarmVibrateOnly": "এই নামাজে শুধু ভাইব্রেশন",
+  "prayerAlertQuestion": "নামাজের সময় কীভাবে জানাবে?",
+  "prayerAlertAdhan": "আজান",
+  "prayerAlertChangeLater": "হোম স্ক্রিনে প্রতিটি নামাজের জন্য এটি বদলাতে পারবেন।",
+  "inviteFriends": "বন্ধুদের আমন্ত্রণ জানান",
+  "inviteFriendsSubtitle": "যেদিন আমন্ত্রণ জানাবেন, সেদিন {points} পয়েন্ট পাবেন",
+  "inviteSheetTitle": "বন্ধুদের আমন্ত্রণ জানান, পয়েন্ট অর্জন করুন",
+  "inviteRewardYou": "আপনি, দিনে একবার",
+  "inviteRewardFriend": "আপনার বন্ধু, ইনস্টল করলে",
+  "inviteDoneToday": "আজ পেয়েছেন, আগামীকাল আবার আসুন",
+  "inviteSheetBody": "Quran Pro শেয়ার করুন যাতে আপনার বন্ধুরা কোনো নামাজ মিস না করেন। পয়েন্ট দিয়ে থিম ও তাসবিহের দানা আনলক হয়।",
+  "inviteShareButton": "আমন্ত্রণ লিংক শেয়ার করুন",
+  "inviteShareMessage": "আসসালামু আলাইকুম! আমি আজান, কিবলা ও কুরআনসহ নামাজের সময়ের জন্য Quran Pro ব্যবহার করি। আমার লিংক দিয়ে ইনস্টল করে {points} ফ্রি পয়েন্ট নিন: {link}",
+  "inviteWelcomeTitle": "আপনার বন্ধুর পক্ষ থেকে স্বাগত উপহার",
+  "pointsTaskInvite": "একজন বন্ধুকে আমন্ত্রণ জানান",
+  "appNewsSetting": "অ্যাপের খবর",
+  "appNewsSettingSubtitle": "অ্যাপ আপডেট ও মাঝেমধ্যে রিমাইন্ডার"
 }

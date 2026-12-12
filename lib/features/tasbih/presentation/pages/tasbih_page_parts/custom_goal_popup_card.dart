@@ -65,7 +65,7 @@ class _CustomGoalPopupCardState extends State<_CustomGoalPopupCard> {
                     color: _emerald.withValues(alpha: .12),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(AppIcons.tune, color: _emerald),
+                  child: AppIcon(AppIcons.tune, color: _emerald),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -81,7 +81,7 @@ class _CustomGoalPopupCardState extends State<_CustomGoalPopupCard> {
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(AppIcons.close),
+                  icon: const AppIcon(AppIcons.close),
                   color: _ink.withValues(alpha: .78),
                   tooltip: AppLocalizations.of(context).close,
                 ),

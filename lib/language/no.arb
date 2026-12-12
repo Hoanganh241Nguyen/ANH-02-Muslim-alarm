@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Personvernvalg",
   "privacyPolicy": "Personvernerklæring",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Omtrentlig posisjon",
   "exploreMore": "Utforsk",
   "dailyToolkit": "Daglige islamske verktøy",
+  "toolkitMore": "More",
   "namesOfAllah": "Allahs 99 navn",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Søk etter navn eller betydninger",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Alle temaer og tasbih-perler er låst opp",
   "iapChooseTheme": "Velg et tema",
   "hifzGuide": "Trykk her for å pugge: gjenta ayaer og skjul teksten for å teste deg selv",
-  "gotIt": "Skjønner"
+  "gotIt": "Skjønner",
+  "alarmVibrateOnly": "Kun vibrasjon for denne bønnen",
+  "prayerAlertQuestion": "Hvordan skal bønnetider varsle deg?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Du kan endre dette for hver bønn på startsiden.",
+  "inviteFriends": "Inviter venner",
+  "inviteFriendsSubtitle": "Få {points} poeng hver dag du inviterer",
+  "inviteSheetTitle": "Inviter venner, tjen poeng",
+  "inviteRewardYou": "Deg, én gang om dagen",
+  "inviteRewardFriend": "Vennen din, når de installerer",
+  "inviteDoneToday": "Mottatt i dag, kom tilbake i morgen",
+  "inviteSheetBody": "Del Quran Pro så vennene dine aldri går glipp av en bønn. Poeng låser opp temaer og tasbih-perler.",
+  "inviteShareButton": "Del invitasjonslenke",
+  "inviteShareMessage": "Assalamu alaikum! Jeg bruker Quran Pro til bønnetider med adhan, qibla og Koranen. Installer den med lenken min og få {points} gratis poeng: {link}",
+  "inviteWelcomeTitle": "En velkomstgave fra vennen din",
+  "pointsTaskInvite": "Inviter en venn",
+  "appNewsSetting": "Nytt om appen",
+  "appNewsSettingSubtitle": "Appoppdateringer og påminnelser av og til"
 }

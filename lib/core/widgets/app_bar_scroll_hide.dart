@@ -59,7 +59,12 @@ class _AppBarScrollHideState extends State<AppBarScrollHide>
     _visibility.animateBack(0, curve: Curves.easeInOutCubic);
   }
 
+  /// Off (owner's decision, 2026-12-11): app bars stay on screen while the
+  /// content scrolls. Turn back on to hide them on scroll down again.
+  static const bool hideOnScroll = false;
+
   bool _onScroll(ScrollNotification n) {
+    if (!hideOnScroll) return false;
     if (n.metrics.axis != Axis.vertical) return false;
     if (n is ScrollStartNotification) {
       if (n.dragDetails != null) _userScrolling = true;

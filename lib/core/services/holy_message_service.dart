@@ -1,11 +1,14 @@
+import 'dart:async';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
-import '../constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import '../constants/app_colors.dart';
-import '../theme/app_typography.dart';
+import '../../features/holy_message/holy_message_card.dart';
+import '../../features/holy_message/holy_message_page.dart';
 import '../../language/generated/app_localizations.dart';
+import '../widgets/art_card.dart';
+import 'analytics_service.dart';
 
 class HolyMessageService {
   HolyMessageService._();
@@ -52,146 +55,94 @@ class HolyMessageService {
 
   int getRandomMessageIndex() => Random().nextInt(_messageCount);
 
-  /// Shows a reminder now (from the Home toolkit), whatever the date; also
-  /// counts as today's daily message.
-  Future<void> showMessage(BuildContext context) {
-    return showDialog(
-      context: context,
-      barrierColor: Colors.black.withValues(alpha: .6),
-      builder: (context) => _HolyMessageDialog(
-        messageIndex: getRandomMessageIndex(),
-        onClose: () {
-          markAsShown();
-          Navigator.pop(context);
-        },
+  int? _lastIndex;
+
+  /// The messages in turn, from a random one: never the same twice in a row.
+  int nextIndex() => _lastIndex =
+      ((_lastIndex ?? getRandomMessageIndex()) + 1) % _messageCount;
+
+  /// Today's message: the same one all day.
+  int todayMessageIndex() {
+    final now = DateTime.now();
+    return (now.year * 372 + now.month * 31 + now.day) % _messageCount;
+  }
+
+  /// Opens today's message screen (from the Home toolkit or the teaser);
+  /// counts as today's message seen.
+  Future<void> showMessage(BuildContext context, {String source = 'toolkit'}) {
+    AnalyticsService().trackButtonTap('holy_message', 'open_$source');
+    unawaited(markAsShown());
+    return Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => HolyMessagePage(messageIndex: todayMessageIndex()),
       ),
     );
   }
 
-  /// Shows today's message once a day; completes when it is closed (or at
-  /// once when there is nothing to show).
+  /// On each app open until today's message has been opened: a teaser the
+  /// user taps to open the message (no ad to get in). Completes when it is
+  /// closed (or at once when there is nothing to show).
   Future<void> showDailyMessageIfNeeded(BuildContext context) async {
     if (!shouldShowMessage()) return;
     if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
-    final messageIndex = getRandomMessageIndex();
-    await showDialog(
+    final open = await showDialog<bool>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: .6),
-      builder: (context) => _HolyMessageDialog(
-        messageIndex: messageIndex,
-        onClose: () {
-          markAsShown();
-          Navigator.pop(context);
-        },
-      ),
+      builder: (_) => const _HolyMessageTeaser(),
     );
+    if (open == true && context.mounted) {
+      await showMessage(context, source: 'teaser');
+    }
   }
 }
 
-class _HolyMessageDialog extends StatelessWidget {
-  const _HolyMessageDialog({required this.messageIndex, required this.onClose});
-
-  final int messageIndex;
-  final VoidCallback onClose;
+/// "You received a sacred message today!": a card in the middle of the screen
+/// with one button to open the message. A tap beside it or back closes it.
+class _HolyMessageTeaser extends StatelessWidget {
+  const _HolyMessageTeaser();
 
   @override
   Widget build(BuildContext context) {
-    // Ivory card in light mode; night emerald + gold (as in Settings) in dark.
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final text = isDark ? Colors.white : AppColors.ink;
-    final accent = isDark ? AppColors.softGold : AppColors.emerald;
-    final onAccent = isDark ? AppColors.darkBackground : Colors.white;
+    final l10n = AppLocalizations.of(context);
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 340),
-        padding: const EdgeInsets.fromLTRB(22, 24, 22, 18),
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.quranDarkBg : AppColors.selectorBg,
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.softGold.withValues(alpha: .22)),
-          boxShadow: [
-            BoxShadow(
-              color: isDark
-                  ? Colors.black.withValues(alpha: .4)
-                  : AppColors.quranDarkBg.withValues(alpha: .24),
-              blurRadius: 34,
-              offset: const Offset(0, 18),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: Alignment.center,
-              child: Container(
-                width: 62,
-                height: 62,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: isDark ? .14 : .1),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.softGold.withValues(alpha: .38),
-                  ),
-                ),
-                child: Icon(AppIcons.autoAwesome, color: accent, size: 30),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              AppLocalizations.of(context).holyMessage,
-              textAlign: TextAlign.center,
-              style: AppTypography.displayIslamic(color: text, size: 28),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.darkCard.withValues(alpha: .86)
-                    : Colors.white.withValues(alpha: .5),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: accent.withValues(alpha: .08)),
-              ),
-              child: Text(
-                HolyMessageService.messageAt(
-                  AppLocalizations.of(context),
-                  messageIndex,
-                ),
+      elevation: 0,
+      insetPadding: const EdgeInsets.all(24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 400),
+        child: HolyMessageCard(
+          art: CardArt.sacredMessage,
+          body: Column(
+            children: [
+              Text(
+                l10n.holyMessageTeaserTitle,
                 textAlign: TextAlign.center,
-                style: AppTypography.body(
-                  context,
-                  color: text.withValues(alpha: .95),
-                  size: 13,
-                  weight: FontWeight.w600,
+                style: const TextStyle(
+                  color: OnArt.title,
+                  fontSize: 22,
+                  height: 1.3,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: onClose,
-              style: FilledButton.styleFrom(
-                backgroundColor: accent,
-                foregroundColor: onAccent,
-                minimumSize: const Size(double.infinity, 46),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                textStyle: AppTypography.body(
-                  context,
-                  color: onAccent,
-                  size: 13,
-                  weight: FontWeight.w900,
+              const SizedBox(height: 8),
+              Text(
+                l10n.holyMessageTeaserSubtitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: OnArt.caption,
+                  fontSize: 14.5,
+                  height: 1.4,
                 ),
               ),
-              child: Text(AppLocalizations.of(context).close),
-            ),
-          ],
+            ],
+          ),
+          actions: HolyMessageButton(
+            label: l10n.holyMessageOpen,
+            icon: Icons.auto_awesome_rounded,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
         ),
       ),
     );

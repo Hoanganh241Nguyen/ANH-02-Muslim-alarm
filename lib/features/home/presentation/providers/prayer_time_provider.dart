@@ -7,14 +7,18 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../core/location/device_location_info.dart';
 import '../../../../core/l10n/localizations_lookup.dart';
 import '../../../../core/location/prayer_calculation.dart';
+import '../../../../core/prayer_alarm/adhan_plan.dart';
+import '../../../../core/prayer_alarm/adhan_sound.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_schedule_policy.dart';
 import '../../../../core/services/home_widget_service.dart';
 import '../../../../core/services/in_app_prayer_scheduler.dart';
 import '../../../../core/services/islamic_reminders_service.dart';
+import '../../../../core/prayer_alarm/prayer_alarm_method_channel.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
 import '../../../ramadan/ramadan_service.dart';
+import '../../domain/entities/alert_time.dart';
 import '../../domain/entities/prayer_time.dart';
 
 /// Why the device location could not be used, so the UI can say so and offer
@@ -46,9 +50,35 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     IslamicRemindersService.instance.prePrayerChanged.addListener(
       _onPrePrayerChanged,
     );
+    unawaited(_watchLanguage());
   }
 
   void _onPrePrayerChanged() => unawaited(_scheduleMultiDayNotifications());
+
+  // Scheduled athans carry their texts (prayer name, title, Stop / Snooze
+  // buttons) in the language of the moment they were set: re-arm them when
+  // the app's language changes, or they keep the old one.
+  Listenable? _language;
+  String? _languageCode;
+
+  Future<void> _watchLanguage() async {
+    if (!_scheduleAlarms) return;
+    try {
+      final box = await Hive.openBox(OnboardingGate.boxName);
+      _languageCode = box.get('language') as String?;
+      _language = box.listenable(keys: const ['language'])
+        ..addListener(_onLanguageChanged);
+    } catch (e) {
+      debugPrint('Could not watch the app language: $e');
+    }
+  }
+
+  void _onLanguageChanged() {
+    final code = Hive.box(OnboardingGate.boxName).get('language') as String?;
+    if (code == _languageCode) return;
+    _languageCode = code;
+    unawaited(_scheduleMultiDayNotifications());
+  }
 
   // Off in tests, where the notification and alarm plugins are absent.
   final bool _scheduleAlarms;
@@ -75,6 +105,19 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   // The user's ring/vibrate/silent choice, loaded from [soundStatusBoxName].
   final Map<PrayerType, SoundStatus> _soundStatuses = {};
   bool _soundStatusesLoaded = false;
+
+  // Each prayer's own sound and vibration (PrayerAlertPage), in the same box
+  // under these prefixes; a prayer left alone has none saved.
+  final Map<AlertTime, AdhanSound> _sounds = {};
+  final Set<AlertTime> _vibrationOff = {};
+
+  /// The adhan each time last used, kept while it plays a plain sound.
+  final Map<AlertTime, AdhanSound> _lastAdhan = {};
+  SoundStatus _sunriseStatus = SoundStatus.silent;
+  DateTime? _sunrise;
+  static const _soundPrefix = 'sound_';
+  static const _vibratePrefix = 'vibrate_';
+  static const _adhanPrefix = 'adhan_';
   bool _isLoading = false;
   Timer? _timer;
   Duration _timeRemaining = Duration.zero;
@@ -264,7 +307,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// Shows the system location dialog the first time only, once Home is
-  /// free (the startup queue calls it after the Home ad). Later launches
+  /// on top (the startup queue calls it before waiting for the Home ad). Later launches
   /// never prompt by themselves: Home offers "Retry" instead. True when the
   /// dialog was shown.
   Future<bool> askLocationIfNeeded() async {
@@ -496,6 +539,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
 
     // Keep the user's ring/vibrate/silent choice across recomputes.
     _prayerTimes = _convertToList(prayerTimesData);
+    _sunrise = prayerTimesData.sunrise;
 
     _updateCurrentAndNextPrayer();
     if (_scheduleAlarms) {
@@ -528,6 +572,29 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   SoundStatus soundStatusOf(PrayerType type) =>
       _soundStatuses[type] ?? SoundStatus.ring;
 
+  /// [soundStatusOf] for sunrise too, which is off until the user turns it on.
+  SoundStatus alertStatusOf(AlertTime time) =>
+      time.prayer == null ? _sunriseStatus : soundStatusOf(time.prayer!);
+
+  /// What [time] plays when its sound is on. No adhan is called at sunrise,
+  /// so it starts with the plain sound.
+  AdhanSound soundOf(AlertTime time) =>
+      _sounds[time] ??
+      (time.prayer == null ? AdhanSound.ding : AdhanSound.standard);
+
+  /// The adhan [time] plays, or goes back to from a plain sound.
+  AdhanSound adhanOf(AlertTime time) {
+    final now = soundOf(time);
+    return now.isAdhan ? now : _lastAdhan[time] ?? AdhanSound.standard;
+  }
+
+  bool vibratesFor(AlertTime time) => !_vibrationOff.contains(time);
+
+  /// Today's clock time of [time]; null until the place is known.
+  DateTime? timeOf(AlertTime time) => time.prayer == null
+      ? _sunrise
+      : prayerTimes.where((p) => p.type == time.prayer).firstOrNull?.time;
+
   Future<void> _loadSoundStatuses() async {
     if (_soundStatusesLoaded) return;
     try {
@@ -537,16 +604,29 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
         final status = SoundStatus.values.where((s) => s.name == saved);
         if (status.isNotEmpty) _soundStatuses[type] = status.first;
       }
+      final sunrise = box.get(AlertTime.sunrise.name);
+      _sunriseStatus =
+          SoundStatus.values.where((s) => s.name == sunrise).firstOrNull ??
+          _sunriseStatus;
+      for (final time in AlertTime.values) {
+        final sound = AdhanSound.byAsset(box.get('$_soundPrefix${time.name}'));
+        if (sound != null) _sounds[time] = sound;
+        final adhan = AdhanSound.byAsset(box.get('$_adhanPrefix${time.name}'));
+        if (adhan != null) _lastAdhan[time] = adhan;
+        if (box.get('$_vibratePrefix${time.name}') == false) {
+          _vibrationOff.add(time);
+        }
+      }
       _soundStatusesLoaded = true;
     } catch (e) {
       debugPrint('Could not read prayer sound status: $e');
     }
   }
 
-  Future<void> _saveSoundStatus(PrayerType type, SoundStatus status) async {
+  Future<void> _saveSoundStatus(String key, SoundStatus status) async {
     try {
       final box = await Hive.openBox(soundStatusBoxName);
-      await box.put(type.name, status.name);
+      await box.put(key, status.name);
     } catch (e) {
       debugPrint('Could not save prayer sound status: $e');
     }
@@ -615,14 +695,17 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     final params = prayerParametersFor(coordinates, _countryCode);
     final reminders = IslamicRemindersService.instance;
     var preMinutes = 0;
-    AppLocalizations? l10n;
+    final AppLocalizations l10n;
     try {
       final box = await Hive.openBox(OnboardingGate.boxName);
       preMinutes = IslamicRemindersService.prePrayerMinutesIn(box);
-      if (preMinutes > 0) l10n = localizationsFor(box.get('language') as String?);
     } catch (e) {
       debugPrint('Could not read pre-prayer reminder setting: $e');
     }
+    // Always: the athan's notification and screen texts need it too. It
+    // used to be looked up only with the pre-prayer reminder on (off by
+    // default), so most users' athan fell back to native's built-in texts.
+    l10n = appLocalizations();
 
     // Lập lịch cho 7 ngày tới để đảm bảo ngay cả khi kill app lâu ngày vẫn có báo thức
     for (int i = 0; i < 7; i++) {
@@ -644,7 +727,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
         final preAt = prayer.time.subtract(Duration(minutes: preMinutes));
         try {
           await notificationService.cancelNotification(preId);
-          if (l10n != null &&
+          if (preMinutes > 0 &&
               prayer.soundStatus != SoundStatus.silent &&
               preAt.isAfter(DateTime.now())) {
             final name = _localizedPrayerName(l10n, prayer.type);
@@ -668,17 +751,101 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
           prayer.time,
           DateTime.now(),
         )) {
+          final localized = _localizedPrayerName(l10n, prayer.type);
           await notificationService.scheduleNotification(
             id: id,
             title: prayer.name,
-            body: prayer.name,
+            // Under the title in the expanded notification.
+            body: l10n.prayerAlarmDefaultQuote,
             scheduledDate: prayer.time,
             payload: prayer.name,
             vibrateOnly: prayer.soundStatus == SoundStatus.vibrate,
+            vibrate: vibratesFor(AlertTime.of(prayer.type)),
+            soundAsset: soundOf(AlertTime.of(prayer.type)).asset,
+            prayerNameLocalized: localized,
+            alarmTitle: l10n.prayerTimeArrived(localized),
+            dismissLabel: l10n.alarmStop,
+            snoozeLabel: l10n.snoozeMinutes(10),
+            vibrateLabel: l10n.alarmVibrateOnly,
+            // Shown on the adhan screen (native used to fill in a Vietnamese
+            // quote for everyone).
+            quote: l10n.prayerAlarmDefaultQuote,
           );
         }
       }
+
+      const sunrise = AlertTime.sunrise;
+      final sunriseId = sunrise.alarmIndex + (i * 10);
+      if (_sunriseStatus == SoundStatus.silent) {
+        await notificationService.cancelPrayerAlarm(sunriseId);
+      } else {
+        // Past times are skipped in there.
+        await notificationService.scheduleNotification(
+          id: sunriseId,
+          title: sunrise.alarmName,
+          body: l10n.prayerAlertSunriseBody,
+          scheduledDate: prayerTimesData.sunrise,
+          payload: sunrise.alarmName,
+          vibrateOnly: _sunriseStatus == SoundStatus.vibrate,
+          vibrate: vibratesFor(sunrise),
+          soundAsset: soundOf(sunrise).asset,
+          prayerNameLocalized: l10n.prayerAlertSunrise,
+          alarmTitle: l10n.prayerAlertSunriseTitle,
+          dismissLabel: l10n.alarmStop,
+          snoozeLabel: l10n.snoozeMinutes(10),
+          vibrateLabel: l10n.alarmVibrateOnly,
+          quote: l10n.prayerAlertSunriseBody,
+        );
+      }
     }
+
+    // After the week above: native goes on from here without the app.
+    await notificationService.saveAdhanPlan((soundAsset) {
+      final times = AdhanPlan.times(
+        coordinates: coordinates,
+        params: params,
+        from: DateTime.now(),
+      );
+      return AdhanPlan.encode(
+        soundAsset: soundAsset,
+        quote: l10n.prayerAlarmDefaultQuote,
+        body: l10n.prayerAlarmDefaultQuote,
+        dismissLabel: l10n.alarmStop,
+        snoozeLabel: l10n.snoozeMinutes(10),
+        vibrateLabel: l10n.alarmVibrateOnly,
+        prayers: [
+          for (final type in PrayerType.values)
+            if (soundStatusOf(type) != SoundStatus.silent)
+              AdhanPlanPrayer(
+                index: type.index,
+                name: PrayerTime(type: type, time: DateTime.now()).name,
+                localizedName: _localizedPrayerName(l10n, type),
+                alarmTitle: l10n.prayerTimeArrived(
+                  _localizedPrayerName(l10n, type),
+                ),
+                vibrateOnly: soundStatusOf(type) == SoundStatus.vibrate,
+                vibrate: vibratesFor(AlertTime.of(type)),
+                soundAsset: soundOf(AlertTime.of(type)).asset,
+                times: times[type]!,
+              ),
+          if (_sunriseStatus != SoundStatus.silent)
+            AdhanPlanPrayer(
+              index: AlertTime.sunrise.alarmIndex,
+              name: AlertTime.sunrise.alarmName,
+              localizedName: l10n.prayerAlertSunrise,
+              alarmTitle: l10n.prayerAlertSunriseTitle,
+              vibrateOnly: _sunriseStatus == SoundStatus.vibrate,
+              vibrate: vibratesFor(AlertTime.sunrise),
+              soundAsset: soundOf(AlertTime.sunrise).asset,
+              times: AdhanPlan.sunriseTimes(
+                coordinates: coordinates,
+                params: params,
+                from: DateTime.now(),
+              ),
+            ),
+        ],
+      );
+    });
   }
 
   static String _localizedPrayerName(AppLocalizations l10n, PrayerType type) =>
@@ -699,47 +866,113 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
         if (_timeRemaining.isNegative) {
           _updateCurrentAndNextPrayer();
           notifyListeners();
+        } else {
+          // Home's sun turns gold as it rises.
+          final sunrise = _sunrise;
+          if (sunrise != null &&
+              !sunrise.isAfter(now) &&
+              now.difference(sunrise) < const Duration(seconds: 2)) {
+            notifyListeners();
+          }
         }
         countdown.value = timeRemainingString;
       }
     });
   }
 
-  Future<void> toggleSoundStatus(PrayerType type) async {
-    final index = _prayerTimes.indexWhere((p) => p.type == type);
-    if (index != -1) {
-      final currentStatus = _prayerTimes[index].soundStatus;
-      SoundStatus nextStatus;
-      switch (currentStatus) {
-        case SoundStatus.ring:
-          nextStatus = SoundStatus.vibrate;
-          break;
-        case SoundStatus.vibrate:
-          nextStatus = SoundStatus.silent;
-          break;
-        case SoundStatus.silent:
-          nextStatus = SoundStatus.ring;
-          break;
-      }
+  /// One choice for all five prayers (onboarding: "how should prayer times
+  /// alert you?").
+  Future<void> setAllSoundStatuses(SoundStatus status) =>
+      setSoundStatuses({for (final t in PrayerType.values) t: status});
 
-      _prayerTimes[index] = PrayerTime(
-        type: _prayerTimes[index].type,
-        time: _prayerTimes[index].time,
-        isCurrent: _prayerTimes[index].isCurrent,
-        soundStatus: nextStatus,
-      );
-      _soundStatuses[type] = nextStatus;
-      if (_nextPrayer?.type == type) {
-        _updateCurrentAndNextPrayer();
-      }
+  /// Saves how [time] alerts (PrayerAlertPage) and reschedules the alarms
+  /// once. Choosing a [sound] also turns the sound on.
+  Future<void> setAlert(
+    AlertTime time, {
+    SoundStatus? status,
+    AdhanSound? sound,
+    bool? vibrate,
+  }) async {
+    await _loadSoundStatuses();
+    var changed = false;
+    if (sound != null && sound != soundOf(time)) {
+      _lastAdhan[time] = sound.isAdhan ? sound : adhanOf(time);
+      _sounds[time] = sound;
+      changed = true;
+    }
+    if (vibrate != null && vibrate != vibratesFor(time)) {
+      vibrate ? _vibrationOff.remove(time) : _vibrationOff.add(time);
+      changed = true;
+    }
+    final next = status ?? (sound == null ? null : SoundStatus.ring);
+    final sunriseChanged =
+        time == AlertTime.sunrise && next != null && next != _sunriseStatus;
+    if (sunriseChanged) _sunriseStatus = next;
+    if (changed || sunriseChanged) {
       notifyListeners();
-
-      await _saveSoundStatus(type, nextStatus);
-      if (_scheduleAlarms) {
-        InAppPrayerScheduler.instance.schedule(_prayerTimes);
+      if (sunriseChanged) await _saveSoundStatus(time.name, next);
+      try {
+        final box = await Hive.openBox(soundStatusBoxName);
+        await box.put('$_soundPrefix${time.name}', soundOf(time).asset);
+        await box.put('$_vibratePrefix${time.name}', vibratesFor(time));
+        await box.put('$_adhanPrefix${time.name}', adhanOf(time).asset);
+      } catch (e) {
+        debugPrint('Could not save the alert of ${time.name}: $e');
       }
-      // Update notifications after status change
+    }
+    final prayer = time.prayer;
+    if (prayer != null && next != null && next != soundStatusOf(prayer)) {
+      // Reschedules with the changes above too.
+      await setSoundStatuses({prayer: next});
+    } else if ((changed || sunriseChanged) && _prayerTimes.isNotEmpty) {
       await _scheduleMultiDayNotifications();
+    }
+  }
+
+  /// Saves [changes] and reschedules the alarms once.
+  Future<void> setSoundStatuses(Map<PrayerType, SoundStatus> changes) async {
+    await _loadSoundStatuses();
+    final changed = {
+      for (final e in changes.entries)
+        if (soundStatusOf(e.key) != e.value) e.key: e.value,
+    };
+    if (changed.isEmpty) return;
+    for (final e in changed.entries) {
+      _soundStatuses[e.key] = e.value;
+      final index = _prayerTimes.indexWhere((p) => p.type == e.key);
+      if (index != -1) {
+        final p = _prayerTimes[index];
+        _prayerTimes[index] = PrayerTime(
+          type: p.type,
+          time: p.time,
+          isCurrent: p.isCurrent,
+          soundStatus: e.value,
+        );
+      }
+    }
+    if (_nextPrayer != null && changed.containsKey(_nextPrayer!.type)) {
+      _updateCurrentAndNextPrayer();
+    }
+    notifyListeners();
+    for (final e in changed.entries) {
+      await _saveSoundStatus(e.key.name, e.value);
+    }
+    if (_prayerTimes.isEmpty) return;
+    if (_scheduleAlarms) {
+      InAppPrayerScheduler.instance.schedule(_prayerTimes);
+    }
+    await _scheduleMultiDayNotifications();
+  }
+
+  /// "Vibrate only for this prayer" tapped on an athan (alarm screen or
+  /// notification) while the app was closed: native kept the choice, saved
+  /// here as that prayer's setting. Called at start and on each resume.
+  Future<void> applyVibrateChoicesFromAlarms() async {
+    final names = await PrayerAlarmMethodChannel().takePendingVibratePrayers();
+    if (names.isEmpty) return;
+    for (final time in AlertTime.values) {
+      if (!names.contains(time.name)) continue;
+      await setAlert(time, status: SoundStatus.vibrate, vibrate: true);
     }
   }
 
@@ -910,7 +1143,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   // Days of prayer times handed to the home screen widget, so it keeps
   // working when the app is not opened for a while.
-  static const _homeWidgetDays = 7;
+  static const _homeWidgetDays = 30;
 
   void _pushHomeWidget() {
     final coordinates = _coordinates;
@@ -977,6 +1210,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     IslamicRemindersService.instance.prePrayerChanged.removeListener(
       _onPrePrayerChanged,
     );
+    _language?.removeListener(_onLanguageChanged);
     _timer?.cancel();
     countdown.dispose();
     if (_scheduleAlarms) InAppPrayerScheduler.instance.cancelAll();

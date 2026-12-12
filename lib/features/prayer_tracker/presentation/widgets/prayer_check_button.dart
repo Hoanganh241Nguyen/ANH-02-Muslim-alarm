@@ -8,11 +8,14 @@ import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/ua_events.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../gamification/presentation/providers/gamification_provider.dart';
 import '../../../home/domain/entities/prayer_time.dart';
+import '../../data/prayer_hasanat_ledger.dart';
 import '../../data/prayer_tracker_store.dart';
 import 'prayer_done_popup.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Hasanat for marking a prayer; taken back if it is unmarked.
 const prayerHasanat = 10;
@@ -63,8 +66,39 @@ Future<void> togglePrayerMark(
     prayed ? 'prayer_marked' : 'prayer_unmarked',
     params: {'prayer': prayer.name},
   );
-  await gamification.addHasanat(prayed ? prayerHasanat : -prayerHasanat);
-  if (prayed && context.mounted) {
+  if (prayed) {
+    final now = DateTime.now();
+    unawaited(
+      UaEvents.instance.prayerMarked(
+        prayer: prayer.name,
+        source: source,
+        streak: store.currentStreak(now),
+        dayOffset: DateTime(
+          now.year,
+          now.month,
+          now.day,
+        ).difference(DateTime(day.year, day.month, day.day)).inDays,
+      ),
+    );
+  }
+  final ledger = PrayerHasanatLedger.instance;
+  if (!prayed) {
+    // Takes back everything this mark paid, the x2 bonus included.
+    final held = await ledger.held(day, prayer, fallback: prayerHasanat);
+    await ledger.setHeld(day, prayer, 0);
+    if (held != 0) await gamification.addHasanat(-held);
+    return;
+  }
+  await gamification.addHasanat(prayerHasanat);
+  await ledger.setHeld(day, prayer, prayerHasanat);
+  // Marked again after an unmark (usually a mis-tap fixed): the hasanat
+  // come back quietly, with no second popup, x2 offer or interstitial.
+  if (await ledger.celebrated(day, prayer)) {
+    HapticFeedback.lightImpact();
+    return;
+  }
+  await ledger.markCelebrated(day, prayer);
+  if (context.mounted) {
     HapticFeedback.mediumImpact();
     // Loads the after-prayer interstitial only if this mark may show it,
     // while the popup is up, so it is ready when the popup closes.
@@ -150,7 +184,7 @@ class PrayerCheckButton extends StatelessWidget {
                     width: 1.6,
                   ),
                 ),
-                child: Icon(
+                child: AppIcon(
                   AppIcons.check,
                   size: size * .58,
                   color: prayed

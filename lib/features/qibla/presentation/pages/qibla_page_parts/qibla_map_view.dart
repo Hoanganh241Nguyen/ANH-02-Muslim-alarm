@@ -43,27 +43,8 @@ extension _QiblaMapView on _QiblaPageState {
         Positioned(
           top: 20,
           left: 20,
-          child: GestureDetector(
+          child: AppBackButton(
             onTap: () => _hideMapView(source: 'floating_back'),
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 10,
-                    offset: Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                AppIcons.arrowBack,
-                color: AppColors.deepEmerald,
-                size: 24,
-              ),
-            ),
           ),
         ),
 
@@ -83,7 +64,7 @@ extension _QiblaMapView on _QiblaPageState {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                const AppIcon(
                   AppIcons.locationOn,
                   color: AppColors.deepEmerald,
                   size: 18,
@@ -201,7 +182,7 @@ extension _QiblaMapView on _QiblaPageState {
                                 ? '--'
                                 : '${provider.qiblaDirection!.toStringAsFixed(0)}°',
                             AppColors.successGreen,
-                            suffix: Icon(
+                            suffix: AppIcon(
                               _isMapCardExpanded
                                   ? AppIcons.keyboardArrowDown
                                   : AppIcons.keyboardArrowUp,
@@ -230,7 +211,7 @@ extension _QiblaMapView on _QiblaPageState {
                                 ),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Icon(
+                              child: const AppIcon(
                                 AppIcons.mosque,
                                 color: AppColors.deepEmerald,
                                 size: 24,
@@ -267,7 +248,7 @@ extension _QiblaMapView on _QiblaPageState {
                             child: ElevatedButton.icon(
                               onPressed: () =>
                                   _hideMapView(source: 'return_to_compass'),
-                              icon: const Icon(AppIcons.explore, size: 20),
+                              icon: const AppIcon(AppIcons.explore, size: 20),
                               label: Text(
                                 AppLocalizations.of(context).returnToCompass,
                                 style: const TextStyle(
@@ -298,7 +279,7 @@ extension _QiblaMapView on _QiblaPageState {
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.grey.shade200),
                             ),
-                            child: const Icon(
+                            child: const AppIcon(
                               AppIcons.layers,
                               color: AppColors.darkGrey2,
                             ),
@@ -326,7 +307,7 @@ extension _QiblaMapView on _QiblaPageState {
       borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Icon(icon, color: AppColors.mapGrey, size: size),
+        child: AppIcon(icon, color: AppColors.mapGrey, size: size),
       ),
     );
   }

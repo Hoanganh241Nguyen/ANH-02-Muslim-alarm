@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'core/ads/ads_service.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,9 +12,13 @@ import 'core/services/daily_goal_reminder_service.dart';
 import 'core/services/islamic_reminders_service.dart';
 import 'core/services/in_app_prayer_scheduler.dart';
 import 'core/services/notification_service.dart';
+import 'core/services/push_service.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/points_gain_toast.dart';
 import 'features/home/presentation/pages/prayer_alarm_page.dart';
 import 'core/prayer_alarm/alarm_launch_gate.dart';
+import 'core/prayer_alarm/alarm_open_target.dart';
+import 'core/prayer_alarm/prayer_alarm_method_channel.dart';
 import 'core/navigation/app_route_observer.dart';
 import 'features/onboarding/presentation/pages/onboarding_gate.dart';
 import 'features/splash/presentation/pages/splash_page.dart';
@@ -25,6 +30,20 @@ ThemeMode _themeModeFromBox(Box? box) {
   // light mode.
   // return box?.get('theme') == 'light' ? ThemeMode.light : ThemeMode.dark;
   return ThemeMode.dark;
+}
+
+/// Status bar icons that stand out on the theme: white on dark. Screens with
+/// an AppBar or their own AnnotatedRegion still choose theirs.
+Widget _statusBarIcons(BuildContext context, Widget? child) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  return AnnotatedRegion<SystemUiOverlayStyle>(
+    value: SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: dark ? Brightness.dark : Brightness.light, // iOS
+    ),
+    child: child ?? const SizedBox.shrink(),
+  );
 }
 
 class PrayerAlarmApp extends StatelessWidget {
@@ -45,6 +64,7 @@ class PrayerAlarmApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _themeModeFromBox(box),
+          builder: _statusBarIcons,
           // Only the alarm route itself. Flutter would otherwise also build
           // "/" under it: a second alarm screen (id 9900) that starts its own
           // athan and is still ringing after the real one is closed.
@@ -93,6 +113,9 @@ class PrayerAlarmApp extends StatelessWidget {
           AppLocalizations.of(context).prayerAlarmDefaultQuote,
       soundAsset: query['soundAsset'] ?? 'noti_adhan_al_afassi.mp3',
       snoozeMinutes: int.tryParse(query['snoozeMinutes'] ?? '') ?? 10,
+      // Hides "Vibrate only" on an athan that is already vibrate only.
+      vibrateOnly: query['vibrateOnly'] == 'true',
+      vibrate: query['vibrate'] != 'false',
     );
   }
 
@@ -123,6 +146,21 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     _onboardingBoxFuture = Hive.openBox(OnboardingGate.boxName);
     InAppPrayerScheduler.instance.registerNavigator(_navigatorKey);
+    AdsService.instance.navigatorKey = _navigatorKey;
+    // Buttons of the athan screen: inside the app, and from the alarm engine
+    // while the app runs (cold starts take it in _handleNotificationLaunch).
+    PrayerAlarmScreen.onOpenTarget = (target, alarm) =>
+        AlarmOpenTarget.open(_navigatorKey, target, alarm.prayerName);
+    NotificationService.onAlarmOpenTarget = (args) {
+      final target = args['target'];
+      if (target is String) {
+        AlarmOpenTarget.open(
+          _navigatorKey,
+          target,
+          args['prayerName'] as String?,
+        );
+      }
+    };
     _handleNotificationLaunch();
   }
 
@@ -132,6 +170,7 @@ class _MyAppState extends State<MyApp> {
         _navigateToAlarm(payload);
       }
     });
+    unawaited(PushService.instance.init(_navigatorKey));
     // Re-arm the daily reading reminder (picks up language/time changes).
     unawaited(DailyGoalReminderService.instance.syncFromStorage());
     unawaited(IslamicRemindersService.instance.syncFromStorage());
@@ -157,6 +196,16 @@ class _MyAppState extends State<MyApp> {
     if (nativeAlarmPayload != null) {
       _checkAndNavigate(nativeAlarmPayload);
     }
+
+    final openTarget = await PrayerAlarmMethodChannel().takeOpenTarget();
+    final target = openTarget?['target'];
+    if (target is String) {
+      AlarmOpenTarget.open(
+        _navigatorKey,
+        target,
+        openTarget?['prayerName'] as String?,
+      );
+    }
   }
 
   void _checkAndNavigate(String payload) {
@@ -176,6 +225,8 @@ class _MyAppState extends State<MyApp> {
   DateTime? _lastAlarmAt;
 
   void _navigateToAlarm(String payload) {
+    // A push shown while the app was open, not an alarm.
+    if (PushService.instance.handleTap(payload)) return;
     // Opened from a prayer notification or alarm: no app open or
     // interstitial ad in this session (docs/ads_plan.md R3).
     AdPolicy.instance.markOpenedFromNotification();
@@ -298,6 +349,10 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       navigatorKey: _navigatorKey,
       navigatorObservers: [appRouteObserver],
+      builder: (context, child) => _statusBarIcons(
+        context,
+        PointsGainToastHost(child: child ?? const SizedBox.shrink()),
+      ),
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

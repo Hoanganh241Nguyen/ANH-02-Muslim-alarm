@@ -18,6 +18,7 @@ import '../../data/reciter_preview_cache.dart';
 import '../../data/reciters.dart';
 import '../../../shop/presentation/pages/shop_page.dart';
 import '../provider/quran_provider.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Pick the Quran reciter. Every row can play a short sample for free; the
 /// free reciters (Alafasy) recite for everyone, the others after a rewarded
@@ -158,7 +159,7 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(AppIcons.lock, color: accent, size: 30),
+                AppIcon(AppIcons.lock, color: accent, size: 30),
                 const SizedBox(height: 10),
                 Text(
                   l10n.reciterLockedTitle(reciter.name),
@@ -183,14 +184,14 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
                 if (adOn) ...[
                   FilledButton.icon(
                     onPressed: () => Navigator.pop(context, 'ad'),
-                    icon: const Icon(Icons.play_circle_outline_rounded),
+                    icon: const AppIcon(Icons.play_circle_outline_rounded),
                     label: Text(l10n.reciterWatchAd(hours)),
                   ),
                   const SizedBox(height: 8),
                 ],
                 OutlinedButton.icon(
                   onPressed: () => Navigator.pop(context, 'premium'),
-                  icon: const Icon(Icons.workspace_premium_rounded),
+                  icon: const AppIcon(Icons.workspace_premium_rounded),
                   label: Text(l10n.reciterUnlockAll),
                 ),
               ],
@@ -442,7 +443,7 @@ class _ReciterRow extends StatelessWidget {
                           dimension: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Icon(
+                      : AppIcon(
                           previewing
                               ? AppIcons.pauseCircleFilled
                               : AppIcons.playCircleFill,
@@ -453,9 +454,9 @@ class _ReciterRow extends StatelessWidget {
                 SizedBox(
                   width: 28,
                   child: selected
-                      ? Icon(AppIcons.check, color: accent)
+                      ? AppIcon(AppIcons.check, color: accent)
                       : locked
-                      ? Icon(AppIcons.lock, color: muted, size: 18)
+                      ? AppIcon(AppIcons.lock, color: muted, size: 18)
                       : null,
                 ),
               ],

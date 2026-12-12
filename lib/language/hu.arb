@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Adatvédelmi beállítások",
   "privacyPolicy": "Adatvédelmi irányelvek",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Becsült helyzet",
   "exploreMore": "Felfedezés",
   "dailyToolkit": "Napi iszlám eszközök",
+  "toolkitMore": "More",
   "namesOfAllah": "Allah 99 neve",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Nevek vagy jelentések keresése",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Minden téma és tasbih gyöngy feloldva",
   "iapChooseTheme": "Válassz témát",
   "hifzGuide": "Koppints ide a memorizáláshoz: ismételd az ájákat, és rejtsd el a szöveget, hogy próbára tedd magad",
-  "gotIt": "Értem"
+  "gotIt": "Értem",
+  "alarmVibrateOnly": "Csak rezgés ennél az imánál",
+  "prayerAlertQuestion": "Hogyan figyelmeztessenek az imaidők?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Ezt minden imánál módosíthatod a kezdőképernyőn.",
+  "inviteFriends": "Barátok meghívása",
+  "inviteFriendsSubtitle": "Kapj {points} pontot minden nap, amikor meghívsz valakit",
+  "inviteSheetTitle": "Hívd meg barátaidat, gyűjts pontokat",
+  "inviteRewardYou": "Te, naponta egyszer",
+  "inviteRewardFriend": "A barátod, telepítéskor",
+  "inviteDoneToday": "Ma megkaptad, gyere vissza holnap",
+  "inviteSheetBody": "Oszd meg a Quran Prót, hogy barátaid egy imát se mulasszanak el. A pontokkal témákat és taszbih-gyöngyöket oldhatsz fel.",
+  "inviteShareButton": "Meghívó link megosztása",
+  "inviteShareMessage": "Assalamu alaikum! A Quran Prót használom az imaidőkhöz, ezánnal, kiblával és a Koránnal. Telepítsd a linkemmel, és kapj {points} ingyenes pontot: {link}",
+  "inviteWelcomeTitle": "Üdvözlő ajándék a barátodtól",
+  "pointsTaskInvite": "Hívj meg egy barátot",
+  "appNewsSetting": "Alkalmazáshírek",
+  "appNewsSettingSubtitle": "Frissítések és alkalmankénti emlékeztetők"
 }

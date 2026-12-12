@@ -207,7 +207,7 @@ class CompassSkin {
 ///
 /// TODO(art): the artwork is made with Figma AI after its credits reset
 /// (2027-01-01). Until then each one borrows a skin's artwork through
-/// `art`, and the Remote Config switch `compass_skins_on_off` keeps the tab
+/// `art`, and `RemoteConfigService.compassSkinsOn` keeps the tab
 /// hidden in release builds. With the art in place, drop `art` (files go to
 /// `assets/images/qibla/<id>_ring.webp` and `<id>_dial.webp`) and set
 /// `dialScale` to the new bezel opening.

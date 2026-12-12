@@ -6,6 +6,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
 import '../../domain/hifz.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Picks the range and repetitions for a memorisation session.
 ///
@@ -220,7 +221,7 @@ class _HifzSheetState extends State<HifzSheet> {
                       ? AppColors.darkBackground
                       : Colors.white,
                 ),
-                icon: const Icon(Icons.play_arrow_rounded),
+                icon: const AppIcon(Icons.play_arrow_rounded),
                 label: Text(
                   l10n.hifzStart,
                   style: const TextStyle(fontWeight: FontWeight.w800),

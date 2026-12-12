@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Tietosuojavalinnat",
   "privacyPolicy": "Tietosuojakäytäntö",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Arvioitu sijainti",
   "exploreMore": "Tutustu",
   "dailyToolkit": "Päivittäiset islamilaiset työkalut",
+  "toolkitMore": "More",
   "namesOfAllah": "Allahin 99 nimeä",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Hae nimiä tai merkityksiä",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Kaikki teemat ja tasbih-helmet avattu",
   "iapChooseTheme": "Valitse teema",
   "hifzGuide": "Napauta tästä opetellaksesi ulkoa: toista jakeita ja piilota teksti testataksesi itseäsi",
-  "gotIt": "Selvä"
+  "gotIt": "Selvä",
+  "alarmVibrateOnly": "Vain värinä tälle rukoukselle",
+  "prayerAlertQuestion": "Miten rukousajoista ilmoitetaan?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Voit muuttaa tätä jokaiselle rukoukselle aloitusnäytöllä.",
+  "inviteFriends": "Kutsu ystäviä",
+  "inviteFriendsSubtitle": "Saat {points} pistettä joka päivä, kun kutsut",
+  "inviteSheetTitle": "Kutsu ystäviä, ansaitse pisteitä",
+  "inviteRewardYou": "Sinä, kerran päivässä",
+  "inviteRewardFriend": "Ystäväsi, kun hän asentaa",
+  "inviteDoneToday": "Saatu tänään, palaa huomenna",
+  "inviteSheetBody": "Jaa Quran Pro, jotta ystäväsi eivät koskaan missaa rukousta. Pisteillä avaat teemoja ja tasbih-helmiä.",
+  "inviteShareButton": "Jaa kutsulinkki",
+  "inviteShareMessage": "Assalamu alaikum! Käytän Quran Prota rukousaikoihin, adhaniin, qiblaan ja Koraaniin. Asenna se linkilläni ja saat {points} ilmaista pistettä: {link}",
+  "inviteWelcomeTitle": "Tervetuliaislahja ystävältäsi",
+  "pointsTaskInvite": "Kutsu ystävä",
+  "appNewsSetting": "Sovelluksen uutiset",
+  "appNewsSettingSubtitle": "Sovelluspäivitykset ja satunnaiset muistutukset"
 }

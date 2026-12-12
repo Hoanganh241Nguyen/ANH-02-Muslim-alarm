@@ -3,11 +3,11 @@ import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/inline_native_slots.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/islamic_reminders_service.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/art_card.dart';
 import '../../../../core/widgets/feature_scaffold.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../onboarding/presentation/pages/onboarding_gate.dart';
@@ -15,6 +15,8 @@ import '../../data/azkar_progress_store.dart';
 import '../../data/azkar_repository.dart';
 import 'azkar_reader_page.dart';
 import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/ads/base_native_ad.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Categories of remembrance; the morning and evening ones come first.
 class AzkarPage extends StatefulWidget {
@@ -62,6 +64,7 @@ class _AzkarPageState extends State<AzkarPage> {
           final rest = categories.skip(2).where((c) => !c.isQuranDua).toList();
           final quranDuas = categories.where((c) => c.isQuranDua).toList();
           return ListView(
+            scrollCacheExtent: kListAdPrefetchExtent,
             padding: EdgeInsets.fromLTRB(
               20,
               AppBaseAppBar.bodyInset(context) + 16,
@@ -107,12 +110,13 @@ class _AzkarPageState extends State<AzkarPage> {
                   ),
                   const SizedBox(height: 10),
                 ],
-                FeatureCard(
+                ArtCard(
+                  art: c.art,
                   padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
                   onTap: () => _open(c),
                   child: Row(
                     children: [
-                      FeatureIcon(c.icon),
+                      ArtIcon(c.icon),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -124,19 +128,22 @@ class _AzkarPageState extends State<AzkarPage> {
                                 context,
                                 size: 14,
                                 weight: FontWeight.w800,
+                                color: OnArt.title,
+                                shadows: OnArt.shadow,
                               ),
                             ),
                             Text(
                               l10n.azkarCount(c.items.length),
-                              style: AppTypography.caption(context),
+                              style: AppTypography.caption(
+                                context,
+                                color: OnArt.caption,
+                                shadows: OnArt.shadow,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.adaptiveSecondaryText(context),
-                      ),
+                      const ArtChevron(),
                     ],
                   ),
                 ),
@@ -166,7 +173,9 @@ class _FeaturedTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final progress = AzkarProgressStore.instance..ensureLoaded();
-    return FeatureCard(
+    return ArtCard(
+      art: category.art,
+      fullScene: true,
       onTap: onTap,
       highlight: true,
       child: SizedBox(
@@ -180,12 +189,13 @@ class _FeaturedTile extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    FeatureIcon(category.icon, color: AppColors.softGold),
+                    ArtIcon(category.icon),
                     const Spacer(),
                     if (done)
-                      Icon(
+                      const AppIcon(
                         Icons.check_circle_rounded,
-                        color: AppColors.adaptiveAccent(context),
+                        color: OnArt.gold,
+                        shadows: OnArt.shadow,
                         size: 22,
                       ),
                   ],
@@ -197,6 +207,8 @@ class _FeaturedTile extends StatelessWidget {
                     context,
                     size: 15,
                     weight: FontWeight.w900,
+                    color: OnArt.title,
+                    shadows: OnArt.shadow,
                   ),
                 ),
                 Text(
@@ -205,7 +217,8 @@ class _FeaturedTile extends StatelessWidget {
                       : l10n.azkarCount(category.items.length),
                   style: AppTypography.caption(
                     context,
-                    color: done ? AppColors.adaptiveAccent(context) : null,
+                    color: done ? OnArt.gold : OnArt.caption,
+                    shadows: OnArt.shadow,
                   ),
                 ),
               ],
@@ -233,11 +246,12 @@ class _ReminderCard extends StatelessWidget {
           box,
           IslamicReminder.azkarMorning,
         );
-        return FeatureCard(
+        return ArtCard(
+          art: CardArt.azkarReminder,
           padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
           child: Row(
             children: [
-              const FeatureIcon(Icons.notifications_active_rounded),
+              const ArtIcon(Icons.notifications_active_rounded),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -249,18 +263,23 @@ class _ReminderCard extends StatelessWidget {
                         context,
                         size: 14,
                         weight: FontWeight.w800,
+                        color: OnArt.title,
+                        shadows: OnArt.shadow,
                       ),
                     ),
                     Text(
                       l10n.azkarReminderAfterPrayers(l10n.fajr, l10n.asr),
-                      style: AppTypography.caption(context),
+                      style: AppTypography.caption(
+                        context,
+                        color: OnArt.caption,
+                        shadows: OnArt.shadow,
+                      ),
                     ),
                   ],
                 ),
               ),
-              Switch.adaptive(
+              ArtSwitch(
                 value: on,
-                activeThumbColor: AppColors.adaptiveAccent(context),
                 onChanged: (value) async {
                   AnalyticsService().trackButtonTap(
                     'azkar',

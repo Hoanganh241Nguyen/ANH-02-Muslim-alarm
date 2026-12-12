@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "ကိုယ်ရေးလုံခြုံမှု ရွေးချယ်စရာများ",
   "privacyPolicy": "ကိုယ်ရေးအချက်အလက် မူဝါဒ",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ခန့်မှန်းတည်နေရာ",
   "exploreMore": "ရှာဖွေရန်",
   "dailyToolkit": "နေ့စဉ် အစ္စလာမ် ကိရိယာများ",
+  "toolkitMore": "More",
   "namesOfAllah": "အလ္လာဟ်၏ အမည်တော် ၉၉ ပါး",
   "asmaUlHusna": "အသ်မာအ်ဥလ်-ဟုစ်နာ",
   "searchNames": "အမည် သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "အပြင်အဆင်အားလုံးနှင့် တက်စ်ဘီ ပုတီးစေ့များ ဖွင့်ပြီး",
   "iapChooseTheme": "အပြင်အဆင် ရွေးပါ",
   "hifzGuide": "အလွတ်ကျက်ရန် ဤနေရာကို နှိပ်ပါ- အာယတ်များကို ထပ်ခါထပ်ခါနားထောင်ပြီး မိမိကိုယ်ကို စစ်ဆေးရန် စာသားကို ဖျောက်ထားပါ",
-  "gotIt": "နားလည်ပါပြီ"
+  "gotIt": "နားလည်ပါပြီ",
+  "alarmVibrateOnly": "ဤဆုတောင်းချိန်အတွက် တုန်ခါမှုသာ",
+  "prayerAlertQuestion": "ဆုတောင်းချိန်ကို ဘယ်လိုအသိပေးရမလဲ?",
+  "prayerAlertAdhan": "အဇာန်",
+  "prayerAlertChangeLater": "ပင်မစာမျက်နှာတွင် ဆုတောင်းချိန်တစ်ခုချင်းအတွက် ပြောင်းနိုင်သည်။",
+  "inviteFriends": "သူငယ်ချင်းများကို ဖိတ်ပါ",
+  "inviteFriendsSubtitle": "ဖိတ်သည့်နေ့တိုင်း {points} ပွိုင့် ရယူပါ",
+  "inviteSheetTitle": "သူငယ်ချင်းများကို ဖိတ်ပြီး ပွိုင့်ရယူပါ",
+  "inviteRewardYou": "သင်၊ တစ်နေ့တစ်ကြိမ်",
+  "inviteRewardFriend": "သင့်သူငယ်ချင်း၊ ထည့်သွင်းသည့်အခါ",
+  "inviteDoneToday": "ယနေ့ ရရှိပြီးပါပြီ၊ မနက်ဖြန် ပြန်လာပါ",
+  "inviteSheetBody": "သင့်သူငယ်ချင်းများ ဆွလာသ် မလွတ်စေရန် Quran Pro ကို မျှဝေပါ။ ပွိုင့်များဖြင့် အပြင်အဆင်များနှင့် တစ်ဗီးပုတီးစေ့များကို ဖွင့်နိုင်သည်။",
+  "inviteShareButton": "ဖိတ်ကြားလင့်ခ် မျှဝေရန်",
+  "inviteShareMessage": "အဿလာမုအလိုင်းကွမ်! ကျွန်ုပ်သည် အဇာန်၊ ကိဗ်လာနှင့် ကုရ်အာန်ပါဝင်သော ဆွလာသ်အချိန်များအတွက် Quran Pro ကို သုံးပါသည်။ ကျွန်ုပ်၏လင့်ခ်ဖြင့် ထည့်သွင်းပြီး အခမဲ့ ပွိုင့် {points} ရယူပါ- {link}",
+  "inviteWelcomeTitle": "သင့်သူငယ်ချင်းထံမှ ကြိုဆိုလက်ဆောင်",
+  "pointsTaskInvite": "သူငယ်ချင်းတစ်ဦးကို ဖိတ်ပါ",
+  "appNewsSetting": "အက်ပ်သတင်းများ",
+  "appNewsSettingSubtitle": "အက်ပ်အပ်ဒိတ်များနှင့် ရံဖန်ရံခါ သတိပေးချက်များ"
 }

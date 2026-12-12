@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/ads/ad_policy.dart';
+import '../../../core/ads/ads_service.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/analytics_service.dart';
 import '../../../core/theme/app_typography.dart';
@@ -7,6 +9,9 @@ import '../../../core/widgets/feature_scaffold.dart';
 import '../../../language/generated/app_localizations.dart';
 import '../data/khatm_store.dart';
 import '../../../core/widgets/base_app_bar.dart';
+import '../../../core/offline/offline_gate.dart';
+import '../../../core/offline/offline_guard.dart';
+import '../../../core/widgets/app_icon.dart';
 
 class KhatmPage extends StatefulWidget {
   const KhatmPage({super.key});
@@ -27,7 +32,10 @@ class _KhatmPageState extends State<KhatmPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      OfflineGuard(feature: OfflineFeature.khatm, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return FeatureScaffold(
       title: l10n.khatmTitle,
@@ -230,7 +238,7 @@ class _PlanView extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Column(
               children: [
-                Icon(Icons.celebration_rounded, color: accent, size: 36),
+                AppIcon(Icons.celebration_rounded, color: accent, size: 36),
                 const SizedBox(height: 10),
                 Text(
                   l10n.khatmFinished,
@@ -278,7 +286,10 @@ class _PlanView extends StatelessWidget {
                   child: store.isTodayDone(today)
                       ? OutlinedButton.icon(
                           onPressed: null,
-                          icon: Icon(Icons.check_circle_rounded, color: accent),
+                          icon: AppIcon(
+                            Icons.check_circle_rounded,
+                            color: accent,
+                          ),
                           label: Text(
                             l10n.khatmTodayDone,
                             style: TextStyle(color: accent),
@@ -289,7 +300,7 @@ class _PlanView extends StatelessWidget {
                             backgroundColor: accent,
                             foregroundColor: onAccent,
                           ),
-                          icon: const Icon(Icons.check_rounded),
+                          icon: const AppIcon(Icons.check_rounded),
                           label: Text(
                             l10n.khatmMarkDone,
                             style: const TextStyle(fontWeight: FontWeight.w800),
@@ -300,6 +311,8 @@ class _PlanView extends StatelessWidget {
                               'today_done',
                             );
                             store.completeToday();
+                            // Leaving Khatm afterwards is a natural break.
+                            AdsService.instance.noteBreak(InterBreak.khatmDone);
                           },
                         ),
                 ),
@@ -322,7 +335,7 @@ class _PlanView extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.remove_circle_outline_rounded),
+                icon: const AppIcon(Icons.remove_circle_outline_rounded),
                 onPressed: store.page == 0
                     ? null
                     : () => store.setPage(store.page - 1),
@@ -336,7 +349,7 @@ class _PlanView extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.add_circle_outline_rounded),
+                icon: const AppIcon(Icons.add_circle_outline_rounded),
                 onPressed: finished
                     ? null
                     : () => store.setPage(store.page + 1),

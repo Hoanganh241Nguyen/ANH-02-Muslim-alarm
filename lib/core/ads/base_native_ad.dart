@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_preloader.dart';
@@ -9,6 +10,18 @@ import 'ad_shimmer.dart';
 import 'ad_unit_ids.dart';
 import '../../injection_container.dart';
 import '../services/remote_config_service.dart';
+import '../offline/offline_gate.dart';
+
+/// How far beyond the screen a list builds its items (default 250).
+/// Lists with inline natives (Quran list / surah, 99 names, Azkar) use this
+/// so a native slot starts loading about half a screen before it scrolls
+/// into view: it is usually ready when seen, without loading natives for
+/// parts of the list the user never reaches.
+const ScrollCacheExtent kListAdPrefetchExtent = ScrollCacheExtent.pixels(500);
+
+/// Height of the natives among list items (layout_native_template_small.xml):
+/// its 128 picture plus the padding.
+const double kListNativeHeight = 144;
 
 class BaseNativeAd extends StatefulWidget {
   const BaseNativeAd({
@@ -45,7 +58,8 @@ class BaseNativeAd extends StatefulWidget {
   State<BaseNativeAd> createState() => _BaseNativeAdState();
 }
 
-class _BaseNativeAdState extends State<BaseNativeAd> {
+class _BaseNativeAdState extends State<BaseNativeAd>
+    with AutomaticKeepAliveClientMixin {
   /// The ad shows the moment it loads (it used to sit behind 2 s of
   /// shimmer even when it came back in a fraction of that); this only
   /// stops a near-instant load from flashing the shimmer for one frame.
@@ -60,6 +74,13 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
   bool _loadCompleted = false;
   bool _loadFailed = false;
   int _retriesLeft = 0;
+
+  /// In a lazy list (Quran list / detail, 99 names) a slot scrolled off
+  /// screen used to be disposed with its ad, and scrolling back sent a new
+  /// request: requests went up, show and match rate down. A slot with an
+  /// ad now stays alive; empty or failed slots are still let go.
+  @override
+  bool get wantKeepAlive => _nativeAd != null && !_hideAdSlot;
 
   @override
   void initState() {
@@ -81,8 +102,18 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
   Future<void> _load() async {
     final token = ++_loadToken;
     final adUnitId = widget.type.nativeAdUnitId;
+    // Bought (no ads) or offline: no request at all; the slot collapses
+    // like a disabled one.
     if (adUnitId.isEmpty ||
+        !AdsService.instance.enabled ||
+        !OfflineGate.instance.online.value ||
         !sl<RemoteConfigService>().isNativeAdEnabled(widget.type)) {
+      debugPrint(
+        '[Ads] Native skipped: type=${widget.type.name}, '
+        'unit=${adUnitId.isNotEmpty}, ads=${AdsService.instance.enabled}, '
+        'online=${OfflineGate.instance.online.value}, '
+        'remote=${sl<RemoteConfigService>().isNativeAdEnabled(widget.type)}',
+      );
       _loadCompleted = true;
       _loadFailed = true;
       if (mounted) {
@@ -176,7 +207,13 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
       ),
     );
 
-    unawaited(ad.load());
+    // load() can throw (PlatformException "No NativeAd…", Crashlytics 1.1.8)
+    // instead of calling onAdFailedToLoad: treat it as a failed load.
+    ad.load().catchError((Object e) {
+      debugPrint('[Ads] Native load threw: type=${widget.type.name}, $e');
+      ad.dispose();
+      if (mounted && token == _loadToken) _onAdFailed(token);
+    });
   }
 
   void _onAdLoaded(NativeAd ad, int token) {
@@ -212,7 +249,14 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
   }
 
   @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    updateKeepAlive();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     if (_hideAdSlot || !AdsService.instance.enabled) {
       return const SizedBox.shrink();
     }
@@ -234,25 +278,30 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
           widget.decoration ?? const BoxDecoration(color: kAdBackground),
       clipBehavior: widget.decoration == null ? Clip.none : Clip.antiAlias,
       child: ad == null || !_canShowAd
-          ? AdShimmer(
-              height: widget.height,
-              backgroundColor: widget.decoration?.color ?? kAdBackground,
-              borderRadius: resolvedBorderRadius,
-              layout: switch (widget.type.nativeFactory) {
-                NativeAdFactoryId.high => AdShimmerLayout.high,
-                NativeAdFactoryId.small => AdShimmerLayout.small,
-                NativeAdFactoryId.row => AdShimmerLayout.row,
-                NativeAdFactoryId.language => AdShimmerLayout.language,
-                NativeAdFactoryId.fullscreen => AdShimmerLayout.fullscreen,
-              },
-              headerEndInset: widget.type.hasCollapseButton
-                  ? HomeNativeOverlayLayout.headerEndInset
-                  : 0,
-              dark: widget.darkShimmer,
-            )
-          : AdWidget(ad: ad),
+          ? _shimmer(resolvedBorderRadius)
+          // This template is see-through: the shimmer would show behind the ad.
+          : widget.type.nativeFactory == NativeAdFactoryId.language
+          ? AdWidget(ad: ad)
+          : _AdOverShimmer(ad: ad, shimmer: _shimmer(resolvedBorderRadius)),
     );
   }
+
+  Widget _shimmer(BorderRadius? resolvedBorderRadius) => AdShimmer(
+    height: widget.height,
+    backgroundColor: widget.decoration?.color ?? kAdBackground,
+    borderRadius: resolvedBorderRadius,
+    layout: switch (widget.type.nativeFactory) {
+      NativeAdFactoryId.high => AdShimmerLayout.high,
+      NativeAdFactoryId.small => AdShimmerLayout.small,
+      NativeAdFactoryId.row => AdShimmerLayout.row,
+      NativeAdFactoryId.language => AdShimmerLayout.language,
+      NativeAdFactoryId.fullscreen => AdShimmerLayout.fullscreen,
+    },
+    headerEndInset: widget.type.hasCollapseButton
+        ? HomeNativeOverlayLayout.headerEndInset
+        : 0,
+    dark: widget.darkShimmer,
+  );
 
   void _disposeAd() {
     _minimumShimmerTimer?.cancel();
@@ -295,4 +344,48 @@ class _BaseNativeAdState extends State<BaseNativeAd> {
     _disposeAd();
     super.dispose();
   }
+}
+
+/// The ad over its shimmer: the platform view takes a moment to draw (more on
+/// a slow phone, while the screen is still opening), and until then the card
+/// was an empty grey box. The shimmer goes once the ad has had time to cover
+/// it.
+class _AdOverShimmer extends StatefulWidget {
+  const _AdOverShimmer({required this.ad, required this.shimmer});
+
+  final NativeAd ad;
+  final Widget shimmer;
+
+  @override
+  State<_AdOverShimmer> createState() => _AdOverShimmerState();
+}
+
+class _AdOverShimmerState extends State<_AdOverShimmer> {
+  static const _drawTime = Duration(seconds: 8);
+
+  late final Timer _timer = Timer(_drawTime, () {
+    if (mounted) setState(() => _drawn = true);
+  });
+  bool _drawn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer;
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      if (!_drawn) widget.shimmer,
+      AdWidget(key: const ValueKey('ad'), ad: widget.ad),
+    ],
+  );
 }

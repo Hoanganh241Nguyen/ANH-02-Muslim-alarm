@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "კონფიდენციალურობის არჩევანი",
   "privacyPolicy": "კონფიდენციალურობის პოლიტიკა",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "სავარაუდო მდებარეობა",
   "exploreMore": "გაიგეთ მეტი",
   "dailyToolkit": "ყოველდღიური ისლამური ხელსაწყოები",
+  "toolkitMore": "More",
   "namesOfAllah": "ალლაჰის 99 სახელი",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "მოძებნეთ სახელი ან მნიშვნელობა",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "ყველა თემა და თესბიჰის ბურთულა განბლოკილია",
   "iapChooseTheme": "აირჩიეთ თემა",
   "hifzGuide": "შეეხეთ აქ დასამახსოვრებლად: გაიმეორეთ აიები და დამალეთ ტექსტი თავის შესამოწმებლად",
-  "gotIt": "გასაგებია"
+  "gotIt": "გასაგებია",
+  "alarmVibrateOnly": "მხოლოდ ვიბრაცია ამ ლოცვისთვის",
+  "prayerAlertQuestion": "როგორ გაცნობოთ ლოცვის დროის შესახებ?",
+  "prayerAlertAdhan": "აზანი",
+  "prayerAlertChangeLater": "ამის შეცვლა შეგიძლიათ თითოეული ლოცვისთვის მთავარ ეკრანზე.",
+  "inviteFriends": "მეგობრების მოწვევა",
+  "inviteFriendsSubtitle": "მიიღეთ {points} ქულა ყოველ დღე, როცა იწვევთ",
+  "inviteSheetTitle": "მოიწვიეთ მეგობრები, დააგროვეთ ქულები",
+  "inviteRewardYou": "თქვენ — დღეში ერთხელ",
+  "inviteRewardFriend": "თქვენი მეგობარი — დაყენებისას",
+  "inviteDoneToday": "დღეს მიღებულია, დაბრუნდით ხვალ",
+  "inviteSheetBody": "გაუზიარეთ Quran Pro, რომ მეგობრებმა არცერთი ნამაზი არ გამოტოვონ. ქულებით იხსნება თემები და თასბიჰის მძივები.",
+  "inviteShareButton": "მოწვევის ბმულის გაზიარება",
+  "inviteShareMessage": "ასსალამუ ალეიქუმ! ნამაზის დროისთვის ვიყენებ Quran Pro-ს აზანით, ყიბლითა და ყურანით. დააყენე ჩემი ბმულით და მიიღე {points} უფასო ქულა: {link}",
+  "inviteWelcomeTitle": "მისასალმებელი საჩუქარი მეგობრისგან",
+  "pointsTaskInvite": "მეგობრის მოწვევა",
+  "appNewsSetting": "აპის სიახლეები",
+  "appNewsSettingSubtitle": "აპის განახლებები და ხანდახან შეხსენებები"
 }

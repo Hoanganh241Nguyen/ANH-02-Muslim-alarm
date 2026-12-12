@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "개인정보 보호 선택",
   "privacyPolicy": "개인정보 처리방침",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "calibratingCompass": "보정 중… 휴대폰을 8자 모양으로 움직이세요",
   "exploreMore": "더 보기",
   "dailyToolkit": "매일의 이슬람 도구",
+  "toolkitMore": "더보기",
   "namesOfAllah": "알라의 99가지 이름",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "이름 또는 의미 검색",
@@ -1309,6 +1311,8 @@
   "eventArafah": "아라파의 날",
   "eventEidAlAdha": "이드 알아드하",
   "hijriDateNote": "Hijri 날짜는 움 알쿠라 달력으로 계산되며, 현지의 달 관측과 하루 차이가 날 수 있습니다.",
+  "calendarHijri": "이슬람력",
+  "calendarGregorian": "양력",
   "holyMessageText1": "너희 중 가장 훌륭한 사람은 가장 좋은 예절과 인격을 지닌 사람이다. (사히흐 부카리)",
   "holyMessageText2": "Allah께서는 너희의 겉모습과 재산을 보지 않으시고, 너희의 마음과 행위를 보신다. (무슬림)",
   "holyMessageText3": "Allah께서 가장 사랑하시는 행위는 작더라도 가장 꾸준한 것이다. (부카리)",
@@ -1611,5 +1615,22 @@
   "iapUnlockSkins": "모든 테마와 묵주 구슬 잠금 해제",
   "iapChooseTheme": "테마 선택",
   "hifzGuide": "여기를 눌러 암기하세요: 아야를 반복하고 글자를 숨겨 스스로 확인해 보세요",
-  "gotIt": "알겠어요"
+  "gotIt": "알겠어요",
+  "alarmVibrateOnly": "이 기도는 진동만",
+  "prayerAlertQuestion": "기도 시간을 어떻게 알려 드릴까요?",
+  "prayerAlertAdhan": "아잔",
+  "prayerAlertChangeLater": "홈에서 기도별로 변경할 수 있어요.",
+  "inviteFriends": "친구 초대",
+  "inviteFriendsSubtitle": "초대하는 날마다 {points}포인트 받기",
+  "inviteSheetTitle": "친구를 초대하고 포인트 받기",
+  "inviteRewardYou": "나: 하루 한 번",
+  "inviteRewardFriend": "친구: 설치 시",
+  "inviteDoneToday": "오늘 받았어요. 내일 다시 오세요",
+  "inviteSheetBody": "친구가 예배를 놓치지 않도록 Quran Pro를 공유하세요. 포인트로 테마와 타스비흐 구슬을 열 수 있어요.",
+  "inviteShareButton": "초대 링크 공유",
+  "inviteShareMessage": "앗살라무 알라이쿰! 저는 아잔, 키블라, 꾸란과 함께 예배 시간을 확인하려고 Quran Pro를 써요. 제 링크로 설치하면 {points}포인트를 무료로 받아요: {link}",
+  "inviteWelcomeTitle": "친구가 보낸 환영 선물",
+  "pointsTaskInvite": "친구 초대하기",
+  "appNewsSetting": "앱 소식",
+  "appNewsSettingSubtitle": "앱 업데이트 및 가끔 보내는 알림"
 }

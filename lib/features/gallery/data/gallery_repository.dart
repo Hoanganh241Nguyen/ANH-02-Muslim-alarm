@@ -37,6 +37,39 @@ abstract final class GalleryQuery {
     return list;
   }
 
+  /// Spreads the premium (diamond) cards through [cards] instead of letting
+  /// them bunch up: one in the middle of the first row, so the best artwork
+  /// shows at once next to free cards, then about one in every six, moving
+  /// across the three columns and never two side by side. Each group keeps
+  /// its own order; whatever is left of either goes at the end.
+  static List<GreetingCard> interleavePremium(List<GreetingCard> cards) {
+    final premium = [
+      for (final c in cards)
+        if (c.premium) c,
+    ];
+    if (premium.isEmpty || premium.length == cards.length) return cards;
+    final free = [
+      for (final c in cards)
+        if (!c.premium) c,
+    ];
+    // 1, 8, 12, 19, 26, 30, ...: columns 1, 2, 0, 1, 2, 0 of a 3-wide grid.
+    const offsets = [0, 1, -1];
+    final slots = <int>{
+      for (var k = 0; k < premium.length; k++) 1 + 6 * k + offsets[k % 3],
+    };
+    final out = <GreetingCard>[];
+    var p = 0, f = 0;
+    while (p < premium.length || f < free.length) {
+      final wantPremium = slots.contains(out.length);
+      if ((wantPremium && p < premium.length) || f >= free.length) {
+        out.add(premium[p++]);
+      } else {
+        out.add(free[f++]);
+      }
+    }
+    return out;
+  }
+
   /// Page [page] (from 1) of [cards].
   static CardsPage paginate(
     List<GreetingCard> cards, {
@@ -63,14 +96,15 @@ abstract final class GalleryQuery {
 class MockGalleryRepository implements GalleryRepository {
   MockGalleryRepository({
     Future<String> Function()? loadJson,
-    this.latency = const Duration(milliseconds: 350),
+    this.latency = Duration.zero,
   }) : _loadJson =
            loadJson ??
            (() => rootBundle.loadString('assets/json/gallery_mock.json'));
 
   final Future<String> Function() _loadJson;
 
-  /// Simulated network delay, so loading states show as they will live.
+  /// Simulated network delay (tests); none in the app, where the cards are
+  /// bundled and should show at once.
   final Duration latency;
 
   Future<({List<GalleryCategory> categories, List<GreetingCard> cards})>? _data;
@@ -118,7 +152,9 @@ class MockGalleryRepository implements GalleryRepository {
       rethrow;
     }
     return GalleryQuery.paginate(
-      GalleryQuery.filterByCategory(cards, categoryId),
+      GalleryQuery.interleavePremium(
+        GalleryQuery.filterByCategory(cards, categoryId),
+      ),
       page: page,
       pageSize: pageSize,
     );

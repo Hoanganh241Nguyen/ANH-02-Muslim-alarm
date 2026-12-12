@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Għażliet tal-privatezza",
   "privacyPolicy": "Politika ta' Privatezza",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Pożizzjoni approssimata",
   "exploreMore": "Esplora",
   "dailyToolkit": "Għodod Iżlamiċi ta' kuljum",
+  "toolkitMore": "More",
   "namesOfAllah": "L-99 Isem t'Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Fittex ismijiet jew tifsiriet",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "It-temi kollha u l-ħaġriet tat-tasbih miftuħa",
   "iapChooseTheme": "Agħżel tema",
   "hifzGuide": "Agħfas hawn biex titgħallem bl-amment: irrepeti l-versi u aħbi t-test biex tittestja lilek innifsek",
-  "gotIt": "Fhimt"
+  "gotIt": "Fhimt",
+  "alarmVibrateOnly": "Vibrazzjoni biss għal din it-talba",
+  "prayerAlertQuestion": "Kif għandhom javżawk il-ħinijiet tat-talb?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Tista' tibdel dan għal kull talba fil-paġna ewlenija.",
+  "inviteFriends": "Stieden il-ħbieb",
+  "inviteFriendsSubtitle": "Ikseb {points} punt kull jum li tistieden",
+  "inviteSheetTitle": "Stieden il-ħbieb, aqla' l-punti",
+  "inviteRewardYou": "Int, darba kuljum",
+  "inviteRewardFriend": "Ħabibek, meta jinstallaha",
+  "inviteDoneToday": "Irċevut illum, erġa' ġej għada",
+  "inviteSheetBody": "Aqsam Quran Pro biex ħbiebek qatt ma jitilfu talba. Il-punti jiftħu temi u żibeġ tat-Tasbih.",
+  "inviteShareButton": "Aqsam il-link tal-istedina",
+  "inviteShareMessage": "Assalamu alaikum! Nuża Quran Pro għall-ħinijiet tat-talb bl-adhan, il-Qibla u l-Koran. Installaha bil-link tiegħi u ikseb {points} punt b'xejn: {link}",
+  "inviteWelcomeTitle": "Rigal ta' merħba minn ħabibek",
+  "pointsTaskInvite": "Stieden ħabib",
+  "appNewsSetting": "Aħbarijiet tal-app",
+  "appNewsSettingSubtitle": "Aġġornamenti tal-app u tfakkiriet kultant"
 }

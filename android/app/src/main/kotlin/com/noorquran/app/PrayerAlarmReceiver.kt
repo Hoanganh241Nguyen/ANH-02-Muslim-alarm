@@ -22,7 +22,13 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 intent.getLongExtra(EXTRA_SCHEDULED_TIME, 0L),
             )
             ACTION_SNOOZE_ALARM -> snooze(context, PrayerAlarmData.fromIntent(intent))
-            else -> fire(context, PrayerAlarmData.fromIntent(intent))
+            ACTION_VIBRATE_ALARM -> vibrateOnlyFromNow(context, PrayerAlarmData.fromIntent(intent))
+            else -> try {
+                fire(context, PrayerAlarmData.fromIntent(intent))
+            } finally {
+                // Keeps a week of alarms ahead even if the app is never opened again.
+                AdhanPlan.topUp(context)
+            }
         }
     }
 
@@ -39,15 +45,22 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             return
         }
         Log.d(TAG, "Prayer alarm fired: id=${alarm.id} prayer=${alarm.prayerName}")
-        createChannel(context)
+        createChannel(context, alarm.vibrate)
         PrayerAlarmStore.delete(context, alarm.id)
         if (!isSnoozeId(alarm.id)) {
             PrayerAlarmStore.markFired(context, alarm.prayerName, alarm.scheduledTime)
         }
-        PrayerAlarmSoundService.start(context, alarm)
+        // Without notifications, the overlay permission or the app on screen, nothing can
+        // show the alarm (no heads-up, full-screen intent or alarm screen), so nothing can
+        // stop it either: then the athan only rings briefly (see PrayerAlarmSoundService).
+        val canShowUi = canShowAlarmUi(context)
+        if (!canShowUi) {
+            Log.w(TAG, "No way to show prayer alarm id=${alarm.id}; ringing briefly only")
+        }
+        PrayerAlarmSoundService.start(context, alarm, briefOnly = !canShowUi)
 
         try {
-            NotificationManagerCompat.from(context).notify(alarm.id, buildAlarmNotification(context, alarm))
+            NotificationManagerCompat.from(context).notify(notificationId(alarm.id), buildAlarmNotification(context, alarm))
         } catch (e: SecurityException) {
             Log.w(TAG, "POST_NOTIFICATIONS is not granted; full-screen intent may still open", e)
         }
@@ -56,11 +69,15 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        /** For prayers whose vibration is off: a channel's vibration cannot be turned off
+         *  per notification. Created only once such an athan rings. */
+        private const val CHANNEL_NO_VIBRATION_ID = "m27_prayer_alarm_fullscreen_still_v1"
         const val CHANNEL_ID = "m27_prayer_alarm_fullscreen_v1"
         const val ACTION_OPEN_ALARM = "com.noorquran.app.action.OPEN_ALARM"
         const val ACTION_FIRE_ALARM = "com.noorquran.app.action.FIRE_ALARM"
         const val ACTION_DISMISS_ALARM = "com.noorquran.app.action.DISMISS_ALARM"
         const val ACTION_SNOOZE_ALARM = "com.noorquran.app.action.SNOOZE_ALARM"
+        const val ACTION_VIBRATE_ALARM = "com.noorquran.app.action.VIBRATE_ALARM"
         const val EXTRA_ID = "extra_id"
         const val EXTRA_TITLE = "extra_title"
         const val EXTRA_BODY = "extra_body"
@@ -81,6 +98,22 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         private const val REQUEST_SNOOZE_OFFSET = 30_000
         private const val REQUEST_FALLBACK_OFFSET = 40_000
         private const val REQUEST_CONTENT_OFFSET = 50_000
+        private const val REQUEST_VIBRATE_OFFSET = 60_000
+        private const val NOTIFICATION_ID_OFFSET = 70_000
+
+        /**
+         * The alarm's notification id (also the sound service's foreground id). Never the
+         * alarm id itself: day 0's Fajr has id 0, and startForeground(0, …) is refused, so
+         * that athan crashed the app with ForegroundServiceDidNotStartInTimeException.
+         */
+        fun notificationId(alarmId: Int): Int = NOTIFICATION_ID_OFFSET + alarmId
+
+        /** Removes the alarm's notification, and one posted under the old id. */
+        private fun cancelNotification(context: Context, alarmId: Int) {
+            val manager = NotificationManagerCompat.from(context)
+            manager.cancel(notificationId(alarmId))
+            manager.cancel(alarmId)
+        }
 
         /** A screen or Dart call may not start the athan more than this long after its time. */
         private const val MAX_RING_DELAY_MS = 60 * 60 * 1000L
@@ -181,7 +214,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             alarmManager.cancel(firePendingIntent(context, alarm))
             cancelLegacyActivityAlarms(context, alarm, alarmManager)
             PrayerAlarmStore.delete(context, id)
-            NotificationManagerCompat.from(context).cancel(id)
+            cancelNotification(context, id)
         }
 
         /**
@@ -198,8 +231,25 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 .forEach { PrayerAlarmStore.markHandled(context, it) }
             PrayerAlarmStore.delete(context, id)
             PrayerAlarmSoundService.stop(context)
-            NotificationManagerCompat.from(context).cancel(id)
+            cancelNotification(context, id)
             PrayerAlarmActivity.finishCurrent()
+        }
+
+        /**
+         * "Vibrate only for this prayer": stops this athan, makes the alarms
+         * already scheduled for the same prayer vibrate (so it holds before
+         * the app is opened again), and leaves the choice for the app to save
+         * as that prayer's setting.
+         */
+        fun vibrateOnlyFromNow(context: Context, alarm: PrayerAlarmData) {
+            dismiss(context, alarm.id, alarm.scheduledTime)
+            val now = System.currentTimeMillis()
+            PrayerAlarmStore.all(context)
+                .filter { it.prayerName.equals(alarm.prayerName, ignoreCase = true) && it.scheduledTime > now }
+                // Set again with the flag: the by-time note alone is forgotten after 3 days.
+                .forEach { schedule(context, it.copy(vibrateOnly = true, vibrate = true)) }
+            AdhanPlan.setVibrateOnly(context, alarm.prayerName)
+            PrayerAlarmStore.addPendingVibrate(context, alarm.prayerName)
         }
 
         fun snooze(context: Context, alarm: PrayerAlarmData) {
@@ -207,7 +257,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             val snoozed = alarm.copy(
                 id = snoozeId(alarm.id),
                 scheduledTime = System.currentTimeMillis() + alarm.snoozeMinutes * 60_000L,
-                body = "Nhắc lại: đã đến giờ ${alarm.prayerName}",
+                body = alarm.body,
             )
             schedule(context, snoozed)
         }
@@ -219,16 +269,19 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
          */
         fun snoozeId(id: Int): Int = if (isSnoozeId(id)) id else SNOOZE_ID_BASE + id
 
-        fun createChannel(context: Context) {
+        fun channelIdFor(alarm: PrayerAlarmData): String =
+            if (alarm.vibrate) CHANNEL_ID else CHANNEL_NO_VIBRATION_ID
+
+        fun createChannel(context: Context, vibrate: Boolean = true) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
             val channel = NotificationChannel(
-                CHANNEL_ID,
-                "Prayer alarms",
+                if (vibrate) CHANNEL_ID else CHANNEL_NO_VIBRATION_ID,
+                if (vibrate) "Prayer alarms" else "Prayer alarms (no vibration)",
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 description = "Full-screen alerts for prayer times"
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-                enableVibration(true)
+                enableVibration(vibrate)
                 enableLights(true)
                 setSound(null, null)
             }
@@ -271,20 +324,44 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
-            return NotificationCompat.Builder(context, CHANNEL_ID)
+            val vibratePendingIntent = PendingIntent.getBroadcast(
+                context,
+                alarm.id + REQUEST_VIBRATE_OFFSET,
+                Intent(context, PrayerAlarmReceiver::class.java).apply {
+                    action = ACTION_VIBRATE_ALARM
+                    alarm.putInto(this)
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val vibrating = alarm.vibrateOnly || PrayerAlarmStore.isVibrateOnly(context, alarm.scheduledTime)
+            // Once the alarm screen is up the notification only stays in the shade: a
+            // full-screen intent posted again there becomes a heads-up that never times
+            // out and covers the screen's close and speaker buttons.
+            val screenOpen = PrayerAlarmActivity.isShowing(alarm)
+
+            return NotificationCompat.Builder(context, channelIdFor(alarm))
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("Đã đến giờ ${alarm.prayerName}")
-                .setContentText(alarm.prayerNameLocalized)
-                .setStyle(NotificationCompat.BigTextStyle().bigText(alarm.body))
+                .setContentTitle(alarm.notificationTitle)
+                .setContentText(alarm.prayerNameLocalized.ifEmpty { alarm.prayerName })
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(alarm.body.ifEmpty { alarm.prayerNameLocalized.ifEmpty { alarm.prayerName } })
+                )
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setAutoCancel(false)
-                .setFullScreenIntent(openPendingIntent, true)
                 .setContentIntent(contentPendingIntent)
-                .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Tắt", dismissPendingIntent)
-                .addAction(android.R.drawable.ic_popup_sync, "Nhắc lại 10 phút", snoozePendingIntent)
+                .addAction(android.R.drawable.ic_menu_close_clear_cancel, alarm.dismissText, dismissPendingIntent)
+                .addAction(android.R.drawable.ic_popup_sync, alarm.snoozeText, snoozePendingIntent)
+                .apply {
+                    if (screenOpen) setSilent(true) else setFullScreenIntent(openPendingIntent, true)
+                    // Already silent: the choice would change nothing.
+                    if (!vibrating) {
+                        addAction(android.R.drawable.ic_lock_silent_mode, alarm.vibrateText, vibratePendingIntent)
+                    }
+                }
                 .build()
         }
 
@@ -356,6 +433,31 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                     Log.e(TAG, "Fallback failed to start PrayerAlarmActivity", startError)
                 }
             }
+        }
+
+        /**
+         * Whether the user will see something to stop the athan with: the alarm
+         * notification (heads-up, or full-screen on a locked screen), the alarm screen
+         * opened over other apps, or the alarm screen opened over the app in use.
+         */
+        fun canShowAlarmUi(context: Context): Boolean =
+            areAlarmNotificationsShown(context) ||
+                AlarmOverlayLauncher.canDrawOverlays(context) ||
+                isAppInForeground()
+
+        private fun areAlarmNotificationsShown(context: Context): Boolean {
+            val compat = NotificationManagerCompat.from(context)
+            if (!compat.areNotificationsEnabled()) return false
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val channel = manager.getNotificationChannel(CHANNEL_ID) ?: return true
+            return channel.importance != NotificationManager.IMPORTANCE_NONE
+        }
+
+        private fun isAppInForeground(): Boolean {
+            val info = android.app.ActivityManager.RunningAppProcessInfo()
+            android.app.ActivityManager.getMyMemoryState(info)
+            return info.importance <= android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
         }
 
         private fun canScheduleExactAlarms(alarmManager: AlarmManager): Boolean =

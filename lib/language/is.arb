@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Persónuverndarval",
   "privacyPolicy": "Persónuverndarstefna",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Áætluð staðsetning",
   "exploreMore": "Skoða",
   "dailyToolkit": "Dagleg íslömsk verkfæri",
+  "toolkitMore": "More",
   "namesOfAllah": "99 nöfn Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Leita að nöfnum eða merkingu",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Öll þemu og tasbih-perlur opnuð",
   "iapChooseTheme": "Veldu þema",
   "hifzGuide": "Ýttu hér til að læra utanbókar: endurtaktu vers og feldu textann til að prófa þig",
-  "gotIt": "Skilið"
+  "gotIt": "Skilið",
+  "alarmVibrateOnly": "Aðeins titringur fyrir þessa bæn",
+  "prayerAlertQuestion": "Hvernig eiga bænatímar að láta þig vita?",
+  "prayerAlertAdhan": "Adhan",
+  "prayerAlertChangeLater": "Þú getur breytt þessu fyrir hverja bæn á heimaskjánum.",
+  "inviteFriends": "Bjóða vinum",
+  "inviteFriendsSubtitle": "Fáðu {points} stig hvern dag sem þú býður",
+  "inviteSheetTitle": "Bjóddu vinum, safnaðu stigum",
+  "inviteRewardYou": "Þú, einu sinni á dag",
+  "inviteRewardFriend": "Vinur þinn, þegar hann setur upp",
+  "inviteDoneToday": "Móttekið í dag, komdu aftur á morgun",
+  "inviteSheetBody": "Deildu Quran Pro svo vinir þínir missi aldrei af bæn. Stig opna þemu og tasbih-perlur.",
+  "inviteShareButton": "Deila boðstengli",
+  "inviteShareMessage": "Assalamu alaikum! Ég nota Quran Pro fyrir bænatíma með adhan, qibla og Kóraninum. Settu það upp með tenglinum mínum og fáðu {points} ókeypis stig: {link}",
+  "inviteWelcomeTitle": "Velkomugjöf frá vini þínum",
+  "pointsTaskInvite": "Bjóða vini",
+  "appNewsSetting": "Fréttir af forritinu",
+  "appNewsSettingSubtitle": "Uppfærslur og áminningar af og til"
 }

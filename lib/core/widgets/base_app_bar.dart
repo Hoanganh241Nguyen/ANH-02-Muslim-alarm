@@ -7,6 +7,7 @@ import '../constants/app_icons.dart';
 import '../theme/app_typography.dart';
 import 'app_bar_scroll_hide.dart';
 import 'tool_page.dart';
+import 'app_icon.dart';
 
 class AppBarTextStyles {
   const AppBarTextStyles._();
@@ -37,9 +38,11 @@ class AppTopBarIcon extends StatelessWidget {
     this.color,
     this.backgroundColor,
     this.tooltip,
+    this.iconSize = 24,
   });
 
   final IconData icon;
+  final double iconSize;
   final VoidCallback? onTap;
   final Color? color;
   final Color? backgroundColor;
@@ -59,7 +62,7 @@ class AppTopBarIcon extends StatelessWidget {
         child: SizedBox(
           width: 42,
           height: 42,
-          child: Icon(icon, color: accent, size: 21),
+          child: AppIcon(icon, color: accent, size: iconSize),
         ),
       ),
     );
@@ -69,10 +72,40 @@ class AppTopBarIcon extends StatelessWidget {
   }
 }
 
+/// The one back button of the app, the same on every page: a round plate with
+/// a chevron. Fits both [AppTopBar] and a Material [AppBar]'s `leading`
+/// (give that bar [barWidth] as its `leadingWidth`).
+class AppBackButton extends StatelessWidget {
+  const AppBackButton({super.key, this.onTap, this.color});
+
+  static const double barWidth = 64;
+
+  /// Instead of leaving the page.
+  final VoidCallback? onTap;
+
+  /// For pages with their own palette; the app's ink otherwise.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    widthFactor: 1,
+    heightFactor: 1,
+    child: AppTopBarIcon(
+      icon: AppIcons.arrowBackIosNew,
+      iconSize: 20,
+      color: color,
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+      // maybePop: a page may want to say something first (PopScope).
+      onTap: onTap ?? () => Navigator.of(context).maybePop(),
+    ),
+  );
+}
+
 class AppTopBar extends StatelessWidget {
   const AppTopBar({
     super.key,
-    required this.title,
+    this.title = '',
+    this.titleChild,
     this.subtitle,
     this.leading,
     this.actions = const [],
@@ -82,6 +115,9 @@ class AppTopBar extends StatelessWidget {
   });
 
   final String title;
+
+  /// Shown instead of [title] and [subtitle] (the city on Home).
+  final Widget? titleChild;
   final String? subtitle;
   final Widget? leading;
   final List<Widget> actions;
@@ -98,14 +134,7 @@ class AppTopBar extends StatelessWidget {
     // Pages opened from the Home toolkit get a back button.
     final leading =
         this.leading ??
-        (ToolPageScope.of(context)
-            ? AppTopBarIcon(
-                icon: AppIcons.arrowBackIosNew,
-                color: fg,
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onTap: () => Navigator.of(context).maybePop(),
-              )
-            : null);
+        (ToolPageScope.of(context) ? const AppBackButton() : null);
 
     // Frosted glass: a tint that keeps the title readable, over a blur of
     // whatever is behind the bar.
@@ -143,27 +172,29 @@ class AppTopBar extends StatelessWidget {
                 children: [
                   if (leading != null) ...[leading, const SizedBox(width: 12)],
                   Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppBarTextStyles.title(context, color: fg),
+                    child:
+                        titleChild ??
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppBarTextStyles.title(context, color: fg),
+                            ),
+                            if (subtitle != null) ...[
+                              const SizedBox(height: 3),
+                              Text(
+                                subtitle!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppBarTextStyles.subtitle(context),
+                              ),
+                            ],
+                          ],
                         ),
-                        if (subtitle != null) ...[
-                          const SizedBox(height: 3),
-                          Text(
-                            subtitle!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppBarTextStyles.subtitle(context),
-                          ),
-                        ],
-                      ],
-                    ),
                   ),
                   for (final action in actions) ...[
                     const SizedBox(width: 8),
@@ -297,7 +328,7 @@ class AppBaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       centerTitle: centerTitle,
       leading: leading,
-      leadingWidth: leadingWidth,
+      leadingWidth: leadingWidth ?? AppBackButton.barWidth,
       actions: actions,
       toolbarHeight: preferredSize.height,
       title: titleBuilder == null

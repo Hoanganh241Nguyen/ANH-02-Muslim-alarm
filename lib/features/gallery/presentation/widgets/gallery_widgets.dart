@@ -7,6 +7,7 @@ import '../../../../core/widgets/tool_page.dart';
 
 import '../../../../language/generated/app_localizations.dart';
 import '../../data/gallery_models.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 /// Gallery colours, following the app theme and skin (the pages sit on
 /// the app background like the other tools).
@@ -120,28 +121,46 @@ class _GalleryShimmerState extends State<GalleryShimmer>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) {
-        final t = _c.value * 3 - 1; // sweep from left of the tile to right
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(widget.borderRadius),
-            gradient: LinearGradient(
-              begin: Alignment(t - 1, -0.3),
-              end: Alignment(t + 1, 0.3),
-              colors: [
-                GalleryColors.of(context).tile,
-                GalleryColors.of(context).shimmerHighlight,
-                GalleryColors.of(context).tile,
-              ],
+    final colors = GalleryColors.of(context);
+    final tile = colors.tile;
+    final highlight = colors.shimmerHighlight;
+    // Only the gradient changes per frame; its box is a repaint boundary so
+    // the shimmer does not repaint the rest of the grid.
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) {
+          final t = _c.value * 3 - 1; // sweep from left of the tile to right
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(widget.borderRadius),
+              gradient: LinearGradient(
+                begin: Alignment(t - 1, -0.3),
+                end: Alignment(t + 1, 0.3),
+                colors: [tile, highlight, tile],
+              ),
             ),
-          ),
-          child: const SizedBox.expand(),
-        );
-      },
+            child: const SizedBox.expand(),
+          );
+        },
+      ),
     );
   }
+}
+
+/// Decode width of every card thumbnail (grid, detail strip, placeholder):
+/// one size, so a thumbnail is decoded once and shared from the image cache.
+const int galleryThumbWidth = 330;
+
+/// The provider [GalleryImage] shows for [url] at [cacheWidth], for
+/// [precacheImage] (same cache key, so the widget finds it ready).
+ImageProvider galleryImageProvider(String url, {int? cacheWidth}) {
+  final asset = galleryAssetPath(url);
+  return ResizeImage.resizeIfNeeded(
+    cacheWidth,
+    null,
+    asset != null ? AssetImage(asset) : CachedNetworkImageProvider(url),
+  );
 }
 
 /// A card image from the app's assets or the network (cached on disk),
@@ -212,24 +231,62 @@ class GalleryThumb extends StatelessWidget {
           children: [
             GalleryImage(
               url: card.thumbnailUrl,
-              cacheWidth: 360,
+              cacheWidth: galleryThumbWidth,
               // Cards are 4:5 with the greeting at the top: keep it in view.
               alignment: Alignment.topCenter,
               placeholder: (_) => GalleryShimmer(),
               error: (_) => ColoredBox(
                 color: GalleryColors.of(context).tile,
-                child: Icon(
+                child: AppIcon(
                   Icons.broken_image_outlined,
                   color: GalleryColors.of(context).muted,
                 ),
               ),
             ),
+            if (card.premium)
+              const Positioned(top: 6, right: 6, child: GalleryDiamondBadge()),
             Material(
               type: MaterialType.transparency,
               child: InkWell(onTap: onTap),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Diamond on a premium card: a rich artwork that asks for one rewarded ad
+/// before it is downloaded or shared.
+class GalleryDiamondBadge extends StatelessWidget {
+  const GalleryDiamondBadge({super.key, this.size = 24});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF8BE9FF), Color(0xFF3A7BFF), Color(0xFF8A4DFF)],
+        ),
+        border: Border.all(color: Colors.white.withValues(alpha: .85)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF5AA8FF).withValues(alpha: .6),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+      child: AppIcon(
+        Icons.diamond_rounded,
+        color: Colors.white,
+        size: size * .6,
       ),
     );
   }
@@ -264,7 +321,11 @@ class GalleryMessage extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, size: 52, color: GalleryColors.of(context).muted),
+                  AppIcon(
+                    icon,
+                    size: 52,
+                    color: GalleryColors.of(context).muted,
+                  ),
                   const SizedBox(height: 14),
                   Text(
                     text,
@@ -283,7 +344,7 @@ class GalleryMessage extends StatelessWidget {
                         backgroundColor: GalleryColors.of(context).accent,
                         foregroundColor: GalleryColors.of(context).onAccent,
                       ),
-                      icon: const Icon(Icons.refresh_rounded),
+                      icon: const AppIcon(Icons.refresh_rounded),
                       label: Text(actionLabel!),
                     ),
                   ],

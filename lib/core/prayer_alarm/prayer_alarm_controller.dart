@@ -31,12 +31,39 @@ class PrayerAlarmController extends ChangeNotifier {
     await _service.closeAlarmActivity();
   }
 
-  /// Stops the athan and opens the app.
-  Future<void> openApp() async {
+  /// Stops the athan and opens the app, on [target] (quran, qibla, pray)
+  /// when given.
+  Future<void> openApp({String? target}) async {
     if (_isClosing) return;
     _isClosing = true;
     notifyListeners();
-    await _service.openApp(_alarm.id, scheduledTime: _alarm.scheduledTime);
+    await _service.openApp(
+      _alarm.id,
+      scheduledTime: _alarm.scheduledTime,
+      target: target,
+      prayerName: _alarm.prayerName,
+    );
+  }
+
+  bool _muted = false;
+
+  /// The speaker button: the athan is silenced while the screen stays up.
+  bool get muted => _muted;
+
+  Future<void> toggleMuted() async {
+    if (_isClosing) return;
+    _muted = !_muted;
+    notifyListeners();
+    await _service.setAlarmMuted(_muted);
+  }
+
+  /// Stops the athan and sets this prayer to vibrate only from now on.
+  Future<void> vibrateOnly() async {
+    if (_isClosing) return;
+    _isClosing = true;
+    notifyListeners();
+    await _service.vibrateOnly(_alarm);
+    await _service.closeAlarmActivity();
   }
 
   Future<void> snooze() async {

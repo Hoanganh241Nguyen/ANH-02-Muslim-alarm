@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "ਪਰਦੇਦਾਰੀ ਚੋਣਾਂ",
   "privacyPolicy": "ਪ੍ਰਾਈਵੇਸੀ ਪਾਲਿਸੀ",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "ਅੰਦਾਜ਼ਨ ਟਿਕਾਣਾ",
   "exploreMore": "ਖੋਜੋ",
   "dailyToolkit": "ਰੋਜ਼ਾਨਾ ਇਸਲਾਮੀ ਟੂਲਕਿੱਟ",
+  "toolkitMore": "More",
   "namesOfAllah": "ਅੱਲਾਹ ਦੇ 99 ਨਾਮ",
   "asmaUlHusna": "ਅਸਮਾਉਲ ਹੁਸਨਾ",
   "searchNames": "ਨਾਮ ਜਾਂ ਅਰਥ ਖੋਜੋ",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "ਸਾਰੇ ਥੀਮ ਅਤੇ ਤਸਬੀਹ ਦੇ ਮਣਕੇ ਅਨਲੌਕ ਹੋ ਗਏ",
   "iapChooseTheme": "ਥੀਮ ਚੁਣੋ",
   "hifzGuide": "ਯਾਦ ਕਰਨ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ: ਆਇਤਾਂ ਦੁਹਰਾਓ ਅਤੇ ਆਪਣੇ ਆਪ ਨੂੰ ਪਰਖਣ ਲਈ ਲਿਖਤ ਲੁਕਾਓ",
-  "gotIt": "ਸਮਝ ਗਿਆ"
+  "gotIt": "ਸਮਝ ਗਿਆ",
+  "alarmVibrateOnly": "ਇਸ ਨਮਾਜ਼ ਲਈ ਸਿਰਫ਼ ਵਾਈਬ੍ਰੇਟ",
+  "prayerAlertQuestion": "ਨਮਾਜ਼ ਦੇ ਸਮੇਂ ਦੀ ਸੂਚਨਾ ਕਿਵੇਂ ਦੇਈਏ?",
+  "prayerAlertAdhan": "ਅਜ਼ਾਨ",
+  "prayerAlertChangeLater": "ਤੁਸੀਂ ਹੋਮ 'ਤੇ ਹਰ ਨਮਾਜ਼ ਲਈ ਇਹ ਬਦਲ ਸਕਦੇ ਹੋ।",
+  "inviteFriends": "ਦੋਸਤਾਂ ਨੂੰ ਸੱਦਾ ਦਿਓ",
+  "inviteFriendsSubtitle": "ਜਿਸ ਦਿਨ ਸੱਦਾ ਦਿਓ, ਉਸ ਦਿਨ {points} ਪੁਆਇੰਟ ਪਾਓ",
+  "inviteSheetTitle": "ਦੋਸਤਾਂ ਨੂੰ ਸੱਦਾ ਦਿਓ, ਪੁਆਇੰਟ ਕਮਾਓ",
+  "inviteRewardYou": "ਤੁਸੀਂ, ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ",
+  "inviteRewardFriend": "ਤੁਹਾਡਾ ਦੋਸਤ, ਇੰਸਟਾਲ ਕਰਨ 'ਤੇ",
+  "inviteDoneToday": "ਅੱਜ ਮਿਲ ਗਿਆ, ਕੱਲ੍ਹ ਫਿਰ ਆਓ",
+  "inviteSheetBody": "Quran Pro ਸਾਂਝਾ ਕਰੋ ਤਾਂ ਜੋ ਤੁਹਾਡੇ ਦੋਸਤਾਂ ਦੀ ਕੋਈ ਨਮਾਜ਼ ਨਾ ਛੁੱਟੇ। ਪੁਆਇੰਟਾਂ ਨਾਲ ਥੀਮ ਅਤੇ ਤਸਬੀਹ ਦੇ ਦਾਣੇ ਅਨਲੌਕ ਹੁੰਦੇ ਹਨ।",
+  "inviteShareButton": "ਸੱਦਾ ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ",
+  "inviteShareMessage": "ਅੱਸਲਾਮੁ ਅਲੈਕੁਮ! ਮੈਂ ਅਜ਼ਾਨ, ਕਿਬਲਾ ਅਤੇ ਕੁਰਆਨ ਸਮੇਤ ਨਮਾਜ਼ ਦੇ ਵਕਤ ਲਈ Quran Pro ਵਰਤਦਾ ਹਾਂ। ਮੇਰੇ ਲਿੰਕ ਨਾਲ ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ {points} ਮੁਫ਼ਤ ਪੁਆਇੰਟ ਪਾਓ: {link}",
+  "inviteWelcomeTitle": "ਤੁਹਾਡੇ ਦੋਸਤ ਵੱਲੋਂ ਸੁਆਗਤ ਤੋਹਫ਼ਾ",
+  "pointsTaskInvite": "ਇੱਕ ਦੋਸਤ ਨੂੰ ਸੱਦਾ ਦਿਓ",
+  "appNewsSetting": "ਐਪ ਖ਼ਬਰਾਂ",
+  "appNewsSettingSubtitle": "ਐਪ ਅੱਪਡੇਟ ਅਤੇ ਕਦੇ-ਕਦਾਈਂ ਰਿਮਾਈਂਡਰ"
 }

@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Избори за приватност",
   "privacyPolicy": "Политика за приватност",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Приближна локација",
   "exploreMore": "Истражи",
   "dailyToolkit": "Дневни исламски алатки",
+  "toolkitMore": "More",
   "namesOfAllah": "99 имиња на Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Пребарај имиња или значења",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Сите теми и зрна за тесбих се отклучени",
   "iapChooseTheme": "Изберете тема",
   "hifzGuide": "Допрете тука за учење напамет: повторувајте ги ајетите и скријте го текстот за да се проверите",
-  "gotIt": "Разбрав"
+  "gotIt": "Разбрав",
+  "alarmVibrateOnly": "Само вибрација за оваа молитва",
+  "prayerAlertQuestion": "Како да ве известуваат времињата за молитва?",
+  "prayerAlertAdhan": "Езан",
+  "prayerAlertChangeLater": "Ова може да го промените за секоја молитва на почетниот екран.",
+  "inviteFriends": "Покани пријатели",
+  "inviteFriendsSubtitle": "Добиј {points} поени секој ден кога ќе поканиш",
+  "inviteSheetTitle": "Покани пријатели, освој поени",
+  "inviteRewardYou": "Ти, еднаш дневно",
+  "inviteRewardFriend": "Твојот пријател, кога ќе инсталира",
+  "inviteDoneToday": "Добиено денес, врати се утре",
+  "inviteSheetBody": "Сподели го Quran Pro за твоите пријатели никогаш да не пропуштат намаз. Поените отклучуваат теми и зрна за тесбих.",
+  "inviteShareButton": "Сподели линк за покана",
+  "inviteShareMessage": "Есселаму алејкум! Го користам Quran Pro за намаски времиња со езан, кибла и Куранот. Инсталирај го преку мојот линк и добиј {points} бесплатни поени: {link}",
+  "inviteWelcomeTitle": "Подарок за добредојде од пријател",
+  "pointsTaskInvite": "Покани пријател",
+  "appNewsSetting": "Новости за апликацијата",
+  "appNewsSettingSubtitle": "Ажурирања и повремени потсетници"
 }

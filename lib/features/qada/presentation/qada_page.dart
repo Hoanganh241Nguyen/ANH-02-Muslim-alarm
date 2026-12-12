@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/analytics_service.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/art_card.dart';
 import '../../../core/widgets/feature_scaffold.dart';
 import '../../../language/generated/app_localizations.dart';
 import '../../home/domain/entities/prayer_time.dart';
@@ -11,6 +12,9 @@ import '../../prayer_tracker/presentation/widgets/prayer_check_button.dart'
     show prayerLabel;
 import '../data/qada_store.dart';
 import '../../../core/widgets/base_app_bar.dart';
+import '../../../core/offline/offline_gate.dart';
+import '../../../core/offline/offline_guard.dart';
+import '../../../core/widgets/app_icon.dart';
 
 class QadaPage extends StatefulWidget {
   const QadaPage({super.key});
@@ -77,7 +81,10 @@ class _QadaPageState extends State<QadaPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      OfflineGuard(feature: OfflineFeature.qada, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final accent = AppColors.adaptiveAccent(context);
     return FeatureScaffold(
@@ -93,12 +100,13 @@ class _QadaPageState extends State<QadaPage> {
             28 + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
-            FeatureCard(
+            ArtCard(
+              art: CardArt.qadaTotal,
               highlight: true,
               padding: const EdgeInsets.all(18),
               child: Row(
                 children: [
-                  FeatureIcon(Icons.history_rounded, size: 48, color: accent),
+                  const ArtIcon(Icons.history_rounded, size: 48),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -110,12 +118,19 @@ class _QadaPageState extends State<QadaPage> {
                             context,
                             size: 16,
                             weight: FontWeight.w900,
+                            color: OnArt.title,
+                            shadows: OnArt.shadow,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           l10n.qadaMadeUp(_store.madeUp),
-                          style: AppTypography.caption(context, size: 12),
+                          style: AppTypography.caption(
+                            context,
+                            size: 12,
+                            color: OnArt.caption,
+                            shadows: OnArt.shadow,
+                          ),
                         ),
                       ],
                     ),
@@ -145,7 +160,7 @@ class _QadaPageState extends State<QadaPage> {
                           ),
                           IconButton(
                             visualDensity: VisualDensity.compact,
-                            icon: const Icon(Icons.remove_rounded),
+                            icon: const AppIcon(Icons.remove_rounded),
                             onPressed: _store.owed(prayer) == 0
                                 ? null
                                 : () => _store.setOwed(
@@ -167,7 +182,7 @@ class _QadaPageState extends State<QadaPage> {
                           ),
                           IconButton(
                             visualDensity: VisualDensity.compact,
-                            icon: const Icon(Icons.add_rounded),
+                            icon: const AppIcon(Icons.add_rounded),
                             onPressed: () =>
                                 _store.setOwed(prayer, _store.owed(prayer) + 1),
                           ),
@@ -199,7 +214,7 @@ class _QadaPageState extends State<QadaPage> {
             const SizedBox(height: 14),
             OutlinedButton.icon(
               onPressed: _estimate,
-              icon: const Icon(Icons.calendar_month_rounded),
+              icon: const AppIcon(Icons.calendar_month_rounded),
               label: Text(l10n.qadaEstimate),
             ),
           ],

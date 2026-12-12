@@ -914,6 +914,7 @@
   "@previousDhikr": {
     "description": "Extracted visible text from lib/features/tasbih/presentation/pages/tasbih_page_parts/dhikr_selector.dart."
   },
+  "privacyChoices": "Επιλογές απορρήτου",
   "privacyPolicy": "Πολιτική Απορρήτου",
   "@privacyPolicy": {
     "description": "Extracted visible text from lib/core/widgets/app_settings_button.dart."
@@ -1291,6 +1292,7 @@
   "estimatedLocation": "Εκτιμώμενη τοποθεσία",
   "exploreMore": "Εξερεύνηση",
   "dailyToolkit": "Καθημερινά ισλαμικά εργαλεία",
+  "toolkitMore": "More",
   "namesOfAllah": "Τα 99 Ονόματα του Allah",
   "asmaUlHusna": "Asma ul-Husna",
   "searchNames": "Αναζήτηση ονομάτων ή σημασιών",
@@ -1611,5 +1613,22 @@
   "iapUnlockSkins": "Όλα τα θέματα και οι χάντρες τασμπίχ ξεκλειδώθηκαν",
   "iapChooseTheme": "Επιλέξτε θέμα",
   "hifzGuide": "Πατήστε εδώ για απομνημόνευση: επαναλάβετε τα εδάφια και κρύψτε το κείμενο για να ελεγχθείτε",
-  "gotIt": "Κατάλαβα"
+  "gotIt": "Κατάλαβα",
+  "alarmVibrateOnly": "Μόνο δόνηση για αυτή την προσευχή",
+  "prayerAlertQuestion": "Πώς να σας ειδοποιούν οι ώρες προσευχής;",
+  "prayerAlertAdhan": "Αζάν",
+  "prayerAlertChangeLater": "Μπορείτε να το αλλάξετε για κάθε προσευχή στην αρχική οθόνη.",
+  "inviteFriends": "Προσκάλεσε φίλους",
+  "inviteFriendsSubtitle": "Κέρδισε {points} πόντους κάθε μέρα που προσκαλείς",
+  "inviteSheetTitle": "Προσκάλεσε φίλους, κέρδισε πόντους",
+  "inviteRewardYou": "Εσύ, μία φορά την ημέρα",
+  "inviteRewardFriend": "Ο φίλος σου, όταν το εγκαταστήσει",
+  "inviteDoneToday": "Το πήρες σήμερα, έλα ξανά αύριο",
+  "inviteSheetBody": "Μοιράσου το Quran Pro για να μη χάνουν οι φίλοι σου καμία προσευχή. Οι πόντοι ξεκλειδώνουν θέματα και χάντρες τασμπίχ.",
+  "inviteShareButton": "Κοινοποίηση συνδέσμου πρόσκλησης",
+  "inviteShareMessage": "Ασσαλάμου αλέικουμ! Χρησιμοποιώ το Quran Pro για τις ώρες προσευχής με αζάν, κίμπλα και Κοράνι. Εγκατάστησέ το με τον σύνδεσμό μου και πάρε {points} δωρεάν πόντους: {link}",
+  "inviteWelcomeTitle": "Ένα δώρο καλωσορίσματος από τον φίλο σου",
+  "pointsTaskInvite": "Προσκάλεσε έναν φίλο",
+  "appNewsSetting": "Νέα εφαρμογής",
+  "appNewsSettingSubtitle": "Ενημερώσεις και περιστασιακές υπενθυμίσεις"
 }

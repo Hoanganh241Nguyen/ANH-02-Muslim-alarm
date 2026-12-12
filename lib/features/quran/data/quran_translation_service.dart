@@ -141,9 +141,7 @@ class QuranTranslationService {
         if (_memory['$key/$number'] != null) continue;
         final file = File('${dir.path}/$number.json');
         if (!file.existsSync()) continue;
-        _memory['$key/$number'] = _parse(
-          jsonDecode(await file.readAsString()),
-        );
+        _memory['$key/$number'] = _parse(jsonDecode(await file.readAsString()));
       }
     } catch (e) {
       debugPrint('Quran translation $key warm-up failed: $e');
