@@ -82,6 +82,8 @@ abstract final class AdhanPlan {
           'vibrateOnly': p.vibrateOnly,
           'vibrate': p.vibrate,
           'soundAsset': ?p.soundAsset,
+          'picture': ?p.picture,
+          'prayedLabel': ?p.prayedLabel,
           'times': p.times,
         },
     ],
@@ -97,6 +99,8 @@ class AdhanPlanPrayer {
     required this.vibrateOnly,
     this.vibrate = true,
     this.soundAsset,
+    this.picture,
+    this.prayedLabel,
     required this.times,
   });
 
@@ -112,5 +116,11 @@ class AdhanPlanPrayer {
 
   /// This prayer's own sound; null for the plan's one.
   final String? soundAsset;
+
+  /// On the chime's notification (PrayerReminder.kt).
+  final String? picture;
+
+  /// The notification's "mark as prayed" button; null leaves it out.
+  final String? prayedLabel;
   final List<int> times;
 }

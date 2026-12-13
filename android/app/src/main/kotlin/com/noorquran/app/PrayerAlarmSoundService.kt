@@ -60,9 +60,14 @@ class PrayerAlarmSoundService : Service() {
         val alarm = playingAlarm
         if (alarm != null) {
             PrayerAlarmReceiver.dismiss(this, alarm.id, alarm.scheduledTime)
+            // The chime falls silent, but the prayer stays in the shade.
+            if (isChime(alarm)) PrayerReminder.showAfterChime(this, alarm)
         }
         stopSelf(lastStartId)
     }
+
+    private fun isChime(alarm: PrayerAlarmData) =
+        AlertStyle.of(alarm.soundAsset, alarm.vibrateOnly) == AlertStyle.CHIME
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         lastStartId = startId
@@ -120,6 +125,8 @@ class PrayerAlarmSoundService : Service() {
         // athan may then ring for the full time.
         val duration = if (intent.getBooleanExtra(EXTRA_BRIEF_ONLY, false)) {
             BRIEF_ALARM_DURATION_MS
+        } else if (isChime(alarm)) {
+            CHIME_DURATION_MS
         } else {
             MAX_ALARM_DURATION_MS
         }
@@ -442,6 +449,9 @@ class PrayerAlarmSoundService : Service() {
         private const val ACTION_MUTE = "com.noorquran.app.action.MUTE_SOUND"
         private const val EXTRA_MUTED = "extra_muted"
         private const val MAX_ALARM_DURATION_MS = 10 * 60 * 1000L
+
+        /** The chime repeats this long, then only its notification stays. */
+        private const val CHIME_DURATION_MS = 60 * 1000L
         private const val EXTRA_BRIEF_ONLY = "extra_brief_only"
 
         /** How long the athan rings when no notification or screen can stop it. */

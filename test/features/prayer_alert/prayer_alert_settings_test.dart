@@ -179,6 +179,57 @@ void main() {
     }
   });
 
+  test('N21: native gets each prayer\'s picture, again after a change, and '
+      'a mark-as-prayed label', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      await Hive.openBox(OnboardingGate.boxName);
+      await launch(alarms: true);
+      await NotificationService().ensureInitialized();
+      native.clear();
+      await AdhanBackground.select(
+        'assets/images/adhan/kaaba_night.webp',
+        prayer: 'asr',
+      );
+      await pumpEventQueue(times: 400);
+      final plan =
+          jsonDecode(
+                (native.lastWhere((c) => c.method == 'saveAdhanPlan').arguments
+                        as Map)['plan']
+                    as String,
+              )
+              as Map;
+      for (final prayer in plan['prayers'] as List) {
+        final asr = prayer['prayerName'] == 'Asr';
+        expect(
+          prayer['picture'],
+          asr
+              ? 'assets/images/adhan/kaaba_night.webp'
+              : AdhanBackground.defaultAsset,
+        );
+        expect(prayer['prayedLabel'], contains(prayer['prayerNameLocalized']));
+      }
+    } finally {
+      AdhanBackground.onChanged = null;
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  // Dart and Android each decide what opens the adhan screen.
+  test('N22: every recorded adhan opens the screen, plain sounds do not', () {
+    final kotlin = File(
+      'android/app/src/main/kotlin/com/noorquran/app/PrayerReminder.kt',
+    ).readAsStringSync();
+    for (final sound in AdhanSound.values) {
+      final name = sound.asset.split('.').first;
+      expect(
+        kotlin.contains('"$name" ->'),
+        !sound.opensAdhanScreen,
+        reason: name,
+      );
+    }
+  });
+
   test('N12: sunrise is off until chosen, then set like a prayer', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     try {

@@ -50,6 +50,26 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         if (!isSnoozeId(alarm.id)) {
             PrayerAlarmStore.markFired(context, alarm.prayerName, alarm.scheduledTime)
         }
+        val silent = alarm.vibrateOnly || PrayerAlarmStore.isVibrateOnly(context, alarm.scheduledTime)
+        when (AlertStyle.of(alarm.soundAsset, silent)) {
+            AlertStyle.REMINDER -> {
+                PrayerAlarmStore.markHandled(context, alarm.scheduledTime)
+                PrayerReminder.show(context, alarm, silent)
+                return
+            }
+            AlertStyle.CHIME -> {
+                // The last prayer's reminder makes way for this one.
+                PrayerReminder.cancel(context)
+                // Its notification comes with the service; the only way to stop it.
+                PrayerAlarmSoundService.start(
+                    context,
+                    alarm,
+                    briefOnly = !areAlarmNotificationsShown(context, channelIdFor(alarm)),
+                )
+                return
+            }
+            AlertStyle.ADHAN -> PrayerReminder.cancel(context)
+        }
         // Without notifications, the overlay permission or the app on screen, nothing can
         // show the alarm (no heads-up, full-screen intent or alarm screen), so nothing can
         // stop it either: then the athan only rings briefly (see PrayerAlarmSoundService).
@@ -324,6 +344,10 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
+            if (AlertStyle.of(alarm.soundAsset, alarm.vibrateOnly) == AlertStyle.CHIME) {
+                return PrayerReminder.chime(context, alarm, dismissPendingIntent, snoozePendingIntent)
+            }
+
             val vibratePendingIntent = PendingIntent.getBroadcast(
                 context,
                 alarm.id + REQUEST_VIBRATE_OFFSET,
@@ -445,12 +469,12 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 AlarmOverlayLauncher.canDrawOverlays(context) ||
                 isAppInForeground()
 
-        private fun areAlarmNotificationsShown(context: Context): Boolean {
+        private fun areAlarmNotificationsShown(context: Context, channelId: String = CHANNEL_ID): Boolean {
             val compat = NotificationManagerCompat.from(context)
             if (!compat.areNotificationsEnabled()) return false
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            val channel = manager.getNotificationChannel(CHANNEL_ID) ?: return true
+            val channel = manager.getNotificationChannel(channelId) ?: return true
             return channel.importance != NotificationManager.IMPORTANCE_NONE
         }
 

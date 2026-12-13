@@ -176,6 +176,11 @@ class _PrayerAlertPageState extends State<PrayerAlertPage>
     final provider = context.watch<PrayerTimeProvider>();
     final status = provider.alertStatusOf(_time);
     final on = status != SoundStatus.silent;
+    final mode = switch (status) {
+      // "Vibrate" is what the rest of the app calls an alert without sound.
+      SoundStatus.vibrate => _SoundMode.mute,
+      _ => _SoundMode.of(provider.soundOf(_time)),
+    };
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -231,12 +236,7 @@ class _PrayerAlertPageState extends State<PrayerAlertPage>
                                 _track('vibrate', {'on': value});
                                 provider.setAlert(_time, vibrate: value);
                               },
-                              mode: switch (status) {
-                                // "Vibrate" is what the rest of the app calls
-                                // an alert without sound.
-                                SoundStatus.vibrate => _SoundMode.mute,
-                                _ => _SoundMode.of(provider.soundOf(_time)),
-                              },
+                              mode: mode,
                               onMode: (mode) => _pickMode(provider, mode),
                             ),
                           ),
@@ -250,8 +250,11 @@ class _PrayerAlertPageState extends State<PrayerAlertPage>
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _Heading(l10n.adhanBackgroundTitle),
-                                _arches(),
+                                // A ding or a silent alert shows no picture.
+                                if (mode.showsPicture) ...[
+                                  _Heading(l10n.adhanBackgroundTitle),
+                                  _arches(),
+                                ],
                                 _Heading(l10n.prayerAlertAdhan),
                                 _sounds(l10n, provider, status),
                               ],
@@ -445,6 +448,9 @@ enum _SoundMode {
 
   /// Null for [mute], and for [adhan], which has several.
   final AdhanSound? sound;
+
+  /// The adhan screen's picture, also on the chime's notification.
+  bool get showsPicture => this == adhan || this == chime;
 
   static _SoundMode of(AdhanSound sound) =>
       values.firstWhere((m) => m.sound == sound, orElse: () => adhan);
@@ -763,12 +769,13 @@ class _Hero extends StatelessWidget {
     const shadow = [Shadow(color: Colors.black87, blurRadius: 6)];
     final at = this.at;
     return Semantics(
-      button: true,
+      button: mode == _SoundMode.adhan,
       label: l10n.adhanPreview,
       excludeSemantics: true,
       child: GestureDetector(
         key: const ValueKey('preview'),
-        onTap: onPreview,
+        // Only the adhan opens a screen; the others look as drawn here.
+        onTap: mode == _SoundMode.adhan ? onPreview : null,
         child: Container(
           width: 108,
           constraints: const BoxConstraints(minHeight: 204),
@@ -788,7 +795,18 @@ class _Hero extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _PictureView(picture, width: 330),
+                if (mode == _SoundMode.adhan)
+                  _PictureView(picture, width: 330)
+                else
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [AppColors.darkEmerald, Colors.black],
+                      ),
+                    ),
+                  ),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -835,51 +853,129 @@ class _Hero extends StatelessWidget {
                     ),
                   ),
                 ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: .5),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: MediaQuery.withNoTextScaling(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const AppIcon(
-                            Icons.visibility_rounded,
-                            color: Colors.white,
-                            size: 13,
+                if (mode == _SoundMode.adhan)
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: .5),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 5,
                           ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                l10n.adhanPreview,
-                                maxLines: 1,
-                                style: const TextStyle(
+                          child: MediaQuery.withNoTextScaling(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const AppIcon(
+                                  Icons.visibility_rounded,
                                   color: Colors.white,
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w600,
+                                  size: 13,
                                 ),
-                              ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      l10n.adhanPreview,
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  Positioned(
+                    top: 84,
+                    left: 5,
+                    right: 5,
+                    child: MediaQuery.withNoTextScaling(
+                      child: _MiniNotification(
+                        title: l10n.prayerTimeArrived(name),
+                        picture: mode.showsPicture ? picture : null,
                       ),
                     ),
                   ),
-                ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What a prayer without the adhan screen shows: a small notification, with
+/// the picture for the chime (PrayerReminder.kt).
+class _MiniNotification extends StatelessWidget {
+  const _MiniNotification({required this.title, required this.picture});
+
+  final String title;
+  final String? picture;
+
+  @override
+  Widget build(BuildContext context) {
+    final picture = this.picture;
+    return Container(
+      key: const ValueKey('mini_notification'),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: .92),
+        borderRadius: BorderRadius.circular(9),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              AppIcon(
+                Icons.nightlight_round,
+                size: 10,
+                color: AppColors.darkEmerald,
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.black87,
+                    fontSize: 7.5,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (picture != null) ...[
+            const SizedBox(height: 4),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: AspectRatio(
+                aspectRatio: 2,
+                child: _PictureView(picture, width: 330),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

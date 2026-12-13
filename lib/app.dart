@@ -158,6 +158,7 @@ class _MyAppState extends State<MyApp> {
           _navigatorKey,
           target,
           args['prayerName'] as String?,
+          at: _timeOf(args),
         );
       }
     };
@@ -204,8 +205,15 @@ class _MyAppState extends State<MyApp> {
         _navigatorKey,
         target,
         openTarget?['prayerName'] as String?,
+        at: _timeOf(openTarget),
       );
     }
+  }
+
+  /// The prayer's time in what native sent with an open target.
+  static DateTime? _timeOf(Map<dynamic, dynamic>? target) {
+    final at = target?['scheduledTime'];
+    return at is int && at > 0 ? DateTime.fromMillisecondsSinceEpoch(at) : null;
   }
 
   void _checkAndNavigate(String payload) {

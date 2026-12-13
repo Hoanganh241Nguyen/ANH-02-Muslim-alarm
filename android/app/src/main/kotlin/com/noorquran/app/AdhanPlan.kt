@@ -157,6 +157,21 @@ object AdhanPlan {
     private fun keyOf(alarm: PrayerAlarmData): String =
         alarm.prayerName.lowercase() + "|" + alarm.scheduledTime / 60_000L
 
+    /** What [prayerName]'s reminder shows besides the alarm's own texts. */
+    class Look(val picture: String?, val prayedLabel: String)
+
+    fun look(context: Context, prayerName: String): Look? =
+        try {
+            val prayers = load(context)?.optJSONArray("prayers")
+            (0 until (prayers?.length() ?: 0))
+                .map { prayers!!.getJSONObject(it) }
+                .firstOrNull { it.optString("prayerName").equals(prayerName, ignoreCase = true) }
+                ?.let { Look(it.optString("picture").ifEmpty { null }, it.optString("prayedLabel")) }
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not read the look of $prayerName", e)
+            null
+        }
+
     private fun load(context: Context): JSONObject? =
         prefs(context).getString(KEY_PLAN, null)?.let { JSONObject(it) }
 

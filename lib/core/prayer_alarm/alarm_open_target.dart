@@ -25,20 +25,22 @@ class AlarmOpenTarget {
   static void open(
     GlobalKey<NavigatorState> navigatorKey,
     String target,
-    String? prayerName,
-  ) {
+    String? prayerName, {
+    DateTime? at,
+  }) {
     // Came from the athan: no app open or interstitial ad in this session
     // (docs/ads_plan.md R3).
     AdPolicy.instance.markOpenedFromNotification();
     AlarmLaunchGate.instance.runAfterSplash(
-      () => _run(navigatorKey, target, prayerName),
+      () => _run(navigatorKey, target, prayerName, at),
     );
   }
 
   static void _run(
     GlobalKey<NavigatorState> navigatorKey,
     String target,
-    String? prayerName, [
+    String? prayerName,
+    DateTime? at, [
     int attempt = 0,
   ]) {
     final context = navigatorKey.currentContext;
@@ -46,7 +48,7 @@ class AlarmOpenTarget {
       if (attempt < 50) {
         Future.delayed(
           const Duration(milliseconds: 100),
-          () => _run(navigatorKey, target, prayerName, attempt + 1),
+          () => _run(navigatorKey, target, prayerName, at, attempt + 1),
         );
       }
       return;
@@ -57,7 +59,7 @@ class AlarmOpenTarget {
       case PrayerAlarmTarget.qibla:
         unawaited(_openQibla(context));
       case PrayerAlarmTarget.pray:
-        _markPrayed(context, prayerName);
+        unawaited(_markPrayed(context, prayerName, at));
     }
   }
 
@@ -72,17 +74,26 @@ class AlarmOpenTarget {
     );
   }
 
-  static void _markPrayed(BuildContext context, String? prayerName) {
+  /// [at]: the prayer's time. A reminder can be tapped the next morning.
+  static Future<void> _markPrayed(
+    BuildContext context,
+    String? prayerName,
+    DateTime? at,
+  ) async {
     final name = (prayerName ?? '').trim().toLowerCase();
     final prayer = PrayerType.values.where((p) => p.name == name).firstOrNull;
     if (prayer == null) return;
-    final today = DateTime.now();
-    if (PrayerTrackerStore.instance.isPrayed(today, prayer)) return;
+    final day = at ?? DateTime.now();
+    // Before the history is loaded nothing looks marked, and marking again
+    // clears it.
+    await PrayerTrackerStore.instance.ensureLoaded();
+    if (!context.mounted) return;
+    if (PrayerTrackerStore.instance.isPrayed(day, prayer)) return;
     unawaited(
       togglePrayerMark(
         context,
         prayer: prayer,
-        day: today,
+        day: day,
         source: 'prayer_alarm',
       ),
     );

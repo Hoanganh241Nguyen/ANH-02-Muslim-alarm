@@ -100,6 +100,10 @@ class AdhanBackground {
   /// owned, Premium or on a trial). Until then every saved choice stands.
   static bool Function(String asset)? unlockCheck;
 
+  /// Called after a picture was picked: the chime's notification shows it too,
+  /// from what the app last handed to Android.
+  static void Function()? onChanged;
+
   static bool isUnlocked(String asset) =>
       free.contains(asset) || (unlockCheck?.call(asset) ?? true);
 
@@ -128,8 +132,12 @@ class AdhanBackground {
   /// which also drops the prayers' own pictures.
   static Future<void> select(String asset, {String? prayer}) async {
     final box = await Hive.openBox(OnboardingGate.boxName);
-    if (prayer != null) return box.put(keyFor(prayer), asset);
-    await box.put(key, asset);
-    await box.deleteAll([for (final t in AlertTime.values) keyFor(t.name)]);
+    if (prayer != null) {
+      await box.put(keyFor(prayer), asset);
+    } else {
+      await box.put(key, asset);
+      await box.deleteAll([for (final t in AlertTime.values) keyFor(t.name)]);
+    }
+    onChanged?.call();
   }
 }

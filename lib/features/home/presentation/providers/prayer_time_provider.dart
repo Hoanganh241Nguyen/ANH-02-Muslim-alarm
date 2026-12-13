@@ -7,6 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../core/location/device_location_info.dart';
 import '../../../../core/l10n/localizations_lookup.dart';
 import '../../../../core/location/prayer_calculation.dart';
+import '../../../../core/prayer_alarm/adhan_background.dart';
 import '../../../../core/prayer_alarm/adhan_plan.dart';
 import '../../../../core/prayer_alarm/adhan_sound.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_schedule_policy.dart';
@@ -51,6 +52,11 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
       _onPrePrayerChanged,
     );
     unawaited(_watchLanguage());
+    if (_scheduleAlarms) AdhanBackground.onChanged = _onPictureChanged;
+  }
+
+  void _onPictureChanged() {
+    if (_prayerTimes.isNotEmpty) unawaited(_scheduleMultiDayNotifications());
   }
 
   void _onPrePrayerChanged() => unawaited(_scheduleMultiDayNotifications());
@@ -826,6 +832,10 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
                 vibrateOnly: soundStatusOf(type) == SoundStatus.vibrate,
                 vibrate: vibratesFor(AlertTime.of(type)),
                 soundAsset: soundOf(AlertTime.of(type)).asset,
+                picture: AdhanBackground.current(type.name),
+                prayedLabel: l10n.markAsPrayed(
+                  _localizedPrayerName(l10n, type),
+                ),
                 times: times[type]!,
               ),
           if (_sunriseStatus != SoundStatus.silent)
@@ -837,6 +847,7 @@ class PrayerTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
               vibrateOnly: _sunriseStatus == SoundStatus.vibrate,
               vibrate: vibratesFor(AlertTime.sunrise),
               soundAsset: soundOf(AlertTime.sunrise).asset,
+              picture: AdhanBackground.current(AlertTime.sunrise.name),
               times: AdhanPlan.sunriseTimes(
                 coordinates: coordinates,
                 params: params,

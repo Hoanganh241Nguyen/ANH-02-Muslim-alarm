@@ -27,6 +27,23 @@ lưu ngay và chỉ áp dụng cho giờ đó. Code: `lib/features/prayer_alert/
   (`PrayerScreenAds`, `ScreenAds.prayerAlert`), dùng chung ID native_home và
   banner_tool cho tới khi có ID riêng.
 
+## Mỗi kiểu tiếng hiện gì (2026-12-13)
+
+| Chọn | Đến giờ |
+| --- | --- |
+| Adhan (mọi bản ghi) | Màn adhan toàn màn hình, như trước |
+| Ding | Noti thường: kêu một lần, vuốt là xoá, nút "Đánh dấu đã cầu nguyện" |
+| Im lặng | Như Ding nhưng không tiếng; có rung nếu bật Rung |
+| Chuông | Noti có ảnh nền của giờ đó, nhạc lặp tối đa 1 phút, nút Tắt và Nhắc lại. Hết 1 phút thì ngừng kêu, noti ở lại |
+
+- Quy tắc ở `AlertStyle` (`PrayerReminder.kt`), phải khớp `AdhanSound.opensAdhanScreen` (N22).
+- Chạm noti mở app như thường, không mở màn adhan, không hiện quảng cáo mở app.
+- Ảnh và nhãn nút đi kèm kế hoạch 180 ngày (`saveAdhanPlan`), gửi lại mỗi khi đổi nền.
+- Nhắc sau chỉ giữ một noti: giờ mới thay noti của giờ trước.
+- Ding theo âm lượng **thông báo** và chế độ im lặng của máy; Adhan và Chuông theo âm lượng **báo thức**.
+- Nút đánh dấu ghi cho đúng ngày của giờ đó, kể cả khi bấm vào sáng hôm sau. Mặt trời mọc không có nút này.
+- iOS chưa đổi.
+
 ## Âm thanh
 
 Nằm ở `assets/audio/`. Báo thức Android tự tìm theo tên file. Không đặt ở
@@ -56,7 +73,7 @@ Nằm ở `assets/audio/`. Báo thức Android tự tìm theo tên file. Không 
 | `adhan_kalkan_fajr.mp3` | một lần (4:47) | [nguồn](https://archive.org/details/aporee_58326_66906), Public domain |
 
 File tên `adhan_*` và `noti_default` phát một lần rồi ngừng cả rung; còn lại
-lặp tới khi tắt (tối đa 10 phút). Quy tắc có ở hai nơi phải khớp:
+lặp tới khi tắt (tối đa 10 phút, riêng chuông 1 phút). Quy tắc có ở hai nơi phải khớp:
 `AdhanSound.playsOnce` và `playsOnce` trong `PrayerAlarmSoundService.kt`.
 
 15 bản thêm ngày 2026-12-13 đã cắt đúng từ câu đầu tới câu cuối, giảm ồn nhẹ, chỉnh cùng
@@ -123,6 +140,9 @@ Tự động (`test/features/prayer_alert/`):
 | N19 | Mặt trời mọc đứng giữa Fajr và Dhuhr ở Home, chạm mở cài đặt riêng, không đánh dấu cầu nguyện được |
 | N17 | Icon từng giờ ở Home đổi theo cài đặt: tắt, rung, im lặng, ding, chuông, adhan; chấm vàng = có rung kèm tiếng |
 | N18 | Bấm Adhan trên thẻ hoặc chọn một bản trong danh sách thì phát nghe thử ngay, bấm lại thì dừng |
+| N20 | Chỉ Adhan mở được xem trước màn adhan; Ding, Im lặng ẩn phần chọn nền, Chuông vẫn có |
+| N21 | Android nhận đúng ảnh từng giờ, gửi lại khi đổi nền, kèm nhãn "đã cầu nguyện" |
+| N22 | Dart và Android thống nhất âm thanh nào mở màn adhan |
 
 ## Báo đúng phút (2026-12-13)
 
@@ -143,7 +163,9 @@ Thử tay trên máy thật:
 1. Đặt Fajr = "Thánh đường Nhà Tiên tri", nền Kaaba; đến giờ phải đúng cả hai,
    giờ khác không đổi. Thử cả khi app đã bị tắt và sau khi khởi động lại máy.
 2. Tắt rung, để tiếng: có tiếng, máy không rung lần nào.
-3. "Không có âm thanh" + rung tắt: màn adhan hiện, im lặng hoàn toàn.
+3. "Không có âm thanh" + rung tắt: chỉ có noti, im lặng hoàn toàn, không mở màn adhan.
+   Ding: kêu một lần. Chuông: có ảnh, Tắt và Nhắc lại chạy đúng, tự ngừng sau 1 phút.
+   Thử cả khi khoá màn hình và khi app đã bị tắt.
 4. Bản ghi đầy đủ phát hết thì ngừng, không lặp, không rung tiếp.
 5. Nghe thử rồi về màn hình chính: tiếng phải ngừng.
 6. Bản release: âm thanh mới vẫn phát được.

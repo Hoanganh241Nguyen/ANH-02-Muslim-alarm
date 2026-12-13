@@ -93,6 +93,7 @@ class MainActivity : AudioServiceActivity() {
         captureAlarmPayload(intent)
         openedForAlarm = isAlarmIntent(intent)
         alarmOpenTarget = openTargetFrom(intent)
+        closeReminder(intent)
         // Start the ads SDK now, alongside Firebase and Remote Config in Dart,
         // so it is ready by the time Dart preloads the splash and onboarding
         // ads. Dart's MobileAds.initialize() then just picks up this run.
@@ -111,6 +112,7 @@ class MainActivity : AudioServiceActivity() {
         captureAlarmPayload(intent)
         resumedFromNotification = isNotificationIntent(intent)
         openedForAlarm = isAlarmIntent(intent)
+        closeReminder(intent)
         openTargetFrom(intent)?.let { target ->
             val bridge = alarmBridge
             if (bridge != null) bridge.dispatchOpenTarget(target) else alarmOpenTarget = target
@@ -373,6 +375,17 @@ class MainActivity : AudioServiceActivity() {
         )
     }
 
+    /** A prayer reminder (PrayerReminder) was tapped: it goes, and a chime stops. */
+    private fun closeReminder(intent: Intent?) {
+        if (intent == null || !intent.hasExtra(EXTRA_REMINDER_ID)) return
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        PrayerReminder.cancel(this)
+        val time = intent.getLongExtra(EXTRA_OPEN_TIME, 0L)
+        if (PrayerAlarmSoundService.currentAlarm?.scheduledTime == time) {
+            PrayerAlarmReceiver.dismiss(this, intent.getIntExtra(EXTRA_REMINDER_ID, 0), time)
+        }
+    }
+
     private fun isAlarmIntent(intent: Intent?): Boolean =
         intent != null &&
             intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0 &&
@@ -384,6 +397,7 @@ class MainActivity : AudioServiceActivity() {
         if (intent == null) return false
         val action = intent.action ?: ""
         return action.contains("NOTIFICATION") ||
+            intent.hasExtra(EXTRA_REMINDER_ID) ||
             !intent.getStringExtra(PrayerAlarmReceiver.EXTRA_PAYLOAD).isNullOrBlank()
     }
 
@@ -442,6 +456,7 @@ class MainActivity : AudioServiceActivity() {
     }
 
     companion object {
+        const val EXTRA_REMINDER_ID = "extra_reminder_id"
         const val EXTRA_OPEN_TARGET = "extra_alarm_open_target"
         const val EXTRA_OPEN_PRAYER = "extra_alarm_open_prayer"
         const val EXTRA_OPEN_TIME = "extra_alarm_open_time"

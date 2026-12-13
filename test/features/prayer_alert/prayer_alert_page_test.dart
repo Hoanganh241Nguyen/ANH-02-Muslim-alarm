@@ -146,6 +146,36 @@ void main() {
     expect(alerts.sounds, {AlertTime.dhuhr: AdhanSound.ding});
   });
 
+  testWidgets('N20: only the adhan offers its screen; the chime keeps the '
+      'picture, the ding and silence show none', (tester) async {
+    await pump(tester, const PrayerAlertPage(time: AlertTime.dhuhr));
+    final mini = find.byKey(const ValueKey('mini_notification'));
+    final pictures = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey &&
+          '${(w.key as ValueKey).value}'.startsWith('picture_'),
+    );
+    VoidCallback? preview() => tester
+        .widget<GestureDetector>(find.byKey(const ValueKey('preview')))
+        .onTap;
+
+    expect(mini, findsNothing);
+    expect(preview(), isNotNull);
+    expect(pictures, findsWidgets);
+
+    for (final (name, shown) in [
+      ('ding', false),
+      ('chime', true),
+      ('mute', false),
+    ]) {
+      await tester.tap(mode(name));
+      await tester.pump();
+      expect(mini, findsOneWidget, reason: name);
+      expect(preview(), isNull, reason: name);
+      expect(pictures, shown ? findsWidgets : findsNothing, reason: name);
+    }
+  });
+
   testWidgets('N18: choosing an adhan plays it, a second tap stops it', (
     tester,
   ) async {

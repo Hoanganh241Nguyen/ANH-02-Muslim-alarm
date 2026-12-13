@@ -56,6 +56,10 @@ enum AdhanSound {
   /// A recorded adhan, not a plain sound.
   bool get isAdhan => this != ding && this != chime;
 
+  /// Opens the full-screen adhan. The ding and the chime only show a
+  /// notification. Must match AlertStyle in PrayerReminder.kt.
+  bool get opensAdhanScreen => isAdhan;
+
   static AdhanSound? byAsset(Object? asset) {
     for (final sound in values) {
       if (sound.asset == asset) return sound;
