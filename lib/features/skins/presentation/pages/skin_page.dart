@@ -39,6 +39,7 @@ import '../../../../core/prayer_alarm/adhan_background.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_model.dart';
 import '../../../../core/prayer_alarm/prayer_alarm_screen.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// Pick an app skin or a tasbih bead. Unlocked items apply on tap; locked
 /// ones open a sheet with the ways to unlock them (progress, rewarded ad,
@@ -240,33 +241,35 @@ class _SkinsTab extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([controller, RewardPointsService.instance]),
       builder: (context, _) {
-        return CustomScrollView(
-          slivers: [
-            const SliverToBoxAdapter(child: _PointsBar()),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-              sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: .52,
+        return ScrollFade(
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(child: _PointsBar()),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 14,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: .52,
+                  ),
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final skin = AppSkins.all[index];
+                    return _SkinCard(
+                      skin: skin,
+                      unlocked: controller.isUnlocked(skin),
+                      selected: controller.selectedId == skin.id,
+                      trialLeft: controller.isOwned(skin)
+                          ? null
+                          : controller.trialLeft(skin.id),
+                      onTap: () => _onSkinTap(context, skin),
+                    );
+                  }, childCount: AppSkins.all.length),
                 ),
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final skin = AppSkins.all[index];
-                  return _SkinCard(
-                    skin: skin,
-                    unlocked: controller.isUnlocked(skin),
-                    selected: controller.selectedId == skin.id,
-                    trialLeft: controller.isOwned(skin)
-                        ? null
-                        : controller.trialLeft(skin.id),
-                    onTap: () => _onSkinTap(context, skin),
-                  );
-                }, childCount: AppSkins.all.length),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
@@ -617,34 +620,36 @@ class _BeadsTab extends StatelessWidget {
     final provider = context.watch<TasbihProvider>();
     final selected = provider.beadShape;
 
-    return CustomScrollView(
-      slivers: [
-        const SliverToBoxAdapter(child: _PointsBar()),
-        SliverToBoxAdapter(child: _BeadShowcase(shape: selected)),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-          sliver: SliverGrid(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 10,
-              childAspectRatio: .66,
+    return ScrollFade(
+      child: CustomScrollView(
+        slivers: [
+          const SliverToBoxAdapter(child: _PointsBar()),
+          SliverToBoxAdapter(child: _BeadShowcase(shape: selected)),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+            sliver: SliverGrid(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 10,
+                childAspectRatio: .66,
+              ),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                final shape = TasbihBeadShape.values[index];
+                return _BeadCard(
+                  shape: shape,
+                  unlocked: provider.isBeadUnlocked(shape),
+                  selected: shape == selected,
+                  trialLeft: provider.isBeadOwned(shape)
+                      ? null
+                      : SkinController.instance.trialLeft(shape.trialKey),
+                  onTap: () => _onBeadTap(context, provider, shape),
+                );
+              }, childCount: TasbihBeadShape.values.length),
             ),
-            delegate: SliverChildBuilderDelegate((context, index) {
-              final shape = TasbihBeadShape.values[index];
-              return _BeadCard(
-                shape: shape,
-                unlocked: provider.isBeadUnlocked(shape),
-                selected: shape == selected,
-                trialLeft: provider.isBeadOwned(shape)
-                    ? null
-                    : SkinController.instance.trialLeft(shape.trialKey),
-                onTap: () => _onBeadTap(context, provider, shape),
-              );
-            }, childCount: TasbihBeadShape.values.length),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -1101,153 +1106,161 @@ void _showUnlockSheet(
     builder: (sheetContext) {
       var waitingForAd = false;
       return SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              preview,
-              const SizedBox(height: 12),
-              Text(
-                title,
-                style: TextStyle(
-                  color: AppColors.darkText,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              if (note != null) ...[
-                const SizedBox(height: 6),
-                _NoteChip(text: note),
-              ],
-              const SizedBox(height: 16),
-              if (adShown) ...[
-                StatefulBuilder(
-                  builder: (context, setButtonState) => FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    icon: waitingForAd
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const AppIcon(AppIcons.playCircleFill),
-                    label: Text(_watchAdLabel(l10n)),
-                    onPressed: waitingForAd
-                        ? null
-                        : () async {
-                            AnalyticsService().trackButtonTap(
-                              'skins',
-                              'ad_$analyticsId',
-                            );
-                            final shown = await _showRewardedAd(
-                              messenger,
-                              l10n,
-                              onWaiting: (waiting) {
-                                if (sheetContext.mounted) {
-                                  setButtonState(() => waitingForAd = waiting);
-                                }
-                              },
-                              onEarned: () {
-                                onUnlocked();
-                                messenger.showSnackBar(
-                                  SnackBar(
-                                    content: Text(_trialToast(l10n, title)),
-                                  ),
-                                );
-                              },
-                            );
-                            if (shown && sheetContext.mounted) {
-                              Navigator.pop(sheetContext);
-                            }
-                          },
+        child: ScrollFade(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                preview,
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: AppColors.darkText,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
-                const SizedBox(height: 10),
-              ],
-              if (pointsCost != null && onRedeemed != null) ...[
-                ListenableBuilder(
-                  listenable: points,
-                  builder: (context, _) {
-                    final enough = points.balance >= pointsCost;
-                    return FilledButton.tonalIcon(
+                if (note != null) ...[
+                  const SizedBox(height: 6),
+                  _NoteChip(text: note),
+                ],
+                const SizedBox(height: 16),
+                if (adShown) ...[
+                  StatefulBuilder(
+                    builder: (context, setButtonState) => FilledButton.icon(
                       style: FilledButton.styleFrom(
                         minimumSize: const Size.fromHeight(50),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      icon: AppIcon(
-                        enough ? Icons.stars_rounded : Icons.checklist_rounded,
-                      ),
-                      label: Text(
-                        enough
-                            ? l10n.pointsRedeem(pointsCost)
-                            : '${l10n.pointsNeedMore(pointsCost - points.balance)}'
-                                  ' · ${l10n.pointsTasksButton}',
-                      ),
-                      onPressed: () async {
-                        if (!enough) {
-                          AnalyticsService().trackButtonTap(
-                            'skins',
-                            'points_tasks_$analyticsId',
-                          );
-                          // One sheet at a time: tasks replace this one
-                          // rather than stacking over it.
-                          Navigator.of(sheetContext).pop();
-                          if (pageContext.mounted) _showTasksSheet(pageContext);
-                          return;
-                        }
-                        if (!points.spend(pointsCost, item: analyticsId)) {
-                          return;
-                        }
-                        await onRedeemed();
-                        messenger.showSnackBar(
-                          SnackBar(
-                            content: Text(l10n.pointsUnlockedToast(title)),
+                      icon: waitingForAd
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const AppIcon(AppIcons.playCircleFill),
+                      label: Text(_watchAdLabel(l10n)),
+                      onPressed: waitingForAd
+                          ? null
+                          : () async {
+                              AnalyticsService().trackButtonTap(
+                                'skins',
+                                'ad_$analyticsId',
+                              );
+                              final shown = await _showRewardedAd(
+                                messenger,
+                                l10n,
+                                onWaiting: (waiting) {
+                                  if (sheetContext.mounted) {
+                                    setButtonState(
+                                      () => waitingForAd = waiting,
+                                    );
+                                  }
+                                },
+                                onEarned: () {
+                                  onUnlocked();
+                                  messenger.showSnackBar(
+                                    SnackBar(
+                                      content: Text(_trialToast(l10n, title)),
+                                    ),
+                                  );
+                                },
+                              );
+                              if (shown && sheetContext.mounted) {
+                                Navigator.pop(sheetContext);
+                              }
+                            },
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (pointsCost != null && onRedeemed != null) ...[
+                  ListenableBuilder(
+                    listenable: points,
+                    builder: (context, _) {
+                      final enough = points.balance >= pointsCost;
+                      return FilledButton.tonalIcon(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(50),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                        );
-                        if (sheetContext.mounted) Navigator.pop(sheetContext);
-                      },
+                        ),
+                        icon: AppIcon(
+                          enough
+                              ? Icons.stars_rounded
+                              : Icons.checklist_rounded,
+                        ),
+                        label: Text(
+                          enough
+                              ? l10n.pointsRedeem(pointsCost)
+                              : '${l10n.pointsNeedMore(pointsCost - points.balance)}'
+                                    ' · ${l10n.pointsTasksButton}',
+                        ),
+                        onPressed: () async {
+                          if (!enough) {
+                            AnalyticsService().trackButtonTap(
+                              'skins',
+                              'points_tasks_$analyticsId',
+                            );
+                            // One sheet at a time: tasks replace this one
+                            // rather than stacking over it.
+                            Navigator.of(sheetContext).pop();
+                            if (pageContext.mounted) {
+                              _showTasksSheet(pageContext);
+                            }
+                            return;
+                          }
+                          if (!points.spend(pointsCost, item: analyticsId)) {
+                            return;
+                          }
+                          await onRedeemed();
+                          messenger.showSnackBar(
+                            SnackBar(
+                              content: Text(l10n.pointsUnlockedToast(title)),
+                            ),
+                          );
+                          if (sheetContext.mounted) Navigator.pop(sheetContext);
+                        },
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(50),
+                    foregroundColor: AppColors.hasanatGold,
+                    side: BorderSide(
+                      color: AppColors.hasanatGold.withValues(alpha: .6),
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const AppIcon(Icons.workspace_premium_rounded),
+                  label: Text(l10n.skinGetPremium),
+                  onPressed: () {
+                    AnalyticsService().trackButtonTap(
+                      'skins',
+                      'premium_$analyticsId',
+                    );
+                    Navigator.pop(sheetContext);
+                    // Premium opens every skin and bead, plus the rest.
+                    navigator.push<void>(
+                      MaterialPageRoute(
+                        builder: (_) => const ShopPage(
+                          initialProductId: PremiumService.yearlyId,
+                        ),
+                      ),
                     );
                   },
                 ),
-                const SizedBox(height: 10),
               ],
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(50),
-                  foregroundColor: AppColors.hasanatGold,
-                  side: BorderSide(
-                    color: AppColors.hasanatGold.withValues(alpha: .6),
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                icon: const AppIcon(Icons.workspace_premium_rounded),
-                label: Text(l10n.skinGetPremium),
-                onPressed: () {
-                  AnalyticsService().trackButtonTap(
-                    'skins',
-                    'premium_$analyticsId',
-                  );
-                  Navigator.pop(sheetContext);
-                  // Premium opens every skin and bead, plus the rest.
-                  navigator.push<void>(
-                    MaterialPageRoute(
-                      builder: (_) => const ShopPage(
-                        initialProductId: PremiumService.yearlyId,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ],
+            ),
           ),
         ),
       );
@@ -1435,108 +1448,113 @@ void _showTasksSheet(BuildContext context) {
             setSheetState = setState;
             return ListenableBuilder(
               listenable: points,
-              builder: (context, _) => SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l10n.pointsTasksTitle,
-                            style: TextStyle(
-                              color: AppColors.darkText,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w900,
+              builder: (context, _) => ScrollFade(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.pointsTasksTitle,
+                              style: TextStyle(
+                                color: AppColors.darkText,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
                           ),
-                        ),
-                        AppIcon(Icons.stars_rounded, color: AppColors.softGold),
-                        const SizedBox(width: 4),
-                        // Counts up to a new balance so a gain is seen.
-                        TweenAnimationBuilder<int>(
-                          tween: IntTween(end: points.balance),
-                          duration: const Duration(milliseconds: 900),
-                          curve: Curves.easeOutCubic,
-                          builder: (context, value, _) => Text(
-                            l10n.pointsBalance(value),
-                            style: TextStyle(
-                              color: AppColors.softGold,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w900,
+                          AppIcon(
+                            Icons.stars_rounded,
+                            color: AppColors.softGold,
+                          ),
+                          const SizedBox(width: 4),
+                          // Counts up to a new balance so a gain is seen.
+                          TweenAnimationBuilder<int>(
+                            tween: IntTween(end: points.balance),
+                            duration: const Duration(milliseconds: 900),
+                            curve: Curves.easeOutCubic,
+                            builder: (context, value, _) => Text(
+                              l10n.pointsBalance(value),
+                              style: TextStyle(
+                                color: AppColors.softGold,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.pointsTasksSubtitle,
-                      style: TextStyle(
-                        color: AppColors.darkSecondaryText,
-                        fontSize: 13,
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    DailyGiftCard(
-                      onClaim: () {
-                        AnalyticsService().trackButtonTap(
-                          'skins',
-                          'daily_gift',
-                        );
-                        final gift = points.claimDailyGift();
-                        if (gift == 0) return;
-                        showPointsCelebration(
-                          sheetContext,
-                          points: gift,
-                          balance: points.balance,
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    for (final task in DailyTask.values)
-                      if (_taskVisible(task))
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: _TaskRow(
-                            label: _taskLabel(l10n, task),
-                            points: task.points,
-                            done: points.isDone(task),
-                            onTap: points.isDone(task)
-                                ? null
-                                : task == DailyTask.watchAd
-                                ? (waitingForAd ? null : watchAd)
-                                : () {
-                                    AnalyticsService().trackButtonTap(
-                                      'skins',
-                                      'points_task_${task.name}',
-                                    );
-                                    Navigator.of(sheetContext).pop();
-                                    unawaited(
-                                      _openTask(navigator.context, task),
-                                    );
-                                  },
-                            highlight:
-                                task == DailyTask.watchAd &&
-                                !points.isDone(task),
-                            action:
-                                task == DailyTask.watchAd &&
-                                    !points.isDone(task)
-                                ? _AdPlayBadge(waiting: waitingForAd)
-                                : null,
-                          ),
-                        ),
-                    if (adNotReady)
+                      const SizedBox(height: 4),
                       Text(
-                        l10n.skinAdNotReady,
+                        l10n.pointsTasksSubtitle,
                         style: TextStyle(
                           color: AppColors.darkSecondaryText,
                           fontSize: 13,
                         ),
                       ),
-                  ],
+                      const SizedBox(height: 12),
+                      DailyGiftCard(
+                        onClaim: () {
+                          AnalyticsService().trackButtonTap(
+                            'skins',
+                            'daily_gift',
+                          );
+                          final gift = points.claimDailyGift();
+                          if (gift == 0) return;
+                          showPointsCelebration(
+                            sheetContext,
+                            points: gift,
+                            balance: points.balance,
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      for (final task in DailyTask.values)
+                        if (_taskVisible(task))
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: _TaskRow(
+                              label: _taskLabel(l10n, task),
+                              points: task.points,
+                              done: points.isDone(task),
+                              onTap: points.isDone(task)
+                                  ? null
+                                  : task == DailyTask.watchAd
+                                  ? (waitingForAd ? null : watchAd)
+                                  : () {
+                                      AnalyticsService().trackButtonTap(
+                                        'skins',
+                                        'points_task_${task.name}',
+                                      );
+                                      Navigator.of(sheetContext).pop();
+                                      unawaited(
+                                        _openTask(navigator.context, task),
+                                      );
+                                    },
+                              highlight:
+                                  task == DailyTask.watchAd &&
+                                  !points.isDone(task),
+                              action:
+                                  task == DailyTask.watchAd &&
+                                      !points.isDone(task)
+                                  ? _AdPlayBadge(waiting: waitingForAd)
+                                  : null,
+                            ),
+                          ),
+                      if (adNotReady)
+                        Text(
+                          l10n.skinAdNotReady,
+                          style: TextStyle(
+                            color: AppColors.darkSecondaryText,
+                            fontSize: 13,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -1845,90 +1863,92 @@ class _FramesTab extends StatelessWidget {
       builder: (context, _) {
         final selected = SkinController.instance.titleFrame;
         final accent = AppColors.softGold;
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-          children: [
-            _ProgressChip(
-              icon: Icons.auto_awesome_rounded,
-              text: l10n.frameHint,
-            ),
-            const SizedBox(height: 8),
-            for (var i = 0; i < TitleFrame.count; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: GestureDetector(
-                  onTap: () {
-                    AnalyticsService().trackButtonTap('skins', 'frame_$i');
-                    SkinController.instance.setTitleFrame(i);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
-                    decoration: BoxDecoration(
-                      color: AppColors.darkCard.withValues(alpha: .82),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: i == selected
-                            ? accent
-                            : accent.withValues(alpha: .15),
-                        width: i == selected ? 1.6 : 1,
+        return ScrollFade(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+            children: [
+              _ProgressChip(
+                icon: Icons.auto_awesome_rounded,
+                text: l10n.frameHint,
+              ),
+              const SizedBox(height: 8),
+              for (var i = 0; i < TitleFrame.count; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: GestureDetector(
+                    onTap: () {
+                      AnalyticsService().trackButtonTap('skins', 'frame_$i');
+                      SkinController.instance.setTitleFrame(i);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.darkCard.withValues(alpha: .82),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(
+                          color: i == selected
+                              ? accent
+                              : accent.withValues(alpha: .15),
+                          width: i == selected ? 1.6 : 1,
+                        ),
                       ),
-                    ),
-                    child: Column(
-                      children: [
-                        Center(
-                          child: TitleFrame(
-                            style: i,
-                            color: accent,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'Al-Faatiha',
-                                  style: TextStyle(
-                                    color: AppColors.darkText,
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w800,
+                      child: Column(
+                        children: [
+                          Center(
+                            child: TitleFrame(
+                              style: i,
+                              color: accent,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Al-Faatiha',
+                                    style: TextStyle(
+                                      color: AppColors.darkText,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w800,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  'The Opening',
-                                  style: TextStyle(
-                                    color: AppColors.darkSecondaryText,
-                                    fontSize: 11,
+                                  Text(
+                                    'The Opening',
+                                    style: TextStyle(
+                                      color: AppColors.darkSecondaryText,
+                                      fontSize: 11,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                names[i],
-                                style: TextStyle(
-                                  color: AppColors.darkSecondaryText,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13,
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  names[i],
+                                  style: TextStyle(
+                                    color: AppColors.darkSecondaryText,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                  ),
                                 ),
                               ),
-                            ),
-                            if (i == selected)
-                              AppIcon(
-                                Icons.check_circle_rounded,
-                                color: accent,
-                                size: 20,
-                              ),
-                          ],
-                        ),
-                      ],
+                              if (i == selected)
+                                AppIcon(
+                                  Icons.check_circle_rounded,
+                                  color: accent,
+                                  size: 20,
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         );
       },
     );
@@ -1977,62 +1997,64 @@ class _CompassTab extends StatelessWidget {
       builder: (context, _) {
         final l10n = AppLocalizations.of(context);
         final active = controller.activeCompass;
-        return CustomScrollView(
-          slivers: [
-            const SliverToBoxAdapter(child: _PointsBar()),
-            SliverToBoxAdapter(
-              child: _CompassShowcase(
-                theme: controller.compassTheme,
-                name: compassName(l10n, active),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: _ProgressChip(
-                icon: Icons.auto_awesome_rounded,
-                text: l10n.compassHint,
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
-              sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: .74,
+        return ScrollFade(
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(child: _PointsBar()),
+              SliverToBoxAdapter(
+                child: _CompassShowcase(
+                  theme: controller.compassTheme,
+                  name: compassName(l10n, active),
                 ),
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  if (index == 0) {
-                    return _CompassCard(
-                      theme: CompassTheme.of(SkinController.current),
-                      name: l10n.compassFollowTheme,
-                      unlocked: true,
-                      selected: active == null,
-                      onTap: () {
-                        AnalyticsService().trackButtonTap(
-                          'skins',
-                          'compass_theme',
-                        );
-                        controller.selectCompass(null);
-                      },
-                    );
-                  }
-                  final compass = CompassSkins.all[index - 1];
-                  return _CompassCard(
-                    theme: compass.theme,
-                    name: compassName(l10n, compass),
-                    tier: compass.tier,
-                    unlocked: controller.isCompassUnlocked(compass),
-                    selected: active?.id == compass.id,
-                    trialLeft: controller.isCompassOwned(compass)
-                        ? null
-                        : controller.trialLeft(compass.trialKey),
-                    onTap: () => _onCompassTap(context, compass),
-                  );
-                }, childCount: CompassSkins.all.length + 1),
               ),
-            ),
-          ],
+              SliverToBoxAdapter(
+                child: _ProgressChip(
+                  icon: Icons.auto_awesome_rounded,
+                  text: l10n.compassHint,
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: .74,
+                  ),
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    if (index == 0) {
+                      return _CompassCard(
+                        theme: CompassTheme.of(SkinController.current),
+                        name: l10n.compassFollowTheme,
+                        unlocked: true,
+                        selected: active == null,
+                        onTap: () {
+                          AnalyticsService().trackButtonTap(
+                            'skins',
+                            'compass_theme',
+                          );
+                          controller.selectCompass(null);
+                        },
+                      );
+                    }
+                    final compass = CompassSkins.all[index - 1];
+                    return _CompassCard(
+                      theme: compass.theme,
+                      name: compassName(l10n, compass),
+                      tier: compass.tier,
+                      unlocked: controller.isCompassUnlocked(compass),
+                      selected: active?.id == compass.id,
+                      trialLeft: controller.isCompassOwned(compass)
+                          ? null
+                          : controller.trialLeft(compass.trialKey),
+                      onTap: () => _onCompassTap(context, compass),
+                    );
+                  }, childCount: CompassSkins.all.length + 1),
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -2298,43 +2320,45 @@ class _AdhanTabState extends State<_AdhanTab> {
             : AdhanBackground.current();
         return Stack(
           children: [
-            CustomScrollView(
-              slivers: [
-                const SliverToBoxAdapter(child: _PointsBar()),
-                SliverToBoxAdapter(
-                  child: _ProgressChip(
-                    icon: Icons.wallpaper_rounded,
-                    text: l10n.adhanBackgroundSubtitle,
+            ScrollFade(
+              child: CustomScrollView(
+                slivers: [
+                  const SliverToBoxAdapter(child: _PointsBar()),
+                  SliverToBoxAdapter(
+                    child: _ProgressChip(
+                      icon: Icons.wallpaper_rounded,
+                      text: l10n.adhanBackgroundSubtitle,
+                    ),
                   ),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                  sliver: SliverGrid(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 10,
-                          childAspectRatio: .5,
-                        ),
-                    delegate: SliverChildBuilderDelegate((context, i) {
-                      final asset = AdhanBackground.options[i];
-                      return _AdhanCard(
-                        asset: asset,
-                        tier: AdhanBackground.locked[asset]?.tier,
-                        unlocked: controller.isAdhanUnlocked(asset),
-                        selected: asset == selected,
-                        trialLeft: controller.isAdhanOwned(asset)
-                            ? null
-                            : controller.trialLeft(
-                                AdhanBackground.trialKey(asset),
-                              ),
-                        onTap: () => _onTap(asset),
-                      );
-                    }, childCount: AdhanBackground.options.length),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                    sliver: SliverGrid(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 10,
+                            childAspectRatio: .5,
+                          ),
+                      delegate: SliverChildBuilderDelegate((context, i) {
+                        final asset = AdhanBackground.options[i];
+                        return _AdhanCard(
+                          asset: asset,
+                          tier: AdhanBackground.locked[asset]?.tier,
+                          unlocked: controller.isAdhanUnlocked(asset),
+                          selected: asset == selected,
+                          trialLeft: controller.isAdhanOwned(asset)
+                              ? null
+                              : controller.trialLeft(
+                                  AdhanBackground.trialKey(asset),
+                                ),
+                          onTap: () => _onTap(asset),
+                        );
+                      }, childCount: AdhanBackground.options.length),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         );

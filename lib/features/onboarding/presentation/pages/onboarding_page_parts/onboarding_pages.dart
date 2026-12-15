@@ -22,39 +22,43 @@ extension _OnboardingPages on _OnboardingPageState {
         children: [
           Expanded(
             child: Center(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _TitleBlock(
-                      title: l10n.allInOneQuranApp,
-                      subtitle: l10n.everythingYouNeedForABetterQuranExperience,
-                    ),
-                    const SizedBox(height: 26),
-                    _FeatureItem(
-                      icon: AppIcons.menuBook,
-                      title: l10n.readListen,
-                      subtitle: l10n.readTheQuranWithBeautifulRecitations,
-                      gold: _gold,
-                    ),
-                    _FeatureItem(
-                      icon: AppIcons.notificationsActive,
-                      title: l10n.dailyReminders,
-                      subtitle: l10n.getRemindedToReadAndStayConsistent,
-                      gold: _gold,
-                    ),
-                    _FeatureItem(
-                      icon: AppIcons.factCheck,
-                      title: l10n.trackProgress,
-                      subtitle: l10n.trackYourReadingAndAchievements,
-                      gold: _gold,
-                    ),
-                    _FeatureItem(
-                      icon: AppIcons.widgets,
-                      title: l10n.beautifulWidgets,
-                      subtitle: l10n.stayInspiredOnYourHomeScreen,
-                      gold: _gold,
-                    ),
-                  ],
+              child: ScrollFade(
+                bottom: true,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      _TitleBlock(
+                        title: l10n.allInOneQuranApp,
+                        subtitle:
+                            l10n.everythingYouNeedForABetterQuranExperience,
+                      ),
+                      const SizedBox(height: 26),
+                      _FeatureItem(
+                        icon: AppIcons.menuBook,
+                        title: l10n.readListen,
+                        subtitle: l10n.readTheQuranWithBeautifulRecitations,
+                        gold: _gold,
+                      ),
+                      _FeatureItem(
+                        icon: AppIcons.notificationsActive,
+                        title: l10n.dailyReminders,
+                        subtitle: l10n.getRemindedToReadAndStayConsistent,
+                        gold: _gold,
+                      ),
+                      _FeatureItem(
+                        icon: AppIcons.factCheck,
+                        title: l10n.trackProgress,
+                        subtitle: l10n.trackYourReadingAndAchievements,
+                        gold: _gold,
+                      ),
+                      _FeatureItem(
+                        icon: AppIcons.widgets,
+                        title: l10n.beautifulWidgets,
+                        subtitle: l10n.stayInspiredOnYourHomeScreen,
+                        gold: _gold,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -107,35 +111,38 @@ extension _OnboardingPages on _OnboardingPageState {
                       ),
                     ),
                   )
-                : ListView(
-                    physics: const BouncingScrollPhysics(),
-                    children: [
-                      if (suggestedLanguageOptions.isNotEmpty) ...[
-                        _LanguageSectionHeader(copy.suggested),
-                        for (final language in suggestedLanguageOptions)
-                          _SelectableRow(
-                            title: language.nativeName,
-                            subtitle: language.englishName,
-                            selected:
-                                _hasSelectedLanguage &&
-                                _language == language.code,
-                            onTap: () => _selectLanguage(language.code),
-                          ),
-                        const SizedBox(height: 8),
+                : ScrollFade(
+                    bottom: true,
+                    child: ListView(
+                      physics: const BouncingScrollPhysics(),
+                      children: [
+                        if (suggestedLanguageOptions.isNotEmpty) ...[
+                          _LanguageSectionHeader(copy.suggested),
+                          for (final language in suggestedLanguageOptions)
+                            _SelectableRow(
+                              title: language.nativeName,
+                              subtitle: language.englishName,
+                              selected:
+                                  _hasSelectedLanguage &&
+                                  _language == language.code,
+                              onTap: () => _selectLanguage(language.code),
+                            ),
+                          const SizedBox(height: 8),
+                        ],
+                        if (allLanguageOptions.isNotEmpty) ...[
+                          _LanguageSectionHeader(copy.allLanguages),
+                          for (final language in allLanguageOptions)
+                            _SelectableRow(
+                              title: language.nativeName,
+                              subtitle: language.englishName,
+                              selected:
+                                  _hasSelectedLanguage &&
+                                  _language == language.code,
+                              onTap: () => _selectLanguage(language.code),
+                            ),
+                        ],
                       ],
-                      if (allLanguageOptions.isNotEmpty) ...[
-                        _LanguageSectionHeader(copy.allLanguages),
-                        for (final language in allLanguageOptions)
-                          _SelectableRow(
-                            title: language.nativeName,
-                            subtitle: language.englishName,
-                            selected:
-                                _hasSelectedLanguage &&
-                                _language == language.code,
-                            onTap: () => _selectLanguage(language.code),
-                          ),
-                      ],
-                    ],
+                    ),
                   ),
           ),
         ],
@@ -187,53 +194,56 @@ extension _OnboardingPages on _OnboardingPageState {
         children: [
           Expanded(
             child: Center(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _BellHalo(gold: _gold),
-                    const SizedBox(height: 28),
-                    _TitleBlock(
-                      title: l10n.enableReminders,
-                      subtitle:
-                          l10n.allowNotificationsToReceivePrayerTimesAndDaily,
-                    ),
-                    const SizedBox(height: 22),
-                    _PermissionPoint(
-                      text: l10n.dailyQuranReminder,
-                      gold: _gold,
-                    ),
-                    _PermissionPoint(
-                      text: l10n.prayerTimeNotifications,
-                      gold: _gold,
-                    ),
-                    _PermissionPoint(
-                      text: l10n.specialOccasionsAndMore,
-                      gold: _gold,
-                    ),
-                    const SizedBox(height: 18),
-                    _AlertStyleChoice(
-                      title: l10n.prayerAlertQuestion,
-                      hint: l10n.prayerAlertChangeLater,
-                      adhanLabel: l10n.prayerAlertAdhan,
-                      vibrateLabel: l10n.reminderVibrate,
-                      value: _prayerAlert,
-                      gold: _gold,
-                      onChanged: (value) {
-                        if (value == _prayerAlert) return;
-                        _rebuild(() => _prayerAlert = value);
-                      },
-                    ),
-                    const SizedBox(height: 18),
-                    _PrimaryButton(
-                      label: _notificationsEnabled
-                          ? l10n.notificationsEnabled
-                          : l10n.enableNotifications,
-                      onPressed: _notificationsEnabled
-                          ? null
-                          : _enableNotifications,
-                      done: _notificationsEnabled,
-                    ),
-                  ],
+              child: ScrollFade(
+                bottom: true,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      _BellHalo(gold: _gold),
+                      const SizedBox(height: 28),
+                      _TitleBlock(
+                        title: l10n.enableReminders,
+                        subtitle:
+                            l10n.allowNotificationsToReceivePrayerTimesAndDaily,
+                      ),
+                      const SizedBox(height: 22),
+                      _PermissionPoint(
+                        text: l10n.dailyQuranReminder,
+                        gold: _gold,
+                      ),
+                      _PermissionPoint(
+                        text: l10n.prayerTimeNotifications,
+                        gold: _gold,
+                      ),
+                      _PermissionPoint(
+                        text: l10n.specialOccasionsAndMore,
+                        gold: _gold,
+                      ),
+                      const SizedBox(height: 18),
+                      _AlertStyleChoice(
+                        title: l10n.prayerAlertQuestion,
+                        hint: l10n.prayerAlertChangeLater,
+                        adhanLabel: l10n.prayerAlertAdhan,
+                        vibrateLabel: l10n.reminderVibrate,
+                        value: _prayerAlert,
+                        gold: _gold,
+                        onChanged: (value) {
+                          if (value == _prayerAlert) return;
+                          _rebuild(() => _prayerAlert = value);
+                        },
+                      ),
+                      const SizedBox(height: 18),
+                      _PrimaryButton(
+                        label: _notificationsEnabled
+                            ? l10n.notificationsEnabled
+                            : l10n.enableNotifications,
+                        onPressed: _notificationsEnabled
+                            ? null
+                            : _enableNotifications,
+                        done: _notificationsEnabled,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -255,66 +265,69 @@ extension _OnboardingPages on _OnboardingPageState {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 18),
-                  _TitleBlock(
-                    title: l10n.letSPersonalizeYourExperience,
-                    subtitle: l10n.thisHelpsUsCustomizeRemindersAndTrackYour,
-                  ),
-                  const SizedBox(height: 24),
-                  _InputLabel(l10n.nameOptional),
-                  _TextFieldShell(
-                    child: TextField(
-                      controller: _nameController,
-                      focusNode: _nameFocus,
-                      textInputAction: TextInputAction.done,
-                      onSubmitted: (_) => _nameFocus.unfocus(),
-                      style: AppTypography.body(context, color: Colors.white),
-                      decoration: InputDecoration(
-                        hintText: l10n.enterYourName,
-                        suffixIcon: const AppIcon(AppIcons.personOutline),
+            child: ScrollFade(
+              bottom: true,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 18),
+                    _TitleBlock(
+                      title: l10n.letSPersonalizeYourExperience,
+                      subtitle: l10n.thisHelpsUsCustomizeRemindersAndTrackYour,
+                    ),
+                    const SizedBox(height: 24),
+                    _InputLabel(l10n.nameOptional),
+                    _TextFieldShell(
+                      child: TextField(
+                        controller: _nameController,
+                        focusNode: _nameFocus,
+                        textInputAction: TextInputAction.done,
+                        onSubmitted: (_) => _nameFocus.unfocus(),
+                        style: AppTypography.body(context, color: Colors.white),
+                        decoration: InputDecoration(
+                          hintText: l10n.enterYourName,
+                          suffixIcon: const AppIcon(AppIcons.personOutline),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  _InputLabel(l10n.dailyGoal),
-                  _GoalDropdown(
-                    value: _dailyGoal,
-                    options: _dailyGoalOptions(l10n),
-                    onChanged: (value) {
-                      if (value == _dailyGoal) return;
-                      _rebuild(() => _dailyGoal = value);
-                      _onSetupInput();
-                    },
-                  ),
-                  const SizedBox(height: 14),
-                  _InputLabel(l10n.remindMeAt),
-                  _TextFieldShell(
-                    onTap: _pickReminderTime,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            _reminderTime.format(context),
-                            style: AppTypography.body(
-                              context,
-                              color: Colors.white,
-                              weight: FontWeight.w800,
+                    const SizedBox(height: 14),
+                    _InputLabel(l10n.dailyGoal),
+                    _GoalDropdown(
+                      value: _dailyGoal,
+                      options: _dailyGoalOptions(l10n),
+                      onChanged: (value) {
+                        if (value == _dailyGoal) return;
+                        _rebuild(() => _dailyGoal = value);
+                        _onSetupInput();
+                      },
+                    ),
+                    const SizedBox(height: 14),
+                    _InputLabel(l10n.remindMeAt),
+                    _TextFieldShell(
+                      onTap: _pickReminderTime,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _reminderTime.format(context),
+                              style: AppTypography.body(
+                                context,
+                                color: Colors.white,
+                                weight: FontWeight.w800,
+                              ),
                             ),
                           ),
-                        ),
-                        const AppIcon(
-                          AppIcons.accessTime,
-                          color: Colors.white70,
-                          size: 20,
-                        ),
-                      ],
+                          const AppIcon(
+                            AppIcons.accessTime,
+                            color: Colors.white70,
+                            size: 20,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

@@ -83,9 +83,9 @@ class IAPService {
   }
 
   Future<void> _initialize() async {
-    _isAvailable = await _iap.isAvailable();
-
+    // Saved purchases first: they must count even when Play does not answer.
     await applySavedPurchases();
+    _isAvailable = await _checkAvailable();
 
     final purchaseUpdated = _iap.purchaseStream;
     _subscription = purchaseUpdated.listen(
@@ -101,6 +101,17 @@ class IAPService {
       },
     );
     if (_isAvailable) unawaited(_checkSubscription());
+  }
+
+  /// Whether Play billing answers. The plugin throws instead of saying no
+  /// when its connection is gone ("BillingClient is unset").
+  Future<bool> _checkAvailable() async {
+    try {
+      return await _iap.isAvailable();
+    } catch (e) {
+      debugPrint('[IAP] Billing not reachable: $e');
+      return false;
+    }
   }
 
   /// Asks Google Play whether the Premium subscription is still active and
@@ -148,8 +159,23 @@ class IAPService {
         }
 
         if (purchaseDetails.pendingCompletePurchase) {
-          _iap.completePurchase(purchaseDetails);
+          unawaited(_completePurchase(purchaseDetails));
         }
+      }
+    }
+  }
+
+  /// Confirms a purchase to Play, which refunds it after three days without.
+  /// Tried again a few times when the billing connection is gone.
+  Future<void> _completePurchase(PurchaseDetails purchase) async {
+    for (final wait in const [2, 10, 30, 0]) {
+      try {
+        await _iap.completePurchase(purchase);
+        return;
+      } catch (e) {
+        debugPrint('[IAP] Could not complete the purchase: $e');
+        if (wait == 0) return;
+        await Future<void>.delayed(Duration(seconds: wait));
       }
     }
   }
@@ -174,6 +200,8 @@ class IAPService {
   }
 
   Future<void> loadProducts(Set<String> ids) async {
+    // Play may have been out of reach when the app started.
+    if (!_isAvailable) _isAvailable = await _checkAvailable();
     if (!_isAvailable) {
       debugPrint('[IAP] Google Play Billing unavailable (no Play account?)');
       return;
@@ -297,12 +325,26 @@ class IAPService {
 
   Future<void> restorePurchases() async {
     if (!_isAvailable) return;
-    await _iap.restorePurchases();
+    try {
+      await _iap.restorePurchases();
+    } catch (e) {
+      debugPrint('[IAP] Restore failed: $e');
+    }
   }
 
-  Future<void> buyProduct(ProductDetails product) async {
-    final purchaseParam = PurchaseParam(productDetails: product);
-    await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+  /// False when Play could not be reached, so its purchase sheet never
+  /// opened. What happens in the sheet comes through [purchaseStream] and
+  /// [failureStream].
+  Future<bool> buyProduct(ProductDetails product) async {
+    try {
+      await _iap.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: product),
+      );
+      return true;
+    } catch (e) {
+      debugPrint('[IAP] Could not open the purchase: $e');
+      return false;
+    }
   }
 
   void dispose() {

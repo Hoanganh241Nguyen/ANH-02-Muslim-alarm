@@ -276,6 +276,30 @@ class NotificationService {
     return false;
   }
 
+  static Future<bool?>? _asking;
+
+  /// Runs [ask] (a system permission dialog), or waits for the answer to the
+  /// one already open: Android refuses a second one
+  /// (permissionRequestInProgress), e.g. on a double tap. Null when there is
+  /// no answer, as when the dialog belongs to another screen of the app.
+  @visibleForTesting
+  static Future<bool?> askOnce(Future<bool?> Function() ask) async {
+    final open = _asking;
+    if (open != null) return open;
+    final answer = Completer<bool?>();
+    _asking = answer.future;
+    bool? granted;
+    try {
+      granted = await ask();
+    } on PlatformException catch (e) {
+      debugPrint('Notification permission not asked: ${e.code}');
+    } finally {
+      _asking = null;
+      answer.complete(granted);
+    }
+    return granted;
+  }
+
   /// Asks for the notification permission, then (with
   /// [includeAlarmSettings]) for exact alarms, one screen at a time: each
   /// system screen opens only after the user came back from the previous
@@ -292,7 +316,7 @@ class NotificationService {
         >();
     if (androidPlugin != null) {
       final granted =
-          await androidPlugin.requestNotificationsPermission() ??
+          await askOnce(androidPlugin.requestNotificationsPermission) ??
           await areNotificationsEnabled();
       unawaited(
         UaEvents.instance.notificationPermission(

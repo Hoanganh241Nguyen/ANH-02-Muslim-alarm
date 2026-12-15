@@ -50,15 +50,9 @@ enum InterBreak {
 /// The full screen formats the frequency rules count. Rewarded ads are
 /// asked for by the user, so they only have their own daily cap.
 ///
-/// [interSplash] is the native full screen page after the splash (paused);
-/// [interAfterSplash] the interstitial after the splash.
-enum FullscreenAd {
-  appOpen,
-  interSplash,
-  interInApp,
-  interPrayerDone,
-  interAfterSplash,
-}
+/// [interAfterSplash] is the interstitial after the splash, and the full
+/// screen native there.
+enum FullscreenAd { appOpen, interInApp, interPrayerDone, interAfterSplash }
 
 /// Decides whether a full screen ad may show now, following the anti-churn
 /// rules of docs/ads_plan.md (R1–R11), caps and gaps tuned from Remote Config.
@@ -178,6 +172,15 @@ class AdPolicy {
 
   // ------------------------------------------------------------------ rules
 
+  /// Whether app open number [openCount] has a full screen native after the
+  /// splash, behind its interstitial or in its place when none loaded
+  /// (owner's decision, 2026-12-14): the even ones, from
+  /// [RemoteConfigService.nativeAfterSplashMinOpenCount] on. The odd ones
+  /// have the interstitial alone.
+  static bool nativeFollowsSplash(int openCount) =>
+      openCount >= RemoteConfigService.nativeAfterSplashMinOpenCount &&
+      openCount.isEven;
+
   bool canShow(FullscreenAd kind) => blockReason(kind) == null;
 
   /// Why [kind] cannot show now (logged when an ad is skipped), or null
@@ -204,7 +207,6 @@ class AdPolicy {
     if (box == null) return 'not initialized';
     final rc = _rc;
     final now = DateTime.now();
-    final openCount = box.get('app_open_count', defaultValue: 0) as int;
 
     // Interstitials: the gaps are the only limit (owner's decision,
     // 2026-12-13): no first launch, permission, notification, comeback,
@@ -235,10 +237,6 @@ class AdPolicy {
       FullscreenAd.appOpen =>
         _count('app_open') < rc.appOpenMaxPerDay &&
             !_within(_lastAppOpenKey, rc.appOpenCooldownSeconds, now),
-      FullscreenAd.interSplash =>
-        openCount >= RemoteConfigService.nativeFullscreenMinOpenCount &&
-            _count('inter_splash') <
-                RemoteConfigService.nativeFullscreenMaxPerDay,
       // Answered above.
       FullscreenAd.interInApp ||
       FullscreenAd.interPrayerDone ||
@@ -263,7 +261,7 @@ class AdPolicy {
         FullscreenAd.interInApp ||
         FullscreenAd.interPrayerDone ||
         FullscreenAd.interAfterSplash => true,
-        FullscreenAd.appOpen || FullscreenAd.interSplash => false,
+        FullscreenAd.appOpen => false,
       },
       isAppOpen: kind == FullscreenAd.appOpen,
       now: now,
@@ -349,8 +347,6 @@ class AdPolicy {
     if (_count('fullscreen') >= rc.fullscreenMaxPerDay) return false;
     return switch (kind) {
       FullscreenAd.appOpen => _count('app_open') < rc.appOpenMaxPerDay,
-      FullscreenAd.interSplash =>
-        _count('inter_splash') < RemoteConfigService.nativeFullscreenMaxPerDay,
       FullscreenAd.interInApp ||
       FullscreenAd.interPrayerDone ||
       FullscreenAd.interAfterSplash => true,
@@ -395,8 +391,6 @@ class AdPolicy {
       case FullscreenAd.appOpen:
         _increment('app_open');
         _box?.put(_lastAppOpenKey, now);
-      case FullscreenAd.interSplash:
-        _increment('inter_splash');
       case FullscreenAd.interInApp:
         _increment('inter_inapp');
         _box?.put(_lastInterKey, now);

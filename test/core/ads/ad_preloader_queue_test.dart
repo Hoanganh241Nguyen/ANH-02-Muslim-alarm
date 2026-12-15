@@ -120,22 +120,31 @@ void main() {
     }
   });
 
-  test("Home's spare is kept for Home", () {
-    // Home and the prayer screens share the pool, but Home's spare (loaded
-    // as the user leaves Home) must still be there when they come back.
-    expect(AdPreloader.sharesAdForTest(ScreenAds.home, ScreenAds.home), isTrue);
+  // 2026-12-14: one spare in all, not one for Home plus one for the pages.
+  test('Home and the pages with a collapsible native share one spare', () {
+    for (final (a, b) in [
+      (ScreenAds.home, ScreenAds.home),
+      (ScreenAds.home, ScreenAds.qiblaCollap),
+      (ScreenAds.qiblaCollap, ScreenAds.home),
+      (ScreenAds.quranListCollap, ScreenAds.surahDetailCollap),
+    ]) {
+      expect(AdPreloader.sharesAdForTest(a, b), isTrue);
+    }
     expect(
-      AdPreloader.sharesAdForTest(ScreenAds.home, ScreenAds.qiblaCollap),
+      AdPreloader.sharesAdForTest(ScreenAds.home, ScreenAds.quranList),
       isFalse,
     );
-    expect(
-      AdPreloader.sharesAdForTest(ScreenAds.qiblaCollap, ScreenAds.home),
-      isTrue,
-    );
-    expect(
-      AdPreloader.sharesAdForTest(ScreenAds.pray, ScreenAds.tasbihCollap),
-      isTrue,
-    );
+  });
+
+  test('a no fill is not asked again at once, a bad answer is', () {
+    expect([1, 3, 9].every(adRetryIsPointless), isTrue);
+    expect([0, 2].any(adRetryIsPointless), isFalse);
+  });
+
+  test('the spare waits for a touch unless tools are a habit', () {
+    expect(AdPreloader.isToolHabit(launches: 4, visits: 20), isFalse);
+    expect(AdPreloader.isToolHabit(launches: 10, visits: 9), isFalse);
+    expect(AdPreloader.isToolHabit(launches: 10, visits: 10), isTrue);
   });
 
   test('the shared spare uses the first placement left on', () {

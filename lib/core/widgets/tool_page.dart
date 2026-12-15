@@ -132,7 +132,10 @@ class ToolPage extends StatelessWidget {
       ),
       bottomNavigationBar: const SafeArea(
         top: false,
-        child: BaseBannerAd(type: ScreenAds.tool),
+        child: BaseBannerAd(
+          type: ScreenAds.tool,
+          refreshEvery: BaseBannerAd.refreshInterval,
+        ),
       ),
     );
   }

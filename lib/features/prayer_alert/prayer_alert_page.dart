@@ -6,6 +6,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/services/audio_player_dispose.dart';
 import '../../core/ads/ad_unit_ids.dart';
 import '../../core/ads/prayer_screen_ads.dart';
 import '../../core/constants/app_colors.dart';
@@ -22,6 +23,7 @@ import '../home/domain/entities/prayer_time.dart';
 import '../home/presentation/providers/prayer_time_provider.dart';
 import '../home/presentation/widgets/home_prayer_timeline.dart';
 import '../skins/presentation/pages/skin_page.dart';
+import '../../core/widgets/scroll_fade.dart';
 
 /// How one prayer, or sunrise, alerts: on or off, vibration, the adhan
 /// screen's picture and the sound. Opened from that prayer's bell on Home; the
@@ -72,7 +74,7 @@ class _PrayerAlertPageState extends State<PrayerAlertPage>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _playerEvents?.cancel();
-    unawaited(_player?.dispose());
+    unawaited(_player?.disposeQuietly());
     _pictures.dispose();
     super.dispose();
   }
@@ -202,14 +204,9 @@ class _PrayerAlertPageState extends State<PrayerAlertPage>
                 ),
                 const SizedBox(height: 8),
                 Expanded(
-                  child: _TopFade(
+                  child: ScrollFade(
                     child: ListView(
-                      padding: const EdgeInsets.fromLTRB(
-                        0,
-                        _TopFade.height,
-                        0,
-                        24,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
                       children: [
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1185,26 +1182,6 @@ class _Heading extends StatelessWidget {
         ),
       ],
     ),
-  );
-}
-
-/// Lets what scrolls under the times fade out instead of being cut off.
-class _TopFade extends StatelessWidget {
-  const _TopFade({required this.child});
-
-  static const height = 18.0;
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => ShaderMask(
-    blendMode: BlendMode.dstIn,
-    shaderCallback: (rect) => const LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Colors.transparent, Colors.black],
-    ).createShader(Rect.fromLTWH(0, 0, rect.width, height)),
-    child: child,
   );
 }
 

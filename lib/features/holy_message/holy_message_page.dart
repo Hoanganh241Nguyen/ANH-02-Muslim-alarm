@@ -14,6 +14,7 @@ import '../../language/generated/app_localizations.dart';
 import 'holy_message_card.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/base_app_bar.dart';
+import '../../core/widgets/scroll_fade.dart';
 
 /// Today's Islamic message, opened from the teaser popup or the Home
 /// toolkit. No ad to get in; one banner at the bottom. Follows the skin.
@@ -81,22 +82,24 @@ class HolyMessagePage extends StatelessWidget {
                           ),
                           Expanded(
                             child: Center(
-                              child: SingleChildScrollView(
-                                padding: const EdgeInsets.fromLTRB(
-                                  22,
-                                  12,
-                                  22,
-                                  24,
-                                ),
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 420,
+                              child: ScrollFade(
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    22,
+                                    12,
+                                    22,
+                                    24,
                                   ),
-                                  child: HolyMessageCard(
-                                    art:
-                                        holyMessageArt[messageIndex %
-                                            holyMessageArt.length],
-                                    body: HadithText(message, size: 21),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 420,
+                                    ),
+                                    child: HolyMessageCard(
+                                      art:
+                                          holyMessageArt[messageIndex %
+                                              holyMessageArt.length],
+                                      body: HadithText(message, size: 21),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -112,7 +115,10 @@ class HolyMessagePage extends StatelessWidget {
                 color: skin.background,
                 child: const SafeArea(
                   top: false,
-                  child: BaseBannerAd(type: ScreenAds.holyMessage),
+                  child: BaseBannerAd(
+                    type: ScreenAds.holyMessage,
+                    refreshEvery: BaseBannerAd.refreshInterval,
+                  ),
                 ),
               ),
             ],

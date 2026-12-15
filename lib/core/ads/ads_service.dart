@@ -39,14 +39,10 @@ class AdsService {
   bool get appOpenEnabled => sl<RemoteConfigService>().adsOpenApp;
   bool get interstitialEnabled => sl<RemoteConfigService>().adsInterInApp;
 
-  /// Temporarily off at the user's request (every build, whatever Remote
-  /// Config says). Set back to false to bring the ad back.
-  static const bool nativeFullscreenPaused = true;
-
-  /// The native full screen after the splash.
-  bool get interstitialSplashEnabled =>
-      enabled &&
-      !nativeFullscreenPaused &&
+  /// The native full screen after the splash of the even app opens.
+  bool get nativeAfterSplashEnabled =>
+      splashInterEnabled &&
+      sl<RemoteConfigService>().nativeAfterSplashOn &&
       sl<RemoteConfigService>().isNativeAdEnabled(ScreenAds.nativeFullscreen);
   bool get rewardedEnabled => sl<RemoteConfigService>().adsRewarded;
 
@@ -329,8 +325,7 @@ class AdsService {
       return;
     }
     if (_splashInter != null || _splashInterLoading != null) return;
-    // No unit of its own in AdMob yet: the in-app one.
-    final adUnitId = AdUnitIds.interstitialNormal;
+    final adUnitId = AdUnitIds.interstitialSplash;
     if (adUnitId.isEmpty) return;
     final completer = Completer<bool>();
     _splashInterLoading = completer;

@@ -12,6 +12,7 @@ import '../../../../language/generated/app_localizations.dart';
 import '../providers/prayer_time_provider.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 class WorldCity {
   const WorldCity(this.name, this.region, this.country, this.lat, this.lng);
@@ -266,9 +267,11 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
         ),
       );
     }
-    return ListView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      children: rows,
+    return ScrollFade(
+      child: ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        children: rows,
+      ),
     );
   }
 

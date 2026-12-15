@@ -19,6 +19,7 @@ import '../../../skins/presentation/pages/skin_page.dart';
 import '../providers/tasbih_provider.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 part 'tasbih_page_parts/custom_goal_config.dart';
 part 'tasbih_page_parts/custom_dhikr_sheet.dart';

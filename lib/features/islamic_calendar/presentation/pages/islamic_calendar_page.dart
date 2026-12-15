@@ -77,7 +77,10 @@ class _IslamicCalendarPageState extends State<IslamicCalendarPage> {
         ),
         bottomNavigationBar: const SafeArea(
           top: false,
-          child: BaseBannerAd(type: ScreenAds.calendar),
+          child: BaseBannerAd(
+            type: ScreenAds.calendar,
+            refreshEvery: BaseBannerAd.refreshInterval,
+          ),
         ),
         body: ListView(
           padding: EdgeInsets.fromLTRB(

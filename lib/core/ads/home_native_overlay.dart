@@ -45,9 +45,10 @@ class HomeNativeOverlay extends StatefulWidget {
   /// Height Home must keep free at its bottom while the ad shows.
   static const double reservedHeight = adHeight + 8;
 
-  /// After the user collapses the ad, it stays away at least this long, even
-  /// if they leave Home and come back sooner: the banner shows meanwhile,
-  /// and a fresh native loads and shows once the gap is over.
+  /// After the user collapses the ad, the banner has the slot for as long as
+  /// they stay on Home: the native never pops back over a page in use
+  /// (owner's decision, 2026-12-14; it used to return after this gap). It
+  /// comes with the next return to Home, this long after at the soonest.
   static const Duration minGapAfterClose = Duration(seconds: 50);
 
   static DateTime? _lastClosedByUser;
@@ -118,7 +119,6 @@ class HomeNativeOverlay extends StatefulWidget {
 
 class _HomeNativeOverlayState extends State<HomeNativeOverlay> {
   Timer? _timeout;
-  Timer? _gapTimer;
   Timer? _leaveTimer;
 
   /// The card slides down and fades before the slot is given up, so a
@@ -147,22 +147,7 @@ class _HomeNativeOverlayState extends State<HomeNativeOverlay> {
     HomeNativeOverlay.status.value = HomeNativeOverlay.initialStatus();
     if (_status == HomeNativeStatus.pending) {
       _startLoadTimeout();
-      return;
     }
-    // Back on Home before the gap since the last close is over: the banner
-    // shows for now, and the native loads once the gap ends.
-    final left = HomeNativeOverlay._gapLeft();
-    if (AdsService.instance.enabled && left > Duration.zero) {
-      _gapTimer = Timer(left, _showAfterGap);
-    }
-  }
-
-  void _showAfterGap() {
-    // Another page is on top: Main rebuilds the overlay when the user
-    // comes back, so there is nothing to do now.
-    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
-    _status = HomeNativeStatus.pending;
-    _startLoadTimeout();
   }
 
   void _startLoadTimeout() {
@@ -175,7 +160,6 @@ class _HomeNativeOverlayState extends State<HomeNativeOverlay> {
   @override
   void dispose() {
     _timeout?.cancel();
-    _gapTimer?.cancel();
     _leaveTimer?.cancel();
     super.dispose();
   }
@@ -244,7 +228,7 @@ class _HomeNativeOverlayState extends State<HomeNativeOverlay> {
                       ),
                       // The launch preload is a single request; one bad response
                       // used to leave Home with only its banner for the session.
-                      retries: 2,
+                      retries: 1,
                       onLoaded: () {
                         _timeout?.cancel();
                         _status = HomeNativeStatus.showing;

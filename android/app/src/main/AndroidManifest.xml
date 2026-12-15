@@ -23,7 +23,7 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <application
         android:label="Quran Pro: Al Quran Majeed"
-        android:name="${applicationName}"
+        android:name=".QuranApplication"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

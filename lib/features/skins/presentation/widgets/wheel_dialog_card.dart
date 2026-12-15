@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/art_card.dart' show OnArt;
 import '../../../holy_message/holy_message_card.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// The wheel's dialogs: a picture, a heading, a title and a line under it in
 /// a fine gold frame. [actions] stay put, the rest scrolls on short screens.
@@ -57,35 +58,39 @@ class WheelDialogCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.fromLTRB(24, 24, 24, 4),
-                        child: Column(
-                          children: [
-                            picture,
-                            const SizedBox(height: 18),
-                            HolyMessageHeading(heading),
-                            const SizedBox(height: 10),
-                            Text(
-                              title,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: OnArt.title,
-                                fontSize: 21,
-                                height: 1.3,
-                                fontWeight: FontWeight.w800,
+                      child: ScrollFade(
+                        top: false,
+                        bottom: true,
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(24, 24, 24, 4),
+                          child: Column(
+                            children: [
+                              picture,
+                              const SizedBox(height: 18),
+                              HolyMessageHeading(heading),
+                              const SizedBox(height: 10),
+                              Text(
+                                title,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: OnArt.title,
+                                  fontSize: 21,
+                                  height: 1.3,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              body,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: OnArt.caption,
-                                fontSize: 14,
-                                height: 1.4,
+                              const SizedBox(height: 8),
+                              Text(
+                                body,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: OnArt.caption,
+                                  fontSize: 14,
+                                  height: 1.4,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

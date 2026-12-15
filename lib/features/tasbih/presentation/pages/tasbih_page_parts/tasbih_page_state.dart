@@ -187,53 +187,56 @@ class _TasbihPageState extends State<TasbihPage>
                       ),
                       SizedBox(height: compact ? 12 : 16),
                       Expanded(
-                        child: SingleChildScrollView(
-                          physics: const BouncingScrollPhysics(),
-                          padding: EdgeInsets.fromLTRB(
-                            20,
-                            0,
-                            20,
-                            compact ? 82 : 96,
-                          ),
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minHeight:
-                                  constraints.maxHeight - (compact ? 180 : 198),
+                        child: ScrollFade(
+                          child: SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            padding: EdgeInsets.fromLTRB(
+                              20,
+                              0,
+                              20,
+                              compact ? 82 : 96,
                             ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                _DhikrSelector(
-                                  provider: provider,
-                                  onAddCustom: () {
-                                    AnalyticsService().trackButtonTap(
-                                      'tasbih',
-                                      'custom_dhikr_open',
-                                      params: {'source': 'dropdown'},
-                                    );
-                                    _showCustomDhikrSheet(provider);
-                                  },
-                                ),
-                                SizedBox(height: compact ? 12 : 16),
-                                _ModeSelector(
-                                  provider: provider,
-                                  onModeSelected: (mode) =>
-                                      _confirmModeChange(provider, mode),
-                                ),
-                                SizedBox(height: compact ? 14 : 20),
-                                _ProgressCard(provider: provider),
-                                SizedBox(height: compact ? 12 : 18),
-                                _TapStage(
-                                  provider: provider,
-                                  compact: compact,
-                                  beadScale: _beadScale,
-                                  glow: _glow,
-                                  strandSlide: _strandSlide,
-                                  movementDirection: _movementDirection,
-                                  onCount: (direction) =>
-                                      _count(provider, direction: direction),
-                                ),
-                              ],
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight:
+                                    constraints.maxHeight -
+                                    (compact ? 180 : 198),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  _DhikrSelector(
+                                    provider: provider,
+                                    onAddCustom: () {
+                                      AnalyticsService().trackButtonTap(
+                                        'tasbih',
+                                        'custom_dhikr_open',
+                                        params: {'source': 'dropdown'},
+                                      );
+                                      _showCustomDhikrSheet(provider);
+                                    },
+                                  ),
+                                  SizedBox(height: compact ? 12 : 16),
+                                  _ModeSelector(
+                                    provider: provider,
+                                    onModeSelected: (mode) =>
+                                        _confirmModeChange(provider, mode),
+                                  ),
+                                  SizedBox(height: compact ? 14 : 20),
+                                  _ProgressCard(provider: provider),
+                                  SizedBox(height: compact ? 12 : 18),
+                                  _TapStage(
+                                    provider: provider,
+                                    compact: compact,
+                                    beadScale: _beadScale,
+                                    glow: _glow,
+                                    strandSlide: _strandSlide,
+                                    movementDirection: _movementDirection,
+                                    onCount: (direction) =>
+                                        _count(provider, direction: direction),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),

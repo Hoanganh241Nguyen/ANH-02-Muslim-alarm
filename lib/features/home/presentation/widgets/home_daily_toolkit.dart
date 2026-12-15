@@ -16,6 +16,7 @@ import '../../../../core/theme/skin_controller.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/holy_message_service.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/feature_banner_scope.dart';
 import '../../../../core/widgets/tool_page.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../azkar/presentation/pages/azkar_page.dart';
@@ -39,6 +40,7 @@ import '../../../../core/offline/offline_guard.dart';
 import '../../../../core/services/remote_config_service.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/app_glyphs.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// The everyday tools in one card on Home (this replaces the bottom nav):
 /// Qibla, 99 Names, Quran, Calendar and Tasbih, then "More", which opens a
@@ -195,7 +197,7 @@ class _HomeDailyToolkitState extends State<HomeDailyToolkit> {
           'toolkit_names_of_allah',
           const PrayerScreenAds(
             nativeType: ScreenAds.namesAllahCollap,
-            bannerType: null,
+            bannerType: ScreenAds.feature,
             child: NamesOfAllahPage(),
           ),
         ),
@@ -236,7 +238,11 @@ class _HomeDailyToolkitState extends State<HomeDailyToolkit> {
         label: l10n.galleryTitle,
         description: l10n.toolDescGallery,
         glyph: AppGlyph.gallery,
-        onTap: () => _push(context, 'toolkit_gallery', GalleryPage()),
+        onTap: () => _push(
+          context,
+          'toolkit_gallery',
+          FeatureBannerScope(child: GalleryPage()),
+        ),
       ),
       _Tool(
         feature: OfflineFeature.azkar,
@@ -535,29 +541,31 @@ class _MoreToolsPageState extends State<_MoreToolsPage> {
                         },
                         // The list also resizes when the pinned native goes.
                         child: SizeChangedLayoutNotifier(
-                          child: ListView.builder(
-                            key: _listKey,
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-                            itemCount: rows.length,
-                            itemBuilder: (context, index) {
-                              final row = rows[index];
-                              if (row >= 0) {
-                                return _ToolGroupSection(group: groups[row]);
-                              }
-                              final adIndex = rows
-                                  .take(index)
-                                  .where((r) => r < 0)
-                                  .length;
-                              return SizeChangedLayoutNotifier(
-                                child: KeyedSubtree(
-                                  key: _adKeys[adIndex],
-                                  child: const InlineNativeCard(
-                                    type: ScreenAds.moreTools,
-                                    margin: EdgeInsets.only(bottom: 18),
+                          child: ScrollFade(
+                            child: ListView.builder(
+                              key: _listKey,
+                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+                              itemCount: rows.length,
+                              itemBuilder: (context, index) {
+                                final row = rows[index];
+                                if (row >= 0) {
+                                  return _ToolGroupSection(group: groups[row]);
+                                }
+                                final adIndex = rows
+                                    .take(index)
+                                    .where((r) => r < 0)
+                                    .length;
+                                return SizeChangedLayoutNotifier(
+                                  child: KeyedSubtree(
+                                    key: _adKeys[adIndex],
+                                    child: const InlineNativeCard(
+                                      type: ScreenAds.moreTools,
+                                      margin: EdgeInsets.only(bottom: 18),
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
                         ),
                       ),

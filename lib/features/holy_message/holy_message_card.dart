@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/widgets/art_card.dart';
 import '../../core/widgets/points_celebration.dart' show rubElHizbPath;
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/scroll_fade.dart';
 
 /// The picture for each of the daily messages, in their order.
 const List<CardArt> holyMessageArt = [
@@ -92,14 +93,17 @@ class HolyMessageCard extends StatelessWidget {
                     child: _Picture(art: art, base: base),
                   ),
                   Flexible(
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(
-                        24,
-                        2,
-                        24,
-                        actions == null ? 28 : 4,
+                    child: ScrollFade(
+                      bottom: true,
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.fromLTRB(
+                          24,
+                          2,
+                          24,
+                          actions == null ? 28 : 4,
+                        ),
+                        child: SizedBox(width: double.infinity, child: body),
                       ),
-                      child: SizedBox(width: double.infinity, child: body),
                     ),
                   ),
                   if (actions != null)

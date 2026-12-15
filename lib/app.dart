@@ -22,6 +22,7 @@ import 'core/prayer_alarm/prayer_alarm_method_channel.dart';
 import 'core/navigation/app_route_observer.dart';
 import 'features/onboarding/presentation/pages/onboarding_gate.dart';
 import 'features/splash/presentation/pages/splash_page.dart';
+import 'language/app_localizations_delegates.dart';
 import 'language/generated/app_localizations.dart';
 
 ThemeMode _themeModeFromBox(Box? box) {
@@ -58,7 +59,7 @@ class PrayerAlarmApp extends StatelessWidget {
         return MaterialApp(
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           debugShowCheckedModeBanner: false,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: _localeFromBox(box),
           theme: AppTheme.light,
@@ -363,7 +364,7 @@ class _MyAppState extends State<MyApp> {
       ),
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: locale,
       theme: AppTheme.light,

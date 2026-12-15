@@ -54,8 +54,8 @@ class MainPage extends StatefulWidget {
 /// tools that used to be bottom-nav tabs open from Home's Daily Toolkit.
 class _MainPageState extends State<MainPage> with RouteAware {
   /// Bumped each time the user comes back to Home from another page: the
-  /// Home native and banner are rebuilt with it as their key, so both load
-  /// a fresh ad.
+  /// Home native is rebuilt with it as its key, so it loads a fresh ad. The
+  /// banner sees to itself ([BaseBannerAd.refreshEvery]).
   int _adRound = 0;
 
   /// The launch paywall opens once per app process (Main can be rebuilt,
@@ -116,6 +116,13 @@ class _MainPageState extends State<MainPage> with RouteAware {
       // Home may open with its native already settled (held back after the
       // launch interstitial): nothing changes then, so no listener runs.
       _onHomeNativeStatus();
+      unawaited(
+        AdPreloader.instance.usuallyOpensTools().then((habit) {
+          if (!mounted || !habit) return;
+          _toolHabit = true;
+          _onHomeNativeStatus();
+        }),
+      );
       final prayerTimes = context.read<PrayerTimeProvider>();
       // No dialog yet: times come from a saved/estimated place (or a fix
       // when already allowed). The startup queue asks for location later.
@@ -303,8 +310,10 @@ class _MainPageState extends State<MainPage> with RouteAware {
     AdsService.instance.warmInterstitial(InterTrigger.toolExit);
     HomeNativeOverlay.interGate.onLeave();
     _homeNativeTimer?.cancel();
+    // Behind the launch paywall Home's first native is still waiting.
+    if (_launchGateUp) return;
     _homeNativeTimer = Timer(AdPreloader.afterScreenOpens, () {
-      unawaited(AdPreloader.instance.preloadNative(ScreenAds.home));
+      AdPreloader.instance.keepPinnedSpare(prefer: ScreenAds.home);
     });
   }
 
@@ -318,6 +327,7 @@ class _MainPageState extends State<MainPage> with RouteAware {
   void didPopNext() {
     // Back before the timer: Home's native requests its own ad.
     _homeNativeTimer?.cancel();
+    _touched = false;
     // The launch paywall or a startup prompt closing is not a page closing.
     final fromGate = _launchGateUp;
     if (_paywallUp) _paywallUp = false;
@@ -416,12 +426,27 @@ class _MainPageState extends State<MainPage> with RouteAware {
 
   Timer? _prepareNextTimer;
 
-  /// Once Home's native has shown (or given up), and Home has had a moment
-  /// to itself, ready the natives of the screens this user usually opens
-  /// next, so they show without loading.
+  /// The user has touched Home since it last opened (a scroll, closing the
+  /// native, a tap): they are staying, and may open a tool next.
+  bool _touched = false;
+
+  /// This user opens a tool on most launches.
+  bool _toolHabit = false;
+
+  void _onHomeTouched() {
+    if (_touched) return;
+    _touched = true;
+    _onHomeNativeStatus();
+  }
+
+  /// Once Home's native has shown (or given up), ready the ads of the
+  /// screens the user may open next, so they show without loading. Not for
+  /// a user who only glances at the prayer times and leaves: those ads were
+  /// loaded on every launch and never seen (docs/ads_plan.md, 2026-12-14).
   void _onHomeNativeStatus() {
     _prepareNextTimer?.cancel();
     if (HomeNativeOverlay.status.value == HomeNativeStatus.pending) return;
+    if (!_touched && !_toolHabit) return;
     // At once: the user may open a screen within a second or two.
     if (mounted) AdPreloader.instance.keepPinnedSpare();
     _prepareNextTimer = Timer(const Duration(seconds: 2), () {
@@ -586,47 +611,53 @@ class _MainPageState extends State<MainPage> with RouteAware {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: false,
-      body: Stack(
-        children: [
-          const Positioned.fill(child: AppBackground()),
-          Positioned.fill(
-            child: RepaintBoundary(
-              // While the Home native (or its shimmer) is at the bottom, Home's content
-              // keeps clear of it (its SafeArea reads this padding). Always
-              // wrapped, so Home keeps its state when the ad comes and goes.
-              child: ValueListenableBuilder<HomeNativeStatus>(
-                valueListenable: HomeNativeOverlay.status,
-                builder: (context, status, child) {
-                  final media = MediaQuery.of(context);
-                  // Also while its shimmer shows, so nothing jumps when
-                  // the ad comes in.
-                  final extra = status != HomeNativeStatus.done
-                      ? HomeNativeOverlay.reservedHeight
-                      : 0.0;
-                  // Eased, so Home does not jump when the slot is given up.
-                  return TweenAnimationBuilder<double>(
-                    tween: Tween(end: extra),
-                    duration: const Duration(milliseconds: 260),
-                    curve: Curves.easeOutCubic,
-                    child: child,
-                    builder: (context, value, child) => MediaQuery(
-                      data: media.copyWith(
-                        padding: media.padding.copyWith(
-                          bottom: media.padding.bottom + value,
+      body: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (_) => _onHomeTouched(),
+        child: Stack(
+          children: [
+            const Positioned.fill(child: AppBackground()),
+            Positioned.fill(
+              child: RepaintBoundary(
+                // While the Home native (or its shimmer) is at the bottom, Home's content
+                // keeps clear of it (its SafeArea reads this padding). Always
+                // wrapped, so Home keeps its state when the ad comes and goes.
+                child: ValueListenableBuilder<HomeNativeStatus>(
+                  valueListenable: HomeNativeOverlay.status,
+                  builder: (context, status, child) {
+                    final media = MediaQuery.of(context);
+                    // Also while its shimmer shows, so nothing jumps when
+                    // the ad comes in.
+                    final extra = status != HomeNativeStatus.done
+                        ? HomeNativeOverlay.reservedHeight
+                        : 0.0;
+                    // Eased, so Home does not jump when the slot is given up.
+                    return TweenAnimationBuilder<double>(
+                      tween: Tween(end: extra),
+                      duration: const Duration(milliseconds: 260),
+                      curve: Curves.easeOutCubic,
+                      child: child,
+                      builder: (context, value, child) => MediaQuery(
+                        data: media.copyWith(
+                          padding: media.padding.copyWith(
+                            bottom: media.padding.bottom + value,
+                          ),
                         ),
+                        child: child!,
                       ),
-                      child: child!,
-                    ),
-                  );
-                },
-                child: const HomePage(),
+                    );
+                  },
+                  child: const HomePage(),
+                ),
               ),
             ),
-          ),
-          // Top layer, pinned to the bottom.
-          if (!_launchGateUp)
-            Positioned.fill(child: HomeNativeOverlay(key: ValueKey(_adRound))),
-        ],
+            // Top layer, pinned to the bottom.
+            if (!_launchGateUp)
+              Positioned.fill(
+                child: HomeNativeOverlay(key: ValueKey(_adRound)),
+              ),
+          ],
+        ),
       ),
       // Keep the banner above the system navigation bar / gesture handle
       // when the app draws edge-to-edge. It waits for the Home native to be
@@ -640,9 +671,9 @@ class _MainPageState extends State<MainPage> with RouteAware {
                 top: false,
                 child: _launchGateUp
                     ? const SizedBox.shrink()
-                    : BaseBannerAd(
-                        key: ValueKey(_adRound),
+                    : const BaseBannerAd(
                         type: ScreenAds.home,
+                        refreshEvery: BaseBannerAd.refreshInterval,
                       ),
               ),
       ),

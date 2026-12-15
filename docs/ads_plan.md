@@ -188,16 +188,18 @@ Quy ước tên key: `<format>_<màn>`. Cột *Release ID hiện tại* lấy t�
 
 ## 4. Danh sách Remote key (Firebase Remote Config)
 
-Rút gọn ngày 2026-12-12: từ 111 key còn **25 key**. Đây là danh sách duy nhất còn đúng; key nào không có ở đây thì code không đọc nữa, kể cả khi các mục khác trong tài liệu còn nhắc tới.
+Rút gọn ngày 2026-12-12: từ 111 key còn **27 key**. Đây là danh sách duy nhất còn đúng; key nào không có ở đây thì code không đọc nữa, kể cả khi các mục khác trong tài liệu còn nhắc tới.
 
 | Key | Default | Ý nghĩa |
 |---|---|---|
 | `ads_global_on_off` | true | Công tắc tổng: false thì tắt mọi ad |
 | `ads_banner_on_off` | true | **Mới.** Mọi banner |
 | `ads_native_on_off` | true | **Mới.** Mọi native |
-| `ads_inter_inapp` | false | Mọi inter trong app (về Home, natural break, sau cầu nguyện) |
+| `banner_adaptive_on_off` | true | Banner rộng bằng màn hình. Tắt = cỡ cố định 320x50 (dùng để A/B) |
+| `ads_inter_inapp` | true | Mọi inter trong app (về Home, natural break, sau cầu nguyện) |
 | `inter_splash_on_off` | true | Ad sau splash: lần đầu mở app là native toàn màn, các lần sau là inter |
-| `ads_open_app` | false | App Open |
+| `native_after_splash_on_off` | true | Native toàn màn sau splash ở các lần mở app chẵn (từ lần 4). Tắt khi AdMob cảnh báo, không cần ra bản mới |
+| `ads_open_app` | true | App Open |
 | `ads_rewarded` | true | Mọi rewarded (skin, x2, reciter, bản dịch, gallery) |
 | `splash_ad_format` | native | A/B ad sau splash: `native`, `app_open`, `app_open_then_native` |
 | `gap_inter_inter` | 45 | Gap (giây) giữa 2 inter |
@@ -218,7 +220,7 @@ Rút gọn ngày 2026-12-12: từ 111 key còn **25 key**. Đây là danh sách 
 
 Các giá trị khác (timeout, every-N, số giờ dùng thử...) nằm cố định ở mục "fixed values" trong `remote_config_service.dart`; muốn đổi phải ra bản app mới.
 
-Không còn công tắc riêng từng màn. Những vị trí trước giờ chưa từng bật vẫn được giữ tắt trong code (`_nativesOff`, `_bannersOff`): native ở màn cầu nguyện (pray), native và banner ghim ở Prayer guide, banner ở Qada (native thu gọn ở Qada đã bật từ 2026-12-13). Riêng native giữa các bước Wudu / Salah (`prayerGuideList`: sau bước 1 và bước 6 mỗi tab, dùng chung unit `native_quran_list`) bật theo `ads_native_on_off`. Bản debug vẫn hiện tất cả.
+Không còn công tắc riêng từng màn. Từ 2026-12-14 không còn vị trí nào bị tắt riêng trong code: native và banner ở mọi màn chỉ theo `ads_native_on_off` / `ads_banner_on_off`.
 
 Bản app cũ vẫn đọc key cũ: chỉ xoá key cũ trên console khi không còn ai dùng các bản đó.
 
@@ -386,7 +388,7 @@ Những chỗ còn cố ý tải trước, vì không tải trước thì không
 4. **Native Home phụ thuộc inter** (`HomeNativeInterGate` trong `HomeNativeOverlay.interGate`):
    - Về Home mà CÓ inter (thoát tool, hoặc inter sau splash): không load native, chỉ banner. User đứng yên ở Home đủ `home_native_after_inter_seconds` thì native load lại (banner nhường chỗ khi native load xong). App đang ở nền khi hết giờ thì native load khi user quay lại (sau app open nếu có).
    - Rời Home trong lúc chờ: huỷ đếm. Về Home KHÔNG có inter: native như bình thường.
-   - Vẫn giữ luật cũ: user tự đóng native thì `minGapAfterClose` 50 s mới hiện lại.
+   - User tự đóng native: từ 2026-12-14 native không tự hiện lại khi user còn ở màn đó, xem cuối tài liệu.
 
 ### Remote Config mới (mặc định trong `remote_config_service.dart`)
 | Key | Mặc định | Ý nghĩa |
@@ -412,7 +414,7 @@ Những chỗ còn cố ý tải trước, vì không tải trước thì không
 - (cập nhật cùng ngày) **Inter sau splash hiện ở mọi lần mở app lạnh trừ lần đầu.** `FullscreenAd.interAfterSplash` không còn bị comeback, quiet window quanh giờ cầu nguyện, cap/ngày (`inter_splash_max_per_day`, `fullscreen_max_per_day`), cooldown hay gap chặn. Vẫn chặn khi: Premium/remove ads, màn adhan đang mở, `ads_global_on_off` tắt, lần mở đầu tiên, chưa xong onboarding, `fullscreen_require_permissions` (đang bật trên console) khi thiếu quyền, `fullscreen_skip_from_notification`, App Open đã hiện lúc launch (`splash_ad_format`), và ad chưa load kịp trong `inter_splash_wait_ms`.
 
 ## Native hiện ngay, mẫu item mới, lời nhắc khi back (2026-12-12)
-- **Native cls có sẵn khi mở màn:** `AdPreloader.keepPinnedSpare()` luôn giữ 1 native dùng chung (pool `collapse` trừ Home) ngay khi native của Home xong, và nạp lại sau mỗi lần dùng. Đổi lại mỗi phiên có thể dư 1 native đã tải mà không hiện (show rate giảm nhẹ).
+- **Native cls có sẵn khi mở màn** (từ 2026-12-14 chỉ giữ khi user đã chạm Home hoặc hay mở công cụ, và dùng chung 1 cái với Home, xem cuối tài liệu): `AdPreloader.keepPinnedSpare()` giữ 1 native dùng chung (pool `collapse` trừ Home) ngay khi native của Home xong, và nạp lại sau mỗi lần dùng. Đổi lại mỗi phiên có thể dư 1 native đã tải mà không hiện (show rate giảm nhẹ).
 - Request cho lần sau đợi `AdPreloader.afterScreenOpens` (2 s) để không giành luồng chính lúc màn đang mở.
 - Khung chờ nằm phía sau quảng cáo tới 8 s, nên không còn thẻ trắng lúc platform view chưa vẽ (trừ mẫu `language`, nền trong suốt).
 - **Ad item trong list** (`layout_native_template_small.xml`, cao 144): ảnh 128dp bo góc, hàng icon + "Ad" + nhà quảng cáo, tiêu đề 1 dòng, mô tả, CTA. Ad không có icon thì dùng ảnh của ad.
@@ -437,3 +439,44 @@ Quyết định của chủ app: đủ gap là hiện.
 - Nhấn một công cụ (lưới trên Home hoặc trang "Xem thêm"): inter in-app hiện trước, đóng xong thì mở công cụ (`AdsService.beforeTool`, `ad_opportunity` placement `inter_tool_open`; nút "Xem thêm" vẫn là `inter_tool_more`).
 - Chỉ xét `gap_inter_inter` và `gap_inter_open`, như mọi inter in-app. Chưa đủ gap hoặc inter chưa tải xong: mở công cụ ngay, không chờ.
 - Không áp dụng khi công cụ mở từ thông báo, màn adhan, gợi ý trong ngày hay màn Giao diện.
+
+## Preload và fill, native sau splash, banner tự đổi (2026-12-14)
+
+### Preload có làm giảm fill không
+- AdMob: match rate (fill) = số request có ad / tổng request; show rate = số lần hiện / số request có ad. Ad tải sẵn mà không hiện kéo **show rate** xuống. Request thừa và xin lại sau khi hết ad kéo **match rate** xuống. Google không có tài liệu nào nói riêng việc preload làm giảm fill.
+- Nguồn: [giảm doanh thu](https://support.google.com/admob/checklist/10424733) (match rate thấp có thể do số request tăng), [native](https://developers.google.com/admob/android/native) (không nên load lại ngay trong `onAdFailedToLoad`, chỉ tải sẵn vừa đủ dùng), [match rate](https://support.google.com/admob/answer/9654749).
+- Đã sửa:
+  - Nhóm native `collapse` chỉ có **1 cái dự trữ chung** cho Home và các màn (trước có thể tới 3).
+  - Dự trữ và inter trong app chỉ tải khi user **đã chạm vào Home**, hoặc hay mở công cụ (từ 5 lần mở app, số lượt vào công cụ ≥ số lần mở app).
+  - Không xin lại sau lỗi 1, 3, 9 (`adRetryIsPointless`). Lỗi 0 và 2 vẫn thử lại 1 lần.
+  - Lần chạy đầu: native Home tải ở bước cuối của onboarding.
+- Số request được kiểm bằng `test/core/ads/ad_request_count_test.dart`.
+
+### Native toàn màn sau splash (quyết định của chủ app)
+- Lần mở 1: native toàn màn trước onboarding, như cũ. Lần 2 và các lần lẻ: chỉ inter.
+- Lần chẵn từ lần 4 (`AdPolicy.nativeFollowsSplash`): inter, đóng inter thì tới 1 native toàn màn. Không có inter thì chỉ native. Native chưa tải xong khi inter đóng thì vào Home luôn. Nút đóng hiện sau 2 giây, nút back của máy đóng ad chứ không thoát app.
+- Native chỉ được dựng sau khi inter đã đóng, Home chỉ được dựng sau khi native đóng, nên không có lượt hiển thị bị che.
+- **Rủi ro:** Google ghi "ngay sau một interstitial khác" là ví dụ [không được phép](https://support.google.com/admob/answer/6201362). Native toàn màn không phải định dạng interstitial, nhưng trải nghiệm giống hệt. Theo dõi Policy center; tắt bằng `native_after_splash_on_off`.
+- Log `ad_opportunity` với `placement = native_after_splash`.
+
+### Đóng native rồi tới banner
+- Chọn: **đóng hẳn native, rồi hiện banner**. Không thu nhỏ chính ad đó: không có thêm lượt hiển thị, và user đã bấm đóng mà ad vẫn còn.
+- Banner đổi mỗi **60 giây** (`BaseBannerAd.refreshInterval`) kèm hiệu ứng trượt. [Google khuyên](https://support.google.com/admob/answer/2936217) giữ ad từ 60 giây trở lên, đổi nhanh hơn có thể làm giảm fill; [mức tùy chỉnh trên AdMob](https://support.google.com/admob/answer/3245199) là 30–150 giây.
+- Chỉ xin banner mới khi đang nhìn thấy: không xin khi có màn khác đè lên, có ad toàn màn hoặc app ở nền. Không có ad mới thì giữ cái cũ. Nếu AdMob tự làm mới trước thì đếm lại từ đầu, nên hai bên không cộng dồn.
+- Quay lại màn trong vòng 60 giây thì giữ banner cũ, không xin lại.
+- Native **không tự bật lại** sau 50 giây khi user còn ở màn đó. Nó trở lại ở lần vào màn sau, sớm nhất 50 giây sau khi đóng.
+- Áp dụng cho Home và các màn dùng `PrayerScreenAds`.
+- **Đã sửa lỗi:** khi AdMob tự làm mới, `onAdLoaded` / `onAdFailedToLoad` chạy lại trên chính banner đang hiện và app huỷ nó. Ảnh hưởng mọi banner nếu ad unit bật tự làm mới. Test: `test/core/ads/banner_refresh_test.dart`.
+
+## Tăng doanh thu (2026-12-14)
+
+- **Banner rộng bằng màn hình** (anchored adaptive, khoảng 60dp) thay cho 320x50, ở mọi vị trí banner. Google thiết kế cỡ này để [thay cho 320x50](https://developers.google.com/admob/cpp/banner/anchored-adaptive). Không dùng bản "large" (123dp) vì quá cao. Công tắc: `banner_adaptive_on_off`.
+- **Mặc định bật** `ads_inter_inapp` và `ads_open_app`. Giá trị đã publish trên console vẫn thắng mặc định này.
+- **Mở các vị trí bị tắt trong code ở bản release:** native ở màn theo dõi cầu nguyện và Prayer guide, banner ở Qada và Prayer guide.
+- **Thêm banner:** Gallery (trước không có ad nào), 99 Names sau khi đóng native.
+- **Banner đổi mỗi 60 giây** cũng áp dụng cho Lịch, Thông điệp, và các màn dùng banner chung (Khatm, Zakat, Ramadan, Nhịn chay, Gallery). Không áp dụng cho splash và màn adhan.
+- **Inter sau splash có unit riêng** `…/6251246714` (`inter_splash`), không còn dùng chung `inter_inapp`. Nếu splash không hiện được, ad đã tải vẫn chuyển sang inter trong app; AdMob tính lượt đó cho `inter_splash`.
+- **Banner trang đọc surah có unit riêng** `…/3625083377` (`banner_surah`), không còn dùng chung `banner_tool`.
+- **Banner màn adhan có unit riêng** `…/8211049856` (`banner_alarm`), để tắt riêng được trên AdMob.
+- **Nên A/B:** `banner_adaptive_on_off` (true / false) và `ads_open_app` (true / false). So `ad_revenue` trên mỗi user và retention D1, D7.
+- **Chưa xử lý:** màn adhan có banner và hiện được trên màn hình khoá. [Google Play cấm](https://support.google.com/googleplay/android-developer/answer/9857753) đặt ads trên màn hình khoá nếu app không phải app màn hình khoá.

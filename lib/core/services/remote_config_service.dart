@@ -133,12 +133,19 @@ class RemoteConfigService {
     'ads_global_on_off': true,
     'ads_banner_on_off': true,
     'ads_native_on_off': true,
+    // Banners as wide as the screen; off = the fixed 320x50 (A/B test).
+    'banner_adaptive_on_off': true,
     // Every in-app interstitial: back to Home from a tool, natural breaks,
     // after a prayer is marked.
-    'ads_inter_inapp': false,
+    'ads_inter_inapp': true,
     // Interstitial right after the splash.
     'inter_splash_on_off': true,
-    'ads_open_app': false,
+    // Full screen native after it on every even app open from the 4th on
+    // (AdPolicy.nativeFollowsSplash). Its own switch: Google's rules are
+    // against a full screen ad right after another, so it can be turned off
+    // without an app release.
+    'native_after_splash_on_off': true,
+    'ads_open_app': true,
     // Rewarded is opt-in (the user taps "watch an ad"), so it is on unless
     // Remote Config turns it off.
     'ads_rewarded': true,
@@ -211,23 +218,16 @@ class RemoteConfigService {
   bool get discoverDialogOn => _bool('discover_dialog_on_off');
   bool get adsInterInApp => _adSwitch('ads_inter_inapp');
   bool get interSplashOn => _adSwitch('inter_splash_on_off');
+  bool get nativeAfterSplashOn => _adSwitch('native_after_splash_on_off');
   bool get adsOpenApp => _adSwitch('ads_open_app');
   bool get adsRewarded => _adSwitch('ads_rewarded');
   String get splashAdFormat => _remoteConfig.getString('splash_ad_format');
 
-  /// Placements kept off in release builds while the rest of their format is
-  /// on: their own switches were never turned on before the switches were
-  /// merged (2026-12-12). Remove one from here to launch it.
-  static const _nativesOff = {ScreenAds.pray, ScreenAds.prayerGuide};
-  static const _bannersOff = {ScreenAds.qada, ScreenAds.prayerGuide};
+  bool get bannerAdaptiveOn => _bool('banner_adaptive_on_off');
 
-  bool isNativeAdEnabled(ScreenAds type) =>
-      _adSwitch('ads_native_on_off') &&
-      (_forceAdsOn || !_nativesOff.contains(type));
+  bool isNativeAdEnabled(ScreenAds type) => _adSwitch('ads_native_on_off');
 
-  bool isBannerAdEnabled(ScreenAds type) =>
-      _adSwitch('ads_banner_on_off') &&
-      (_forceAdsOn || !_bannersOff.contains(type));
+  bool isBannerAdEnabled(ScreenAds type) => _adSwitch('ads_banner_on_off');
 
   int get gapInterInterSeconds => _int('gap_inter_inter');
   int get gapInterOpenSeconds => _int('gap_inter_open');
@@ -265,11 +265,13 @@ class RemoteConfigService {
   /// Only used where the app cannot tell why it was left (app_ads.dart).
   static const appOpenMinBackground = Duration(seconds: 30);
 
-  // Native full screen after the splash (AdsService.nativeFullscreenPaused).
-  // Never in the first-run session; gives up if not loaded in time, so it
-  // never pops up late over Home.
-  static const nativeFullscreenMinOpenCount = 2;
-  static const nativeFullscreenMaxPerDay = 2;
+  /// First app open whose splash may show an app open ad.
+  static const splashAppOpenMinOpenCount = 2;
+
+  // Native full screen after the splash: on the first app open, then on the
+  // even ones from this count on (AdPolicy.nativeFollowsSplash). It gives up
+  // if not loaded in time, so it never pops up late over Home.
+  static const nativeAfterSplashMinOpenCount = 3;
   static const nativeFullscreenLoadTimeout = Duration(milliseconds: 4000);
   static const nativeFullscreenCloseDelay = Duration(milliseconds: 2000);
 

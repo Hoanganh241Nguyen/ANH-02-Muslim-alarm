@@ -49,9 +49,9 @@ class BaseNativeAd extends StatefulWidget {
   final bool darkShimmer;
 
   /// Fresh requests sent after a failed one (the preloaded request
-  /// included). A failure is often one bad response ("Internal error",
-  /// no fill) and the next request fills; 0 keeps the slot empty at once,
-  /// for screens with a fixed request budget (language).
+  /// included), when the failure may be one bad response ("Internal error");
+  /// never after a no fill ([adRetryIsPointless]). 0 keeps the slot empty at
+  /// once, for screens with a fixed request budget (language).
   final int retries;
 
   @override
@@ -163,7 +163,8 @@ class _BaseNativeAdState extends State<BaseNativeAd>
         return;
       }
       if (!mounted || token != _loadToken) return;
-      if (_retriesLeft <= 0) {
+      final code = preloaded.errorCode;
+      if (_retriesLeft <= 0 || (code != null && adRetryIsPointless(code))) {
         _onAdFailed(token);
         return;
       }
@@ -194,7 +195,10 @@ class _BaseNativeAdState extends State<BaseNativeAd>
             'unit=$adUnitId, code=${error.code}, '
             'domain=${error.domain}, message=${error.message}',
           );
-          if (mounted && token == _loadToken && _retriesLeft > 0) {
+          if (mounted &&
+              token == _loadToken &&
+              _retriesLeft > 0 &&
+              !adRetryIsPointless(error.code)) {
             _retriesLeft--;
             // A short pause: an immediate retry often gets the same answer.
             Timer(const Duration(seconds: 1), () {

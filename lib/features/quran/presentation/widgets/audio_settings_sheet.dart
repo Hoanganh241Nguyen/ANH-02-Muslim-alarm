@@ -7,6 +7,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../provider/quran_provider.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// Playback options for the Quran player: seek, speed and repeat.
 class AudioSettingsSheet extends StatelessWidget {
@@ -92,114 +93,116 @@ class AudioSettingsSheet extends StatelessWidget {
     );
 
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.audioSettingsTitle,
-              textAlign: TextAlign.center,
-              style: AppTypography.body(
-                context,
-                size: 17,
-                weight: FontWeight.w900,
+      child: ScrollFade(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.audioSettingsTitle,
+                textAlign: TextAlign.center,
+                style: AppTypography.body(
+                  context,
+                  size: 17,
+                  weight: FontWeight.w900,
+                ),
               ),
-            ),
-            title(l10n.audioSeek, Icons.fast_forward_rounded),
-            Row(
-              children: [
-                seekButton(
-                  '10s',
-                  Icons.replay_10_rounded,
-                  const Duration(seconds: -10),
-                ),
-                const SizedBox(width: 8),
-                seekButton(
-                  '5s',
-                  Icons.replay_5_rounded,
-                  const Duration(seconds: -5),
-                ),
-                const SizedBox(width: 8),
-                seekButton(
-                  '5s',
-                  Icons.forward_5_rounded,
-                  const Duration(seconds: 5),
-                ),
-                const SizedBox(width: 8),
-                seekButton(
-                  '10s',
-                  Icons.forward_10_rounded,
-                  const Duration(seconds: 10),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            TextButton.icon(
-              onPressed: () => provider.seek(Duration.zero),
-              icon: const AppIcon(Icons.restart_alt_rounded),
-              label: Text(l10n.audioRestartAyah),
-            ),
-            title(l10n.audioSpeed, Icons.speed_rounded),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final s in speeds)
-                  ChoiceChip(
-                    label: Text(speedLabel(s)),
-                    selected: provider.playbackSpeed == s,
-                    onSelected: (_) {
-                      AnalyticsService().trackButtonTap(
-                        'surah_detail',
-                        'audio_speed',
-                        params: {'speed': s},
-                      );
-                      provider.setSpeed(s);
-                    },
+              title(l10n.audioSeek, Icons.fast_forward_rounded),
+              Row(
+                children: [
+                  seekButton(
+                    '10s',
+                    Icons.replay_10_rounded,
+                    const Duration(seconds: -10),
                   ),
-              ],
-            ),
-            title(l10n.audioRepeat, Icons.repeat_rounded),
-            if (inHifz)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  l10n.audioRepeatHifzNote,
-                  style: AppTypography.caption(context, color: muted),
-                ),
-              ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final loop in QuranLoop.values)
-                  ChoiceChip(
-                    avatar: AppIcon(loopIcon(loop), size: 18),
-                    label: Text(loopLabel(l10n, loop)),
-                    selected: provider.loop == loop,
-                    onSelected: inHifz
-                        ? null
-                        : (_) {
-                            AnalyticsService().trackButtonTap(
-                              'surah_detail',
-                              'audio_loop',
-                              params: {'mode': loop.name},
-                            );
-                            provider.setLoop(loop);
-                          },
+                  const SizedBox(width: 8),
+                  seekButton(
+                    '5s',
+                    Icons.replay_5_rounded,
+                    const Duration(seconds: -5),
                   ),
-              ],
-            ),
-            if (!inHifz && provider.loop.surahReplays > 0)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  l10n.audioLoopsLeft(provider.surahLoopsLeft),
-                  style: AppTypography.caption(context, color: muted),
-                ),
+                  const SizedBox(width: 8),
+                  seekButton(
+                    '5s',
+                    Icons.forward_5_rounded,
+                    const Duration(seconds: 5),
+                  ),
+                  const SizedBox(width: 8),
+                  seekButton(
+                    '10s',
+                    Icons.forward_10_rounded,
+                    const Duration(seconds: 10),
+                  ),
+                ],
               ),
-          ],
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: () => provider.seek(Duration.zero),
+                icon: const AppIcon(Icons.restart_alt_rounded),
+                label: Text(l10n.audioRestartAyah),
+              ),
+              title(l10n.audioSpeed, Icons.speed_rounded),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final s in speeds)
+                    ChoiceChip(
+                      label: Text(speedLabel(s)),
+                      selected: provider.playbackSpeed == s,
+                      onSelected: (_) {
+                        AnalyticsService().trackButtonTap(
+                          'surah_detail',
+                          'audio_speed',
+                          params: {'speed': s},
+                        );
+                        provider.setSpeed(s);
+                      },
+                    ),
+                ],
+              ),
+              title(l10n.audioRepeat, Icons.repeat_rounded),
+              if (inHifz)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    l10n.audioRepeatHifzNote,
+                    style: AppTypography.caption(context, color: muted),
+                  ),
+                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final loop in QuranLoop.values)
+                    ChoiceChip(
+                      avatar: AppIcon(loopIcon(loop), size: 18),
+                      label: Text(loopLabel(l10n, loop)),
+                      selected: provider.loop == loop,
+                      onSelected: inHifz
+                          ? null
+                          : (_) {
+                              AnalyticsService().trackButtonTap(
+                                'surah_detail',
+                                'audio_loop',
+                                params: {'mode': loop.name},
+                              );
+                              provider.setLoop(loop);
+                            },
+                    ),
+                ],
+              ),
+              if (!inHifz && provider.loop.surahReplays > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    l10n.audioLoopsLeft(provider.surahLoopsLeft),
+                    style: AppTypography.caption(context, color: muted),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

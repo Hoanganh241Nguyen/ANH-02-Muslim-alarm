@@ -10,6 +10,18 @@ class CrashFilter {
   static bool isRecoverable(Object error, StackTrace? stack) {
     final message = error.toString();
     if (message.contains('Failed to load font')) return true;
+    // just_audio gives up a sound that another one replaced while it was
+    // loading, and throws in a future of its own that nobody can await.
+    if (message.contains('PlatformException(abort, Loading interrupted')) {
+      return true;
+    }
+    // just_audio's native side went away with the Flutter engine, its
+    // players released with it, before Dart could dispose of one.
+    if (message.contains('MissingPluginException') &&
+        message.contains('method dispose') &&
+        message.contains('com.ryanheise.just_audio')) {
+      return true;
+    }
     final trace = stack?.toString() ?? '';
     return trace.contains('package:google_fonts/') &&
         (message.contains('SocketException') ||

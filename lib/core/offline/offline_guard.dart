@@ -6,6 +6,7 @@ import '../theme/skin_controller.dart';
 import 'offline_gate.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/base_app_bar.dart';
+import '../widgets/scroll_fade.dart';
 
 /// Shows [builder]'s page, or, while [feature] is gated offline, a screen
 /// asking for a connection. The page opens by itself once the internet is
@@ -170,106 +171,110 @@ class _OfflineScreenState extends State<_OfflineScreen> {
                 ),
               ),
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 104,
-                        height: 104,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: skin.card,
-                          border: Border.all(color: gold, width: 2),
-                          boxShadow: [
-                            BoxShadow(
-                              color: gold.withValues(alpha: .3),
-                              blurRadius: 26,
-                            ),
-                          ],
-                        ),
-                        child: AppIcon(
-                          Icons.cloud_off_rounded,
-                          color: gold,
-                          size: 48,
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      Text(
-                        l10n.offlineTitle,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: skin.ink,
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        l10n.offlineBody,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: skin.secondaryText,
-                          fontSize: 14.5,
-                          height: 1.45,
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: skin.card.withValues(alpha: .7),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: gold.withValues(alpha: .3)),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.offlineStillWorks,
-                              style: TextStyle(
-                                color: gold,
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w700,
+                child: ScrollFade(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 104,
+                          height: 104,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: skin.card,
+                            border: Border.all(color: gold, width: 2),
+                            boxShadow: [
+                              BoxShadow(
+                                color: gold.withValues(alpha: .3),
+                                blurRadius: 26,
                               ),
-                            ),
-                            const SizedBox(height: 12),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final (icon, label) in available)
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: gold.withValues(alpha: .12),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        AppIcon(icon, size: 15, color: gold),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          label,
-                                          style: TextStyle(
-                                            color: skin.text,
-                                            fontSize: 12.5,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ],
+                            ],
+                          ),
+                          child: AppIcon(
+                            Icons.cloud_off_rounded,
+                            color: gold,
+                            size: 48,
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 22),
+                        Text(
+                          l10n.offlineTitle,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: skin.ink,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          l10n.offlineBody,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: skin.secondaryText,
+                            fontSize: 14.5,
+                            height: 1.45,
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: skin.card.withValues(alpha: .7),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: gold.withValues(alpha: .3),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.offlineStillWorks,
+                                style: TextStyle(
+                                  color: gold,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final (icon, label) in available)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: gold.withValues(alpha: .12),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          AppIcon(icon, size: 15, color: gold),
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            label,
+                                            style: TextStyle(
+                                              color: skin.text,
+                                              fontSize: 12.5,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:geolocator/geolocator.dart' show Geolocator;
-import 'package:url_launcher/url_launcher.dart';
 
+import '../services/link_opener.dart';
 import '../../language/generated/app_localizations.dart';
 import '../constants/app_icons.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -37,6 +37,7 @@ import '../ads/consent_service.dart';
 import '../offline/offline_gate.dart';
 import '../offline/offline_guard.dart';
 import 'app_icon.dart';
+import 'scroll_fade.dart';
 
 class AppSettingsButton extends StatelessWidget {
   const AppSettingsButton({super.key, this.onTap, this.tooltip = 'Premium'});
@@ -153,364 +154,387 @@ class AppSettingsSheet extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    child: SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        0,
-                        20,
-                        showBackButton ? 28 : 128,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.darkCard.withValues(alpha: .86)
-                                  : Colors.white.withValues(alpha: .82),
-                              borderRadius: BorderRadius.circular(28),
-                              border: Border.all(
-                                color: isDark
-                                    ? AppColors.softGold.withValues(alpha: .18)
-                                    : Colors.white.withValues(alpha: .72),
+                    child: ScrollFade(
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        padding: EdgeInsets.fromLTRB(
+                          20,
+                          0,
+                          20,
+                          showBackButton ? 28 : 128,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                18,
+                                18,
+                                18,
+                                18,
                               ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(
-                                    alpha: isDark ? .24 : .08,
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? AppColors.darkCard.withValues(alpha: .86)
+                                    : Colors.white.withValues(alpha: .82),
+                                borderRadius: BorderRadius.circular(28),
+                                border: Border.all(
+                                  color: isDark
+                                      ? AppColors.softGold.withValues(
+                                          alpha: .18,
+                                        )
+                                      : Colors.white.withValues(alpha: .72),
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(
+                                      alpha: isDark ? .24 : .08,
+                                    ),
+                                    blurRadius: 28,
+                                    offset: const Offset(0, 14),
                                   ),
-                                  blurRadius: 28,
-                                  offset: const Offset(0, 14),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  AppLocalizations.of(
-                                    context,
-                                  ).quranProPreferences,
-                                  style: TextStyle(
-                                    color: text,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w900,
+                                ],
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    ).quranProPreferences,
+                                    style: TextStyle(
+                                      color: text,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w900,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  AppLocalizations.of(
-                                    context,
-                                  ).allSettingsInOnePlace,
-                                  style: TextStyle(
-                                    color: muted,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    ).allSettingsInOnePlace,
+                                    style: TextStyle(
+                                      color: muted,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 18),
-                                _SettingsTile(
-                                  icon: AppIcons.language,
-                                  title: AppLocalizations.of(context).language,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).chooseDisplayLanguage,
-                                  onTap: () => _showLanguageSheet(context),
-                                ),
-                                OfflineDim(
-                                  feature: OfflineFeature.skins,
-                                  badgeInset: 12,
-                                  child: _SettingsTile(
-                                    icon: AppIcons.palette,
+                                  const SizedBox(height: 18),
+                                  _SettingsTile(
+                                    icon: AppIcons.language,
                                     title: AppLocalizations.of(
                                       context,
-                                    ).skinsTitle,
+                                    ).language,
                                     subtitle: AppLocalizations.of(
                                       context,
-                                    ).skinsSettingsSubtitle,
-                                    onTap: () => SkinPage.open(context),
+                                    ).chooseDisplayLanguage,
+                                    onTap: () => _showLanguageSheet(context),
                                   ),
-                                ),
-                                // TEMP: Dark mode toggle hidden; the app is forced to
-                                // dark mode in app.dart (_themeModeFromBox). Uncomment
-                                // both to bring light mode back.
-                                // ValueListenableBuilder<Box>(
-                                //   valueListenable: Hive.box(
-                                //     OnboardingGate.boxName,
-                                //   ).listenable(keys: ['theme']),
-                                //   builder: (context, box, _) {
-                                //     final isLightTheme = box.get('theme') == 'light';
-                                //     return _SettingsSwitchTile(
-                                //       icon: isLightTheme
-                                //           ? AppIcons.lightMode
-                                //           : AppIcons.darkMode,
-                                //       title: AppLocalizations.of(context).darkMode,
-                                //       subtitle: isLightTheme
-                                //           ? AppLocalizations.of(
-                                //               context,
-                                //             ).brightIvoryInterface
-                                //           : AppLocalizations.of(
-                                //               context,
-                                //             ).nightEmeraldInterface,
-                                //       value: !isLightTheme,
-                                //       onChanged: (isDarkOn) {
-                                //         box.put('theme', isDarkOn ? 'dark' : 'light');
-                                //       },
-                                //     );
-                                //   },
-                                // ),
-                                _SettingsTile(
-                                  icon: AppIcons.notificationsActive,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).notificationsAlarm,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).prayerRemindersFullScreenAlarm,
-                                  onTap: () =>
-                                      _showNotificationAlarmSheet(context),
-                                ),
-                                AlarmHealthBuilder(
-                                  builder: (context, issues) => _SettingsTile(
-                                    icon: Icons.build_rounded,
+                                  OfflineDim(
+                                    feature: OfflineFeature.skins,
+                                    badgeInset: 12,
+                                    child: _SettingsTile(
+                                      icon: AppIcons.palette,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      ).skinsTitle,
+                                      subtitle: AppLocalizations.of(
+                                        context,
+                                      ).skinsSettingsSubtitle,
+                                      onTap: () => SkinPage.open(context),
+                                    ),
+                                  ),
+                                  // TEMP: Dark mode toggle hidden; the app is forced to
+                                  // dark mode in app.dart (_themeModeFromBox). Uncomment
+                                  // both to bring light mode back.
+                                  // ValueListenableBuilder<Box>(
+                                  //   valueListenable: Hive.box(
+                                  //     OnboardingGate.boxName,
+                                  //   ).listenable(keys: ['theme']),
+                                  //   builder: (context, box, _) {
+                                  //     final isLightTheme = box.get('theme') == 'light';
+                                  //     return _SettingsSwitchTile(
+                                  //       icon: isLightTheme
+                                  //           ? AppIcons.lightMode
+                                  //           : AppIcons.darkMode,
+                                  //       title: AppLocalizations.of(context).darkMode,
+                                  //       subtitle: isLightTheme
+                                  //           ? AppLocalizations.of(
+                                  //               context,
+                                  //             ).brightIvoryInterface
+                                  //           : AppLocalizations.of(
+                                  //               context,
+                                  //             ).nightEmeraldInterface,
+                                  //       value: !isLightTheme,
+                                  //       onChanged: (isDarkOn) {
+                                  //         box.put('theme', isDarkOn ? 'dark' : 'light');
+                                  //       },
+                                  //     );
+                                  //   },
+                                  // ),
+                                  _SettingsTile(
+                                    icon: AppIcons.notificationsActive,
                                     title: AppLocalizations.of(
                                       context,
-                                    ).troubleshootTitle,
+                                    ).notificationsAlarm,
                                     subtitle: AppLocalizations.of(
                                       context,
-                                    ).troubleshootSubtitle,
-                                    badge: issues.length,
-                                    onTap: () => TroubleshootPage.open(context),
+                                    ).prayerRemindersFullScreenAlarm,
+                                    onTap: () =>
+                                        _showNotificationAlarmSheet(context),
                                   ),
-                                ),
-                                OfflineDim(
-                                  feature: OfflineFeature.skins,
-                                  badgeInset: 12,
-                                  child: _SettingsTile(
-                                    icon: Icons.wallpaper_rounded,
+                                  AlarmHealthBuilder(
+                                    builder: (context, issues) => _SettingsTile(
+                                      icon: Icons.build_rounded,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      ).troubleshootTitle,
+                                      subtitle: AppLocalizations.of(
+                                        context,
+                                      ).troubleshootSubtitle,
+                                      badge: issues.length,
+                                      onTap: () =>
+                                          TroubleshootPage.open(context),
+                                    ),
+                                  ),
+                                  OfflineDim(
+                                    feature: OfflineFeature.skins,
+                                    badgeInset: 12,
+                                    child: _SettingsTile(
+                                      icon: Icons.wallpaper_rounded,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      ).adhanBackgroundTitle,
+                                      subtitle: AppLocalizations.of(
+                                        context,
+                                      ).adhanBackgroundSubtitle,
+                                      onTap: () {
+                                        AnalyticsService().trackButtonTap(
+                                          'main_settings',
+                                          'adhan_background',
+                                        );
+                                        SkinPage.open(
+                                          context,
+                                          initialTab: SkinPage.adhanTab,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  const _DailyReminderTile(),
+                                  const _IslamicReminderTiles(),
+                                  if (HomeWidgetService.isSupported)
+                                    _SettingsTile(
+                                      icon: Icons.widgets_rounded,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      ).addHomeWidget,
+                                      subtitle: AppLocalizations.of(
+                                        context,
+                                      ).addHomeWidgetSubtitle,
+                                      onTap: () async {
+                                        AnalyticsService().trackButtonTap(
+                                          'main_settings',
+                                          'add_home_widget',
+                                        );
+                                        final messenger = ScaffoldMessenger.of(
+                                          context,
+                                        );
+                                        final text = AppLocalizations.of(
+                                          context,
+                                        ).addHomeWidgetUnsupported;
+                                        final ok = await HomeWidgetService
+                                            .instance
+                                            .requestPin();
+                                        if (!ok) {
+                                          messenger.showSnackBar(
+                                            SnackBar(content: Text(text)),
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  _SettingsTile(
+                                    icon: AppIcons.batterySaver,
                                     title: AppLocalizations.of(
                                       context,
-                                    ).adhanBackgroundTitle,
+                                    ).batteryOptimization,
                                     subtitle: AppLocalizations.of(
                                       context,
-                                    ).adhanBackgroundSubtitle,
+                                    ).keepAdhanAlarmsReliable,
                                     onTap: () {
                                       AnalyticsService().trackButtonTap(
                                         'main_settings',
-                                        'adhan_background',
+                                        'battery_optimization',
                                       );
-                                      SkinPage.open(
-                                        context,
-                                        initialTab: SkinPage.adhanTab,
-                                      );
+                                      BatteryService.requestIgnoreBatteryOptimizations();
                                     },
                                   ),
-                                ),
-                                const _DailyReminderTile(),
-                                const _IslamicReminderTiles(),
-                                if (HomeWidgetService.isSupported)
-                                  _SettingsTile(
-                                    icon: Icons.widgets_rounded,
-                                    title: AppLocalizations.of(
-                                      context,
-                                    ).addHomeWidget,
-                                    subtitle: AppLocalizations.of(
-                                      context,
-                                    ).addHomeWidgetSubtitle,
-                                    onTap: () async {
-                                      AnalyticsService().trackButtonTap(
-                                        'main_settings',
-                                        'add_home_widget',
-                                      );
-                                      final messenger = ScaffoldMessenger.of(
-                                        context,
-                                      );
-                                      final text = AppLocalizations.of(
-                                        context,
-                                      ).addHomeWidgetUnsupported;
-                                      final ok = await HomeWidgetService
-                                          .instance
-                                          .requestPin();
-                                      if (!ok) {
-                                        messenger.showSnackBar(
-                                          SnackBar(content: Text(text)),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                _SettingsTile(
-                                  icon: AppIcons.batterySaver,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).batteryOptimization,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).keepAdhanAlarmsReliable,
-                                  onTap: () {
-                                    AnalyticsService().trackButtonTap(
-                                      'main_settings',
-                                      'battery_optimization',
-                                    );
-                                    BatteryService.requestIgnoreBatteryOptimizations();
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          Container(
-                            padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.darkCard.withValues(alpha: .82)
-                                  : Colors.white.withValues(alpha: .78),
-                              borderRadius: BorderRadius.circular(28),
-                              border: Border.all(
-                                color: isDark
-                                    ? AppColors.softGold.withValues(alpha: .16)
-                                    : Colors.white.withValues(alpha: .7),
+                                ],
                               ),
                             ),
-                            child: Column(
-                              children: [
-                                _SettingsTile(
-                                  icon: Icons.card_giftcard_rounded,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).inviteFriends,
-                                  subtitle: AppLocalizations.of(context)
-                                      .inviteFriendsSubtitle(
-                                        InviteService.inviterPoints,
-                                      ),
-                                  onTap: () => showInviteFriendsSheet(
-                                    context,
-                                    from: 'settings',
-                                  ),
-                                ),
-                                _SettingsTile(
-                                  icon: AppIcons.starRate,
-                                  title: AppLocalizations.of(context).rateApp,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).supportQuranProOnTheStore,
-                                  onTap: () =>
-                                      _openStoreListing(context, 'rate_app'),
-                                ),
-                                _SettingsTile(
-                                  icon: AppIcons.mail,
-                                  title: AppLocalizations.of(context).feedback,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).tellUsWhatToImprove,
-                                  // Reviews on the store listing are the feedback channel.
-                                  onTap: () =>
-                                      _openStoreListing(context, 'feedback'),
-                                ),
-                                _SettingsTile(
-                                  icon: AppIcons.privacyTip,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).privacyPolicy,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).howYourDataIsHandled,
-                                  onTap: () => _openLegalLink(
-                                    context,
-                                    _privacyPolicyUrl,
-                                  ),
-                                ),
-                                // GDPR (EEA / UK users only): change the
-                                // ad consent given on the first launch.
-                                ValueListenableBuilder<bool>(
-                                  valueListenable: ConsentService
-                                      .instance
-                                      .privacyOptionsRequired,
-                                  builder: (context, required, _) => required
-                                      ? _SettingsTile(
-                                          icon: AppIcons.privacyTip,
-                                          title: AppLocalizations.of(
-                                            context,
-                                          ).privacyChoices,
-                                          subtitle: AppLocalizations.of(
-                                            context,
-                                          ).howYourDataIsHandled,
-                                          onTap: () => ConsentService.instance
-                                              .showPrivacyOptions(),
+                            const SizedBox(height: 14),
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                18,
+                                10,
+                                18,
+                                10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? AppColors.darkCard.withValues(alpha: .82)
+                                    : Colors.white.withValues(alpha: .78),
+                                borderRadius: BorderRadius.circular(28),
+                                border: Border.all(
+                                  color: isDark
+                                      ? AppColors.softGold.withValues(
+                                          alpha: .16,
                                         )
-                                      : const SizedBox.shrink(),
+                                      : Colors.white.withValues(alpha: .7),
                                 ),
-                                _SettingsTile(
-                                  icon: AppIcons.article,
-                                  title: AppLocalizations.of(
-                                    context,
-                                  ).termsOfUse,
-                                  subtitle: AppLocalizations.of(
-                                    context,
-                                  ).useQuranProRespectfullyForPersonalWorshipLearning,
-                                  onTap: () =>
-                                      _openLegalLink(context, _termsOfUseUrl),
-                                ),
-                                _SettingsTile(
-                                  icon: AppIcons.info,
-                                  title: AppLocalizations.of(context).about,
-                                  subtitle: 'Quran Pro: Al Quran Majeed',
-                                  onTap: () => showDialog<void>(
-                                    context: context,
-                                    barrierColor: Colors.black.withValues(
-                                      alpha: .6,
+                              ),
+                              child: Column(
+                                children: [
+                                  _SettingsTile(
+                                    icon: Icons.card_giftcard_rounded,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).inviteFriends,
+                                    subtitle: AppLocalizations.of(context)
+                                        .inviteFriendsSubtitle(
+                                          InviteService.inviterPoints,
+                                        ),
+                                    onTap: () => showInviteFriendsSheet(
+                                      context,
+                                      from: 'settings',
                                     ),
-                                    builder: (context) => const _AboutDialog(),
                                   ),
-                                ),
-                                // Debug builds only: check the Remote Config
-                                // values the app actually receives.
-                                if (kDebugMode)
+                                  _SettingsTile(
+                                    icon: AppIcons.starRate,
+                                    title: AppLocalizations.of(context).rateApp,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).supportQuranProOnTheStore,
+                                    onTap: () =>
+                                        _openStoreListing(context, 'rate_app'),
+                                  ),
+                                  _SettingsTile(
+                                    icon: AppIcons.mail,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).feedback,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).tellUsWhatToImprove,
+                                    // Reviews on the store listing are the feedback channel.
+                                    onTap: () =>
+                                        _openStoreListing(context, 'feedback'),
+                                  ),
+                                  _SettingsTile(
+                                    icon: AppIcons.privacyTip,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).privacyPolicy,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).howYourDataIsHandled,
+                                    onTap: () => _openLegalLink(
+                                      context,
+                                      _privacyPolicyUrl,
+                                    ),
+                                  ),
+                                  // GDPR (EEA / UK users only): change the
+                                  // ad consent given on the first launch.
+                                  ValueListenableBuilder<bool>(
+                                    valueListenable: ConsentService
+                                        .instance
+                                        .privacyOptionsRequired,
+                                    builder: (context, required, _) => required
+                                        ? _SettingsTile(
+                                            icon: AppIcons.privacyTip,
+                                            title: AppLocalizations.of(
+                                              context,
+                                            ).privacyChoices,
+                                            subtitle: AppLocalizations.of(
+                                              context,
+                                            ).howYourDataIsHandled,
+                                            onTap: () => ConsentService.instance
+                                                .showPrivacyOptions(),
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
+                                  _SettingsTile(
+                                    icon: AppIcons.article,
+                                    title: AppLocalizations.of(
+                                      context,
+                                    ).termsOfUse,
+                                    subtitle: AppLocalizations.of(
+                                      context,
+                                    ).useQuranProRespectfullyForPersonalWorshipLearning,
+                                    onTap: () =>
+                                        _openLegalLink(context, _termsOfUseUrl),
+                                  ),
                                   _SettingsTile(
                                     icon: AppIcons.info,
-                                    title: 'Remote Config (debug)',
-                                    subtitle: 'Values received from Firebase',
-                                    onTap: () => Navigator.of(context).push(
-                                      MaterialPageRoute<void>(
-                                        builder: (_) =>
-                                            const RemoteConfigDebugPage(),
+                                    title: AppLocalizations.of(context).about,
+                                    subtitle: 'Quran Pro: Al Quran Majeed',
+                                    onTap: () => showDialog<void>(
+                                      context: context,
+                                      barrierColor: Colors.black.withValues(
+                                        alpha: .6,
                                       ),
+                                      builder: (context) =>
+                                          const _AboutDialog(),
                                     ),
                                   ),
-                                // Debug: test the paid features without
-                                // a store purchase.
-                                if (kDebugMode)
-                                  ValueListenableBuilder<bool>(
-                                    valueListenable:
-                                        PremiumService.instance.active,
-                                    builder: (context, premium, _) =>
-                                        _SettingsTile(
-                                          icon: AppIcons.star,
-                                          title: 'Premium (debug)',
-                                          subtitle: premium
-                                              ? 'On: tap to turn off'
-                                              : 'Off: tap to turn on',
-                                          onTap: () async {
-                                            await PremiumService.instance
-                                                .debugSet(!premium);
-                                            AdsService.instance.enabled =
-                                                premium;
-                                          },
+                                  // Debug builds only: check the Remote Config
+                                  // values the app actually receives.
+                                  if (kDebugMode)
+                                    _SettingsTile(
+                                      icon: AppIcons.info,
+                                      title: 'Remote Config (debug)',
+                                      subtitle: 'Values received from Firebase',
+                                      onTap: () => Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) =>
+                                              const RemoteConfigDebugPage(),
                                         ),
-                                  ),
-                                if (kDebugMode)
-                                  _SettingsTile(
-                                    icon: AppIcons.star,
-                                    title: '+500 points (debug)',
-                                    subtitle: 'Skins page: unlock with points',
-                                    onTap: () => RewardPointsService.instance
-                                        .debugAdd(500),
-                                  ),
-                              ],
+                                      ),
+                                    ),
+                                  // Debug: test the paid features without
+                                  // a store purchase.
+                                  if (kDebugMode)
+                                    ValueListenableBuilder<bool>(
+                                      valueListenable:
+                                          PremiumService.instance.active,
+                                      builder: (context, premium, _) =>
+                                          _SettingsTile(
+                                            icon: AppIcons.star,
+                                            title: 'Premium (debug)',
+                                            subtitle: premium
+                                                ? 'On: tap to turn off'
+                                                : 'Off: tap to turn on',
+                                            onTap: () async {
+                                              await PremiumService.instance
+                                                  .debugSet(!premium);
+                                              AdsService.instance.enabled =
+                                                  premium;
+                                            },
+                                          ),
+                                    ),
+                                  if (kDebugMode)
+                                    _SettingsTile(
+                                      icon: AppIcons.star,
+                                      title: '+500 points (debug)',
+                                      subtitle:
+                                          'Skins page: unlock with points',
+                                      onTap: () => RewardPointsService.instance
+                                          .debugAdd(500),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -585,21 +609,23 @@ class AppSettingsSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     Flexible(
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        itemCount: items.length,
-                        itemBuilder: (context, index) {
-                          final item = items[index];
-                          return _PickerTile(
-                            item: item,
-                            selected: selected == item.value,
-                            onTap: () async {
-                              await box.put(boxKey, item.value);
-                              if (context.mounted) Navigator.pop(context);
-                            },
-                          );
-                        },
+                      child: ScrollFade(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          itemCount: items.length,
+                          itemBuilder: (context, index) {
+                            final item = items[index];
+                            return _PickerTile(
+                              item: item,
+                              selected: selected == item.value,
+                              onTap: () async {
+                                await box.put(boxKey, item.value);
+                                if (context.mounted) Navigator.pop(context);
+                              },
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -709,21 +735,9 @@ class AppSettingsSheet extends StatelessWidget {
   /// otherwise the listing in a browser.
   Future<void> _openStoreListing(BuildContext context, String source) async {
     AnalyticsService().trackButtonTap('main_settings', source);
-    var opened = false;
-    try {
-      opened = await launchUrl(
-        _playStoreAppUrl,
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (_) {
-      // No app handles market:// links; fall back to the web page.
-    }
-    if (!opened) {
-      opened = await launchUrl(
-        _playStoreWebUrl,
-        mode: LaunchMode.externalApplication,
-      );
-    }
+    // No app handles market:// links: fall back to the web page.
+    final opened =
+        await openLink(_playStoreAppUrl) || await openLink(_playStoreWebUrl);
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not open ${_playStoreWebUrl.host}')),
@@ -733,7 +747,7 @@ class AppSettingsSheet extends StatelessWidget {
 
   Future<void> _openLegalLink(BuildContext context, Uri uri) async {
     AnalyticsService().trackButtonTap('main_settings', uri.pathSegments.last);
-    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final opened = await openLink(uri);
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(
         context,
@@ -1313,119 +1327,123 @@ class _AboutDialog extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(22, 24, 22, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Align(
-                      child: Container(
-                        width: 62,
-                        height: 62,
-                        decoration: BoxDecoration(
-                          color: accent.withValues(alpha: isDark ? .14 : .1),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.softGold.withValues(alpha: .38),
+              child: ScrollFade(
+                top: false,
+                bottom: true,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(22, 24, 22, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(
+                        child: Container(
+                          width: 62,
+                          height: 62,
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: isDark ? .14 : .1),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.softGold.withValues(alpha: .38),
+                            ),
+                          ),
+                          child: AppIcon(
+                            AppIcons.mosque,
+                            color: accent,
+                            size: 30,
                           ),
                         ),
-                        child: AppIcon(
-                          AppIcons.mosque,
-                          color: accent,
-                          size: 30,
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        'Quran Pro',
+                        textAlign: TextAlign.center,
+                        style: AppTypography.displayIslamic(
+                          color: text,
+                          size: 28,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      'Quran Pro',
-                      textAlign: TextAlign.center,
-                      style: AppTypography.displayIslamic(
-                        color: text,
-                        size: 28,
+                      const SizedBox(height: 2),
+                      Text(
+                        'Al Quran Majeed',
+                        textAlign: TextAlign.center,
+                        style: AppTypography.body(
+                          context,
+                          color: accent,
+                          size: 12,
+                          weight: FontWeight.w800,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Al Quran Majeed',
-                      textAlign: TextAlign.center,
-                      style: AppTypography.body(
-                        context,
-                        color: accent,
-                        size: 12,
-                        weight: FontWeight.w800,
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.aboutTagline,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.body(
+                          context,
+                          color: text.withValues(alpha: .92),
+                          size: 13,
+                          weight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      l10n.aboutTagline,
-                      textAlign: TextAlign.center,
-                      style: AppTypography.body(
-                        context,
-                        color: text.withValues(alpha: .92),
-                        size: 13,
-                        weight: FontWeight.w600,
+                      const SizedBox(height: 18),
+                      Text(
+                        l10n.aboutFeaturesTitle,
+                        style: AppTypography.body(
+                          context,
+                          color: text,
+                          size: 14,
+                          weight: FontWeight.w900,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 18),
-                    Text(
-                      l10n.aboutFeaturesTitle,
-                      style: AppTypography.body(
-                        context,
-                        color: text,
-                        size: 14,
-                        weight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    for (final (icon, title, body) in features)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 34,
-                              height: 34,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: accent.withValues(
-                                  alpha: isDark ? .16 : .1,
+                      const SizedBox(height: 8),
+                      for (final (icon, title, body) in features)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: accent.withValues(
+                                    alpha: isDark ? .16 : .1,
+                                  ),
+                                ),
+                                child: AppIcon(icon, color: accent, size: 18),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      title,
+                                      style: AppTypography.body(
+                                        context,
+                                        color: text,
+                                        size: 13,
+                                        weight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      body,
+                                      style: AppTypography.body(
+                                        context,
+                                        color: text.withValues(alpha: .7),
+                                        size: 12,
+                                        weight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              child: AppIcon(icon, color: accent, size: 18),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    title,
-                                    style: AppTypography.body(
-                                      context,
-                                      color: text,
-                                      size: 13,
-                                      weight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    body,
-                                    style: AppTypography.body(
-                                      context,
-                                      color: text.withValues(alpha: .7),
-                                      size: 12,
-                                      weight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -12,6 +12,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../language/generated/app_localizations.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// What gets drawn on a share card: an ayah or a dua.
 class VerseShareContent {
@@ -152,16 +153,19 @@ class _VerseSharePageState extends State<VerseSharePage> {
           children: [
             Expanded(
               child: Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(20),
-                  child: RepaintBoundary(
-                    key: _cardKey,
-                    child: _ShareCard(
-                      content: _c,
-                      background: _backgrounds[_bg],
-                      showTranslation: _showTranslation,
-                      showTranslit: _showTranslit,
-                      brand: l10n.appTitle.split(':').first,
+                child: ScrollFade(
+                  bottom: true,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20),
+                    child: RepaintBoundary(
+                      key: _cardKey,
+                      child: _ShareCard(
+                        content: _c,
+                        background: _backgrounds[_bg],
+                        showTranslation: _showTranslation,
+                        showTranslit: _showTranslit,
+                        brand: l10n.appTitle.split(':').first,
+                      ),
                     ),
                   ),
                 ),

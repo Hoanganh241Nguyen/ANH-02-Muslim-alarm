@@ -23,6 +23,7 @@ import '../../../main/presentation/pages/main_page.dart';
 import 'onboarding_gate.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 part 'onboarding_page_parts/onboarding_pages.dart';
 part 'onboarding_page_parts/onboarding_widgets.dart';
@@ -92,6 +93,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
       0 => ScreenAds.onboardingFeatures,
       1 => ScreenAds.onboardingPermission,
       2 => ScreenAds.onboardingSetup,
+      // Home opens next.
+      3 => ScreenAds.home,
       _ => null,
     };
     if (next == null || !_stepPreloaded.add(next)) return;

@@ -16,6 +16,7 @@ import '../../../../core/constants/app_icons.dart';
 import 'quran_downloads_page.dart';
 import '../../../../core/ads/base_native_ad.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 class QuranPage extends StatefulWidget {
   const QuranPage({super.key});
@@ -172,43 +173,47 @@ class _QuranPageState extends State<QuranPage>
                 },
               ),
               Expanded(
-                child: CustomScrollView(
-                  scrollCacheExtent: kListAdPrefetchExtent,
-                  controller: _scrollController,
-                  physics: const BouncingScrollPhysics(),
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: AnimatedSize(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                        child: _isSearching
-                            ? const SizedBox.shrink()
-                            : ContinueReadingCard(
-                                onShowSurahPicker: _showSurahPicker,
-                              ),
-                      ),
-                    ),
-                    if (!_isSearching)
-                      const SliverToBoxAdapter(child: _OfflineEntry()),
-                    if (_isSearching)
+                child: ScrollFade(
+                  child: CustomScrollView(
+                    scrollCacheExtent: kListAdPrefetchExtent,
+                    controller: _scrollController,
+                    physics: const BouncingScrollPhysics(),
+                    slivers: [
                       SliverToBoxAdapter(
-                        child: _AyahSearchEntry(controller: _searchController),
+                        child: AnimatedSize(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                          child: _isSearching
+                              ? const SizedBox.shrink()
+                              : ContinueReadingCard(
+                                  onShowSurahPicker: _showSurahPicker,
+                                ),
+                        ),
                       ),
-                    SliverToBoxAdapter(
-                      child: KeyedSubtree(
-                        key: _tabsKey,
-                        child: _buildSegmentedTabs(),
+                      if (!_isSearching)
+                        const SliverToBoxAdapter(child: _OfflineEntry()),
+                      if (_isSearching)
+                        SliverToBoxAdapter(
+                          child: _AyahSearchEntry(
+                            controller: _searchController,
+                          ),
+                        ),
+                      SliverToBoxAdapter(
+                        child: KeyedSubtree(
+                          key: _tabsKey,
+                          child: _buildSegmentedTabs(),
+                        ),
                       ),
-                    ),
-                    // Listen here so the list fills in once surahs finish
-                    // loading, even if this tab was built before that.
-                    Consumer<QuranProvider>(
-                      builder: (context, provider, _) => QuranSurahList(
-                        provider: provider,
-                        tabIndex: _tabController.index,
+                      // Listen here so the list fills in once surahs finish
+                      // loading, even if this tab was built before that.
+                      Consumer<QuranProvider>(
+                        builder: (context, provider, _) => QuranSurahList(
+                          provider: provider,
+                          tabIndex: _tabController.index,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],

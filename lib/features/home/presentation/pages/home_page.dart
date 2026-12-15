@@ -28,6 +28,7 @@ import '../widgets/prayed_today_card.dart';
 import '../widgets/home_smart_shortcuts.dart';
 import '../../../../core/offline/offline_gate.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 part 'home_page_parts/home_sections.dart';
 
@@ -66,41 +67,45 @@ class _HomePageState extends State<HomePage> {
               _buildTopBar(context, prayerProvider),
               const _OfflineBanner(),
               Expanded(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Most used first: the next prayer with today's timeline
-                        // (tap a dot to mark it, bells for reminders) and today's
-                        // progress, the everyday tools, what fits the moment;
-                        // occasional tools last.
-                        _buildHeader(),
-                        const SizedBox(height: 12),
-                        _buildMainBanner(prayerProvider),
-                        const SizedBox(height: 12),
-                        if (prayerProvider.prayerTimes.isEmpty &&
-                            prayerProvider.isLoading)
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: 28),
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                color: AppColors.emerald,
+                child: ScrollFade(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Most used first: the next prayer with today's timeline
+                          // (tap a dot to mark it, bells for reminders) and today's
+                          // progress, the everyday tools, what fits the moment;
+                          // occasional tools last.
+                          _buildHeader(),
+                          const SizedBox(height: 12),
+                          _buildMainBanner(prayerProvider),
+                          const SizedBox(height: 12),
+                          if (prayerProvider.prayerTimes.isEmpty &&
+                              prayerProvider.isLoading)
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 28),
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  color: AppColors.emerald,
+                                ),
                               ),
-                            ),
-                          )
-                        else if (prayerProvider.prayerTimes.isEmpty)
-                          _buildPrayerTimesEmptyState(context)
-                        else
-                          _buildTrackerStrip(),
-                        const SizedBox(height: 22),
-                        const HomeDailyToolkit(),
-                        const SizedBox(height: 22),
-                        HomeSmartShortcuts(prayers: prayerProvider.prayerTimes),
-                        if (kDebugMode) const _AdhanDebugButton(),
-                        const SizedBox(height: 30),
-                      ],
+                            )
+                          else if (prayerProvider.prayerTimes.isEmpty)
+                            _buildPrayerTimesEmptyState(context)
+                          else
+                            _buildTrackerStrip(),
+                          const SizedBox(height: 22),
+                          const HomeDailyToolkit(),
+                          const SizedBox(height: 22),
+                          HomeSmartShortcuts(
+                            prayers: prayerProvider.prayerTimes,
+                          ),
+                          if (kDebugMode) const _AdhanDebugButton(),
+                          const SizedBox(height: 30),
+                        ],
+                      ),
                     ),
                   ),
                 ),

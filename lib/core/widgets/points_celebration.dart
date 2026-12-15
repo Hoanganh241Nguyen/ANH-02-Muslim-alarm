@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../services/audio_player_dispose.dart';
 import '../../language/generated/app_localizations.dart';
 import '../constants/app_colors.dart';
 
@@ -128,7 +129,7 @@ class _PointsCelebrationState extends State<_PointsCelebration>
 
   @override
   void dispose() {
-    unawaited(_chime.dispose());
+    unawaited(_chime.disposeQuietly());
     _burst.dispose();
     _spin.dispose();
     super.dispose();

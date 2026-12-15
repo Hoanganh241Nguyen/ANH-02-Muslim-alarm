@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../../core/services/audio_player_dispose.dart';
 import '../../../../core/ads/ad_policy.dart';
 import '../../../../core/ads/ads_service.dart';
 import 'dart:convert';
@@ -787,7 +788,7 @@ class TasbihProvider extends ChangeNotifier {
   void dispose() {
     _saveDebounce?.cancel();
     unawaited(_save());
-    _audioPlayer.dispose();
+    unawaited(_audioPlayer.disposeQuietly());
     super.dispose();
   }
 }

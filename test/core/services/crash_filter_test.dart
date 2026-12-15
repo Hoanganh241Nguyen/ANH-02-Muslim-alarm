@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:h01_muslim_alarm/core/services/crash_filter.dart';
 
@@ -21,6 +22,40 @@ void main() {
         stack,
       ),
       isTrue,
+    );
+  });
+
+  test('a sound replaced while it loads is recoverable', () {
+    expect(
+      CrashFilter.isRecoverable(
+        PlatformException(code: 'abort', message: 'Loading interrupted'),
+        null,
+      ),
+      isTrue,
+    );
+    expect(
+      CrashFilter.isRecoverable(PlatformException(code: 'abort'), null),
+      isFalse,
+    );
+  });
+
+  test('an audio player released with its engine is recoverable', () {
+    String missing(String method, String channel) =>
+        'No implementation found for method $method on channel $channel';
+    const audio = 'com.ryanheise.just_audio.methods.1f2e';
+    expect(
+      CrashFilter.isRecoverable(
+        MissingPluginException(missing('dispose', audio)),
+        null,
+      ),
+      isTrue,
+    );
+    expect(
+      CrashFilter.isRecoverable(
+        MissingPluginException(missing('load', audio)),
+        null,
+      ),
+      isFalse,
     );
   });
 

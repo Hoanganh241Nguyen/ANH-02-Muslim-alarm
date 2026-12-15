@@ -23,6 +23,7 @@ import '../widgets/gift_wheel.dart';
 import '../widgets/wheel_prize_dialog.dart';
 import '../widgets/wheel_ticks.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// The rewarded ads of the wheel (replaceable in tests).
 class WheelAds {
@@ -333,112 +334,114 @@ class _GiftWheelPageState extends State<GiftWheelPage>
     } else {
       status = l10n.giftWheelDone;
     }
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppIcon(Icons.stars_rounded, color: accent),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      l10n.pointsBalance(_balance),
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.giftWheelOdds,
-                    onPressed: () => _Odds.show(context),
-                    icon: AppIcon(
-                      Icons.info_outline_rounded,
-                      size: 20,
-                      color: AppColors.darkSecondaryText,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 2),
-              Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    // Leaves the button on screen above the ad.
-                    maxWidth: (height - 188).clamp(180, 340),
-                  ),
-                  child: GiftWheel(turns: _turns),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  status,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.adaptiveText(context),
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  backgroundColor: accent,
-                  foregroundColor: AppColors.darkBackground,
-                  disabledBackgroundColor: accent.withValues(alpha: .35),
-                  disabledForegroundColor: AppColors.darkText,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                onPressed: _spinning || _waitingForAd
-                    ? null
-                    : canSpin
-                    ? _spin
-                    : offerAd
-                    ? _watchAd
-                    : null,
-                child: Row(
+    return ScrollFade(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (_waitingForAd)
-                      SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.darkText,
-                        ),
-                      )
-                    else if (offerAd)
-                      const AppIcon(Icons.play_circle_fill_rounded),
-                    if (offerAd || _waitingForAd) const SizedBox(width: 8),
+                    AppIcon(Icons.stars_rounded, color: accent),
+                    const SizedBox(width: 6),
                     Flexible(
                       child: Text(
-                        offerAd
-                            ? l10n.giftWheelWatchAd(GiftWheelService.adPoints)
-                            : l10n.giftWheelSpin,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 16,
+                        l10n.pointsBalance(_balance),
+                        style: TextStyle(
+                          color: accent,
+                          fontSize: 17,
                           fontWeight: FontWeight.w900,
                         ),
                       ),
                     ),
+                    IconButton(
+                      tooltip: l10n.giftWheelOdds,
+                      onPressed: () => _Odds.show(context),
+                      icon: AppIcon(
+                        Icons.info_outline_rounded,
+                        size: 20,
+                        color: AppColors.darkSecondaryText,
+                      ),
+                    ),
                   ],
                 ),
-              ),
-            ],
+                const SizedBox(height: 2),
+                Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      // Leaves the button on screen above the ad.
+                      maxWidth: (height - 188).clamp(180, 340),
+                    ),
+                    child: GiftWheel(turns: _turns),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    status,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.adaptiveText(context),
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    backgroundColor: accent,
+                    foregroundColor: AppColors.darkBackground,
+                    disabledBackgroundColor: accent.withValues(alpha: .35),
+                    disabledForegroundColor: AppColors.darkText,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  onPressed: _spinning || _waitingForAd
+                      ? null
+                      : canSpin
+                      ? _spin
+                      : offerAd
+                      ? _watchAd
+                      : null,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (_waitingForAd)
+                        SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.darkText,
+                          ),
+                        )
+                      else if (offerAd)
+                        const AppIcon(Icons.play_circle_fill_rounded),
+                      if (offerAd || _waitingForAd) const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          offerAd
+                              ? l10n.giftWheelWatchAd(GiftWheelService.adPoints)
+                              : l10n.giftWheelSpin,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

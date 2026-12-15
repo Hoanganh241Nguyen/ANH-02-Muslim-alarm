@@ -26,7 +26,13 @@ class BaseBannerAd extends StatefulWidget {
     this.loadTimeout = const Duration(seconds: 15),
     this.onLoaded,
     this.onUnavailable,
+    this.refreshEvery,
   });
+
+  /// How long a banner stays before the next one slides in. Google recommends
+  /// a minute or more: its tests found that refreshing faster hurts the fill
+  /// rate (docs/ads_plan.md, 2026-12-14).
+  static const Duration refreshInterval = Duration(seconds: 60);
 
   final ScreenAds type;
   final CollapsibleDirection? collapsibleDirection;
@@ -40,6 +46,13 @@ class BaseBannerAd extends StatefulWidget {
   /// request that never answers does not leave a placeholder forever. When
   /// null the shimmer stays until the request finishes.
   final Duration? loadTimeout;
+
+  /// Slides a new banner in this often while the slot is in view; null leaves
+  /// it to the ad unit's own automatic refresh. With both on, whichever comes
+  /// first restarts the wait, so the two never add up. The slot then also
+  /// looks after itself when the user comes back to its page: no new key, no
+  /// request for a banner shown less than this long ago.
+  final Duration? refreshEvery;
 
   /// Called once the banner is on screen.
   final VoidCallback? onLoaded;
@@ -56,6 +69,8 @@ class _BaseBannerAdState extends State<BaseBannerAd>
   /// Shown the moment it loads (it used to wait out 2 s of shimmer); this
   /// only avoids a one-frame shimmer flash.
   static const _minimumShimmerDuration = Duration(milliseconds: 150);
+
+  static const _slideDuration = Duration(milliseconds: 350);
 
   BannerAd? _bannerAd;
   Timer? _minimumShimmerTimer;
@@ -100,7 +115,11 @@ class _BaseBannerAdState extends State<BaseBannerAd>
   }
 
   void _refreshIfDrawnCovered() {
-    if (!mounted || !_shownWhileCovered || _covered) return;
+    if (!mounted || _covered) return;
+    if (!_shownWhileCovered) {
+      if (!_hideAdSlot) unawaited(_refreshIfDue());
+      return;
+    }
     _shownWhileCovered = false;
     debugPrint('[Ads] Banner reloaded after cover: ${widget.type.name}');
     _disposeBanner();
@@ -166,6 +185,7 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       } else {
         _hideAdSlot = true;
       }
+      _armRefresh();
       _notifyUnavailable();
       return;
     }
@@ -185,6 +205,7 @@ class _BaseBannerAdState extends State<BaseBannerAd>
         _hideAdSlot = false;
       });
       _markIfCovered();
+      _armRefresh();
       _notifyLoaded();
       return;
     }
@@ -223,30 +244,59 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       'unit=$adUnitId, size=${size.width}x${size.height}',
     );
 
+    await _request(
+      size,
+      onLoaded: (ad) => _onAdLoaded(ad, token),
+      onFailed: () => _onAdFailed(token),
+    );
+  }
+
+  /// Sends one banner request; exactly one of the callbacks answers it.
+  ///
+  /// AdMob's automatic refresh (a setting of the ad unit) reports on the same
+  /// ad again, long after: "loaded" for the new creative it already shows, or
+  /// "failed" when it found none and keeps the old one. Both used to dispose
+  /// the banner on screen.
+  Future<void> _request(
+    AdSize size, {
+    required void Function(BannerAd ad) onLoaded,
+    required VoidCallback onFailed,
+  }) async {
     final extras = widget.collapsibleDirection == null
         ? null
         : {'collapsible': widget.collapsibleDirection!.name};
+    var answered = false;
 
     final ad = BannerAd(
       size: size,
-      adUnitId: adUnitId,
+      adUnitId: widget.type.bannerAdUnitId,
       request: AdRequest(extras: extras),
       listener: BannerAdListener(
-        onAdLoaded: (ad) => _onAdLoaded(ad as BannerAd, token),
+        onAdLoaded: (ad) {
+          if (answered) {
+            debugPrint('[Ads] Banner refreshed by AdMob: ${widget.type.name}');
+            // Its clock is the one that counts then, not ours.
+            if (identical(ad, _bannerAd)) _armRefresh();
+            return;
+          }
+          answered = true;
+          onLoaded(ad as BannerAd);
+        },
         onAdFailedToLoad: (ad, error) {
-          ad.dispose();
           AdEvents.loadFailed(
             format: 'banner',
             placement: 'banner_${widget.type.name}',
             error: error,
           );
-          if (token != _loadToken) return;
           debugPrint(
             '[Ads] Banner failed: type=${widget.type.name}, '
-            'unit=$adUnitId, code=${error.code}, '
+            'unit=${widget.type.bannerAdUnitId}, code=${error.code}, '
             'domain=${error.domain}, message=${error.message}',
           );
-          _onAdFailed(token);
+          if (answered) return;
+          answered = true;
+          ad.dispose();
+          onFailed();
         },
         onAdClicked: (_) {
           AdEvents.tapped(
@@ -266,9 +316,107 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       await ad.load();
     } catch (e) {
       debugPrint('[Ads] Banner load threw: type=${widget.type.name}, $e');
+      if (answered) return;
+      answered = true;
       ad.dispose();
-      if (mounted && token == _loadToken) _onAdFailed(token);
+      onFailed();
     }
+  }
+
+  // ---------------------------------------------------------------- refresh
+
+  Timer? _refreshTimer;
+  bool _refreshDue = false;
+  bool _refreshing = false;
+
+  /// The banner sliding out, disposed once it is gone.
+  BannerAd? _outgoing;
+  Timer? _outgoingTimer;
+
+  /// Whether the page with this banner is the one on top.
+  bool _onTop = true;
+
+  /// The next banner is due [BaseBannerAd.refreshEvery] from now.
+  void _armRefresh() {
+    _refreshTimer?.cancel();
+    _refreshDue = false;
+    final every = widget.refreshEvery;
+    if (every == null) return;
+    _refreshTimer = Timer(every, () {
+      _refreshDue = true;
+      // A slot left empty fills only on the next return to the page: one
+      // appearing under the user's finger would shift the content.
+      if (!_hideAdSlot) _refreshIfDue();
+    });
+  }
+
+  /// Asks for the next banner when it is due and this one can be seen: no
+  /// request under another page, behind a full screen ad or in the
+  /// background. The current banner stays until the next one has loaded, and
+  /// for another round when none came.
+  Future<void> _refreshIfDue() async {
+    if (!_refreshDue || _refreshing || _isLoading) return;
+    if (!mounted || !_onTop || _covered) return;
+    if (!AdsService.instance.enabled ||
+        !OfflineGate.instance.online.value ||
+        !sl<RemoteConfigService>().isBannerAdEnabled(widget.type)) {
+      _armRefresh();
+      return;
+    }
+    _refreshDue = false;
+    _refreshing = true;
+    final token = _loadToken;
+    final size = widget.useAdaptiveSize
+        ? await adaptiveBannerSize(large: widget.type.usesLargeBanner)
+        : AdSize.banner;
+    if (!mounted || token != _loadToken) return;
+    debugPrint('[Ads] Refreshing banner: ${widget.type.name}');
+    await _request(
+      size,
+      onLoaded: (ad) {
+        if (!mounted || token != _loadToken) {
+          ad.dispose();
+          return;
+        }
+        _refreshing = false;
+        _retire(_bannerAd);
+        setState(() {
+          _bannerAd = ad;
+          _canShowAd = true;
+          _hideAdSlot = false;
+        });
+        _markIfCovered();
+        _armRefresh();
+      },
+      onFailed: () {
+        if (!mounted || token != _loadToken) return;
+        _refreshing = false;
+        _armRefresh();
+      },
+    );
+  }
+
+  void _retire(BannerAd? ad) {
+    _outgoingTimer?.cancel();
+    _outgoing?.dispose();
+    _outgoing = ad;
+    if (ad == null) return;
+    _outgoingTimer = Timer(_slideDuration * 2, () {
+      if (!mounted) return;
+      setState(() {
+        _outgoing?.dispose();
+        _outgoing = null;
+      });
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final onTop = ModalRoute.isCurrentOf(context) ?? true;
+    final returned = onTop && !_onTop;
+    _onTop = onTop;
+    if (returned) unawaited(_refreshIfDue());
   }
 
   void _onAdLoaded(BannerAd ad, int token) {
@@ -278,12 +426,13 @@ class _BaseBannerAdState extends State<BaseBannerAd>
     }
     debugPrint('[Ads] Banner loaded: ${widget.type.name}');
     setState(() {
-      _bannerAd?.dispose();
+      if (!identical(_bannerAd, ad)) _bannerAd?.dispose();
       _bannerAd = ad;
       _isLoading = false;
       // Past the minimum shimmer already: show it right away.
       if (_minimumShimmerTimer?.isActive != true) _canShowAd = true;
     });
+    _armRefresh();
     _markIfCovered();
     if (_canShowAd) _notifyLoaded();
   }
@@ -318,11 +467,31 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       child: SizedBox(
         width: double.infinity,
         height: ad.size.height.toDouble(),
-        child: Center(
-          child: SizedBox(
-            width: ad.size.width.toDouble(),
-            height: ad.size.height.toDouble(),
-            child: AdWidget(ad: ad),
+        // The next banner pushes this one out to the left, like a slide. No
+        // taps on either meanwhile, so none lands on the wrong ad.
+        child: IgnorePointer(
+          ignoring: _outgoing != null,
+          child: ClipRect(
+            child: AnimatedSwitcher(
+              duration: _slideDuration,
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) => SlideTransition(
+                position: Tween<Offset>(
+                  begin: Offset(child.key == ValueKey(ad) ? 1 : -1, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+              child: Center(
+                key: ValueKey(ad),
+                child: SizedBox(
+                  width: ad.size.width.toDouble(),
+                  height: ad.size.height.toDouble(),
+                  child: AdWidget(ad: ad),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -332,6 +501,10 @@ class _BaseBannerAdState extends State<BaseBannerAd>
   void _disposeBanner() {
     _minimumShimmerTimer?.cancel();
     _loadTimeoutTimer?.cancel();
+    _refreshTimer?.cancel();
+    _refreshDue = false;
+    _refreshing = false;
+    _retire(null);
     _bannerAd?.dispose();
     _bannerAd = null;
     _canShowAd = false;
@@ -377,6 +550,7 @@ class _BaseBannerAdState extends State<BaseBannerAd>
       _hideAdSlot = true;
       _isLoading = false;
     });
+    _armRefresh();
     _notifyUnavailable();
   }
 

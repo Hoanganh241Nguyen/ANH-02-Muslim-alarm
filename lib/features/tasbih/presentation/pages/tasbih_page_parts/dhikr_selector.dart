@@ -101,19 +101,21 @@ class _DhikrSelector extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Flexible(
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: provider.dhikrContents(context).length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) {
-                      final item = provider.dhikrContents(context)[index];
-                      return _DhikrInfoCard(
-                        content: item,
-                        selected: item.value == provider.currentDhikr,
-                        compact: true,
-                        onTap: () => Navigator.pop(context, item.value),
-                      );
-                    },
+                  child: ScrollFade(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: provider.dhikrContents(context).length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final item = provider.dhikrContents(context)[index];
+                        return _DhikrInfoCard(
+                          content: item,
+                          selected: item.value == provider.currentDhikr,
+                          compact: true,
+                          onTap: () => Navigator.pop(context, item.value),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ],

@@ -21,6 +21,13 @@ import '../offline/offline_gate.dart';
 /// does not count impressions on ads shown more than an hour after loading.
 const _maxAge = Duration(minutes: 55);
 
+/// Whether asking again at once is pointless: Google had no ad to give (3, or
+/// 9 from mediation) or refuses the request (1). Every such retry is one more
+/// unmatched request, and Google advises against loading from a failed load;
+/// the next opportunity asks again. Other errors (0 internal, 2 network) are
+/// often one bad answer.
+bool adRetryIsPointless(int errorCode) => const {1, 3, 9}.contains(errorCode);
+
 /// An ad requested ahead of the screen that shows it. [result] completes
 /// with the loaded ad, or null when the request failed.
 class PreloadedAd<T extends Ad> {
@@ -29,6 +36,9 @@ class PreloadedAd<T extends Ad> {
   final Completer<T?> _completer = Completer<T?>();
   DateTime? _loadedAt;
   T? _ad;
+
+  /// Error code of the failed load; null when it loaded, or threw.
+  int? errorCode;
 
   /// Forwarded from the ad's own listener to whichever widget took it.
   VoidCallback? onClicked;
@@ -44,7 +54,8 @@ class PreloadedAd<T extends Ad> {
 
   void _complete(T? ad) {
     if (_completer.isCompleted) {
-      ad?.dispose();
+      // AdMob's automatic refresh reports the same banner as loaded again.
+      if (!identical(ad, _ad)) ad?.dispose();
       return;
     }
     _ad = ad;
@@ -132,16 +143,16 @@ class AdPreloader {
   /// Whether a native preloaded for [a] can be shown by [b]: same pool
   /// (ScreenAds.nativePool), i.e. same template and options.
   ///
-  /// Home's spare is kept for Home: it is loaded when the user leaves Home
-  /// so the native is there the moment they come back, and the page they
-  /// opened (Qibla, Tasbih... same pool) used to take it, leaving Home with
-  /// a shimmer. Home may still take the others' spares.
+  /// The collapsible natives (Home, Qibla, Quran...) keep one spare between
+  /// them (2026-12-14). Home used to have its own besides the shared one, and
+  /// each page one more when another opened over it: up to three loaded, one
+  /// shown. Whoever opens next takes it, and the next one is requested
+  /// [afterScreenOpens] later, so it is there for the way back too.
   @visibleForTesting
   static bool sharesAdForTest(ScreenAds a, ScreenAds b) => _sharesAd(a, b);
 
   static bool _sharesAd(ScreenAds a, ScreenAds b) {
     if (a == b) return true;
-    if (a == ScreenAds.home) return false;
     return a.nativePool != null && a.nativePool == b.nativePool;
   }
 
@@ -304,15 +315,53 @@ class AdPreloader {
   /// (Quran, surah, 99 names, Azkar, More, Qibla, Tasbih...) opens next, so
   /// it shows with the screen instead of after a few seconds of shimmer.
   ///
-  /// Called once Home's native has settled and each time such a screen's
+  /// Called once the user starts using Home (not for a glance at the prayer
+  /// times, see MainPage), as they leave it, and each time such a screen's
   /// native shows. All these screens share it, so at most one is left unseen
-  /// when the session ends: not tied to habits like the others.
-  void keepPinnedSpare() {
+  /// when the session ends.
+  ///
+  /// [prefer]: whose unit to request it with, when that one is on.
+  void keepPinnedSpare({ScreenAds? prefer}) {
     if (!_adsOn || !OfflineGate.instance.online.value) return;
     if (_hasSpare(ScreenAds.pray)) return;
-    final type = pinnedSpareType(sl<RemoteConfigService>().isNativeAdEnabled);
+    final isOn = sl<RemoteConfigService>().isNativeAdEnabled;
+    final type =
+        prefer != null && prefer.nativeAdUnitId.isNotEmpty && isOn(prefer)
+        ? prefer
+        : pinnedSpareType(isOn);
     if (type != null) _enqueue(type, native: true);
   }
+
+  /// The screens with a collapsible native, by the names their visits are
+  /// counted under.
+  static const _pinnedScreens = [
+    'quran_page',
+    'names_of_allah',
+    'azkar',
+    'qibla_page',
+    'tasbih_page',
+    'prayer_tracker',
+    'prayer_guide',
+    'gift_wheel',
+  ];
+
+  /// This user opens such a screen on most launches: the spare may load
+  /// without waiting for a sign that they will.
+  Future<bool> usuallyOpensTools() async {
+    final analytics = AnalyticsService();
+    await analytics.init();
+    return isToolHabit(
+      launches: analytics.counter('screen:home_page_widget'),
+      visits: _pinnedScreens.fold(
+        0,
+        (sum, screen) => sum + analytics.counter('screen:$screen'),
+      ),
+    );
+  }
+
+  @visibleForTesting
+  static bool isToolHabit({required int launches, required int visits}) =>
+      launches >= _learnOpens && visits >= launches;
 
   /// The placement whose unit the shared spare is requested with: the first
   /// one Remote Config leaves on.
@@ -338,18 +387,13 @@ class AdPreloader {
     unawaited(Future.delayed(_sessionDelay, startSession));
 
     final box = await Hive.openBox('onboarding_box');
-    // Same rule as SplashPage: the full screen native follows the splash from
-    // launch `nativeFullscreenMinOpenCount` on (the splash counts this launch
-    // once it finishes), and never before onboarding is done.
+    // The splash counts this launch once it finishes.
     final openCount = (box.get('app_open_count', defaultValue: 0) as int) + 1;
-    // Also only while AdPolicy still allows one this session (daily cap
-    // `nativeFullscreenMaxPerDay`, global full screen cap, free hours,
-    // permissions...): it used to load on every launch once the open count
-    // was reached, and was thrown away whenever the splash could not show it.
+    // Same rule as SplashPage, so none loads only to be thrown away.
     if (OnboardingGate.isCompleted(box) &&
-        openCount >= RemoteConfigService.nativeFullscreenMinOpenCount &&
-        AdsService.instance.interstitialSplashEnabled &&
-        AdPolicy.instance.mayShowThisSession(FullscreenAd.interSplash)) {
+        AdPolicy.nativeFollowsSplash(openCount) &&
+        AdsService.instance.nativeAfterSplashEnabled &&
+        sl<RemoteConfigService>().splashAdFormat != 'app_open') {
       unawaited(preloadNative(ScreenAds.nativeFullscreen));
     }
     // After the splash: a full screen native on the very first launch (over
@@ -363,10 +407,13 @@ class AdPreloader {
     }
 
     // Main opens with its native overlay (HomeNativeOverlay): loaded from
-    // the splash on, also on the first run (ready when onboarding ends).
+    // the splash on. On the first run it loads at the last onboarding step
+    // (OnboardingPage): many leave before, and it was never shown to them.
     // Home's banner is not preloaded: it only shows once that native is
     // closed, which may never happen in a short session; it loads then.
-    unawaited(preloadNative(ScreenAds.home));
+    if (OnboardingGate.isCompleted(box)) {
+      unawaited(preloadNative(ScreenAds.home));
+    }
     // First run: only the language step's natives. Each later step's native
     // loads one step ahead (OnboardingPage), so users who leave early do
     // not leave 3 loaded, never seen natives behind.
@@ -411,6 +458,23 @@ class AdPreloader {
     return type;
   }
 
+  /// Whether the full screen native after the splash is ready, waiting up to
+  /// [wait] for the one loading since launch. One that is still not there is
+  /// dropped, never shown late over Home.
+  Future<bool> splashNativeReady(Duration wait) async {
+    const type = ScreenAds.nativeFullscreen;
+    final pending = _natives[type];
+    if (pending == null) return false;
+    if (pending.readyAd != null) return true;
+    if (wait > Duration.zero) {
+      final ad = await pending.result.timeout(wait, onTimeout: () => null);
+      if (ad != null) return true;
+    }
+    if (identical(_natives[type], pending)) _natives.remove(type);
+    pending._dispose();
+    return false;
+  }
+
   /// The user just tapped through to a page that shows [native] and/or
   /// [banner]: start their requests now, before any loading the page does
   /// first. A spare already ready (or a request in flight) is kept, and the
@@ -431,6 +495,8 @@ class AdPreloader {
     // when the screen asks again (Home asks each time the user leaves it;
     // keeping the failure left Home without its native for the session).
     if (existing != null && !existing._isExpired && !existing._failed) return;
+    // Another placement's spare will do: never two in stock for one pool.
+    if (_hasSpare(type)) return;
     existing?._dispose();
 
     final adUnitId = type.nativeAdUnitId;
@@ -457,6 +523,7 @@ class AdPreloader {
             '[Ads] Preload native failed: type=${type.name}, '
             'code=${error.code}, message=${error.message}',
           );
+          pending.errorCode = error.code;
           pending._complete(null);
           // A one-off placement keeps the failure, so its widget takes it and
           // shows nothing instead of sending a second request (the language
@@ -512,6 +579,8 @@ class AdPreloader {
           pending._complete(ad as BannerAd);
         },
         onAdFailedToLoad: (ad, error) {
+          // An automatic refresh without an ad: the banner stays.
+          if (pending.readyAd != null) return;
           ad.dispose();
           debugPrint(
             '[Ads] Preload banner failed: type=${type.name}, '
@@ -550,17 +619,16 @@ class AdPreloader {
   ///
   /// With none of its own, a loaded one preloaded for a placement that shows
   /// the same ad ([_sharesAd]) is taken instead, or one still loading, which
-  /// comes sooner than a new request (not for Home: it loads its own ahead).
+  /// comes sooner than a new request.
   PreloadedAd<NativeAd>? takeNative(ScreenAds type) {
     var key = type;
-    if (!_natives.containsKey(type)) {
+    if (_natives[type]?._failed ?? true) {
       final shared = _natives.entries
           .where(
             (e) =>
                 _sharesAd(e.key, type) &&
                 !e.value._failed &&
-                !e.value._isExpired &&
-                (e.value.readyAd != null || type != ScreenAds.home),
+                !e.value._isExpired,
           )
           .toList();
       final entry =
@@ -715,13 +783,33 @@ Map<String, Object> nativeCtaColors(AppSkin skin) {
 }
 
 /// The size BaseBannerAd uses for adaptive banners; pass
-/// [ScreenAds.usesLargeBanner] as [large]. The small variant is the standard
-/// 320x50 banner (the plain anchored adaptive size is deprecated).
+/// [ScreenAds.usesLargeBanner] as [large]. The small variant is the anchored
+/// adaptive banner: as wide as the screen and about 60dp tall on a phone, so
+/// more and larger creatives compete for it than for the fixed 320x50. With
+/// `banner_adaptive_on_off` off, or when the SDK gives no size, it is 320x50.
 Future<AdSize> adaptiveBannerSize({required bool large}) async {
-  if (!large) return AdSize.banner;
+  if (!large && !sl<RemoteConfigService>().bannerAdaptiveOn) {
+    return AdSize.banner;
+  }
   final width = MediaQueryData.fromView(
     WidgetsBinding.instance.platformDispatcher.views.first,
   ).size.width.truncate();
-  return await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width) ??
-      AdSize.banner;
+  // The same width always gets the same height: asked once.
+  final known = _bannerSizes[(large, width)];
+  if (known != null) return known;
+  AdSize? size;
+  try {
+    size = large
+        ? await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width)
+        // Deprecated for the large one, which is twice as tall (123dp on a
+        // Pixel 4a) and takes too much of the page; still supported.
+        // ignore: deprecated_member_use
+        : await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width);
+  } catch (e) {
+    debugPrint('[Ads] No adaptive banner size: $e');
+  }
+  if (size == null || size.height <= 0) return AdSize.banner;
+  return _bannerSizes[(large, width)] = size;
 }
+
+final Map<(bool, int), AdSize> _bannerSizes = {};

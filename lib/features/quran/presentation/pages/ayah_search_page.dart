@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:isolate';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +15,7 @@ import '../provider/quran_provider.dart';
 import 'surah_detail_page.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// Folds Arabic so a query typed without harakat still matches: strips
 /// diacritics and tatweel, and merges alef/ya/ta-marbuta variants.
@@ -105,7 +106,10 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
   void initState() {
     super.initState();
     AnalyticsService().trackScreenView('ayah_search', source: 'quran');
-    _prepare();
+    // After the first frame: it reads the app's language from the context.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _prepare();
+    });
   }
 
   Future<void> _prepare() async {
@@ -123,7 +127,9 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
       [for (final a in _ayahs) a.translation],
       [for (final a in _ayahs) _localTranslation(a) ?? ''],
     ];
-    final index = await Isolate.run(() => _Index.build(raw));
+    // Not a closure: one made here would also carry this page to the other
+    // isolate, which fails ("object is unsendable") and left search dead.
+    final index = await compute(_Index.build, raw);
     if (!mounted) return;
     setState(() => _index = index);
     _run(_controller.text);
@@ -218,24 +224,26 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(
-        child: GridView.count(
-          crossAxisCount: 6,
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          children: [
-            ActionChip(
-              label: Text(l10n.ayahSearchAll),
-              onPressed: () => Navigator.pop(context, 0),
-            ),
-            for (var j = 1; j <= 30; j++)
-              ChoiceChip(
-                label: Text('$j'),
-                selected: _juz == j,
-                onSelected: (_) => Navigator.pop(context, j),
+        child: ScrollFade(
+          child: GridView.count(
+            crossAxisCount: 6,
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            children: [
+              ActionChip(
+                label: Text(l10n.ayahSearchAll),
+                onPressed: () => Navigator.pop(context, 0),
               ),
-          ],
+              for (var j = 1; j <= 30; j++)
+                ChoiceChip(
+                  label: Text('$j'),
+                  selected: _juz == j,
+                  onSelected: (_) => Navigator.pop(context, j),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -318,14 +326,16 @@ class _AyahSearchPageState extends State<AyahSearchPage> {
                             ),
                           ),
                         )
-                      : ListView.separated(
-                          keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                          itemCount: _hits.length.clamp(0, _maxShown),
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: 10),
-                          itemBuilder: (context, i) => _tile(_hits[i]),
+                      : ScrollFade(
+                          child: ListView.separated(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                            itemCount: _hits.length.clamp(0, _maxShown),
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 10),
+                            itemBuilder: (context, i) => _tile(_hits[i]),
+                          ),
                         ),
                 ),
               ],

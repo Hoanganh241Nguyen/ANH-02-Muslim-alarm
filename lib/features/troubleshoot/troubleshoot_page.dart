@@ -15,6 +15,7 @@ import '../../core/widgets/tool_page.dart';
 import '../../language/generated/app_localizations.dart';
 import '../home/domain/entities/prayer_time.dart';
 import '../home/presentation/providers/prayer_time_provider.dart';
+import '../../core/widgets/scroll_fade.dart';
 
 /// Why the adhan may come late or not at all on this phone, each with a
 /// button that fixes it. See docs/prayer_alert.md.
@@ -100,22 +101,24 @@ class _TroubleshootPageState extends State<TroubleshootPage> {
                 ),
                 Expanded(
                   child: AlarmHealthBuilder(
-                    builder: (context, issues) => ListView(
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        8,
-                        20,
-                        24 + MediaQuery.paddingOf(context).bottom,
+                    builder: (context, issues) => ScrollFade(
+                      child: ListView(
+                        padding: EdgeInsets.fromLTRB(
+                          20,
+                          8,
+                          20,
+                          24 + MediaQuery.paddingOf(context).bottom,
+                        ),
+                        children: [
+                          _Summary(issues: issues.length),
+                          for (final check in issues)
+                            _IssueCard(check: check, onFix: () => _fix(check)),
+                          _Passed([
+                            for (final check in AlarmHealth.checks)
+                              if (!issues.contains(check)) check,
+                          ]),
+                        ],
                       ),
-                      children: [
-                        _Summary(issues: issues.length),
-                        for (final check in issues)
-                          _IssueCard(check: check, onFix: () => _fix(check)),
-                        _Passed([
-                          for (final check in AlarmHealth.checks)
-                            if (!issues.contains(check)) check,
-                        ]),
-                      ],
                     ),
                   ),
                 ),

@@ -18,6 +18,7 @@ import '../widgets/tilt_glare.dart';
 import '../../../skins/presentation/pages/skin_page.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 part 'qibla_page_parts/qibla_painters.dart';
 part 'qibla_page_parts/qibla_compass.dart';
@@ -201,32 +202,35 @@ class _QiblaPageState extends State<QiblaPage> {
                       Expanded(
                         child: _showMap
                             ? _buildMapView(provider)
-                            : SingleChildScrollView(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                ),
-                                child: Column(
-                                  children: [
-                                    const SizedBox(height: 10),
-                                    _buildStatusTag(
-                                      isAligned,
-                                      isCalibrating: provider.direction == null,
-                                    ),
-                                    const SizedBox(height: 24),
-                                    _buildDirectionText(
-                                      heading,
-                                      provider.distanceToMecca,
-                                    ),
-                                    const SizedBox(height: 30),
-                                    _buildCompass(
-                                      _currentHeading,
-                                      _currentQiblaRel,
-                                      isAligned,
-                                    ),
-                                    const SizedBox(height: 40),
-                                    _buildInfoBox(),
-                                    const SizedBox(height: 20),
-                                  ],
+                            : ScrollFade(
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 24,
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      const SizedBox(height: 10),
+                                      _buildStatusTag(
+                                        isAligned,
+                                        isCalibrating:
+                                            provider.direction == null,
+                                      ),
+                                      const SizedBox(height: 24),
+                                      _buildDirectionText(
+                                        heading,
+                                        provider.distanceToMecca,
+                                      ),
+                                      const SizedBox(height: 30),
+                                      _buildCompass(
+                                        _currentHeading,
+                                        _currentQiblaRel,
+                                        isAligned,
+                                      ),
+                                      const SizedBox(height: 40),
+                                      _buildInfoBox(),
+                                      const SizedBox(height: 20),
+                                    ],
+                                  ),
                                 ),
                               ),
                       ),

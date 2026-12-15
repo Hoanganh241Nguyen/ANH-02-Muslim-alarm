@@ -16,6 +16,7 @@ import '../../../skins/presentation/pages/skin_page.dart';
 import '../widgets/purchase_result_dialog.dart';
 import '../../../../core/services/premium_service.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 class ShopPage extends StatefulWidget {
   const ShopPage({super.key, this.initialProductId});
@@ -307,65 +308,71 @@ class _ShopPageState extends State<ShopPage> {
                 // with huge text) does the content scroll.
                 Expanded(
                   child: LayoutBuilder(
-                    builder: (context, box) => SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: box.maxHeight),
-                        child: IntrinsicHeight(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _Hero(
-                                title: l10n.paywallTitle,
-                                subtitle: l10n.paywallSubtitle,
-                              ),
-                              const Spacer(),
-                              const SizedBox(height: 12),
-                              _BenefitsCard(
-                                items: [
-                                  (
-                                    AppIcons.headphones,
-                                    l10n.paywallBenefitOfflineAudio,
-                                  ),
-                                  (AppIcons.block, l10n.paywallBenefitNoAds),
-                                  (
-                                    Icons.record_voice_over_rounded,
-                                    l10n.paywallBenefitReciters,
-                                  ),
-                                  (AppIcons.menuBook, l10n.paywallBenefitFocus),
-                                  (AppIcons.palette, l10n.iapUnlockSkins),
-                                  (
-                                    AppIcons.favorite,
-                                    l10n.paywallBenefitSupport,
-                                  ),
-                                ],
-                              ),
-                              const Spacer(),
-                              const SizedBox(height: 14),
-                              if (_isLoading)
-                                Padding(
-                                  padding: const EdgeInsets.all(24),
-                                  child: Center(
-                                    child: CircularProgressIndicator(
-                                      color: accent,
+                    builder: (context, box) => ScrollFade(
+                      bottom: true,
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: box.maxHeight),
+                          child: IntrinsicHeight(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _Hero(
+                                  title: l10n.paywallTitle,
+                                  subtitle: l10n.paywallSubtitle,
+                                ),
+                                const Spacer(),
+                                const SizedBox(height: 12),
+                                _BenefitsCard(
+                                  items: [
+                                    (
+                                      AppIcons.headphones,
+                                      l10n.paywallBenefitOfflineAudio,
                                     ),
-                                  ),
-                                )
-                              else
-                                for (final plan in plans) ...[
-                                  _PlanTile(
-                                    plan: plan,
-                                    selected: plan.id == selected.id,
-                                    bestValueLabel: l10n.bestValue,
-                                    lifetimeLabel: l10n.paywallLifetime,
-                                    showSelector: plans.length > 1,
-                                    onTap: () =>
-                                        setState(() => _selectedId = plan.id),
-                                  ),
-                                  const SizedBox(height: 12),
-                                ],
-                              const SizedBox(height: 8),
-                            ],
+                                    (AppIcons.block, l10n.paywallBenefitNoAds),
+                                    (
+                                      Icons.record_voice_over_rounded,
+                                      l10n.paywallBenefitReciters,
+                                    ),
+                                    (
+                                      AppIcons.menuBook,
+                                      l10n.paywallBenefitFocus,
+                                    ),
+                                    (AppIcons.palette, l10n.iapUnlockSkins),
+                                    (
+                                      AppIcons.favorite,
+                                      l10n.paywallBenefitSupport,
+                                    ),
+                                  ],
+                                ),
+                                const Spacer(),
+                                const SizedBox(height: 14),
+                                if (_isLoading)
+                                  Padding(
+                                    padding: const EdgeInsets.all(24),
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color: accent,
+                                      ),
+                                    ),
+                                  )
+                                else
+                                  for (final plan in plans) ...[
+                                    _PlanTile(
+                                      plan: plan,
+                                      selected: plan.id == selected.id,
+                                      bestValueLabel: l10n.bestValue,
+                                      lifetimeLabel: l10n.paywallLifetime,
+                                      showSelector: plans.length > 1,
+                                      onTap: () =>
+                                          setState(() => _selectedId = plan.id),
+                                    ),
+                                    const SizedBox(height: 12),
+                                  ],
+                                const SizedBox(height: 8),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -510,7 +517,7 @@ class _ShopPageState extends State<ShopPage> {
   String _getPrice(String id, String fallback) =>
       _iapService.product(id)?.price ?? fallback;
 
-  void _handlePurchase(String id) {
+  Future<void> _handlePurchase(String id) async {
     AnalyticsService().trackButtonTap('shop', 'buy_$id');
     _lastTriedId = id;
     // The free trial offer when Play gives this user one, else the plan.
@@ -519,7 +526,8 @@ class _ShopPageState extends State<ShopPage> {
       _showFailure(AppLocalizations.of(context).productUnavailableFriendly);
       return;
     }
-    _iapService.buyProduct(product);
+    if (await _iapService.buyProduct(product) || !mounted) return;
+    _showFailure(AppLocalizations.of(context).productUnavailableFriendly);
   }
 }
 

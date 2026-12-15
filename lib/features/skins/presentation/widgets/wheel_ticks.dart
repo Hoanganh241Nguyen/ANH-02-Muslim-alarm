@@ -7,6 +7,8 @@ import 'package:flutter/animation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../../core/services/audio_player_dispose.dart';
+
 /// When each edge between two of [slices] passes the pointer, in seconds from
 /// the start of a spin that goes [from] -> [to] turns along [curve].
 List<double> wheelTickTimes({
@@ -119,5 +121,5 @@ class WheelTicks {
 
   void play() => unawaited(_player.play().catchError((_) {}));
 
-  void dispose() => unawaited(_player.dispose().catchError((_) {}));
+  void dispose() => unawaited(_player.disposeQuietly());
 }

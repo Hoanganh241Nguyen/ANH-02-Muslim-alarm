@@ -10,6 +10,7 @@ import '../../../../core/offline/offline_gate.dart';
 import '../../../../core/offline/offline_guard.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/base_app_bar.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// Islamic Gallery: greeting cards by occasion, in a 3-column grid with a
 /// tab per category ("All" first).
@@ -225,33 +226,35 @@ class _GalleryGridState extends State<_GalleryGrid>
         } else {
           body = NotificationListener<ScrollNotification>(
             onNotification: _onScroll,
-            child: CustomScrollView(
-              key: PageStorageKey('grid_${feed.categoryId ?? 'all'}'),
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  sliver: SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 8,
-                          crossAxisSpacing: 8,
-                        ),
-                    itemCount: feed.items.length,
-                    itemBuilder: (context, i) => GalleryThumb(
-                      card: feed.items[i],
-                      onTap: () => _open(i),
+            child: ScrollFade(
+              child: CustomScrollView(
+                key: PageStorageKey('grid_${feed.categoryId ?? 'all'}'),
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                    sliver: SliverGrid.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            mainAxisSpacing: 8,
+                            crossAxisSpacing: 8,
+                          ),
+                      itemCount: feed.items.length,
+                      itemBuilder: (context, i) => GalleryThumb(
+                        card: feed.items[i],
+                        onTap: () => _open(i),
+                      ),
                     ),
                   ),
-                ),
-                SliverToBoxAdapter(child: _footer(l10n)),
-                SliverPadding(
-                  padding: EdgeInsets.only(
-                    bottom: MediaQuery.paddingOf(context).bottom,
+                  SliverToBoxAdapter(child: _footer(l10n)),
+                  SliverPadding(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.paddingOf(context).bottom,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         }

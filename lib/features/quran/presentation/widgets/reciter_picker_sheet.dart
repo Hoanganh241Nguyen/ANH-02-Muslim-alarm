@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/services/audio_player_dispose.dart';
 import '../../../../core/ads/ad_unit_ids.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_colors.dart';
@@ -19,6 +20,7 @@ import '../../data/reciters.dart';
 import '../../../shop/presentation/pages/shop_page.dart';
 import '../provider/quran_provider.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 /// Pick the Quran reciter. Every row can play a short sample for free; the
 /// free reciters (Alafasy) recite for everyone, the others after a rewarded
@@ -70,7 +72,7 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
   @override
   void dispose() {
     _sub?.cancel();
-    _preview.dispose();
+    unawaited(_preview.disposeQuietly());
     super.dispose();
   }
 
@@ -297,27 +299,29 @@ class _ReciterPickerSheetState extends State<ReciterPickerSheet> {
             Flexible(
               child: ListenableBuilder(
                 listenable: ReciterAccess.instance,
-                builder: (context, _) => ListView.builder(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  itemCount: Reciters.all.length,
-                  itemBuilder: (context, i) {
-                    final reciter = Reciters.all[i];
-                    return _ReciterRow(
-                      reciter: reciter,
-                      selected: reciter.id == current,
-                      downloaded: downloads.downloadedCountOf(reciter.id),
-                      previewing: _previewing == reciter.id,
-                      previewLoading:
-                          _previewing == reciter.id && _previewLoading,
-                      onPreview: () => _togglePreview(reciter),
-                      onTap: () => _select(reciter),
-                      locked: ReciterAccess.instance.isLocked(reciter),
-                      unlockedUntil: ReciterAccess.instance.unlockedUntil(
-                        reciter,
-                      ),
-                    );
-                  },
+                builder: (context, _) => ScrollFade(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                    itemCount: Reciters.all.length,
+                    itemBuilder: (context, i) {
+                      final reciter = Reciters.all[i];
+                      return _ReciterRow(
+                        reciter: reciter,
+                        selected: reciter.id == current,
+                        downloaded: downloads.downloadedCountOf(reciter.id),
+                        previewing: _previewing == reciter.id,
+                        previewLoading:
+                            _previewing == reciter.id && _previewLoading,
+                        onPreview: () => _togglePreview(reciter),
+                        onTap: () => _select(reciter),
+                        locked: ReciterAccess.instance.isLocked(reciter),
+                        unlockedUntil: ReciterAccess.instance.unlockedUntil(
+                          reciter,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

@@ -34,7 +34,10 @@ class FeatureBannerScope extends StatelessWidget {
           ),
           const SafeArea(
             top: false,
-            child: BaseBannerAd(type: ScreenAds.feature),
+            child: BaseBannerAd(
+              type: ScreenAds.feature,
+              refreshEvery: BaseBannerAd.refreshInterval,
+            ),
           ),
         ],
       ),

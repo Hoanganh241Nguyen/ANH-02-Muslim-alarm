@@ -13,6 +13,7 @@ import '../../../../language/generated/app_localizations.dart';
 import '../../data/names_of_allah_data.dart';
 import '../../../../core/widgets/app_bar_scroll_hide.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/scroll_fade.dart';
 
 class NamesOfAllahPage extends StatefulWidget {
   const NamesOfAllahPage({super.key});
@@ -155,33 +156,35 @@ class _NamesOfAllahPageState extends State<NamesOfAllahPage> {
                         ),
                       ),
                     )
-                  : ListView.builder(
-                      scrollCacheExtent: kListAdPrefetchExtent,
-                      padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
-                      itemCount: names.length + adSlots.length,
-                      itemBuilder: (context, index) {
-                        if (adSlots.contains(index)) {
-                          return BaseNativeAd(
-                            // One widget per slot, so each keeps its ad
-                            // while the list scrolls.
-                            key: ValueKey('names-native-$index'),
-                            type: ScreenAds.namesAllah,
-                            height: 260,
-                            margin: const EdgeInsets.only(bottom: 10),
-                            decoration: BoxDecoration(
-                              color: kAdBackground,
-                              borderRadius: BorderRadius.circular(18),
-                            ),
+                  : ScrollFade(
+                      child: ListView.builder(
+                        scrollCacheExtent: kListAdPrefetchExtent,
+                        padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
+                        itemCount: names.length + adSlots.length,
+                        itemBuilder: (context, index) {
+                          if (adSlots.contains(index)) {
+                            return BaseNativeAd(
+                              // One widget per slot, so each keeps its ad
+                              // while the list scrolls.
+                              key: ValueKey('names-native-$index'),
+                              type: ScreenAds.namesAllah,
+                              height: 260,
+                              margin: const EdgeInsets.only(bottom: 10),
+                              decoration: BoxDecoration(
+                                color: kAdBackground,
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                            );
+                          }
+                          final name =
+                              names[index -
+                                  adSlots.where((slot) => slot < index).length];
+                          return _NameTile(
+                            name: name,
+                            onTap: () => _showName(name),
                           );
-                        }
-                        final name =
-                            names[index -
-                                adSlots.where((slot) => slot < index).length];
-                        return _NameTile(
-                          name: name,
-                          onTap: () => _showName(name),
-                        );
-                      },
+                        },
+                      ),
                     ),
             ),
           ],

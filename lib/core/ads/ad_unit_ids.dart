@@ -147,6 +147,11 @@ class AdUnitIds {
     release: 'ca-app-pub-7446948853711764/6927902120',
   ); // inter_inapp
 
+  /// After the splash, from the 2nd app open on (the owner's id, 2026-12-14).
+  static String get interstitialSplash => _interstitial(
+    release: 'ca-app-pub-7446948853711764/6251246714',
+  ); // inter_splash
+
   static String get interstitialHigh => _interstitial(
     release: 'ca-app-pub-7446948853711764/6625715453',
   ); // inter_inapp_high
@@ -281,13 +286,20 @@ extension ScreenAdsExtension on ScreenAds {
       case ScreenAds.tool:
       case ScreenAds.offlineDownloads:
       case ScreenAds.moreTools:
-      // The athan screen has no banner unit of its own yet either.
-      case ScreenAds.prayerAlarm:
       case ScreenAds.holyMessage:
-      case ScreenAds.surahDetail:
         return AdUnitIds._banner(
           release: 'ca-app-pub-7446948853711764/4602187345',
         ); // banner_tool
+      case ScreenAds.surahDetail:
+        return AdUnitIds._banner(
+          release: 'ca-app-pub-7446948853711764/3625083377',
+        ); // banner_surah
+      // Its own, so it can be turned off in AdMob alone: the athan screen
+      // also shows over the lock screen.
+      case ScreenAds.prayerAlarm:
+        return AdUnitIds._banner(
+          release: 'ca-app-pub-7446948853711764/8211049856',
+        ); // banner_alarm
       case ScreenAds.feature:
         return AdUnitIds._banner(
           release: 'ca-app-pub-7446948853711764/3291094776',
@@ -443,7 +455,7 @@ extension ScreenAdsExtension on ScreenAds {
 
   /// Large anchored adaptive banners are much taller (123dp on a Pixel 4a)
   /// and leave a tall white strip under the nav bar, so every banner slot
-  /// uses the standard 320x50 size.
+  /// uses the plain anchored adaptive size (see adaptiveBannerSize).
   bool get usesLargeBanner => false;
 
   /// Shown as the Home-style overlay (Home, PrayerScreenAds) with the

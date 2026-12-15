@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../services/link_opener.dart';
 import '../../injection_container.dart' as di;
 import '../../language/generated/app_localizations.dart';
 import '../services/analytics_service.dart';
@@ -84,21 +84,11 @@ class AppUpdatePrompt {
 
   /// Opens the app's Google Play listing.
   static Future<void> openStore() async {
-    var opened = false;
-    try {
-      opened = await launchUrl(
-        Uri.parse('market://details?id=$_package'),
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (_) {
-      // No Play Store app: fall back to the web listing.
-    }
-    if (!opened) {
-      await launchUrl(
-        Uri.parse('https://play.google.com/store/apps/details?id=$_package'),
-        mode: LaunchMode.externalApplication,
-      );
-    }
+    // No Play Store app: fall back to the web listing.
+    if (await openLink(Uri.parse('market://details?id=$_package'))) return;
+    await openLink(
+      Uri.parse('https://play.google.com/store/apps/details?id=$_package'),
+    );
   }
 }
 

@@ -11,6 +11,7 @@ import '../../language/generated/app_localizations.dart';
 import '../holy_message/holy_message_card.dart' show HolyMessageButton;
 import 'discover_scene.dart';
 import 'discover_service.dart';
+import '../../core/widgets/scroll_fade.dart';
 
 /// Shown on Home as the app opens: one feature that fits the moment, with a
 /// button that opens it. A tap beside it or back closes it.
@@ -71,57 +72,61 @@ class DiscoverDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          height: height + _medal * .4,
-                          width: double.infinity,
-                          child: Stack(
-                            alignment: Alignment.bottomCenter,
-                            children: [
-                              Positioned(
-                                top: 0,
-                                left: 0,
-                                right: 0,
-                                height: height,
-                                child: DiscoverScene(
-                                  sky: sky ?? SceneSky.at(DateTime.now()),
-                                  base: base,
+                  child: ScrollFade(
+                    top: false,
+                    bottom: true,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: height + _medal * .4,
+                            width: double.infinity,
+                            child: Stack(
+                              alignment: Alignment.bottomCenter,
+                              children: [
+                                Positioned(
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  height: height,
+                                  child: DiscoverScene(
+                                    sky: sky ?? SceneSky.at(DateTime.now()),
+                                    base: base,
+                                  ),
                                 ),
-                              ),
-                              _Medal(pick: pick, base: base, size: _medal),
-                            ],
+                                _Medal(pick: pick, base: base, size: _medal),
+                              ],
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(24, 10, 24, 4),
-                          child: Column(
-                            children: [
-                              Text(
-                                pick.toolName(l10n),
-                                textAlign: TextAlign.center,
-                                style: AppBarTextStyles.title(
-                                  context,
-                                  color: OnArt.gold,
-                                  size: 24,
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(24, 10, 24, 4),
+                            child: Column(
+                              children: [
+                                Text(
+                                  pick.toolName(l10n),
+                                  textAlign: TextAlign.center,
+                                  style: AppBarTextStyles.title(
+                                    context,
+                                    color: OnArt.gold,
+                                    size: 24,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                pick.message(l10n),
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: OnArt.title,
-                                  fontSize: 16,
-                                  height: 1.45,
-                                  fontWeight: FontWeight.w500,
+                                const SizedBox(height: 8),
+                                Text(
+                                  pick.message(l10n),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: OnArt.title,
+                                    fontSize: 16,
+                                    height: 1.45,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
